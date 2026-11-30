@@ -1,0 +1,18 @@
+services:
+  threatcraft:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      TZ: Asia/Seoul
+      OLLAMA_BASE_URL: http://ollama:11434/v1/
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:8b}
+    volumes:
+      - ./web_output:/app/web_output
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ollama]
+    volumes:
+      - ollama_data:/root/.ollama
+volumes:
+  ollama_data:
