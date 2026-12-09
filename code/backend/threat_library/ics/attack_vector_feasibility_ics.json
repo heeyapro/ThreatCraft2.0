@@ -1012,5 +1012,126 @@
     ],
     "feasibility": "not_applicable",
     "note": "Impact consequence technique for C0028 Physical Power Distribution Process; not an attack-entry feasibility item."
+  },
+  {
+    "id": "T0815",
+    "name": "Denial of View",
+    "tactics": [
+      "Impact"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T0829",
+    "name": "Loss of View",
+    "tactics": [
+      "Impact"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T0832",
+    "name": "Manipulation of View",
+    "tactics": [
+      "Impact"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T0837",
+    "name": "Loss of Protection",
+    "tactics": [
+      "Impact"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T0869.001",
+    "name": "DNS",
+    "tactics": [
+      "Command and Control"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T0869.002",
+    "name": "Publish/Subscribe Protocols",
+    "tactics": [
+      "Command and Control"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T0880",
+    "name": "Loss of Safety",
+    "tactics": [
+      "Impact"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "very low"
+  },
+  {
+    "id": "T0882",
+    "name": "Theft of Operational Information",
+    "tactics": [
+      "Impact"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1701",
+    "name": "Command and Scripting Interpreter",
+    "tactics": [
+      "Execution"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T1701.003",
+    "name": "Unix Shell",
+    "tactics": [
+      "Execution"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T1701.005",
+    "name": "Python",
+    "tactics": [
+      "Execution"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
   }
 ]

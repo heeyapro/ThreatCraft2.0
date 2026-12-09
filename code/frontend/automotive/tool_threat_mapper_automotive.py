@@ -37,6 +37,25 @@ def _list_props(cat, typ, knd):
 def _get_source(cat, typ, knd):
     return _load_h().get(cat,{}).get(typ,{}).get("kinds",{}).get(knd,{}).get("source","")
 
+# [CVE mapping fix] Preserve references when the same CWE or CVE appears more than once.
+def _merge_cve_entries(*groups):
+    records = {}
+    for group in groups:
+        for entry in group or []:
+            if isinstance(entry, str):
+                entry = {"id": entry}
+            if not isinstance(entry, dict):
+                continue
+            cid = str(entry.get("id") or entry.get("cve_id") or "").strip().upper()
+            if not cid:
+                continue
+            record = records.setdefault(cid, {"id": cid})
+            for key, value in entry.items():
+                if key != "id" and value and not record.get(key):
+                    record[key] = value
+    return list(records.values())
+
+
 def _get_cwes_merged(cat, typ, knd, props=None):
     if not (cat and typ and knd): return []
     kd  = _load_h().get(cat,{}).get(typ,{}).get("kinds",{}).get(knd,{})
@@ -51,6 +70,9 @@ def _get_cwes_merged(cat, typ, knd, props=None):
             merged[cid] = entry
         else:
             ex = merged[cid]
+            # [CVE mapping fix] Do not discard CVEs on duplicate CWEs.
+            if ex.get("cves") or c.get("cves"):
+                ex["cves"] = _merge_cve_entries(ex.get("cves"), c.get("cves"))
             if len(str(c.get("name","")))>len(str(ex.get("name",""))): ex["name"]=c["name"]
             if len(str(c.get("desc","") or ""))>len(str(ex.get("desc","") or "")): ex["desc"]=c["desc"]
             if ex.get("likelihood","—") in ("—",None,"") and c.get("likelihood","—") not in ("—",None,""): ex["likelihood"]=c["likelihood"]
@@ -310,6 +332,7 @@ class _MapRow:
         categories_list: List[dict] = []
         all_cwes: List[dict] = []
         seen_cwe_ids: Set[str] = set()
+        kind_cves: List = []
         all_hier_threats: List[dict] = []
         seen_tids: Set[str] = set()
 
@@ -320,10 +343,18 @@ class _MapRow:
             cat,typ,knd=ed["category"],ed["asset_type"],ed["asset_kind"]
             props=ed["asset_properties"] or None
 
+            # [CVE mapping fix] Read the selected Asset Kind's own CVE inventory.
+            # These are library references, not confirmed version-level findings.
+            kd = _load_h().get(cat, {}).get(typ, {}).get("kinds", {}).get(knd, {})
+            kind_cves.extend(kd.get("cves") or [])
+
             for c in _get_cwes_merged(cat,typ,knd,props):
                 cid=str(c.get("id",""))
                 if cid and cid not in seen_cwe_ids:
                     seen_cwe_ids.add(cid); all_cwes.append(c)
+                elif cid and c.get("cves"):
+                    existing = next(x for x in all_cwes if str(x.get("id", "")) == cid)
+                    existing["cves"] = _merge_cve_entries(existing.get("cves"), c.get("cves"))
 
             for t in _get_threats_from_hierarchy(cat,typ,knd,props):
                 tid=t.get("tid","")
@@ -353,6 +384,9 @@ class _MapRow:
             "categories":        categories_list,
             "category_count":    len(categories_list),
             "cwes":              all_cwes,
+            # [CVE mapping fix] Prefer detailed CWE records, then include kind-level references.
+            "cves":              _merge_cve_entries(
+                *(c.get("cves") for c in all_cwes), kind_cves),
             "cwe_count":         len(all_cwes),
             "threats":           threats,
             "threat_count":      len(threats),
@@ -401,7 +435,7 @@ def build_result_json(mapping, meta):
                         "category_count":m.get("category_count",len(m.get("categories",[]))),
                         "cwe_count":m["cwe_count"],
                         "threat_count":m["threat_count"],
-                        "cwes":m["cwes"],
+                        "cwes":m["cwes"],"cves":m.get("cves",[]),
                         "threats":m.get("threats",[])}
                        for m in mapping]}
 

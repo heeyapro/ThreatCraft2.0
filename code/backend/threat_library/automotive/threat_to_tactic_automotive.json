@@ -51,6 +51,18 @@
         {
           "id": "Threat_171",
           "name": "QoS manipulation"
+        },
+        {
+          "id": "Threat_09",
+          "name": "Rogue Cellular Base Station"
+        },
+        {
+          "id": "Threat_22",
+          "name": "Supply Chain Compromise"
+        },
+        {
+          "id": "Threat_10",
+          "name": "Rogue Wi-Fi Access Point"
         }
       ]
     },
@@ -156,6 +168,10 @@
         {
           "id": "Threat_42",
           "name": "Valid Accounts"
+        },
+        {
+          "id": "Threat_38",
+          "name": "Exploit via backend service"
         }
       ]
     },
@@ -410,8 +426,12 @@
       ]
     },
     {
-      "tactic": "credential access",
+      "tactic": "Credential Access",
       "threats": [
+        {
+          "id": "Threat_88",
+          "name": "Network Sniffing"
+        },
         {
           "id": "Threat_85",
           "name": "Capture SMS Message"
@@ -423,10 +443,6 @@
         {
           "id": "Threat_87",
           "name": "Input Prompt"
-        },
-        {
-          "id": "Threat_88",
-          "name": "Network Sniffing"
         },
         {
           "id": "Threat_89",
@@ -457,6 +473,10 @@
     {
       "tactic": "Lateral Movement",
       "threats": [
+        {
+          "id": "Threat_41",
+          "name": "Replication Through Removable Media"
+        },
         {
           "id": "Threat_56",
           "name": "Compromise Cryptographic Security"
@@ -507,6 +527,18 @@
       "tactic": "Collection",
       "threats": [
         {
+          "id": "Threat_126",
+          "name": "Cellular Communication"
+        },
+        {
+          "id": "Threat_88",
+          "name": "Network Sniffing"
+        },
+        {
+          "id": "Threat_97",
+          "name": "Location Tracking"
+        },
+        {
           "id": "Threat_85",
           "name": "Capture SMS Message"
         },
@@ -515,16 +547,8 @@
           "name": "Input Capture"
         },
         {
-          "id": "Threat_88",
-          "name": "Network Sniffing"
-        },
-        {
           "id": "Threat_92",
           "name": "Adversary-in-the-Middle"
-        },
-        {
-          "id": "Threat_97",
-          "name": "Location Tracking"
         },
         {
           "id": "Threat_117",
@@ -553,6 +577,22 @@
         {
           "id": "Threat_125",
           "name": "Vehicle Telemetry Collection"
+        },
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure"
+        },
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure"
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure"
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data"
         }
       ]
     },
@@ -586,7 +626,7 @@
       "threats": [
         {
           "id": "Threat_03",
-          "name": "2"
+          "name": "Adversarial Machine Learning"
         },
         {
           "id": "Threat_04",
@@ -658,6 +698,10 @@
       "tactic": "Impact",
       "threats": [
         {
+          "id": "Threat_146",
+          "name": "CAN Bus Denial of Service"
+        },
+        {
           "id": "Threat_160",
           "name": "Denial of Service"
         },
@@ -696,6 +740,58 @@
         {
           "id": "Threat_169",
           "name": "Theft of Privacy"
+        },
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity"
+        },
+        {
+          "id": "Threat_202",
+          "name": "Loss of Charging Session Availability"
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry"
+        },
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity"
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity"
+        },
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability"
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data"
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity"
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity"
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity"
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability"
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity"
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability"
         }
       ]
     }
@@ -703,587 +799,1012 @@
   "threat_index": {
     "Threat_02": {
       "name": "Gather Target Information – from Vehicle",
-      "tactics": ["Reconnaissance"]
+      "tactics": [
+        "Reconnaissance"
+      ]
     },
     "Threat_03": {
-      "name": "2",
-      "tactics": ["Manipulate Environment", "Affect Vehicle Function"]
+      "name": "Adversarial Machine Learning",
+      "tactics": [
+        "Manipulate Environment",
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_04": {
       "name": "Analog Sensor Attacks",
-      "tactics": ["Manipulate Environment", "Affect Vehicle Function"]
+      "tactics": [
+        "Manipulate Environment",
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_05": {
       "name": "Downgrade to Insecure Protocols",
-      "tactics": ["Manipulate Environment"]
+      "tactics": [
+        "Manipulate Environment"
+      ]
     },
     "Threat_06": {
       "name": "Jamming or Denial of Service",
-      "tactics": ["Manipulate Environment"]
+      "tactics": [
+        "Manipulate Environment"
+      ]
     },
     "Threat_07": {
       "name": "Manipulate Communications",
-      "tactics": ["Manipulate Environment"]
+      "tactics": [
+        "Manipulate Environment"
+      ]
     },
     "Threat_08": {
       "name": "Relay Communications",
-      "tactics": ["Manipulate Environment"]
+      "tactics": [
+        "Manipulate Environment"
+      ]
     },
     "Threat_12": {
       "name": "LiDAR Attack",
-      "tactics": ["Manipulate Environment"]
+      "tactics": [
+        "Manipulate Environment"
+      ]
     },
     "Threat_13": {
       "name": "Spoofing FMCW Radar",
-      "tactics": ["Manipulate Environment"]
+      "tactics": [
+        "Manipulate Environment"
+      ]
     },
     "Threat_14": {
       "name": "Black Hole Attacks",
-      "tactics": ["Manipulate Environment"]
+      "tactics": [
+        "Manipulate Environment"
+      ]
     },
     "Threat_15": {
       "name": "Aftermarket, Customer, or Dealer Equipment",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_16": {
       "name": "Browser Compromise",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_17": {
       "name": "Exploit via Radio Interface",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_18": {
       "name": "Exploit via Removable Media",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_19": {
       "name": "Malicious App",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_20": {
       "name": "Phishing",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_21": {
       "name": "Physical Modification",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_23": {
       "name": "Radio Data System (RDS) Attacks",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_24": {
       "name": "Malicious SMS",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_25": {
       "name": "Exploitation of Wi-Fi Stack",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_26": {
       "name": "Gain access to Wi-Fi Hotspot",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_27": {
       "name": "Exploitation via Bluetooth",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_28": {
       "name": "Exploitation via C-V2X",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_29": {
       "name": "Exploitation via DSRC",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_31": {
       "name": "Exploitation of OBD Dongles",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_32": {
       "name": "Exploitation via OBD Interface",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_33": {
       "name": "Unsecured Web APIs",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_34": {
       "name": "Hacking in-vehicle apps",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_35": {
       "name": "Malicious App Delivery",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_36": {
       "name": "Drive-by Compromise",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_37": {
       "name": "Exploitation via charging station",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_39": {
       "name": "Exploit via OBD port",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_40": {
       "name": "External Remote Services",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access"
+      ]
     },
     "Threat_41": {
       "name": "Replication Through Removable Media",
-      "tactics": ["Initial Access"]
+      "tactics": [
+        "Initial Access",
+        "Lateral Movement"
+      ]
     },
     "Threat_42": {
       "name": "Valid Accounts",
-      "tactics": ["Initial Access", "Persistence", "Defense Evasion", "Privilege Escalation"]
+      "tactics": [
+        "Initial Access",
+        "Persistence",
+        "Defense Evasion",
+        "Privilege Escalation"
+      ]
     },
     "Threat_52": {
       "name": "Abuse Standard Diagnostic Protocol for Persistence",
-      "tactics": ["Persistence"]
+      "tactics": [
+        "Persistence"
+      ]
     },
     "Threat_53": {
       "name": "Disable Software Update",
-      "tactics": ["Persistence"]
+      "tactics": [
+        "Persistence"
+      ]
     },
     "Threat_56": {
       "name": "Compromise Cryptographic Security",
-      "tactics": ["Persistence", "Lateral Movement"]
+      "tactics": [
+        "Persistence",
+        "Lateral Movement"
+      ]
     },
     "Threat_58": {
       "name": "Firmware Installation - Reprogram ECU",
-      "tactics": ["Persistence"]
+      "tactics": [
+        "Persistence"
+      ]
     },
     "Threat_61": {
       "name": "Rewrite ECU Image/Firmware",
-      "tactics": ["Persistence"]
+      "tactics": [
+        "Persistence"
+      ]
     },
     "Threat_62": {
       "name": "Abuse Elevation Control Mechanism",
-      "tactics": ["Defense Evasion", "Privilege Escalation"]
+      "tactics": [
+        "Defense Evasion",
+        "Privilege Escalation"
+      ]
     },
     "Threat_63": {
       "name": "Exploit Co-Located Computing Device for Privilege Escalation",
-      "tactics": ["Privilege Escalation"]
+      "tactics": [
+        "Privilege Escalation"
+      ]
     },
     "Threat_64": {
       "name": "Exploit OS Vulnerability",
-      "tactics": ["Privilege Escalation"]
+      "tactics": [
+        "Privilege Escalation"
+      ]
     },
     "Threat_67": {
       "name": "Process Injection",
-      "tactics": ["Privilege Escalation"]
+      "tactics": [
+        "Privilege Escalation"
+      ]
     },
     "Threat_68": {
       "name": "Reprogram Co-Located Computing Device for Privilege Escalation",
-      "tactics": ["Privilege Escalation"]
+      "tactics": [
+        "Privilege Escalation"
+      ]
     },
     "Threat_69": {
       "name": "Exploit Application Vulnerability",
-      "tactics": ["Privilege Escalation"]
+      "tactics": [
+        "Privilege Escalation"
+      ]
     },
     "Threat_70": {
       "name": "Reprogram ECU for privilege escalation",
-      "tactics": ["Privilege Escalation"]
+      "tactics": [
+        "Privilege Escalation"
+      ]
     },
     "Threat_73": {
       "name": "Bypass Code Integrity Protections",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_74": {
       "name": "Bypass Network Filtering",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_75": {
       "name": "Bypass UDS Security Access",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_77": {
       "name": "Bypass Code Signing Check",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_78": {
       "name": "Firmware Installation - Reprogram ECU: Downgrade",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_79": {
       "name": "Deactivate Immobilizer",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_80": {
       "name": "Enable Remote Functions",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_81": {
       "name": "Deobfuscate/Decode Files or Information",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_83": {
       "name": "Impair Defenses",
-      "tactics": ["Defense Evasion"]
+      "tactics": [
+        "Defense Evasion"
+      ]
     },
     "Threat_43": {
       "name": "Command and Scripting Interpreter",
-      "tactics": ["Execution"]
+      "tactics": [
+        "Execution"
+      ]
     },
     "Threat_44": {
       "name": "Native API",
-      "tactics": ["Execution"]
+      "tactics": [
+        "Execution"
+      ]
     },
     "Threat_45": {
       "name": "Abuse Standard Diagnostic Protocol to Temporarily Modify Execution",
-      "tactics": ["Execution"]
+      "tactics": [
+        "Execution"
+      ]
     },
     "Threat_46": {
       "name": "Inter-process Communication: D-Bus",
-      "tactics": ["Execution"]
+      "tactics": [
+        "Execution"
+      ]
     },
     "Threat_48": {
       "name": "User Execution",
-      "tactics": ["Execution"]
+      "tactics": [
+        "Execution"
+      ]
     },
     "Threat_51": {
       "name": "System Services",
-      "tactics": ["Execution"]
+      "tactics": [
+        "Execution"
+      ]
     },
     "Threat_126": {
       "name": "Cellular Communication",
-      "tactics": ["Command and Control", "Exfiltration"]
+      "tactics": [
+        "Command and Control",
+        "Exfiltration",
+        "Collection"
+      ]
     },
     "Threat_127": {
       "name": "Internet Communication",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_128": {
       "name": "Receive Only Communication",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_129": {
       "name": "Short Range Wireless Communication",
-      "tactics": ["Command and Control", "Exfiltration"]
+      "tactics": [
+        "Command and Control",
+        "Exfiltration"
+      ]
     },
     "Threat_130": {
       "name": "Standard Cryptographic Protocol",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_131": {
       "name": "C2 via Mid Range Wireless Communication",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_132": {
       "name": "C2 via Wide Range Wireless Communication",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_133": {
       "name": "Application Layer Protocol",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_134": {
       "name": "Communication Through Diagnostic Port",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_137": {
       "name": "Dynamic Resolution",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_138": {
       "name": "Encrypted Channel",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_139": {
       "name": "Non-Application Layer Protocol",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_140": {
       "name": "Non-Standard Port",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_141": {
       "name": "Protocol Tunneling",
-      "tactics": ["Command and Control"]
+      "tactics": [
+        "Command and Control"
+      ]
     },
     "Threat_88": {
       "name": "Network Sniffing",
-      "tactics": ["Discovery", "credential access", "Collection"]
+      "tactics": [
+        "Discovery",
+        "Credential Access",
+        "Collection"
+      ]
     },
     "Threat_96": {
       "name": "File and Directory Discovery",
-      "tactics": ["Discovery"]
+      "tactics": [
+        "Discovery"
+      ]
     },
     "Threat_97": {
       "name": "Location Tracking",
-      "tactics": ["Discovery", "Collection"]
+      "tactics": [
+        "Discovery",
+        "Collection"
+      ]
     },
     "Threat_98": {
       "name": "Network Service Scanning",
-      "tactics": ["Discovery"]
+      "tactics": [
+        "Discovery"
+      ]
     },
     "Threat_99": {
       "name": "Process Discovery",
-      "tactics": ["Discovery"]
+      "tactics": [
+        "Discovery"
+      ]
     },
     "Threat_102": {
       "name": "System Network Configuration Discovery",
-      "tactics": ["Discovery"]
+      "tactics": [
+        "Discovery"
+      ]
     },
     "Threat_103": {
       "name": "System Network Connections Discovery",
-      "tactics": ["Discovery"]
+      "tactics": [
+        "Discovery"
+      ]
     },
     "Threat_104": {
       "name": "ECU Discovery",
-      "tactics": ["Discovery"]
+      "tactics": [
+        "Discovery"
+      ]
     },
     "Threat_105": {
       "name": "ECU Service Discovery",
-      "tactics": ["Discovery"]
+      "tactics": [
+        "Discovery"
+      ]
     },
     "Threat_106": {
       "name": "UDS Service Discovery",
-      "tactics": ["Discovery"]
+      "tactics": [
+        "Discovery"
+      ]
     },
     "Threat_85": {
       "name": "Capture SMS Message",
-      "tactics": ["credential access", "Collection"]
+      "tactics": [
+        "Credential Access",
+        "Collection"
+      ]
     },
     "Threat_86": {
       "name": "Input Capture",
-      "tactics": ["credential access", "Collection"]
+      "tactics": [
+        "Credential Access",
+        "Collection"
+      ]
     },
     "Threat_87": {
       "name": "Input Prompt",
-      "tactics": ["credential access"]
+      "tactics": [
+        "Credential Access"
+      ]
     },
     "Threat_89": {
       "name": "ECU Credential Dumping",
-      "tactics": ["credential access"]
+      "tactics": [
+        "Credential Access"
+      ]
     },
     "Threat_90": {
       "name": "Unsecured Credentials",
-      "tactics": ["credential access"]
+      "tactics": [
+        "Credential Access"
+      ]
     },
     "Threat_91": {
       "name": "URI Hijacking",
-      "tactics": ["credential access"]
+      "tactics": [
+        "Credential Access"
+      ]
     },
     "Threat_92": {
       "name": "Adversary-in-the-Middle",
-      "tactics": ["credential access", "Collection"]            
+      "tactics": [
+        "Credential Access",
+        "Collection"
+      ]
     },
     "Threat_93": {
       "name": "Brute Force",
-      "tactics": ["credential access"]
+      "tactics": [
+        "Credential Access"
+      ]
     },
     "Threat_94": {
       "name": "OS Credential Dumping",
-      "tactics": ["credential access"]
+      "tactics": [
+        "Credential Access"
+      ]
     },
     "Threat_107": {
       "name": "Abuse Standard Diagnostic Protocol for Lateral Movement",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_108": {
       "name": "Bridge Vehicle Networks",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_109": {
       "name": "Exploit ECU for Lateral Movement",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_110": {
       "name": "Remote Services",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_111": {
       "name": "Reprogram ECU for Lateral Movement",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_112": {
       "name": "Exploitation of Remote Services",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_113": {
       "name": "Backend Remote Services",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_114": {
       "name": "Exploitation of Backend Remote Services",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_115": {
       "name": "Exploitation of Remote Services in In-Vehicle Network",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_116": {
       "name": "Remote services in In-Vehicle Network",
-      "tactics": ["Lateral Movement"]
+      "tactics": [
+        "Lateral Movement"
+      ]
     },
     "Threat_117": {
       "name": "Abuse Standard Diagnostic Protocol for Collection",
-      "tactics": ["Collection"]
+      "tactics": [
+        "Collection"
+      ]
     },
     "Threat_118": {
       "name": "Capture Camera or Audio",
-      "tactics": ["Collection"]
+      "tactics": [
+        "Collection"
+      ]
     },
     "Threat_119": {
       "name": "Data from Local System",
-      "tactics": ["Collection"]
+      "tactics": [
+        "Collection"
+      ]
     },
     "Threat_120": {
       "name": "Screen Capture",
-      "tactics": ["Collection"]
+      "tactics": [
+        "Collection"
+      ]
     },
     "Threat_121": {
       "name": "Gather information about ECU",
-      "tactics": ["Collection"]
+      "tactics": [
+        "Collection"
+      ]
     },
     "Threat_124": {
       "name": "Personal Information Collection",
-      "tactics": ["Collection"]
+      "tactics": [
+        "Collection"
+      ]
     },
     "Threat_125": {
       "name": "Vehicle Telemetry Collection",
-      "tactics": ["Collection"]
+      "tactics": [
+        "Collection"
+      ]
     },
     "Threat_142": {
       "name": "Removable Media",
-      "tactics": ["Exfiltration"]
+      "tactics": [
+        "Exfiltration"
+      ]
     },
     "Threat_143": {
       "name": "Physical Access",
-      "tactics": ["Exfiltration"]
+      "tactics": [
+        "Exfiltration"
+      ]
     },
     "Threat_144": {
       "name": "Exfiltration via Memory mapped Registers",
-      "tactics": ["Exfiltration"]
+      "tactics": [
+        "Exfiltration"
+      ]
     },
     "Threat_145": {
       "name": "Abuse Standard Diagnostic Protocol for Affecting Vehicle Function",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_146": {
       "name": "CAN Bus Denial of Service",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function",
+        "Impact"
+      ]
     },
     "Threat_147": {
       "name": "Denial of Service on Vehicle Function",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_148": {
       "name": "Local Function",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_149": {
       "name": "Modify Bus Message",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_150": {
       "name": "Unintended Vehicle Network Message",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_151": {
       "name": "Control HVAC",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_152": {
       "name": "Control Engine",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_153": {
       "name": "Control Doors",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_154": {
       "name": "Control Lights",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_155": {
       "name": "Control Airbag",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_156": {
       "name": "Control Windows",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_157": {
       "name": "Speed control",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_158": {
       "name": "Manipulate Passenger Information System",
-      "tactics": ["Affect Vehicle Function"]
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_159": {
-      "name": "계기판 제어 (Control Instrument Panel Cluster (IPC))",
-      "tactics": ["Affect Vehicle Function"]
+      "name": "Control Instrument Panel Cluster (IPC)",
+      "tactics": [
+        "Affect Vehicle Function"
+      ]
     },
     "Threat_160": {
       "name": "Denial of Service",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_161": {
       "name": "Denial of View",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_162": {
       "name": "Loss of Control",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_163": {
       "name": "Enable premium features",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_164": {
       "name": "Odometer fraud",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_165": {
       "name": "Vehicle Theft",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_166": {
       "name": "Loss of Financial",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_167": {
       "name": "Loss of Safety",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_168": {
       "name": "Manipulation of Operational",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_169": {
       "name": "Theft of Privacy",
-      "tactics": ["Impact"]
+      "tactics": [
+        "Impact"
+      ]
     },
     "Threat_171": {
       "name": "QoS manipulation",
-      "tactics": ["Manipulate Environment"]
+      "tactics": [
+        "Manipulate Environment"
+      ]
+    },
+    "Threat_38": {
+      "name": "Exploit via backend service",
+      "tactics": [
+        "Initial Access"
+      ]
+    },
+    "Threat_09": {
+      "name": "Rogue Cellular Base Station",
+      "tactics": [
+        "Manipulate Environment"
+      ]
+    },
+    "Threat_22": {
+      "name": "Supply Chain Compromise",
+      "tactics": [
+        "Manipulate Environment"
+      ]
+    },
+    "Threat_10": {
+      "name": "Rogue Wi-Fi Access Point",
+      "tactics": [
+        "Manipulate Environment"
+      ]
+    },
+    "Threat_200": {
+      "name": "Loss of Vehicle Software Update Integrity",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_201": {
+      "name": "Vehicle Diagnostic Data Loss or Disclosure",
+      "tactics": [
+        "Collection"
+      ]
+    },
+    "Threat_202": {
+      "name": "Loss of Charging Session Availability",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_203": {
+      "name": "Loss of Battery or Charging Telemetry",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_204": {
+      "name": "Loss of Vehicle Event Record Integrity",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_205": {
+      "name": "Loss of Vehicle Calibration Integrity",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_206": {
+      "name": "Loss of In-Vehicle Network Availability",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_207": {
+      "name": "Vehicle Key Material Disclosure",
+      "tactics": [
+        "Collection"
+      ]
+    },
+    "Threat_208": {
+      "name": "Unauthorized Modification of Vehicle Configuration Data",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_209": {
+      "name": "Vehicle Location Data Disclosure",
+      "tactics": [
+        "Collection"
+      ]
+    },
+    "Threat_210": {
+      "name": "Unauthorized Exposure of Vehicle Account Data",
+      "tactics": [
+        "Collection"
+      ]
+    },
+    "Threat_211": {
+      "name": "Loss of Vehicle Signal Integrity",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_212": {
+      "name": "Loss of Vehicle Identity or Credential Integrity",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_213": {
+      "name": "Loss of Time or Session Coordination Integrity",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_214": {
+      "name": "Loss of Vehicle Service Availability",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_216": {
+      "name": "Loss of Vehicle Monitoring Integrity",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "Threat_217": {
+      "name": "Loss of Vehicle Safety Protection Availability",
+      "tactics": [
+        "Impact"
+      ]
     }
   },
-
-  "UnifiedKillChain" : {
-    "In" : [
-      "Reconnaissance", 
-      "Manipulate Environment", 
-      "Initial Access", 
-      "Persistence", 
-      "Defense Evasion", 
+  "UnifiedKillChain": {
+    "In": [
+      "Reconnaissance",
+      "Manipulate Environment",
+      "Initial Access",
+      "Persistence",
+      "Defense Evasion",
       "Command and Control"
     ],
-    "Through" : [
+    "Through": [
       "Discovery",
       "Privilege Escalation",
       "Execution",
       "Credential Access",
       "Lateral Movement"
     ],
-    "Out" : [
+    "Out": [
       "Collection",
       "Exfiltration",
       "Affect Vehicle Function",

@@ -21,57 +21,29 @@
           ]
         },
         {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
+          "id": "T1701",
+          "name": "Command and Scripting Interpreter",
           "tactics": [
             "Execution"
           ]
         },
         {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
+          "id": "T0893",
+          "name": "Data from Local System",
           "tactics": [
             "Collection"
           ]
         },
         {
-          "id": "T0809",
-          "name": "Data Destruction",
+          "id": "T0852",
+          "name": "Screen Capture",
           "tactics": [
-            "Inhibit Response Function"
+            "Collection"
           ]
         },
         {
-          "id": "T0819",
-          "name": "Exploit Public-Facing Application",
+          "id": "T0847",
+          "name": "Replication Through Removable Media",
           "tactics": [
             "Initial Access"
           ]
@@ -84,188 +56,10 @@
           ]
         },
         {
-          "id": "T0849",
-          "name": "Masquerading",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0823",
-          "name": "Graphical User Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0852",
-          "name": "Screen Capture",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
+          "id": "T0865",
+          "name": "Spearphishing Attachment",
           "tactics": [
             "Initial Access"
-          ]
-        },
-        {
-          "id": "T0873.001",
-          "name": "Siemens Project File Format",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0867",
-          "name": "Lateral Tool Transfer",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0887",
-          "name": "Wireless Sniffing",
-          "tactics": [
-            "Collection",
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0860",
-          "name": "Wireless Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0893",
-          "name": "Data from Local System",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0881",
-          "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T0894",
-          "name": "System Binary Proxy Execution",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
           ]
         },
         {
@@ -276,206 +70,22 @@
           ]
         },
         {
-          "id": "T0892",
-          "name": "Change Credential",
+          "id": "T0881",
+          "name": "Service Stop",
           "tactics": [
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T0864",
-          "name": "Transient Cyber Asset",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T1695",
-          "name": "Block Communications",
+          "id": "T0814",
+          "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0865",
-          "name": "Spearphishing Attachment",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T1695.001",
-          "name": "Serial COM",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0895",
-          "name": "Autorun Image",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0883",
-          "name": "Internet Accessible Device",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        }
-      ]
-    },
-    {
-      "asset_id": "A0002",
-      "asset_name": "Human-Machine Interface (HMI)",
-      "threats": [
-        {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0859",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
           ]
         },
         {
           "id": "T0840",
           "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0801",
-          "name": "Monitor Process State",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0800",
-          "name": "Activate Firmware Update Mode",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0806",
-          "name": "Brute Force I/O",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0849",
-          "name": "Masquerading",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
           "tactics": [
             "Discovery"
           ]
@@ -488,6 +98,27 @@
           ]
         },
         {
+          "id": "T0872",
+          "name": "Indicator Removal on Host",
+          "tactics": [
+            "Defense Evasion"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0002",
+      "asset_name": "Human-Machine Interface (HMI)",
+      "threats": [
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence",
+            "Lateral Movement"
+          ]
+        },
+        {
           "id": "T0823",
           "name": "Graphical User Interface",
           "tactics": [
@@ -495,83 +126,10 @@
           ]
         },
         {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
+          "id": "T0801",
+          "name": "Monitor Process State",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0886",
-          "name": "Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
           ]
         },
         {
@@ -582,66 +140,10 @@
           ]
         },
         {
-          "id": "T0814",
-          "name": "Denial of Service",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
           "id": "T0861",
           "name": "Point & Tag Identification",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0894",
-          "name": "System Binary Proxy Execution",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0863",
-          "name": "User Execution",
-          "tactics": [
-            "Execution"
           ]
         },
         {
@@ -659,27 +161,6 @@
           ]
         },
         {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
           "id": "T0878",
           "name": "Alarm Suppression",
           "tactics": [
@@ -687,38 +168,24 @@
           ]
         },
         {
-          "id": "T0895",
-          "name": "Autorun Image",
+          "id": "T0815",
+          "name": "Denial of View",
           "tactics": [
-            "Execution"
+            "Impact"
           ]
         },
         {
-          "id": "T0881",
-          "name": "Service Stop",
+          "id": "T0829",
+          "name": "Loss of View",
           "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         },
         {
-          "id": "T0892",
-          "name": "Change Credential",
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691.001",
-          "name": "Command Message",
-          "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         },
         {
@@ -729,29 +196,22 @@
           ]
         },
         {
-          "id": "T1695",
-          "name": "Block Communications",
+          "id": "T0881",
+          "name": "Service Stop",
           "tactics": [
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T1695.001",
-          "name": "Serial COM",
+          "id": "T0814",
+          "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
+          "id": "T0809",
+          "name": "Data Destruction",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -763,13 +223,6 @@
       "asset_name": "Programmable Logic Controller (PLC)",
       "threats": [
         {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
@@ -778,46 +231,10 @@
           ]
         },
         {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
           "id": "T0821",
           "name": "Modify Controller Tasking",
           "tactics": [
             "Execution"
-          ]
-        },
-        {
-          "id": "T0843",
-          "name": "Program Download",
-          "tactics": [
-            "Lateral Movement"
           ]
         },
         {
@@ -835,20 +252,6 @@
           ]
         },
         {
-          "id": "T0806",
-          "name": "Brute Force I/O",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0889",
           "name": "Modify Program",
           "tactics": [
@@ -856,83 +259,10 @@
           ]
         },
         {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0843.001",
-          "name": "Download All",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0802",
-          "name": "Automated Collection",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0836",
           "name": "Modify Parameter",
           "tactics": [
             "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1693",
-          "name": "Modify Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
           ]
         },
         {
@@ -944,91 +274,10 @@
           ]
         },
         {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0843.002",
-          "name": "Online Edit",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T0814",
           "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1692",
-          "name": "Unauthorized Message",
-          "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Initial Access",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0843.003",
-          "name": "Program Append",
-          "tactics": [
-            "Lateral Movement"
           ]
         },
         {
@@ -1054,26 +303,19 @@
           ]
         },
         {
-          "id": "T1693.002",
-          "name": "Module Firmware",
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control",
+            "Defense Evasion"
+          ]
+        },
+        {
+          "id": "T1693.001",
+          "name": "System Firmware",
           "tactics": [
             "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0861",
-          "name": "Point & Tag Identification",
-          "tactics": [
-            "Collection"
+            "Impair Process Control"
           ]
         },
         {
@@ -1084,83 +326,10 @@
           ]
         },
         {
-          "id": "T1692.002",
-          "name": "Reporting Message",
-          "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0868",
-          "name": "Detect Operating Mode",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
           "id": "T0877",
           "name": "I/O Image",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         },
         {
@@ -1173,34 +342,6 @@
         {
           "id": "T1691.002",
           "name": "Reporting Message",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695",
-          "name": "Block Communications",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.001",
-          "name": "Serial COM",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -1212,54 +353,11 @@
       "asset_name": "Remote Terminal Unit (RTU)",
       "threats": [
         {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
           ]
         },
         {
@@ -1270,128 +368,10 @@
           ]
         },
         {
-          "id": "T0800",
-          "name": "Activate Firmware Update Mode",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0806",
-          "name": "Brute Force I/O",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1692",
-          "name": "Unauthorized Message",
-          "tactics": [
-            "Defense Evasion",
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0836",
           "name": "Modify Parameter",
           "tactics": [
             "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T1692.001",
-          "name": "Command Message",
-          "tactics": [
-            "Defense Evasion",
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
           ]
         },
         {
@@ -1409,11 +389,26 @@
           ]
         },
         {
-          "id": "T1694.001",
-          "name": "Default Credentials",
+          "id": "T0816",
+          "name": "Device Restart/Shutdown",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1693.001",
+          "name": "System Firmware",
           "tactics": [
             "Persistence",
-            "Lateral Movement"
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T1692.001",
+          "name": "Command Message",
+          "tactics": [
+            "Defense Evasion",
+            "Impair Process Control"
           ]
         },
         {
@@ -1422,76 +417,6 @@
           "tactics": [
             "Defense Evasion",
             "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0881",
-          "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         },
         {
@@ -1511,27 +436,6 @@
         {
           "id": "T1695",
           "name": "Block Communications",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.001",
-          "name": "Serial COM",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -1543,54 +447,11 @@
       "asset_name": "Intelligent Electronic Device (IED)",
       "threats": [
         {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
           ]
         },
         {
@@ -1603,87 +464,6 @@
         {
           "id": "T0800",
           "name": "Activate Firmware Update Mode",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0806",
-          "name": "Brute Force I/O",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -1696,42 +476,6 @@
           ]
         },
         {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
           "id": "T0861",
           "name": "Point & Tag Identification",
           "tactics": [
@@ -1746,33 +490,18 @@
           ]
         },
         {
-          "id": "T1692",
-          "name": "Unauthorized Message",
-          "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
           "id": "T0816",
           "name": "Device Restart/Shutdown",
           "tactics": [
             "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1693.001",
+          "name": "System Firmware",
+          "tactics": [
+            "Persistence",
+            "Impair Process Control"
           ]
         },
         {
@@ -1784,74 +513,11 @@
           ]
         },
         {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T1692.002",
           "name": "Reporting Message",
           "tactics": [
             "Impair Process Control",
             "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0881",
-          "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691.001",
-          "name": "Command Message",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         },
         {
@@ -1862,31 +528,10 @@
           ]
         },
         {
-          "id": "T1695",
-          "name": "Block Communications",
+          "id": "T0837",
+          "name": "Loss of Protection",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.001",
-          "name": "Serial COM",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         }
       ]
@@ -1896,54 +541,11 @@
       "asset_name": "Data Historian",
       "threats": [
         {
-          "id": "T0822",
-          "name": "External Remote Services",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
-          "tactics": [
-            "Execution"
           ]
         },
         {
@@ -1954,71 +556,6 @@
           ]
         },
         {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0849",
-          "name": "Masquerading",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0823",
-          "name": "Graphical User Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0802",
           "name": "Automated Collection",
           "tactics": [
@@ -2026,153 +563,10 @@
           ]
         },
         {
-          "id": "T0814",
-          "name": "Denial of Service",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0886",
-          "name": "Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0811",
           "name": "Data from Information Repositories",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0894",
-          "name": "System Binary Proxy Execution",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0861",
-          "name": "Point & Tag Identification",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0895",
-          "name": "Autorun Image",
-          "tactics": [
-            "Execution"
           ]
         },
         {
@@ -2183,6 +577,13 @@
           ]
         },
         {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
           "id": "T0881",
           "name": "Service Stop",
           "tactics": [
@@ -2190,38 +591,31 @@
           ]
         },
         {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
+          "id": "T0814",
+          "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T1695",
-          "name": "Block Communications",
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
           "tactics": [
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T1695.002",
-          "name": "Ethernet",
+          "id": "T0872",
+          "name": "Indicator Removal on Host",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
+            "Defense Evasion"
           ]
         }
       ]
@@ -2231,13 +625,6 @@
       "asset_name": "Control Server",
       "threats": [
         {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
@@ -2246,37 +633,8 @@
           ]
         },
         {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
+          "id": "T1701",
+          "name": "Command and Scripting Interpreter",
           "tactics": [
             "Execution"
           ]
@@ -2289,79 +647,22 @@
           ]
         },
         {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0806",
-          "name": "Brute Force I/O",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T0849",
-          "name": "Masquerading",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0823",
-          "name": "Graphical User Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0802",
           "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0861",
+          "name": "Point & Tag Identification",
           "tactics": [
             "Collection"
           ]
@@ -2374,73 +675,15 @@
           ]
         },
         {
-          "id": "T1692",
-          "name": "Unauthorized Message",
+          "id": "T0881",
+          "name": "Service Stop",
           "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0867",
-          "name": "Lateral Tool Transfer",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0811",
-          "name": "Data from Information Repositories",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
+          "id": "T0809",
+          "name": "Data Destruction",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -2454,124 +697,11 @@
           ]
         },
         {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0886",
-          "name": "Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T1692.002",
           "name": "Reporting Message",
           "tactics": [
             "Impair Process Control",
             "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0894",
-          "name": "System Binary Proxy Execution",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0861",
-          "name": "Point & Tag Identification",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0895",
-          "name": "Autorun Image",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0893",
-          "name": "Data from Local System",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0881",
-          "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         },
         {
@@ -2589,31 +719,17 @@
           ]
         },
         {
-          "id": "T1695",
-          "name": "Block Communications",
+          "id": "T0829",
+          "name": "Loss of View",
           "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         },
         {
-          "id": "T1695.001",
-          "name": "Serial COM",
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         }
       ]
@@ -2623,13 +739,6 @@
       "asset_name": "Application Server",
       "threats": [
         {
-          "id": "T0819",
-          "name": "Exploit Public-Facing Application",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
@@ -2638,17 +747,10 @@
           ]
         },
         {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
+          "id": "T1701",
+          "name": "Command and Scripting Interpreter",
           "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
+            "Execution"
           ]
         },
         {
@@ -2656,93 +758,6 @@
           "name": "Network Connection Enumeration",
           "tactics": [
             "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0822",
-          "name": "External Remote Services",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0849",
-          "name": "Masquerading",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0823",
-          "name": "Graphical User Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
           ]
         },
         {
@@ -2753,293 +768,6 @@
           ]
         },
         {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0867",
-          "name": "Lateral Tool Transfer",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0886",
-          "name": "Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0881",
-          "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0894",
-          "name": "System Binary Proxy Execution",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0883",
-          "name": "Internet Accessible Device",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0895",
-          "name": "Autorun Image",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T1695",
-          "name": "Block Communications",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        }
-      ]
-    },
-    {
-      "asset_id": "A0009",
-      "asset_name": "Data Gateway",
-      "threats": [
-        {
-          "id": "T0822",
-          "name": "External Remote Services",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0859",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0801",
-          "name": "Monitor Process State",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0800",
-          "name": "Activate Firmware Update Mode",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1692.002",
-          "name": "Reporting Message",
-          "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0849",
-          "name": "Masquerading",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
           "id": "T0890",
           "name": "Exploitation for Privilege Escalation",
           "tactics": [
@@ -3047,23 +775,8 @@
           ]
         },
         {
-          "id": "T0823",
-          "name": "Graphical User Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
+          "id": "T0811",
+          "name": "Data from Information Repositories",
           "tactics": [
             "Collection"
           ]
@@ -3076,60 +789,71 @@
           ]
         },
         {
-          "id": "T0848",
-          "name": "Rogue Master",
+          "id": "T0881",
+          "name": "Service Stop",
           "tactics": [
-            "Initial Access"
+            "Inhibit Response Function"
           ]
         },
         {
-          "id": "T1694",
-          "name": "Insecure Credentials",
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0872",
+          "name": "Indicator Removal on Host",
+          "tactics": [
+            "Defense Evasion"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0009",
+      "asset_name": "Data Gateway",
+      "threats": [
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
           ]
         },
         {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
           "tactics": [
             "Discovery"
           ]
         },
         {
-          "id": "T0834",
-          "name": "Native API",
+          "id": "T0842",
+          "name": "Network Sniffing",
           "tactics": [
-            "Execution"
+            "Discovery"
           ]
         },
         {
-          "id": "T0886",
-          "name": "Remote Services",
+          "id": "T0830",
+          "name": "Adversary-in-the-Middle",
           "tactics": [
-            "Lateral Movement",
-            "Initial Access"
+            "Collection"
           ]
         },
         {
-          "id": "T0861",
-          "name": "Point & Tag Identification",
+          "id": "T0801",
+          "name": "Monitor Process State",
           "tactics": [
             "Collection"
           ]
@@ -3142,91 +866,6 @@
           ]
         },
         {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0881",
           "name": "Service Stop",
           "tactics": [
@@ -3234,10 +873,11 @@
           ]
         },
         {
-          "id": "T0892",
-          "name": "Change Credential",
+          "id": "T1692.002",
+          "name": "Reporting Message",
           "tactics": [
-            "Inhibit Response Function"
+            "Impair Process Control",
+            "Defense Evasion"
           ]
         },
         {
@@ -3255,24 +895,17 @@
           ]
         },
         {
-          "id": "T1695.001",
-          "name": "Serial COM",
+          "id": "T0861",
+          "name": "Point & Tag Identification",
           "tactics": [
-            "Inhibit Response Function"
+            "Collection"
           ]
         },
         {
-          "id": "T1695.002",
-          "name": "Ethernet",
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
+            "Discovery"
           ]
         }
       ]
@@ -3282,47 +915,11 @@
       "asset_name": "Safety Controller",
       "threats": [
         {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
           ]
         },
         {
@@ -3333,13 +930,6 @@
           ]
         },
         {
-          "id": "T0843",
-          "name": "Program Download",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
           "id": "T0801",
           "name": "Monitor Process State",
           "tactics": [
@@ -3354,104 +944,10 @@
           ]
         },
         {
-          "id": "T0806",
-          "name": "Brute Force I/O",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0889",
           "name": "Modify Program",
           "tactics": [
             "Persistence"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0843.001",
-          "name": "Download All",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1692",
-          "name": "Unauthorized Message",
-          "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1693",
-          "name": "Modify Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
           ]
         },
         {
@@ -3460,27 +956,6 @@
           "tactics": [
             "Defense Evasion",
             "Execution"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0843.002",
-          "name": "Online Edit",
-          "tactics": [
-            "Lateral Movement"
           ]
         },
         {
@@ -3498,104 +973,6 @@
           ]
         },
         {
-          "id": "T1692.001",
-          "name": "Command Message",
-          "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Initial Access",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0843.003",
-          "name": "Program Append",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0861",
-          "name": "Point & Tag Identification",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1692.002",
-          "name": "Reporting Message",
-          "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T1693.002",
-          "name": "Module Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0868",
-          "name": "Detect Operating Mode",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T0835",
           "name": "Manipulate I/O Image",
           "tactics": [
@@ -3603,47 +980,17 @@
           ]
         },
         {
-          "id": "T1694",
-          "name": "Insecure Credentials",
+          "id": "T0837",
+          "name": "Loss of Protection",
           "tactics": [
-            "Persistence",
-            "Lateral Movement"
+            "Impact"
           ]
         },
         {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
+          "id": "T0880",
+          "name": "Loss of Safety",
           "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0877",
-          "name": "I/O Image",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
+            "Impact"
           ]
         },
         {
@@ -3654,64 +1001,16 @@
           ]
         },
         {
-          "id": "T0881",
-          "name": "Service Stop",
+          "id": "T1693.001",
+          "name": "System Firmware",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691.001",
-          "name": "Command Message",
-          "tactics": [
-            "Inhibit Response Function"
+            "Persistence",
+            "Impair Process Control"
           ]
         },
         {
           "id": "T1691.002",
           "name": "Reporting Message",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695",
-          "name": "Block Communications",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.001",
-          "name": "Serial COM",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -3723,8 +1022,8 @@
       "asset_name": "Virtual Private Network (VPN) Server",
       "threats": [
         {
-          "id": "T0819",
-          "name": "Exploit Public-Facing Application",
+          "id": "T0822",
+          "name": "External Remote Services",
           "tactics": [
             "Initial Access"
           ]
@@ -3738,38 +1037,10 @@
           ]
         },
         {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
           "id": "T0840",
           "name": "Network Connection Enumeration",
           "tactics": [
             "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
           ]
         },
         {
@@ -3780,43 +1051,6 @@
           ]
         },
         {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Impair Process Control",
-            "Persistence",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0822",
-          "name": "External Remote Services",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
           "id": "T0842",
           "name": "Network Sniffing",
           "tactics": [
@@ -3824,68 +1058,10 @@
           ]
         },
         {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
+          "id": "T0814",
+          "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0867",
-          "name": "Lateral Tool Transfer",
-          "tactics": [
-            "Lateral Movement"
           ]
         },
         {
@@ -3896,66 +1072,8 @@
           ]
         },
         {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0886",
-          "name": "Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0892",
           "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0883",
-          "name": "Internet Accessible Device",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T1695",
-          "name": "Block Communications",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -3965,27 +1083,6 @@
           "name": "Remote System Information Discovery",
           "tactics": [
             "Discovery"
-          ]
-        },
-        {
-          "id": "T1695.001",
-          "name": "Serial COM",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         }
       ]
@@ -4010,95 +1107,10 @@
           ]
         },
         {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
+          "id": "T1701",
+          "name": "Command and Scripting Interpreter",
           "tactics": [
             "Execution"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0849",
-          "name": "Masquerading",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
           ]
         },
         {
@@ -4109,14 +1121,6 @@
           ]
         },
         {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0852",
           "name": "Screen Capture",
           "tactics": [
@@ -4124,61 +1128,10 @@
           ]
         },
         {
-          "id": "T0814",
-          "name": "Denial of Service",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
           "tactics": [
             "Discovery"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0867",
-          "name": "Lateral Tool Transfer",
-          "tactics": [
-            "Lateral Movement"
           ]
         },
         {
@@ -4189,20 +1142,6 @@
           ]
         },
         {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0865",
-          "name": "Spearphishing Attachment",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0872",
           "name": "Indicator Removal on Host",
           "tactics": [
@@ -4210,46 +1149,10 @@
           ]
         },
         {
-          "id": "T0846.001",
-          "name": "Port Scan",
+          "id": "T0814",
+          "name": "Denial of Service",
           "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0886",
-          "name": "Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0894",
-          "name": "System Binary Proxy Execution",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0863",
-          "name": "User Execution",
-          "tactics": [
-            "Execution"
+            "Inhibit Response Function"
           ]
         },
         {
@@ -4260,57 +1163,15 @@
           ]
         },
         {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
+          "id": "T0890",
+          "name": "Exploitation for Privilege Escalation",
           "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0895",
-          "name": "Autorun Image",
-          "tactics": [
-            "Execution"
+            "Privilege Escalation"
           ]
         },
         {
           "id": "T0892",
           "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T1695",
-          "name": "Block Communications",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.001",
-          "name": "Serial COM",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -4322,51 +1183,6 @@
       "asset_name": "Field I/O",
       "threats": [
         {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0859",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0887",
-          "name": "Wireless Sniffing",
-          "tactics": [
-            "Discovery",
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
           "id": "T0801",
           "name": "Monitor Process State",
           "tactics": [
@@ -4374,109 +1190,8 @@
           ]
         },
         {
-          "id": "T0800",
-          "name": "Activate Firmware Update Mode",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0860",
-          "name": "Wireless Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0867",
-          "name": "Lateral Tool Transfer",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
           "id": "T0814",
           "name": "Denial of Service",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1694.002",
-          "name": "Hardcoded Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -4496,29 +1211,22 @@
           ]
         },
         {
+          "id": "T1692.001",
+          "name": "Command Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
           "id": "T1695",
           "name": "Block Communications",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.001",
-          "name": "Serial COM",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -4530,18 +1238,10 @@
       "asset_name": "Routers",
       "threats": [
         {
-          "id": "T0822",
-          "name": "External Remote Services",
+          "id": "T0859",
+          "name": "Valid Accounts",
           "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
+            "Persistence"
           ]
         },
         {
@@ -4552,10 +1252,10 @@
           ]
         },
         {
-          "id": "T0884",
-          "name": "Connection Proxy",
+          "id": "T0830",
+          "name": "Adversary-in-the-Middle",
           "tactics": [
-            "Command and Control"
+            "Collection"
           ]
         },
         {
@@ -4566,81 +1266,15 @@
           ]
         },
         {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
+          "id": "T0842",
+          "name": "Network Sniffing",
           "tactics": [
             "Discovery"
           ]
         },
         {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
+          "id": "T0814",
+          "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -4648,20 +1282,6 @@
         {
           "id": "T1695",
           "name": "Block Communications",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -4673,32 +1293,11 @@
       "asset_name": "Switch",
       "threats": [
         {
-          "id": "T0822",
-          "name": "External Remote Services",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
           ]
         },
         {
@@ -4709,66 +1308,6 @@
           ]
         },
         {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Impair Process Control",
-            "Persistence",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
           "id": "T0842",
           "name": "Network Sniffing",
           "tactics": [
@@ -4776,30 +1315,8 @@
           ]
         },
         {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0823",
-          "name": "Graphical User Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0893",
-          "name": "Data from Local System",
+          "id": "T0830",
+          "name": "Adversary-in-the-Middle",
           "tactics": [
             "Collection"
           ]
@@ -4812,42 +1329,6 @@
           ]
         },
         {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
           "id": "T0816",
           "name": "Device Restart/Shutdown",
           "tactics": [
@@ -4855,88 +1336,11 @@
           ]
         },
         {
-          "id": "T0883",
-          "name": "Internet Accessible Device",
+          "id": "T1693.001",
+          "name": "System Firmware",
           "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0886",
-          "name": "Remote Services",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0881",
-          "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T1695",
-          "name": "Block Communications",
-          "tactics": [
-            "Inhibit Response Function"
+            "Impair Process Control",
+            "Persistence"
           ]
         },
         {
@@ -4947,10 +1351,10 @@
           ]
         },
         {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
           "tactics": [
-            "Inhibit Response Function"
+            "Discovery"
           ]
         }
       ]
@@ -4960,32 +1364,11 @@
       "asset_name": "Firewall",
       "threats": [
         {
-          "id": "T0819",
-          "name": "Exploit Public-Facing Application",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
           ]
         },
         {
@@ -4996,18 +1379,10 @@
           ]
         },
         {
-          "id": "T0874",
-          "name": "Hooking",
+          "id": "T0842",
+          "name": "Network Sniffing",
           "tactics": [
-            "Privilege Escalation",
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0807",
-          "name": "Command-Line Interface",
-          "tactics": [
-            "Execution"
+            "Discovery"
           ]
         },
         {
@@ -5018,177 +1393,10 @@
           ]
         },
         {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware",
-          "tactics": [
-            "Impair Process Control",
-            "Persistence",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0822",
-          "name": "External Remote Services",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0823",
-          "name": "Graphical User Interface",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Lateral Movement",
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0893",
-          "name": "Data from Local System",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T0814",
           "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0853",
-          "name": "Scripting",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0883",
-          "name": "Internet Accessible Device",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
           ]
         },
         {
@@ -5199,24 +1407,11 @@
           ]
         },
         {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
+          "id": "T1693.001",
+          "name": "System Firmware",
           "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
+            "Impair Process Control",
+            "Persistence"
           ]
         },
         {
@@ -5227,17 +1422,10 @@
           ]
         },
         {
-          "id": "T1695.002",
-          "name": "Ethernet",
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
+            "Discovery"
           ]
         }
       ]
@@ -5247,47 +1435,11 @@
       "asset_name": "Distributed Control System (DCS) Controller",
       "threats": [
         {
-          "id": "T0822",
-          "name": "External Remote Services",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
           ]
         },
         {
@@ -5298,38 +1450,10 @@
           ]
         },
         {
-          "id": "T0843",
-          "name": "Program Download",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
           "id": "T0801",
           "name": "Monitor Process State",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "T0800",
-          "name": "Activate Firmware Update Mode",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0806",
-          "name": "Brute Force I/O",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
           ]
         },
         {
@@ -5340,83 +1464,10 @@
           ]
         },
         {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0843.001",
-          "name": "Download All",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0802",
-          "name": "Automated Collection",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0836",
           "name": "Modify Parameter",
           "tactics": [
             "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1693",
-          "name": "Modify Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
           ]
         },
         {
@@ -5428,29 +1479,8 @@
           ]
         },
         {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0843.002",
-          "name": "Online Edit",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
+          "id": "T0845",
+          "name": "Program Upload",
           "tactics": [
             "Collection"
           ]
@@ -5463,69 +1493,11 @@
           ]
         },
         {
-          "id": "T1692",
-          "name": "Unauthorized Message",
-          "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T1693.001",
           "name": "System Firmware",
           "tactics": [
             "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0843.003",
-          "name": "Program Append",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0845",
-          "name": "Program Upload",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
+            "Impair Process Control"
           ]
         },
         {
@@ -5537,129 +1509,11 @@
           ]
         },
         {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Initial Access",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T1693.002",
-          "name": "Module Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0861",
-          "name": "Point & Tag Identification",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0835",
-          "name": "Manipulate I/O Image",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T1692.002",
           "name": "Reporting Message",
           "tactics": [
             "Impair Process Control",
             "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0886",
-          "name": "Remote Services",
-          "tactics": [
-            "Initial Access",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0868",
-          "name": "Detect Operating Mode",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0877",
-          "name": "I/O Image",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         },
         {
@@ -5677,31 +1531,24 @@
           ]
         },
         {
-          "id": "T1695",
-          "name": "Block Communications",
+          "id": "T0835",
+          "name": "Manipulate I/O Image",
           "tactics": [
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T1695.001",
-          "name": "Serial COM",
+          "id": "T0877",
+          "name": "I/O Image",
           "tactics": [
-            "Inhibit Response Function"
+            "Collection"
           ]
         },
         {
-          "id": "T1695.002",
-          "name": "Ethernet",
+          "id": "T0837",
+          "name": "Loss of Protection",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         }
       ]
@@ -5711,47 +1558,11 @@
       "asset_name": "Programmable Automation Controller (PAC)",
       "threats": [
         {
-          "id": "T0847",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "T0859",
           "name": "Valid Accounts",
           "tactics": [
             "Persistence",
             "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0820",
-          "name": "Exploitation for Evasion",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0869",
-          "name": "Standard Application Layer Protocol",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0840",
-          "name": "Network Connection Enumeration",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0874",
-          "name": "Hooking",
-          "tactics": [
-            "Privilege Escalation",
-            "Execution"
           ]
         },
         {
@@ -5762,38 +1573,10 @@
           ]
         },
         {
-          "id": "T0843",
-          "name": "Program Download",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
           "id": "T0801",
           "name": "Monitor Process State",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "T0800",
-          "name": "Activate Firmware Update Mode",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0806",
-          "name": "Brute Force I/O",
-          "tactics": [
-            "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0848",
-          "name": "Rogue Master",
-          "tactics": [
-            "Initial Access"
           ]
         },
         {
@@ -5804,83 +1587,10 @@
           ]
         },
         {
-          "id": "T0851",
-          "name": "Rootkit",
-          "tactics": [
-            "Defense Evasion",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0884",
-          "name": "Connection Proxy",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0842",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0890",
-          "name": "Exploitation for Privilege Escalation",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0834",
-          "name": "Native API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0843.001",
-          "name": "Download All",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0802",
-          "name": "Automated Collection",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0836",
           "name": "Modify Parameter",
           "tactics": [
             "Impair Process Control"
-          ]
-        },
-        {
-          "id": "T0862",
-          "name": "Supply Chain Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1693",
-          "name": "Modify Firmware",
-          "tactics": [
-            "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
           ]
         },
         {
@@ -5892,29 +1602,8 @@
           ]
         },
         {
-          "id": "T0885",
-          "name": "Commonly Used Port",
-          "tactics": [
-            "Command and Control"
-          ]
-        },
-        {
-          "id": "T0846",
-          "name": "Remote System Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0843.002",
-          "name": "Online Edit",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0830",
-          "name": "Adversary-in-the-Middle",
+          "id": "T0845",
+          "name": "Program Upload",
           "tactics": [
             "Collection"
           ]
@@ -5927,19 +1616,10 @@
           ]
         },
         {
-          "id": "T1692",
-          "name": "Unauthorized Message",
+          "id": "T1693.001",
+          "name": "System Firmware",
           "tactics": [
-            "Impair Process Control",
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services",
-          "tactics": [
-            "Initial Access",
-            "Lateral Movement"
+            "Impair Process Control"
           ]
         },
         {
@@ -5947,50 +1627,7 @@
           "name": "Module Firmware",
           "tactics": [
             "Persistence",
-            "Impair Process Control",
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0872",
-          "name": "Indicator Removal on Host",
-          "tactics": [
-            "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T0846.001",
-          "name": "Port Scan",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0871",
-          "name": "Execution through API",
-          "tactics": [
-            "Execution"
-          ]
-        },
-        {
-          "id": "T0843.003",
-          "name": "Program Append",
-          "tactics": [
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0845",
-          "name": "Program Upload",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0816",
-          "name": "Device Restart/Shutdown",
-          "tactics": [
-            "Inhibit Response Function"
+            "Impair Process Control"
           ]
         },
         {
@@ -6002,104 +1639,11 @@
           ]
         },
         {
-          "id": "T1694",
-          "name": "Insecure Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0846.002",
-          "name": "Broadcast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0861",
-          "name": "Point & Tag Identification",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0835",
-          "name": "Manipulate I/O Image",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T1692.002",
           "name": "Reporting Message",
           "tactics": [
             "Impair Process Control",
             "Defense Evasion"
-          ]
-        },
-        {
-          "id": "T1694.001",
-          "name": "Default Credentials",
-          "tactics": [
-            "Persistence",
-            "Lateral Movement"
-          ]
-        },
-        {
-          "id": "T0846.003",
-          "name": "Multicast Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0868",
-          "name": "Detect Operating Mode",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0888",
-          "name": "Remote System Information Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T0877",
-          "name": "I/O Image",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691",
-          "name": "Block Operational Technology Message",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         },
         {
@@ -6117,31 +1661,17 @@
           ]
         },
         {
-          "id": "T1695",
-          "name": "Block Communications",
+          "id": "T0835",
+          "name": "Manipulate I/O Image",
           "tactics": [
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T1695.001",
-          "name": "Serial COM",
+          "id": "T0877",
+          "name": "I/O Image",
           "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.002",
-          "name": "Ethernet",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1695.003",
-          "name": "Wi-Fi",
-          "tactics": [
-            "Inhibit Response Function"
+            "Collection"
           ]
         }
       ]
@@ -6185,6 +1715,2211 @@
           "name": "Denial of Control",
           "tactics": [
             "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0019",
+      "asset_name": "Engineering Workstation",
+      "threats": [
+        {
+          "id": "T1701",
+          "name": "Command and Scripting Interpreter",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0873",
+          "name": "Project File Infection",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0020",
+      "asset_name": "Operator Workstation",
+      "threats": [
+        {
+          "id": "T0823",
+          "name": "Graphical User Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0852",
+          "name": "Screen Capture",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0815",
+          "name": "Denial of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0021",
+      "asset_name": "Thin Client Operator Terminal",
+      "threats": [
+        {
+          "id": "T0823",
+          "name": "Graphical User Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0815",
+          "name": "Denial of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0022",
+      "asset_name": "Distributed Control System (DCS) Operator Station",
+      "threats": [
+        {
+          "id": "T0823",
+          "name": "Graphical User Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0815",
+          "name": "Denial of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0878",
+          "name": "Alarm Suppression",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0023",
+      "asset_name": "SCADA Master Station",
+      "threats": [
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0024",
+      "asset_name": "SCADA Alarm Server",
+      "threats": [
+        {
+          "id": "T0838",
+          "name": "Modify Alarm Settings",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0878",
+          "name": "Alarm Suppression",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0025",
+      "asset_name": "Alarm and Event Archive",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0026",
+      "asset_name": "Batch Recipe Management Server",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0836",
+          "name": "Modify Parameter",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0027",
+      "asset_name": "Process Recipe Repository",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0028",
+      "asset_name": "PLC Engineering Project Repository",
+      "threats": [
+        {
+          "id": "T0873",
+          "name": "Project File Infection",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0029",
+      "asset_name": "Controller Firmware Repository",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0030",
+      "asset_name": "Safety Instrumented System (SIS) Logic Solver",
+      "threats": [
+        {
+          "id": "T0837",
+          "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0880",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0031",
+      "asset_name": "Emergency Shutdown Controller",
+      "threats": [
+        {
+          "id": "T0837",
+          "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0880",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1691.001",
+          "name": "Command Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0032",
+      "asset_name": "Safety I/O Module",
+      "threats": [
+        {
+          "id": "T0837",
+          "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0880",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0033",
+      "asset_name": "Fire and Gas Detection Controller",
+      "threats": [
+        {
+          "id": "T0837",
+          "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0880",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0034",
+      "asset_name": "Remote I/O Rack",
+      "threats": [
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0035",
+      "asset_name": "Analog Input Module",
+      "threats": [
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0036",
+      "asset_name": "Digital Output Module",
+      "threats": [
+        {
+          "id": "T1691.001",
+          "name": "Command Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1692.001",
+          "name": "Command Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0037",
+      "asset_name": "Networked Industrial Sensor",
+      "threats": [
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0038",
+      "asset_name": "Networked Industrial Actuator",
+      "threats": [
+        {
+          "id": "T1691.001",
+          "name": "Command Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1692.001",
+          "name": "Command Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0039",
+      "asset_name": "Motor Protection Relay",
+      "threats": [
+        {
+          "id": "T0837",
+          "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0040",
+      "asset_name": "Substation Protection Relay",
+      "threats": [
+        {
+          "id": "T0837",
+          "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0880",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0041",
+      "asset_name": "Substation Automation Gateway",
+      "threats": [
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0042",
+      "asset_name": "Phasor Measurement Unit (PMU)",
+      "threats": [
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0043",
+      "asset_name": "Phasor Data Concentrator (PDC)",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0044",
+      "asset_name": "Variable Frequency Drive (VFD)",
+      "threats": [
+        {
+          "id": "T0836",
+          "name": "Modify Parameter",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T1692.001",
+          "name": "Command Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0045",
+      "asset_name": "Industrial Robot Controller",
+      "threats": [
+        {
+          "id": "T0880",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0837",
+          "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0046",
+      "asset_name": "CNC Machine Controller",
+      "threats": [
+        {
+          "id": "T0836",
+          "name": "Modify Parameter",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T1692.001",
+          "name": "Command Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0047",
+      "asset_name": "Building Automation Controller",
+      "threats": [
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0048",
+      "asset_name": "Water Treatment Control Server",
+      "threats": [
+        {
+          "id": "T0837",
+          "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0880",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0049",
+      "asset_name": "Plant Telemetry Collector",
+      "threats": [
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0050",
+      "asset_name": "OPC UA Server",
+      "threats": [
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0861",
+          "name": "Point & Tag Identification",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0051",
+      "asset_name": "OPC UA Aggregation Gateway",
+      "threats": [
+        {
+          "id": "T0802",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0052",
+      "asset_name": "MQTT Broker (OT)",
+      "threats": [
+        {
+          "id": "T0869.002",
+          "name": "Publish/Subscribe Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0053",
+      "asset_name": "Edge Telemetry Gateway",
+      "threats": [
+        {
+          "id": "T0869.002",
+          "name": "Publish/Subscribe Protocols",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0054",
+      "asset_name": "Serial-to-Ethernet Gateway",
+      "threats": [
+        {
+          "id": "T1695.001",
+          "name": "Serial COM",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0055",
+      "asset_name": "Industrial Wireless Access Point",
+      "threats": [
+        {
+          "id": "T0887",
+          "name": "Wireless Sniffing",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1695.003",
+          "name": "Wi-Fi",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0056",
+      "asset_name": "Industrial Cellular Router",
+      "threats": [
+        {
+          "id": "T0860",
+          "name": "Wireless Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1695",
+          "name": "Block Communications",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0057",
+      "asset_name": "Industrial Firewall",
+      "threats": [
+        {
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0058",
+      "asset_name": "OT Remote Access Gateway",
+      "threats": [
+        {
+          "id": "T0822",
+          "name": "External Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
+          "tactics": [
+            "Discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0059",
+      "asset_name": "Industrial DMZ Bastion",
+      "threats": [
+        {
+          "id": "T0822",
+          "name": "External Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0060",
+      "asset_name": "OT DNS Resolver",
+      "threats": [
+        {
+          "id": "T0869.001",
+          "name": "DNS",
+          "tactics": [
+            "Command and Control"
+          ]
+        },
+        {
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
+          "tactics": [
+            "Discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0061",
+      "asset_name": "OT Time Synchronization Server",
+      "threats": [
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0062",
+      "asset_name": "Industrial Network Monitoring Sensor",
+      "threats": [
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0063",
+      "asset_name": "Historian Replication Node",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0064",
+      "asset_name": "OT Backup and Restore Server",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0065",
+      "asset_name": "Industrial I/O Test Bench",
+      "threats": [
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0861",
+          "name": "Point & Tag Identification",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0066",
+      "asset_name": "OT Linux Maintenance Workstation",
+      "threats": [
+        {
+          "id": "T1701.003",
+          "name": "Unix Shell",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0067",
+      "asset_name": "Industrial Python Analytics Worker",
+      "threats": [
+        {
+          "id": "T1701.005",
+          "name": "Python",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0802",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0068",
+      "asset_name": "Control Network Protocol Analyzer",
+      "threats": [
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0069",
+      "asset_name": "Manufacturing Execution System (MES) Server",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0070",
+      "asset_name": "Industrial Data Diode",
+      "threats": [
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0071",
+      "asset_name": "Read-Only Historian Replica",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0072",
+      "asset_name": "OT Telemetry Export Gateway",
+      "threats": [
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0073",
+      "asset_name": "Industrial Engineering Change Repository",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0873",
+          "name": "Project File Infection",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0074",
+      "asset_name": "OT Engineering Approval Service",
+      "threats": [
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0873",
+          "name": "Project File Infection",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0892",
+          "name": "Change Credential",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0075",
+      "asset_name": "OT User Directory Service",
+      "threats": [
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694",
+          "name": "Insecure Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0892",
+          "name": "Change Credential",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0076",
+      "asset_name": "OT Certificate Management Service",
+      "threats": [
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0892",
+          "name": "Change Credential",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0077",
+      "asset_name": "Safety Event Data Recorder",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0078",
+      "asset_name": "Process Management Console",
+      "threats": [
+        {
+          "id": "T0823",
+          "name": "Graphical User Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0815",
+          "name": "Denial of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0878",
+          "name": "Alarm Suppression",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0079",
+      "asset_name": "Power Metering Gateway",
+      "threats": [
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0080",
+      "asset_name": "Remote Monitoring Collector",
+      "threats": [
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0802",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0081",
+      "asset_name": "Industrial Asset Inventory Server",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0082",
+      "asset_name": "Control Network Time Client",
+      "threats": [
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0083",
+      "asset_name": "Plant Recipe Approval Console",
+      "threats": [
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0823",
+          "name": "Graphical User Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0836",
+          "name": "Modify Parameter",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0084",
+      "asset_name": "Batch Report Export Service",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0085",
+      "asset_name": "Process Quality Analytics Server",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0802",
+          "name": "Automated Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0086",
+      "asset_name": "OT Network Access Monitoring Server",
+      "threats": [
+        {
+          "id": "T0811",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0893",
+          "name": "Data from Local System",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0087",
+      "asset_name": "Vibration Monitoring Gateway",
+      "threats": [
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1695.002",
+          "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "A0088",
+      "asset_name": "Safety Alarm Acknowledgment Console",
+      "threats": [
+        {
+          "id": "T0823",
+          "name": "Graphical User Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0838",
+          "name": "Modify Alarm Settings",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0878",
+          "name": "Alarm Suppression",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0815",
+          "name": "Denial of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1691.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
           ]
         }
       ]

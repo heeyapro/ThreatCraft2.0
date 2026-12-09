@@ -16,6 +16,7 @@ from html import escape
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 from graphviz import Digraph
+from report_risk import asset_phases, calculate_level, matrix_severity, SEVERITY_LABEL, UNKNOWN, canonical_risk_phases
 
 
 
@@ -161,19 +162,6 @@ def _normalize_feasibility_label(raw: Optional[str], mode: str) -> str:
     return fallback.get((mode or "").strip().lower(), "Medium")
 
 
-def _calc_risk_level(impact_label: str, feasibility_label: str) -> str:
-    impact_score = IMPACT_ORDER.get(impact_label, 0)
-    feasibility_score = FEASIBILITY_ORDER.get(str(feasibility_label).strip().lower(), 2)
-    if impact_score == 0:
-        return "Low"
-    score = impact_score + feasibility_score
-    if score >= 7:
-        return "Critical"
-    if score >= 5:
-        return "High"
-    if score >= 3:
-        return "Medium"
-    return "Low"
 
 def _max_impact_label(labels: List[str]) -> str:
     valid = [str(x).strip().title() for x in (labels or []) if str(x).strip()]
@@ -636,13 +624,12 @@ def _build_cytoscape_dfd_model(tm7_path: Path, attack_graph_result: dict) -> dic
 
 def _render_enterprise_level_review_html(enterprise_review_data: Optional[dict]) -> str:
     if not enterprise_review_data:
-        return "<div class='card'><p style='color:#6b7280'>No enterprise-level AI review available. Provide an AI analysis JSON to enable this section.</p></div>"
+        return "<div class='card'><p style='color:#6b7280'>No enterprise-level AI review available. No analysis result was saved for this section.</p></div>"
 
     vr = enterprise_review_data.get("enterprise_level_review", enterprise_review_data)
     overall_summary = _safe_text(vr.get("overall_summary") or "-")
     overall_validity = _safe_text(vr.get("overall_validity") or "-")
     overall_confidence = _safe_text(vr.get("overall_confidence") or "-")
-    highest_risk = _safe_text(vr.get("highest_risk_path_id") or "-")
     weaknesses = vr.get("systemic_weaknesses") or []
     common_patterns = _safe_text(vr.get("common_attack_patterns") or "-")
     path_reviews = vr.get("path_reviews") or []
@@ -654,15 +641,15 @@ def _render_enterprise_level_review_html(enterprise_review_data: Optional[dict])
         pid = _safe_text(pr.get("path_id") or "-")
         seq = _safe_text(pr.get("phase_sequence") or "-")
         narrative = _safe_text(pr.get("narrative") or pr.get("narrative_en") or pr.get("narrative_ko") or "-")
-        entry_assessment = _safe_text(pr.get("entry_point_assessment") or "-")
-        attack_obj = _safe_text(pr.get("attack_objective") or "-")
+
+
         confidence = _safe_text(pr.get("confidence") or "-")
         recs = pr.get("recommendations") or []
         equipment = pr.get("required_equipment") or []
         critical_assets = ", ".join(pr.get("critical_assets") or [])
         key_threats = ", ".join(pr.get("key_threat_ids") or [])
         dominant_tactics = ", ".join(pr.get("dominant_tactics") or [])
-        risk_score = pr.get("risk_score") or 0
+        risk_score = _safe_text(pr.get("risk_level") or "Not assessed")
 
         recs_html = "".join(f"<li style='font-size:11px'>{escape(str(r))}</li>" for r in recs)
         eq_html = "".join(f"<li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>{escape(str(e))}</li>" for e in equipment) if equipment else ""
@@ -672,20 +659,16 @@ def _render_enterprise_level_review_html(enterprise_review_data: Optional[dict])
             <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
                 <span style='font-size:14px;font-weight:bold;color:#1e40af'>{pid}</span>
                 <div style='display:flex;gap:8px;flex-wrap:wrap'>
-                    <span style='background:#f3f4f6;color:#374151;padding:2px 8px;border-radius:4px;font-size:10px'>Confidence: {confidence}</span>
-                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Score: {risk_score}</span>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: {risk_score}</span>
                 </div>
             </div>
             <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> {seq}</p>
-            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Attack Objective:</b> {attack_obj}</p>
             <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
                 <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
                 <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>{narrative}</p>
             </div>
-            <div style='background:#f0fdf4;border-radius:6px;padding:8px;margin-bottom:6px'>
-                <p style='font-size:11px;font-weight:bold;color:#166534;margin:0 0 3px 0'>Entry Point Assessment</p>
-                <p style='font-size:11px;color:#374151;margin:0'>{entry_assessment}</p>
-            </div>
+
             <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
                 <div><b>Critical Assets:</b> {escape(critical_assets) if critical_assets else "-"}</div>
                 <div><b>Key Threats:</b> {escape(key_threats) if key_threats else "-"}</div>
@@ -698,16 +681,7 @@ def _render_enterprise_level_review_html(enterprise_review_data: Optional[dict])
 
     return f"""
     <div class='card' style='margin-bottom:14px'>
-        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;font-size:11px'>
-            <div style='background:#f0fdf4;border-radius:6px;padding:8px;text-align:center'>
-                <div style='color:#6b7280'>Confidence</div>
-                <div style='font-weight:bold;color:#166534'>{overall_confidence}</div>
-            </div>
-            <div style='background:#fef2f2;border-radius:6px;padding:8px;text-align:center'>
-                <div style='color:#6b7280'>Highest Risk Path</div>
-                <div style='font-weight:bold;color:#dc2626'>{highest_risk}</div>
-            </div>
-        </div>
+
         <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
             <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Overall Assessment Summary</p>
             <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>{overall_summary}</p>
@@ -729,7 +703,7 @@ def _render_enterprise_level_review_html(enterprise_review_data: Optional[dict])
 def _render_functional_level_html(functional_data: Optional[dict]) -> str:
     
     if not functional_data:
-        return "<div class='card'><p style='color:#6b7280'>No functional-level scenarios available. Provide a Gemini API key to enable this section.</p></div>"
+        return "<div class='card'><p style='color:#6b7280'>No functional-level scenarios available. No analysis result was saved for this section.</p></div>"
 
     fa = functional_data.get("functional_level_analysis", functional_data)
 
@@ -739,16 +713,10 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
         fa.get("summary_narrative_en") or
         fa.get("summary_narrative_ko") or "-"
     )
-    cross_insights = _safe_text(
-        fa.get("cross_scenario_insights") or
-        fa.get("cross_scenario_insights_ko") or "-"
-    )
-    priority_mitigation = _safe_text(
-        fa.get("priority_mitigation_plan") or
-        fa.get("priority_mitigation_ko") or "-"
-    )
-    lifecycle = _safe_text(fa.get("lifecycle_considerations") or "-")
-    novel_summary = _safe_text(fa.get("novel_attack_surfaces_summary") or "")
+
+
+
+
     priority_ids = fa.get("priority_threat_ids") or []
     scenarios = fa.get("functional_scenarios") or []
 
@@ -783,7 +751,7 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
         _o_i = sc.get("operational_impact") or "Negligible"
         _p_i = sc.get("privacy_impact") or "Negligible"
         _feas_r = sc.get("overall_feasibility_rating") or "Medium"
-        risk_level = _calc_risk_level(_max_impact_label([_s_i, _f_i, _o_i, _p_i]), _feas_r)
+        risk_level = sc.get("risk_level") or "Not assessed"
         feasibility = _safe_text(_feas_r)
         feasibility_score = sc.get("overall_feasibility_score") or 0
         source_paths = ", ".join(sc.get("source_enterprise_path_ids") or [])
@@ -829,12 +797,12 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
         if atree.get("root_goal"):
             steps = atree.get("sub_steps") or []
             steps_html = "".join(
-                f"<li style='font-size:11px'>[{escape(s.get('logical_operator','OR'))}] {escape(s.get('description','')[:120])} "
-                f"<span style='color:#6b7280'>→ {escape(s.get('feasibility_scores',{}).get('rating',''))}</span></li>"
+                f"<li style='font-size:11px'>[{escape(str(s.get('logical_operator') or 'OR'))}] {escape(str(s.get('description') or '')[:120])} "
+                f"<span style='color:#6b7280'>→ {escape(str((s.get('feasibility_scores') or {}).get('rating') or ''))}</span></li>"
                 for s in steps[:5]
             )
             atree_html = f"""<div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
-                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [{escape(atree.get('logical_structure','OR'))}]: {escape(atree.get('root_goal','')[:100])}</p>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [{escape(str(atree.get('logical_structure') or 'OR'))}]: {escape(str(atree.get('root_goal') or '')[:100])}</p>
                 <ul style='margin:0;padding-left:16px'>{steps_html}</ul>
             </div>"""
 
@@ -863,7 +831,7 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
                     <span style='background:{cs_badge_color};color:white;padding:2px 8px;border-radius:4px;font-size:10px'>{escape(cs_goal)}</span>
                     <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: {feasibility} ({feasibility_score})</span>
                     <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: {risk_level}</span>
-                    <span style='background:#f3f4f6;color:#374151;padding:2px 8px;border-radius:4px;font-size:10px'>Confidence: {confidence}</span>
+
                 </div>
             </div>
             <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
@@ -906,10 +874,6 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
 
     priority_html = "".join(f"<span class='pill' style='background:#dc2626;color:white'>{escape(t)}</span>" for t in priority_ids)
 
-    novel_block = f"""<div style='background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:10px;margin-bottom:10px'>
-        <p style='font-size:12px;font-weight:bold;color:#166534;margin:0 0 4px 0'>Novel Attack Surfaces Identified</p>
-        <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>{novel_summary}</p>
-    </div>""" if novel_summary and novel_summary != "-" else ""
 
     return f"""
     <div class='card' style='margin-bottom:14px'>
@@ -917,21 +881,14 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
             <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Functional-Level Analysis Summary</p>
             <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>{summary}</p>
         </div>
-        {novel_block}
+
         <div style='margin-top:8px;margin-bottom:4px'>
             <b style='font-size:12px'>Priority Threats:</b> {priority_html if priority_html else "N/A"}
         </div>
     </div>
     <h4 style='margin:12px 0 8px 0;color:#7c3aed'>Threat Scenarios ({len(scenarios)} total)</h4>
-    {scenarios_html if scenarios_html else "<div class='card'><p>No scenarios generated. Run analysis with a Gemini API key.</p></div>"}
-    <div class='card' style='margin-top:14px'>
-        <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 8px 0'>Cross-Scenario Insights</p>
-        <p style='font-size:12px;color:#374151;line-height:1.6;margin:0 0 12px 0'>{cross_insights}</p>
-        <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Priority Mitigation Plan</p>
-        <p style='font-size:12px;color:#374151;line-height:1.6;margin:0 0 12px 0'>{priority_mitigation}</p>
-        <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Lifecycle Considerations</p>
-        <p style='font-size:12px;color:#374151;line-height:1.6;margin:0'>{lifecycle}</p>
-    </div>
+    {scenarios_html if scenarios_html else "<div class='card'><p>No scenarios generated.</p></div>"}
+
     """
 
 
@@ -971,6 +928,9 @@ def generate_html_report(
     impact_record      = _safe_load(_load_impact_record, impact_map_path, target_asset_name)
     feasibility_index  = _safe_load(_load_feasibility_index, attack_vector_path)
     impact_label       = _severity_label_from_impact(impact_record)
+    report_phases = asset_phases(asset_map_path, threat_cti_path, target_asset_name)
+    report_impact_score = impact_record.get("score")
+
     cal_label          = _calc_cal_label(impact_label, mode)
     path_rows          = _build_path_descriptions(data)
     try:
@@ -1036,9 +996,9 @@ def generate_html_report(
             or (", ".join(mapped.get("tactics", [])) if isinstance(mapped.get("tactics"), list) else None)
             or "-"
         )
-        feasibility_label = _normalize_feasibility_label(mapped.get("feasibility"), mode)
-        risk_level = _calc_risk_level(impact_label, feasibility_label)
-        treatment = _risk_treatment_for_level(risk_level)
+        feasibility_label = str(mapped.get("feasibility") or UNKNOWN).title()
+        risk_level = calculate_level(report_impact_score, report_phases, feasibility_label)
+        treatment = _risk_treatment_for_level(risk_level) if risk_level != UNKNOWN else "Assessment evidence required"
         row = {
             "threat_id": tid,
             "threat_name": threat_name,
@@ -1063,9 +1023,9 @@ def generate_html_report(
             or tid
         )
         tactic = ", ".join(direct_th.get("tactics", [])) if isinstance(direct_th.get("tactics"), list) else str(direct_th.get("tactics") or "-")
-        feasibility_label = _normalize_feasibility_label(mapped.get("feasibility"), mode)
-        risk_level = _calc_risk_level(impact_label, feasibility_label)
-        treatment = _risk_treatment_for_level(risk_level)
+        feasibility_label = str(mapped.get("feasibility") or UNKNOWN).title()
+        risk_level = calculate_level(report_impact_score, report_phases, feasibility_label)
+        treatment = _risk_treatment_for_level(risk_level) if risk_level != UNKNOWN else "Assessment evidence required"
         row = {
             "threat_id": tid,
             "threat_name": threat_name,
@@ -1123,26 +1083,14 @@ def generate_html_report(
     ) or "<tr><td colspan='3'>No valid attack path identified.</td></tr>"
 
     
-    attack_graph_img_html = "<p>No attack graph image generated.</p>"
-    if attack_graph_path and Path(attack_graph_path).exists():
-        try:
-            import base64 as _b64
-            _img_suffix = Path(attack_graph_path).suffix.lower().lstrip(".")
-            _mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
-                     "svg": "image/svg+xml"}.get(_img_suffix, "image/png")
-            with open(attack_graph_path, "rb") as _f:
-                _img_b64 = _b64.b64encode(_f.read()).decode("ascii")
-            attack_graph_img_html = (
-                "<div class='figure-wrap avoid-break'>"
-                f"<img class='graph-image' src='data:{_mime};base64,{_img_b64}'>"
-                "</div>"
-            )
-        except Exception as _ie:
-            attack_graph_img_html = f"<p>Could not embed attack graph image: {_ie}</p>" 
-
+    from report_risk import frontend_graph_image
+    attack_graph_img_html = frontend_graph_image(data)
     
     enterprise_review_html = _render_enterprise_level_review_html(gemini_enterprise_review)
     functional_level_html = _render_functional_level_html(gemini_functional)
+    # [2.61 report/UI] Consolidate display markers; the saved JSON is unchanged.
+    enterprise_review_html = re.sub(r"\[INFERRED\]\s*", "", enterprise_review_html, flags=re.IGNORECASE)
+    functional_level_html = re.sub(r"\[INFERRED\]\s*", "", functional_level_html, flags=re.IGNORECASE)
 
     ai_badge = ""
     if gemini_enterprise_review or gemini_functional:
@@ -1154,11 +1102,6 @@ def generate_html_report(
 <head>
     <meta charset=\"utf-8\">
     <title>TARA Report for Concept Phase</title>
-    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
-    <script src="https://unpkg.com/@popperjs/core@2"></script>
-    <script src="https://unpkg.com/cytoscape-popper/cytoscape-popper.js"></script>
-    <script src="https://unpkg.com/tippy.js@6/dist/tippy-bundle.umd.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/scale.css"/>
     <style>
         @page {{ size: A4 portrait; margin: 16mm 14mm; }}
         body {{ font-family: Arial, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.45; font-size: 13px; background: #f5f7fb; }}
@@ -1197,6 +1140,11 @@ def generate_html_report(
         .detail-pre {{ margin: 10px 0 0 0; padding: 10px; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }}
         .screen-only {{ display: block; }}
         .print-only {{ display: none; }}
+        .impact-grid {{ display:flex; gap:6px; }}
+        .impact-grid .metric {{ flex:1 1 0; min-width:0; box-sizing:border-box; overflow-wrap:break-word; }}
+        table {{ max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }}
+        th, td {{ box-sizing:border-box; min-width:0; overflow-wrap:break-word; word-wrap:break-word; }}
+        .graph-image {{ box-sizing:border-box; padding:0; }}
         @media print {{
             body {{ font-size: 10.5pt; line-height: 1.35; background: #ffffff; }}
             .container {{ max-width: none; margin: 0; padding: 0; }}
@@ -1206,7 +1154,16 @@ def generate_html_report(
             h2 {{ font-size: 12pt; }}
             h3 {{ font-size: 10.5pt; }}
             p, li {{ font-size: 10.5pt; }}
-            table, th, td {{ font-size: 10pt; }}
+            table, th, td {{ font-size: 8.5pt; }}
+            table {{ width:100%; max-width:100%; table-layout:fixed; }}
+            th,td {{ padding:4px; overflow-wrap:break-word; }}
+            .section,.ai-section {{ break-inside:auto; page-break-inside:auto; }}
+            .card {{ max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }}
+            .impact-grid {{ display:flex; gap:3px; }}
+            .impact-grid .metric {{ padding:5px 3px; font-size:8pt; }}
+            .impact-grid .metric b {{ font-size:7.5pt; }}
+            .figure-wrap {{ display:block; }}
+            .graph-image {{ max-width:100%; max-height:120mm; }}
             .note, .small {{ font-size: 9pt; }}
             .diagram-layout {{ grid-template-columns: 1fr; height: auto; }}
             .screen-only {{ display: none !important; }}
@@ -1233,13 +1190,13 @@ def generate_html_report(
     <div class=\"card\">
         <p><b>Asset:</b> {_safe_text(target_asset_name)}</p>
         <p><b>Relevant Threat Count:</b> {relevant_threat_count}</p>
-        <p class=\"small\">The target asset was selected from the TM7 item model and the threat scenarios were collected from the asset-to-threat mapping and the filtered attack graph result.</p>
+
     </div>
     </div>
 
     <div class=\"section\">
     <h2>3. Impact Rating</h2>
-    <div class=\"grid\">
+    <div class=\"grid impact-grid\">
         <div class=\"metric\"><b>Safety</b>{_safe_text(impact_record.get('safety'))}</div>
         <div class=\"metric\"><b>Financial</b>{_safe_text(impact_record.get('financial'))}</div>
         <div class=\"metric\"><b>Operational</b>{_safe_text(impact_record.get('operational'))}</div>
@@ -1252,12 +1209,13 @@ def generate_html_report(
     <div class=\"section\">
     <h2>4. Damage Scenario Identification</h2>
     <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
         <thead>
             <tr>
-                <th style="width:10%;">Threat ID</th>
-                <th style="width:20%;">Threat Name</th>
-                <th style="width:18%;">Tactic</th>
-                <th style="width:52%;">Damage Scenario</th>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Damage Scenario</th>
             </tr>
         </thead>
         <tbody>
@@ -1269,12 +1227,13 @@ def generate_html_report(
     <div class=\"section\">
     <h2>5. Threat Scenario Identification</h2>
     <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
         <thead>
             <tr>
-                <th style="width:10%;">Threat ID</th>
-                <th style="width:20%;">Threat Name</th>
-                <th style="width:18%;">Tactic</th>
-                <th style="width:52%;">Threat Scenario</th>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Threat Scenario</th>
             </tr>
         </thead>
         <tbody>
@@ -1291,26 +1250,7 @@ def generate_html_report(
 
     <div class=\"diagram-section\">
         <h4 style=\"margin:8px 0\">DFD Attack Graph</h4>
-        <div class=\"screen-only\">
-            <div class=\"diagram-layout\">
-                <aside class=\"side-panel\">
-                    <div class=\"small\">
-                        Phase colours:<br>
-                        <span style=\"color:#22c55e;\"><b>In</b></span> &nbsp;
-                        <span style=\"color:#f59e0b;\"><b>Through</b></span> &nbsp;
-                        <span style=\"color:#ef4444;\"><b>Out</b></span>
-                    </div>
-                    <pre id=\"detail\" class=\"detail-pre\">(No element selected)</pre>
-                </aside>
-                <div class=\"dfd-area\"><div id=\"cy\"></div></div>
-            </div>
-        </div>
-        <div class=\"print-only\">
-            <div class=\"card\">
-                <p class=\"small\">Static image — interactive view available in browser.</p>
-                {attack_graph_img_html}
-            </div>
-        </div>
+        {attack_graph_img_html}
     </div>
 
     {enterprise_review_html}
@@ -1322,21 +1262,22 @@ def generate_html_report(
     </div>
 
     <div class=\"section\">
-    <h2>7. Attack Feasibility Rating</h2>
+    <h2>7. Attack Feasibility Rating – Risk Treatment Decision</h2>
     <div class=\"card\">
         <span class=\"pill\">Mode: {_safe_text(mode)}</span>
         <span class=\"pill\">Derived CAL: {_safe_text(cal_label)}</span>
         <span class=\"pill\">Impact Basis: {_safe_text(impact_label)}</span>
     </div>
     <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:12%"><col style="width:12%"><col style="width:10%"><col style="width:36%"></colgroup>
         <thead>
             <tr>
-                <th style="width:10%;">Threat ID</th>
-                <th style="width:20%;">Threat Name</th>
-                <th style="width:12%;">Feasibility</th>
-                <th style="width:12%;">Risk Level</th>
-                <th style="width:10%;">CAL</th>
-                <th style="width:36%;">Risk Treatment Decision</th>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Feasibility</th>
+                <th>Risk Level</th>
+                <th>CAL</th>
+                <th>Risk Treatment Decision</th>
             </tr>
         </thead>
         <tbody>
@@ -1345,237 +1286,18 @@ def generate_html_report(
     </table>
     </div>
 
-    <div class=\"section\">
-    <h2>8. Risk Value Determination</h2>
-    <div class=\"card\">
-        <p><b>Internal Rule:</b> Risk level is derived from <i>maximum impact</i> and <i>attack feasibility</i>. The score is calculated as Impact(0-4) + Feasibility(0-4), then mapped to Low, Medium, High, or Critical.</p>
-        <ul>
-            <li>0-2: Low</li>
-            <li>3-4: Medium</li>
-            <li>5-6: High</li>
-            <li>7-8: Critical</li>
-        </ul>
-    </div>
-    </div>
-
-    <div class=\"section\">
-    <h2>9. Risk Treatment Decision</h2>
-    <div class=\"card\">
-        <p>For each identified threat scenario, the recommended treatment is shown in the table above. High or Critical risks should be reduced and traced to cybersecurity goals. Medium risks may be reduced or retained with an explicit rationale. Low risks may be retained with documented assumptions and monitoring.</p>
-    </div>
-    </div>
 
 
 
-    <script>
-    const cyContainer = document.getElementById('cy');
 
-    if (cyContainer) {{
-        const model = {cy_model_json};
-        const detail = document.getElementById('detail');
-
-        if (!model.nodes || model.nodes.length === 0) {{
-            cyContainer.innerHTML = '<div style="padding:16px;color:#6b7280;font-size:12px">No Cytoscape graph data available. Check whether the TM7 file and attack graph JSON contain DFD nodes and flows.</div>';
-        }} else if (typeof cytoscape === 'undefined') {{
-            cyContainer.innerHTML = '<div style="padding:16px;color:#b91c1c;font-size:12px">Cytoscape library could not be loaded. Check internet access to unpkg.com or bundle cytoscape.min.js locally.</div>';
-        }} else {{
-            // Runtime guard: even if a malformed edge slips through Python,
-            // remove it before Cytoscape initialisation. Otherwise Cytoscape
-            // can abort rendering and leave the panel blank.
-            const nodeIds = new Set((model.nodes || [])
-                .map(n => n && n.data && n.data.id)
-                .filter(Boolean));
-            const safeEdges = (model.edges || []).filter(e =>
-                e && e.data && nodeIds.has(e.data.source) && nodeIds.has(e.data.target)
-            );
-
-            const cy = cytoscape({{
-              container: cyContainer,
-              elements: [...(model.nodes || []), ...safeEdges],
-              layout: {{ name: 'preset' }},
-              style: [
-                {{
-                  selector: 'node',
-                  style: {{
-                    'label': 'data(label)',
-                    'text-valign': 'center',
-                    'text-halign': 'center',
-                    'font-size': 11,
-                    'width': 150,
-                    'height': 55,
-                    'shape': 'round-rectangle',
-                    'border-width': 1.2,
-                    'border-color': '#64748b',
-                    'background-color': '#ffffff',
-                    'color': '#111827',
-                    'text-wrap': 'wrap',
-                    'text-max-width': 120
-                  }}
-                }},
-                {{
-                  selector: 'node[type="process"]',
-                  style: {{
-                    'shape': 'ellipse',
-                    'width': 95,
-                    'height': 95
-                  }}
-                }},
-                {{
-                  selector: 'node[type="datastore"]',
-                  style: {{
-                    'shape': 'round-rectangle',
-                    'width': 180,
-                    'height': 55
-                  }}
-                }},
-                {{
-                  selector: 'node[type="external"]',
-                  style: {{
-                    'shape': 'rectangle',
-                    'width': 150,
-                    'height': 55
-                  }}
-                }},
-                {{
-                  selector: 'node[highlighted="yes"]',
-                  style: {{
-                    'border-width': 4,
-                    'border-color': 'data(borderColor)'
-                  }}
-                }},
-                {{
-                  selector: 'node[phase = "In"]',
-                  style: {{
-                    'border-color': '#22c55e',
-                    'background-color': '#f0fdf4'
-                  }}
-                }},
-                {{
-                  selector: 'node[phase = "Through"]',
-                  style: {{
-                    'border-color': '#f59e0b',
-                    'background-color': '#fffbeb'
-                  }}
-                }},
-                {{
-                  selector: 'node[phase = "Out"]',
-                  style: {{
-                    'border-color': '#ef4444',
-                    'background-color': '#fef2f2'
-                  }}
-                }},
-                {{
-                  selector: 'edge',
-                  style: {{
-                    'curve-style': 'bezier',
-                    'target-arrow-shape': 'triangle',
-                    'label': 'data(label)',
-                    'font-size': 10,
-                    'text-rotation': 'autorotate',
-                    'text-margin-y': -8,
-                    'arrow-scale': 0.8,
-                    'width': 1.8,
-                    'line-color': '#94a3b8',
-                    'target-arrow-color': '#94a3b8',
-                    'color': '#475569'
-                  }}
-                }},
-                {{
-                  selector: 'edge[phase = "In"]',
-                  style: {{
-                    'width': 4,
-                    'line-color': '#22c55e',
-                    'target-arrow-color': '#22c55e'
-                  }}
-                }},
-                {{
-                  selector: 'edge[phase = "Through"]',
-                  style: {{
-                    'width': 4,
-                    'line-color': '#f59e0b',
-                    'target-arrow-color': '#f59e0b'
-                  }}
-                }},
-                {{
-                  selector: 'edge[phase = "Out"]',
-                  style: {{
-                    'width': 4,
-                    'line-color': '#ef4444',
-                    'target-arrow-color': '#ef4444'
-                  }}
-                }},
-                {{
-                  selector: ':selected',
-                  style: {{
-                    'overlay-opacity': 0,
-                    'border-width': 5
-                  }}
-                }}
-              ]
-            }});
-
-            function fitGraph() {{
-                cy.resize();
-                cy.fit(undefined, 40);
-                cy.center();
-            }}
-
-            cy.ready(fitGraph);
-            requestAnimationFrame(fitGraph);
-            setTimeout(fitGraph, 150);
-            window.addEventListener('resize', fitGraph);
-
-            cy.on('tap', 'node, edge', (evt) => {{
-              const d = evt.target.data();
-              if (detail) {{
-                detail.textContent = d.desc || JSON.stringify(d, null, 2);
-              }}
-            }});
-
-            cy.on('tap', (evt) => {{
-              if (evt.target === cy && detail) {{
-                detail.textContent = '(No element selected)';
-              }}
-            }});
-
-            // Tooltips are optional. Do not let missing tippy/popper libraries break graph rendering.
-            if (typeof tippy !== 'undefined') {{
-                function makeTippy(ele) {{
-                  if (typeof ele.popperRef !== 'function') return null;
-                  const ref = ele.popperRef();
-                  const dummy = document.createElement('div');
-                  document.body.appendChild(dummy);
-                  return tippy(dummy, {{
-                    getReferenceClientRect: ref.getBoundingClientRect,
-                    content: ele.data('label') || ele.data('desc') || '',
-                    trigger: 'manual',
-                    placement: 'top',
-                    animation: 'scale'
-                  }});
-                }}
-
-                cy.nodes().forEach(n => n.data('tip', makeTippy(n)));
-                cy.edges().forEach(e => e.data('tip', makeTippy(e)));
-
-                cy.on('mouseover', 'node, edge', (evt) => {{
-                    const tip = evt.target.data('tip');
-                    if (tip) tip.show();
-                }});
-                cy.on('mouseout', 'node, edge', (evt) => {{
-                    const tip = evt.target.data('tip');
-                    if (tip) tip.hide();
-                }});
-            }}
-        }}
-    }}
-</script>
 
   </body>
 </html>
 """
 
     with open(report_path, "w", encoding="utf-8") as f:
-        f.write(html)
+        from report_risk import enrich_report_tables
+        f.write(enrich_report_tables(html, gemini_enterprise_review, gemini_functional))
 
     print(f"[+] Annex H styled HTML report generated: {report_path}")
 
@@ -3340,7 +3062,7 @@ def add_risk_to_paths(in_json_path, out_json_path, asset_feasability_json_path, 
     if impact_feasability_map and Path(str(impact_feasability_map)).exists():
         impact_feasability_map = _read_json(impact_feasability_map)
     else:
-        impact_feasability_map = None
+        raise ValueError("Original risk matrix is missing; path risk not assessed.")
 
     for idx in range(len(result["paths"])):
         p = result["paths"][idx]
@@ -3358,7 +3080,9 @@ def add_risk_to_paths(in_json_path, out_json_path, asset_feasability_json_path, 
                             if record["id"] == node["threat_id"]:
                                 current_feasability = record["feasibility"]
                     tactics = get_tactics_by_asset_name(asset_to_threat, node["asset_name"])
-                    phases = get_ukc_phases(tactics, threat_to_tactic)
+                    # [ORIGINAL] phases = get_ukc_phases(tactics, threat_to_tactic)
+                    # [MODIFIED] highest mapped phase for risk classification only.
+                    phases = canonical_risk_phases(get_ukc_phases(tactics, threat_to_tactic))
 
                     current_im_score = 0
                     for im_record in impact_map:
@@ -3378,11 +3102,6 @@ def add_risk_to_paths(in_json_path, out_json_path, asset_feasability_json_path, 
                         for ifm_record in impact_feasability_map["impact_feasability_map_record"]:
                             if ifm_record["severity"] == current_severity and ifm_record["feasability"] == current_feasability:
                                 risk_per_asset.append(ifm_record["risk"])
-                    else:
-                        impact_label = IMPACT_BY_SCORE.get(max(0, min(4, int(current_im_score or 0))), "Negligible")
-                        feas_label = _normalize_feasibility_label(current_feasability, result.get("mode", "remote"))
-                        level = _calc_risk_level(impact_label, feas_label)
-                        risk_per_asset.append({"Low": 1, "Medium": 2, "High": 3, "Critical": 4}.get(level, 1))
 
         result["paths"][idx] = {"path": result["paths"][idx], "risk": sum(x for x in risk_per_asset if x != "-"), "risk_per_asset": risk_per_asset}
 
@@ -3443,9 +3162,9 @@ def main():
     ap.add_argument("--gemini-model", default="gemini-2.0-flash", help="[Deprecated] AI model selection moved to tool_attack_paths.")
     ap.add_argument("--additional-info", default="", help="Additional system context (passed through for legacy compatibility).")
     ap.add_argument("--regenerate-report", action="store_true",
-                    help="Regenerate HTML report from existing gemini_analysis.json without rerunning full analysis")
+                    help="Regenerate HTML report from existing llm_analysis.json without rerunning full analysis")
     ap.add_argument("--gemini-analysis", default="",
-                    help="Path to gemini_analysis.json to use for report regeneration")
+                    help="Path to llm_analysis.json to use for report regeneration")
     ap.add_argument("--report-html", default="",
                     help="Output HTML report path (used with --regenerate-report)")
 
@@ -3694,7 +3413,7 @@ def main():
                 _unique_dirs.append(_d)
 
         for _sd in _unique_dirs:
-            _gp = _sd / "gemini_analysis.json"
+            _gp = _sd / "llm_analysis.json"
             if _gp.exists():
                 try:
                     with open(_gp, encoding="utf-8") as _f:
@@ -3713,7 +3432,7 @@ def main():
                         break
 
                 except Exception as _e:
-                    print(f"[WARN] Could not load gemini_analysis.json: {_e}", file=sys.stderr)
+                    print(f"[WARN] Could not load llm_analysis.json: {_e}", file=sys.stderr)
 
     if args.detection_report:
         try:

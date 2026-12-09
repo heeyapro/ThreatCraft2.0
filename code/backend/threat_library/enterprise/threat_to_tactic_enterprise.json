@@ -260,6 +260,30 @@
       "ukc_phase": "In",
       "threats": [
         {
+          "id": "T1078",
+          "name": "Valid Accounts"
+        },
+        {
+          "id": "T1078.001",
+          "name": "Default Accounts"
+        },
+        {
+          "id": "T1078.002",
+          "name": "Domain Accounts"
+        },
+        {
+          "id": "T1078.003",
+          "name": "Local Accounts"
+        },
+        {
+          "id": "T1078.004",
+          "name": "Cloud Accounts"
+        },
+        {
+          "id": "T1133",
+          "name": "External Remote Services"
+        },
+        {
           "id": "T1037",
           "name": "Boot or Logon Initialization Scripts"
         },
@@ -300,26 +324,6 @@
           "name": "Scheduled Task"
         },
         {
-          "id": "T1078",
-          "name": "Valid Accounts"
-        },
-        {
-          "id": "T1078.001",
-          "name": "Default Accounts"
-        },
-        {
-          "id": "T1078.002",
-          "name": "Domain Accounts"
-        },
-        {
-          "id": "T1078.003",
-          "name": "Local Accounts"
-        },
-        {
-          "id": "T1078.004",
-          "name": "Cloud Accounts"
-        },
-        {
           "id": "T1098",
           "name": "Account Manipulation"
         },
@@ -330,10 +334,6 @@
         {
           "id": "T1098.004",
           "name": "SSH Authorized Keys"
-        },
-        {
-          "id": "T1133",
-          "name": "External Remote Services"
         },
         {
           "id": "T1136",
@@ -530,6 +530,22 @@
         {
           "id": "T1574.012",
           "name": "COR_PROFILER"
+        },
+        {
+          "id": "T1098.002",
+          "name": "Additional Email Delegate Permissions"
+        },
+        {
+          "id": "T1098.003",
+          "name": "Additional Cloud Roles"
+        },
+        {
+          "id": "T1098.005",
+          "name": "Device Registration"
+        },
+        {
+          "id": "T1098.006",
+          "name": "Additional Container Cluster Roles"
         }
       ]
     },
@@ -537,6 +553,78 @@
       "tactic": "Stealth",
       "ukc_phase": "In",
       "threats": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts"
+        },
+        {
+          "id": "T1078.001",
+          "name": "Default Accounts"
+        },
+        {
+          "id": "T1078.002",
+          "name": "Domain Accounts"
+        },
+        {
+          "id": "T1078.003",
+          "name": "Local Accounts"
+        },
+        {
+          "id": "T1078.004",
+          "name": "Cloud Accounts"
+        },
+        {
+          "id": "T1197",
+          "name": "BITS Jobs"
+        },
+        {
+          "id": "T1205",
+          "name": "Traffic Signaling"
+        },
+        {
+          "id": "T1205.002",
+          "name": "Socket Filters"
+        },
+        {
+          "id": "T1542",
+          "name": "Pre-OS Boot"
+        },
+        {
+          "id": "T1574",
+          "name": "Hijack Execution Flow"
+        },
+        {
+          "id": "T1574.005",
+          "name": "Executable Installer File Permissions Weakness"
+        },
+        {
+          "id": "T1574.006",
+          "name": "LD_PRELOAD"
+        },
+        {
+          "id": "T1574.007",
+          "name": "Path Interception by PATH Environment Variable"
+        },
+        {
+          "id": "T1574.008",
+          "name": "Path Interception by Search Order Hijacking"
+        },
+        {
+          "id": "T1574.009",
+          "name": "Path Interception by Unquoted Path"
+        },
+        {
+          "id": "T1574.010",
+          "name": "Services File Permissions Weakness"
+        },
+        {
+          "id": "T1574.011",
+          "name": "Services Registry Permissions Weakness"
+        },
+        {
+          "id": "T1574.012",
+          "name": "COR_PROFILER"
+        },
         {
           "id": "T1006",
           "name": "Direct Volume Access"
@@ -622,26 +710,6 @@
           "name": "Timestomp"
         },
         {
-          "id": "T1078",
-          "name": "Valid Accounts"
-        },
-        {
-          "id": "T1078.001",
-          "name": "Default Accounts"
-        },
-        {
-          "id": "T1078.002",
-          "name": "Domain Accounts"
-        },
-        {
-          "id": "T1078.003",
-          "name": "Local Accounts"
-        },
-        {
-          "id": "T1078.004",
-          "name": "Cloud Accounts"
-        },
-        {
           "id": "T1112",
           "name": "Modify Registry"
         },
@@ -662,20 +730,8 @@
           "name": "Deobfuscate/Decode Files or Information"
         },
         {
-          "id": "T1197",
-          "name": "BITS Jobs"
-        },
-        {
           "id": "T1202",
           "name": "Indirect Command Execution"
-        },
-        {
-          "id": "T1205",
-          "name": "Traffic Signaling"
-        },
-        {
-          "id": "T1205.002",
-          "name": "Socket Filters"
         },
         {
           "id": "T1211",
@@ -714,10 +770,6 @@
           "name": "Unused/Unsupported Cloud Regions"
         },
         {
-          "id": "T1542",
-          "name": "Pre-OS Boot"
-        },
-        {
           "id": "T1548",
           "name": "Abuse Elevation Control Mechanism"
         },
@@ -750,42 +802,6 @@
           "name": "Hidden Users"
         },
         {
-          "id": "T1574",
-          "name": "Hijack Execution Flow"
-        },
-        {
-          "id": "T1574.005",
-          "name": "Executable Installer File Permissions Weakness"
-        },
-        {
-          "id": "T1574.006",
-          "name": "LD_PRELOAD"
-        },
-        {
-          "id": "T1574.007",
-          "name": "Path Interception by PATH Environment Variable"
-        },
-        {
-          "id": "T1574.008",
-          "name": "Path Interception by Search Order Hijacking"
-        },
-        {
-          "id": "T1574.009",
-          "name": "Path Interception by Unquoted Path"
-        },
-        {
-          "id": "T1574.010",
-          "name": "Services File Permissions Weakness"
-        },
-        {
-          "id": "T1574.011",
-          "name": "Services Registry Permissions Weakness"
-        },
-        {
-          "id": "T1574.012",
-          "name": "COR_PROFILER"
-        },
-        {
           "id": "T1610",
           "name": "Deploy Container"
         },
@@ -800,6 +816,10 @@
         {
           "id": "T1647",
           "name": "Plist File Modification"
+        },
+        {
+          "id": "T1622",
+          "name": "Debugger Evasion"
         }
       ]
     },
@@ -882,6 +902,26 @@
         {
           "id": "T1686.003",
           "name": "Windows Host Firewall"
+        },
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools"
+        },
+        {
+          "id": "T1685.001",
+          "name": "Disable or Modify Windows Event Log"
+        },
+        {
+          "id": "T1685.002",
+          "name": "Disable or Modify Cloud Log"
+        },
+        {
+          "id": "T1686.001",
+          "name": "Cloud Firewall"
+        },
+        {
+          "id": "T1686.002",
+          "name": "Network Device Firewall"
         }
       ]
     },
@@ -889,6 +929,14 @@
       "tactic": "Command and Control",
       "ukc_phase": "In",
       "threats": [
+        {
+          "id": "T1205",
+          "name": "Traffic Signaling"
+        },
+        {
+          "id": "T1205.002",
+          "name": "Socket Filters"
+        },
         {
           "id": "T1001",
           "name": "Data Obfuscation"
@@ -904,10 +952,6 @@
         {
           "id": "T1090",
           "name": "Proxy"
-        },
-        {
-          "id": "T1090.001",
-          "name": "Internal Proxy"
         },
         {
           "id": "T1092",
@@ -934,14 +978,6 @@
           "name": "Data Encoding"
         },
         {
-          "id": "T1205",
-          "name": "Traffic Signaling"
-        },
-        {
-          "id": "T1205.002",
-          "name": "Socket Filters"
-        },
-        {
           "id": "T1219",
           "name": "Remote Access Software"
         },
@@ -960,6 +996,14 @@
         {
           "id": "T1573",
           "name": "Encrypted Channel"
+        },
+        {
+          "id": "T1090.001",
+          "name": "Internal Proxy"
+        },
+        {
+          "id": "T1071.004",
+          "name": "DNS"
         }
       ]
     },
@@ -967,6 +1011,10 @@
       "tactic": "Discovery",
       "ukc_phase": "Through",
       "threats": [
+        {
+          "id": "T1497",
+          "name": "Virtualization/Sandbox Evasion"
+        },
         {
           "id": "T1007",
           "name": "System Service Discovery"
@@ -982,10 +1030,6 @@
         {
           "id": "T1016",
           "name": "System Network Configuration Discovery"
-        },
-        {
-          "id": "T1016.002",
-          "name": "Wi-Fi Discovery"
         },
         {
           "id": "T1018",
@@ -1060,10 +1104,6 @@
           "name": "Domain Trust Discovery"
         },
         {
-          "id": "T1497",
-          "name": "Virtualization/Sandbox Evasion"
-        },
-        {
           "id": "T1518",
           "name": "Software Discovery"
         },
@@ -1090,6 +1130,22 @@
         {
           "id": "T1619",
           "name": "Cloud Storage Object Discovery"
+        },
+        {
+          "id": "T1614",
+          "name": "System Location Discovery"
+        },
+        {
+          "id": "T1622",
+          "name": "Debugger Evasion"
+        },
+        {
+          "id": "T1016.002",
+          "name": "Wi-Fi Discovery"
+        },
+        {
+          "id": "T1087.002",
+          "name": "Domain Account"
         }
       ]
     },
@@ -1097,6 +1153,26 @@
       "tactic": "Privilege Escalation",
       "ukc_phase": "Through",
       "threats": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts"
+        },
+        {
+          "id": "T1078.001",
+          "name": "Default Accounts"
+        },
+        {
+          "id": "T1078.002",
+          "name": "Domain Accounts"
+        },
+        {
+          "id": "T1078.003",
+          "name": "Local Accounts"
+        },
+        {
+          "id": "T1078.004",
+          "name": "Cloud Accounts"
+        },
         {
           "id": "T1037",
           "name": "Boot or Logon Initialization Scripts"
@@ -1136,90 +1212,6 @@
         {
           "id": "T1053.005",
           "name": "Scheduled Task"
-        },
-        {
-          "id": "T1055",
-          "name": "Process Injection"
-        },
-        {
-          "id": "T1055.001",
-          "name": "Dynamic-link Library Injection"
-        },
-        {
-          "id": "T1055.002",
-          "name": "Portable Executable Injection"
-        },
-        {
-          "id": "T1055.003",
-          "name": "Thread Execution Hijacking"
-        },
-        {
-          "id": "T1055.004",
-          "name": "Asynchronous Procedure Call"
-        },
-        {
-          "id": "T1055.005",
-          "name": "Thread Local Storage"
-        },
-        {
-          "id": "T1055.008",
-          "name": "Ptrace System Calls"
-        },
-        {
-          "id": "T1055.009",
-          "name": "Proc Memory"
-        },
-        {
-          "id": "T1055.011",
-          "name": "Extra Window Memory Injection"
-        },
-        {
-          "id": "T1055.012",
-          "name": "Process Hollowing"
-        },
-        {
-          "id": "T1055.013",
-          "name": "Process Doppelgänging"
-        },
-        {
-          "id": "T1055.014",
-          "name": "VDSO Hijacking"
-        },
-        {
-          "id": "T1068",
-          "name": "Exploitation for privilege escalation"
-        },
-        {
-          "id": "T1078",
-          "name": "Valid Accounts"
-        },
-        {
-          "id": "T1078.001",
-          "name": "Default Accounts"
-        },
-        {
-          "id": "T1078.002",
-          "name": "Domain Accounts"
-        },
-        {
-          "id": "T1078.003",
-          "name": "Local Accounts"
-        },
-        {
-          "id": "T1078.004",
-          "name": "Cloud Accounts"
-        },
-        {
-          "id": "T1134",
-          "name": "Access Token Manipulation"
-        },
-        {
-          "id": "T1134.003",
-          "name": "Make and Impersonate Token"
-        },
-        {
-          "id": "T1484",
-          "name": "Domain Policy Modification"
         },
         {
           "id": "T1543",
@@ -1318,18 +1310,6 @@
           "name": "Active Setup"
         },
         {
-          "id": "T1548",
-          "name": "Abuse Elevation Control Mechanism"
-        },
-        {
-          "id": "T1548.001",
-          "name": "Setuid and Setgid"
-        },
-        {
-          "id": "T1548.003",
-          "name": "Sudo and Sudo Caching"
-        },
-        {
           "id": "T1574",
           "name": "Hijack Execution Flow"
         },
@@ -1366,8 +1346,100 @@
           "name": "COR_PROFILER"
         },
         {
+          "id": "T1055",
+          "name": "Process Injection"
+        },
+        {
+          "id": "T1055.001",
+          "name": "Dynamic-link Library Injection"
+        },
+        {
+          "id": "T1055.002",
+          "name": "Portable Executable Injection"
+        },
+        {
+          "id": "T1055.003",
+          "name": "Thread Execution Hijacking"
+        },
+        {
+          "id": "T1055.004",
+          "name": "Asynchronous Procedure Call"
+        },
+        {
+          "id": "T1055.005",
+          "name": "Thread Local Storage"
+        },
+        {
+          "id": "T1055.008",
+          "name": "Ptrace System Calls"
+        },
+        {
+          "id": "T1055.009",
+          "name": "Proc Memory"
+        },
+        {
+          "id": "T1055.011",
+          "name": "Extra Window Memory Injection"
+        },
+        {
+          "id": "T1055.012",
+          "name": "Process Hollowing"
+        },
+        {
+          "id": "T1055.013",
+          "name": "Process Doppelgänging"
+        },
+        {
+          "id": "T1055.014",
+          "name": "VDSO Hijacking"
+        },
+        {
+          "id": "T1134",
+          "name": "Access Token Manipulation"
+        },
+        {
+          "id": "T1134.003",
+          "name": "Make and Impersonate Token"
+        },
+        {
+          "id": "T1548",
+          "name": "Abuse Elevation Control Mechanism"
+        },
+        {
+          "id": "T1548.001",
+          "name": "Setuid and Setgid"
+        },
+        {
+          "id": "T1548.003",
+          "name": "Sudo and Sudo Caching"
+        },
+        {
+          "id": "T1484",
+          "name": "Domain Policy Modification"
+        },
+        {
+          "id": "T1068",
+          "name": "Exploitation for privilege escalation"
+        },
+        {
           "id": "T1611",
           "name": "Escape to Host"
+        },
+        {
+          "id": "T1098.002",
+          "name": "Additional Email Delegate Permissions"
+        },
+        {
+          "id": "T1098.003",
+          "name": "Additional Cloud Roles"
+        },
+        {
+          "id": "T1098.005",
+          "name": "Device Registration"
+        },
+        {
+          "id": "T1098.006",
+          "name": "Additional Container Cluster Roles"
         }
       ]
     },
@@ -1375,10 +1447,6 @@
       "tactic": "Execution",
       "ukc_phase": "Through",
       "threats": [
-        {
-          "id": "T1047",
-          "name": "Windows Management Instrumentation"
-        },
         {
           "id": "T1053",
           "name": "Scheduled Task/Job"
@@ -1396,16 +1464,20 @@
           "name": "Scheduled Task"
         },
         {
+          "id": "T1610",
+          "name": "Deploy Container"
+        },
+        {
+          "id": "T1047",
+          "name": "Windows Management Instrumentation"
+        },
+        {
           "id": "T1059",
           "name": "Command and Scripting Interpreter"
         },
         {
           "id": "T1059.001",
           "name": "PowerShell"
-        },
-        {
-          "id": "T1059.003",
-          "name": "Windows Command Shell"
         },
         {
           "id": "T1059.004",
@@ -1456,8 +1528,20 @@
           "name": "Container Administration Command"
         },
         {
-          "id": "T1610",
-          "name": "Deploy Container"
+          "id": "T1648",
+          "name": "Serverless Execution"
+        },
+        {
+          "id": "T1059.003",
+          "name": "Windows Command Shell"
+        },
+        {
+          "id": "T1698",
+          "name": "Indirect Prompt Injection"
+        },
+        {
+          "id": "T1699",
+          "name": "Direct Prompt Injection"
         }
       ]
     },
@@ -1465,6 +1549,30 @@
       "tactic": "Credential Access",
       "ukc_phase": "Through",
       "threats": [
+        {
+          "id": "T1556",
+          "name": "Modify Authentication Process"
+        },
+        {
+          "id": "T1556.001",
+          "name": "Domain Controller Authentication"
+        },
+        {
+          "id": "T1556.003",
+          "name": "Pluggable Authentication Modules"
+        },
+        {
+          "id": "T1556.004",
+          "name": "Network Device Authentication"
+        },
+        {
+          "id": "T1556.007",
+          "name": "Hybrid Identity"
+        },
+        {
+          "id": "T1040",
+          "name": "Network Sniffing"
+        },
         {
           "id": "T1003",
           "name": "OS Credential Dumping"
@@ -1500,10 +1608,6 @@
         {
           "id": "T1003.008",
           "name": "/etc/passwd and /etc/shadow"
-        },
-        {
-          "id": "T1040",
-          "name": "Network Sniffing"
         },
         {
           "id": "T1056",
@@ -1582,30 +1686,6 @@
           "name": "Credentials from Web Browsers"
         },
         {
-          "id": "T1555.004",
-          "name": "Windows Credential Manager"
-        },
-        {
-          "id": "T1556",
-          "name": "Modify Authentication Process"
-        },
-        {
-          "id": "T1556.001",
-          "name": "Domain Controller Authentication"
-        },
-        {
-          "id": "T1556.003",
-          "name": "Pluggable Authentication Modules"
-        },
-        {
-          "id": "T1556.004",
-          "name": "Network Device Authentication"
-        },
-        {
-          "id": "T1556.007",
-          "name": "Hybrid Identity"
-        },
-        {
           "id": "T1557",
           "name": "Man-in-the-Middle"
         },
@@ -1636,6 +1716,22 @@
         {
           "id": "T1649",
           "name": "Steal or Forge Authentication Certificates"
+        },
+        {
+          "id": "T1555.004",
+          "name": "Windows Credential Manager"
+        },
+        {
+          "id": "T1621",
+          "name": "Multi-Factor Authentication Request Generation"
+        },
+        {
+          "id": "T1552.004",
+          "name": "Private Keys"
+        },
+        {
+          "id": "T1606.002",
+          "name": "SAML Tokens"
         }
       ]
     },
@@ -1644,12 +1740,28 @@
       "ukc_phase": "Through",
       "threats": [
         {
-          "id": "T1021",
-          "name": "Remote Services"
+          "id": "T1091",
+          "name": "Replication Through Removable Media"
         },
         {
-          "id": "T1021.001",
-          "name": "Remote Desktop Protocol"
+          "id": "T1550",
+          "name": "Use Alternate Authentication Material"
+        },
+        {
+          "id": "T1550.001",
+          "name": "Application Access Token"
+        },
+        {
+          "id": "T1550.004",
+          "name": "Web Session Cookie"
+        },
+        {
+          "id": "T1072",
+          "name": "Software Deployment Tools"
+        },
+        {
+          "id": "T1021",
+          "name": "Remote Services"
         },
         {
           "id": "T1021.002",
@@ -1664,16 +1776,8 @@
           "name": "SSH"
         },
         {
-          "id": "T1072",
-          "name": "Software Deployment Tools"
-        },
-        {
           "id": "T1080",
           "name": "Taint Shared Content"
-        },
-        {
-          "id": "T1091",
-          "name": "Replication Through Removable Media"
         },
         {
           "id": "T1210",
@@ -1682,18 +1786,6 @@
         {
           "id": "T1534",
           "name": "Internal Spearphishing"
-        },
-        {
-          "id": "T1550",
-          "name": "Use Alternate Authentication Material"
-        },
-        {
-          "id": "T1550.001",
-          "name": "Application Access Token"
-        },
-        {
-          "id": "T1550.004",
-          "name": "Web Session Cookie"
         },
         {
           "id": "T1563",
@@ -1710,6 +1802,10 @@
         {
           "id": "T1570",
           "name": "Lateral Tool Transfer"
+        },
+        {
+          "id": "T1021.001",
+          "name": "Remote Desktop Protocol"
         }
       ]
     },
@@ -1717,18 +1813,6 @@
       "tactic": "Collection",
       "ukc_phase": "Out",
       "threats": [
-        {
-          "id": "T1005",
-          "name": "Data From Local System"
-        },
-        {
-          "id": "T1025",
-          "name": "Data from Removable Media"
-        },
-        {
-          "id": "T1039",
-          "name": "Data from Network Shared Drive"
-        },
         {
           "id": "T1056",
           "name": "Input Capture"
@@ -1742,12 +1826,24 @@
           "name": "Web Portal Capture"
         },
         {
-          "id": "T1074",
-          "name": "Data Staged"
+          "id": "T1557",
+          "name": "Man-in-the-Middle"
         },
         {
-          "id": "T1074.001",
-          "name": "Local Data Staging"
+          "id": "T1005",
+          "name": "Data From Local System"
+        },
+        {
+          "id": "T1025",
+          "name": "Data from Removable Media"
+        },
+        {
+          "id": "T1039",
+          "name": "Data from Network Shared Drive"
+        },
+        {
+          "id": "T1074",
+          "name": "Data Staged"
         },
         {
           "id": "T1113",
@@ -1798,10 +1894,6 @@
           "name": "Data from Cloud Storage Object"
         },
         {
-          "id": "T1557",
-          "name": "Man-in-the-Middle"
-        },
-        {
           "id": "T1560",
           "name": "Archive Collected Data"
         },
@@ -1824,6 +1916,14 @@
         {
           "id": "T1602.002",
           "name": "Network Device Configuration Dump"
+        },
+        {
+          "id": "T1074.001",
+          "name": "Local Data Staging"
+        },
+        {
+          "id": "T1213.003",
+          "name": "Code Repositories"
         }
       ]
     },
@@ -1874,6 +1974,10 @@
         {
           "id": "T1567",
           "name": "Exfiltration Over Web Service"
+        },
+        {
+          "id": "T1700",
+          "name": "AI-Enabled Exfiltration"
         }
       ]
     },
@@ -1954,16 +2058,16 @@
           "name": "Disk Wipe"
         },
         {
-          "id": "T1561.001",
-          "name": "Disk Content Wipe"
-        },
-        {
           "id": "T1565",
           "name": "Data Manipulation"
         },
         {
           "id": "T1565.001",
           "name": "Stored Data Manipulation"
+        },
+        {
+          "id": "T1561.001",
+          "name": "Disk Content Wipe"
         }
       ]
     }
@@ -4166,19 +4270,188 @@
     },
     "T1614": {
       "name": "System Location Discovery",
-      "tactics": []
+      "tactics": [
+        "Discovery"
+      ]
     },
     "T1621": {
       "name": "Multi-Factor Authentication Request Generation",
-      "tactics": []
+      "tactics": [
+        "Credential Access"
+      ]
     },
     "T1622": {
       "name": "Debugger Evasion",
-      "tactics": []
+      "tactics": [
+        "Stealth",
+        "Discovery"
+      ]
     },
     "T1648": {
       "name": "Serverless Execution",
-      "tactics": []
+      "tactics": [
+        "Execution"
+      ]
+    },
+    "T1669": {
+      "name": "Wi-Fi Networks",
+      "tactics": [
+        "Initial Access"
+      ]
+    },
+    "T1686": {
+      "name": "Disable or Modify System Firewall",
+      "tactics": [
+        "Defense Impairment"
+      ]
+    },
+    "T1686.003": {
+      "name": "Windows Host Firewall",
+      "tactics": [
+        "Defense Impairment"
+      ]
+    },
+    "T1090.001": {
+      "name": "Internal Proxy",
+      "tactics": [
+        "Command and Control"
+      ]
+    },
+    "T1016.002": {
+      "name": "Wi-Fi Discovery",
+      "tactics": [
+        "Discovery"
+      ]
+    },
+    "T1059.003": {
+      "name": "Windows Command Shell",
+      "tactics": [
+        "Execution"
+      ]
+    },
+    "T1021.001": {
+      "name": "Remote Desktop Protocol",
+      "tactics": [
+        "Lateral Movement"
+      ]
+    },
+    "T1074.001": {
+      "name": "Local Data Staging",
+      "tactics": [
+        "Collection"
+      ]
+    },
+    "T1561.001": {
+      "name": "Disk Content Wipe",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "T1071.004": {
+      "name": "DNS",
+      "tactics": [
+        "Command and Control"
+      ]
+    },
+    "T1087.002": {
+      "name": "Domain Account",
+      "tactics": [
+        "Discovery"
+      ]
+    },
+    "T1098.002": {
+      "name": "Additional Email Delegate Permissions",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ]
+    },
+    "T1098.003": {
+      "name": "Additional Cloud Roles",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ]
+    },
+    "T1098.005": {
+      "name": "Device Registration",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ]
+    },
+    "T1098.006": {
+      "name": "Additional Container Cluster Roles",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ]
+    },
+    "T1213.003": {
+      "name": "Code Repositories",
+      "tactics": [
+        "Collection"
+      ]
+    },
+    "T1552.004": {
+      "name": "Private Keys",
+      "tactics": [
+        "Credential Access"
+      ]
+    },
+    "T1606.002": {
+      "name": "SAML Tokens",
+      "tactics": [
+        "Credential Access"
+      ]
+    },
+    "T1685": {
+      "name": "Disable or Modify Tools",
+      "tactics": [
+        "Defense Impairment"
+      ]
+    },
+    "T1685.001": {
+      "name": "Disable or Modify Windows Event Log",
+      "tactics": [
+        "Defense Impairment"
+      ]
+    },
+    "T1685.002": {
+      "name": "Disable or Modify Cloud Log",
+      "tactics": [
+        "Defense Impairment"
+      ]
+    },
+    "T1686.001": {
+      "name": "Cloud Firewall",
+      "tactics": [
+        "Defense Impairment"
+      ]
+    },
+    "T1686.002": {
+      "name": "Network Device Firewall",
+      "tactics": [
+        "Defense Impairment"
+      ]
+    },
+    "T1698": {
+      "name": "Indirect Prompt Injection",
+      "tactics": [
+        "Execution"
+      ]
+    },
+    "T1699": {
+      "name": "Direct Prompt Injection",
+      "tactics": [
+        "Execution"
+      ]
+    },
+    "T1700": {
+      "name": "AI-Enabled Exfiltration",
+      "tactics": [
+        "Exfiltration"
+      ]
     }
   },
   "UnifiedKillChain": {

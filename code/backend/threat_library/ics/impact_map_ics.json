@@ -208,5 +208,635 @@
         ]
       }
     ]
+  },
+  {
+    "asset_id": "A0019",
+    "asset_name": "Engineering Workstation",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0020",
+    "asset_name": "Operator Workstation",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0021",
+    "asset_name": "Thin Client Operator Terminal",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Moderate",
+    "score": 3
+  },
+  {
+    "asset_id": "A0022",
+    "asset_name": "Distributed Control System (DCS) Operator Station",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0023",
+    "asset_name": "SCADA Master Station",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0024",
+    "asset_name": "SCADA Alarm Server",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0025",
+    "asset_name": "Alarm and Event Archive",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0026",
+    "asset_name": "Batch Recipe Management Server",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0027",
+    "asset_name": "Process Recipe Repository",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Moderate",
+    "score": 3
+  },
+  {
+    "asset_id": "A0028",
+    "asset_name": "PLC Engineering Project Repository",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0029",
+    "asset_name": "Controller Firmware Repository",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0030",
+    "asset_name": "Safety Instrumented System (SIS) Logic Solver",
+    "safety": "Severe",
+    "financial": "Severe",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0031",
+    "asset_name": "Emergency Shutdown Controller",
+    "safety": "Severe",
+    "financial": "Severe",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0032",
+    "asset_name": "Safety I/O Module",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0033",
+    "asset_name": "Fire and Gas Detection Controller",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0034",
+    "asset_name": "Remote I/O Rack",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0035",
+    "asset_name": "Analog Input Module",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0036",
+    "asset_name": "Digital Output Module",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0037",
+    "asset_name": "Networked Industrial Sensor",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0038",
+    "asset_name": "Networked Industrial Actuator",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0039",
+    "asset_name": "Motor Protection Relay",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0040",
+    "asset_name": "Substation Protection Relay",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0041",
+    "asset_name": "Substation Automation Gateway",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0042",
+    "asset_name": "Phasor Measurement Unit (PMU)",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0043",
+    "asset_name": "Phasor Data Concentrator (PDC)",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0044",
+    "asset_name": "Variable Frequency Drive (VFD)",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0045",
+    "asset_name": "Industrial Robot Controller",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0046",
+    "asset_name": "CNC Machine Controller",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0047",
+    "asset_name": "Building Automation Controller",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0048",
+    "asset_name": "Water Treatment Control Server",
+    "safety": "Severe",
+    "financial": "Severe",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0049",
+    "asset_name": "Plant Telemetry Collector",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Moderate",
+    "score": 3
+  },
+  {
+    "asset_id": "A0050",
+    "asset_name": "OPC UA Server",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0051",
+    "asset_name": "OPC UA Aggregation Gateway",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0052",
+    "asset_name": "MQTT Broker (OT)",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0053",
+    "asset_name": "Edge Telemetry Gateway",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0054",
+    "asset_name": "Serial-to-Ethernet Gateway",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0055",
+    "asset_name": "Industrial Wireless Access Point",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0056",
+    "asset_name": "Industrial Cellular Router",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0057",
+    "asset_name": "Industrial Firewall",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0058",
+    "asset_name": "OT Remote Access Gateway",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0059",
+    "asset_name": "Industrial DMZ Bastion",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0060",
+    "asset_name": "OT DNS Resolver",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Moderate",
+    "score": 3
+  },
+  {
+    "asset_id": "A0061",
+    "asset_name": "OT Time Synchronization Server",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0062",
+    "asset_name": "Industrial Network Monitoring Sensor",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0063",
+    "asset_name": "Historian Replication Node",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Moderate",
+    "score": 3
+  },
+  {
+    "asset_id": "A0064",
+    "asset_name": "OT Backup and Restore Server",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0065",
+    "asset_name": "Industrial I/O Test Bench",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Moderate",
+    "privacy": "Negligible",
+    "score": 3
+  },
+  {
+    "asset_id": "A0066",
+    "asset_name": "OT Linux Maintenance Workstation",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Moderate",
+    "score": 3
+  },
+  {
+    "asset_id": "A0067",
+    "asset_name": "Industrial Python Analytics Worker",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Moderate",
+    "score": 3
+  },
+  {
+    "asset_id": "A0068",
+    "asset_name": "Control Network Protocol Analyzer",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Moderate",
+    "score": 3
+  },
+  {
+    "asset_id": "A0069",
+    "asset_name": "Manufacturing Execution System (MES) Server",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0070",
+    "asset_name": "Industrial Data Diode",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Negligible",
+    "score": 4
+  },
+  {
+    "asset_id": "A0071",
+    "asset_name": "Read-Only Historian Replica",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0072",
+    "asset_name": "OT Telemetry Export Gateway",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0073",
+    "asset_name": "Industrial Engineering Change Repository",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0074",
+    "asset_name": "OT Engineering Approval Service",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0075",
+    "asset_name": "OT User Directory Service",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0076",
+    "asset_name": "OT Certificate Management Service",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0077",
+    "asset_name": "Safety Event Data Recorder",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0078",
+    "asset_name": "Process Management Console",
+    "safety": "Severe",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0079",
+    "asset_name": "Power Metering Gateway",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0080",
+    "asset_name": "Remote Monitoring Collector",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0081",
+    "asset_name": "Industrial Asset Inventory Server",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0082",
+    "asset_name": "Control Network Time Client",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0083",
+    "asset_name": "Plant Recipe Approval Console",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0084",
+    "asset_name": "Batch Report Export Service",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0085",
+    "asset_name": "Process Quality Analytics Server",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0086",
+    "asset_name": "OT Network Access Monitoring Server",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0087",
+    "asset_name": "Vibration Monitoring Gateway",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0088",
+    "asset_name": "Safety Alarm Acknowledgment Console",
+    "safety": "Severe",
+    "financial": "Severe",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
   }
 ]

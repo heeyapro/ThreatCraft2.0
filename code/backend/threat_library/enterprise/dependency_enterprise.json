@@ -1385,5 +1385,268 @@
         "NETWORK"
       ]
     }
+  },
+  {
+    "type": "DFD_REVIEW_POLICY",
+    "check_duplicate_flows": true,
+    "check_boundary_authorization": true,
+    "check_one_way_conflicts": true
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0024",
+      "A0026",
+      "A0005",
+      "A0029",
+      "A0086"
+    ],
+    "inbound_permissions": {
+      "grant": "identity.grant",
+      "configure": "identity.configure",
+      "rotate": "identity.rotate"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0025",
+      "A0028",
+      "A0083",
+      "A0084"
+    ],
+    "inbound_permissions": {
+      "grant": "access.grant",
+      "approve": "access.approve",
+      "configure": "access.configure"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0033",
+      "A0099",
+      "A0034",
+      "A0031"
+    ],
+    "inbound_permissions": {
+      "read": "key.read",
+      "sign": "key.sign",
+      "provision": "key.provision",
+      "rotate": "key.rotate"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0038",
+      "A0039",
+      "A0013",
+      "A0090"
+    ],
+    "inbound_permissions": {
+      "configure": "network.configure",
+      "write": "network.policy.write"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0044",
+      "A0045",
+      "A0089",
+      "A0021"
+    ],
+    "inbound_permissions": {
+      "read": "audit.read",
+      "publish": "audit.publish",
+      "configure": "audit.configure",
+      "delete": "audit.delete"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0094"
+    ],
+    "inbound_permissions": {
+      "read": "archive.read",
+      "publish": "archive.append",
+      "replicate": "archive.replicate"
+    },
+    "deny_inbound": [
+      "write",
+      "delete"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0082"
+    ],
+    "inbound_permissions": {
+      "read": "data.read",
+      "replicate": "data.replicate"
+    },
+    "deny_inbound": [
+      "write",
+      "delete"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0053",
+      "A0056",
+      "A0057",
+      "A0055",
+      "A0007",
+      "A0098"
+    ],
+    "inbound_permissions": {
+      "read": "data.read",
+      "write": "data.write",
+      "delete": "data.delete"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0069",
+      "A0071",
+      "A0072"
+    ],
+    "inbound_permissions": {
+      "grant": "cluster.grant",
+      "configure": "cluster.configure",
+      "approve": "cluster.approve"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0063",
+      "A0068",
+      "A0087",
+      "A0088"
+    ],
+    "inbound_permissions": {
+      "approve": "release.approve",
+      "sign": "release.sign",
+      "publish": "release.publish",
+      "write": "release.write"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0093",
+      "A0075",
+      "A0020",
+      "A0076"
+    ],
+    "inbound_permissions": {
+      "read": "backup.read",
+      "approve": "backup.approve",
+      "restore": "backup.restore",
+      "delete": "backup.delete"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0077",
+      "A0097",
+      "A0080",
+      "A0078"
+    ],
+    "inbound_permissions": {
+      "read": "integration.read",
+      "publish": "integration.publish",
+      "configure": "integration.configure",
+      "grant": "integration.grant"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0082"
+    ],
+    "deny_outbound": [
+      "write",
+      "delete"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "A0082",
+      "A0095"
+    ],
+    "target_asset_ids": [
+      "A0028",
+      "A0083"
+    ],
+    "deny_operations": [
+      "grant",
+      "approve",
+      "configure"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "A0094",
+      "A0081"
+    ],
+    "target_asset_ids": [
+      "A0093",
+      "A0092"
+    ],
+    "deny_operations": [
+      "approve",
+      "grant"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "A0078",
+      "A0080"
+    ],
+    "target_asset_ids": [
+      "A0028",
+      "A0099"
+    ],
+    "deny_operations": [
+      "grant",
+      "provision",
+      "rotate"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "A0065",
+      "A0088"
+    ],
+    "target_asset_ids": [
+      "A0068",
+      "A0087"
+    ],
+    "deny_operations": [
+      "approve",
+      "sign"
+    ]
   }
 ]

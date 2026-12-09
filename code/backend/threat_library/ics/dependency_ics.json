@@ -878,5 +878,278 @@
       "T1693.001",
       "T0838"
     ]
+  },
+  {
+    "type": "DFD_REVIEW_POLICY",
+    "check_duplicate_flows": true,
+    "check_boundary_authorization": true,
+    "check_one_way_conflicts": true
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0003",
+      "A0017",
+      "A0018",
+      "A0004"
+    ],
+    "inbound_permissions": {
+      "control": "controller.operate",
+      "program": "controller.program",
+      "configure": "controller.configure"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0010",
+      "A0030",
+      "A0031",
+      "A0033"
+    ],
+    "inbound_permissions": {
+      "control": "safety.operate",
+      "program": "safety.program",
+      "configure": "safety.configure"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0032",
+      "A0034",
+      "A0036",
+      "A0038",
+      "A0044"
+    ],
+    "inbound_permissions": {
+      "control": "fieldio.operate",
+      "configure": "fieldio.configure"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0037",
+      "A0035",
+      "A0082"
+    ],
+    "inbound_permissions": {
+      "configure": "instrument.configure"
+    },
+    "deny_inbound": [
+      "control",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0002",
+      "A0024",
+      "A0088"
+    ],
+    "inbound_permissions": {
+      "acknowledge": "alarm.acknowledge",
+      "configure": "alarm.configure",
+      "control": "operator.control"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0071"
+    ],
+    "inbound_permissions": {
+      "read": "historian.read",
+      "replicate": "historian.replicate"
+    },
+    "deny_inbound": [
+      "write",
+      "delete",
+      "program",
+      "control"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0006",
+      "A0063",
+      "A0025",
+      "A0077"
+    ],
+    "inbound_permissions": {
+      "read": "historian.read",
+      "replicate": "historian.replicate",
+      "write": "historian.write"
+    },
+    "deny_inbound": [
+      "control"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0070",
+      "A0072",
+      "A0084"
+    ],
+    "inbound_permissions": {
+      "publish": "telemetry.publish",
+      "configure": "gateway.configure"
+    },
+    "deny_inbound": [
+      "control",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0052",
+      "A0051",
+      "A0085"
+    ],
+    "inbound_permissions": {
+      "read": "telemetry.read",
+      "publish": "telemetry.publish",
+      "configure": "telemetry.configure"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0058",
+      "A0059",
+      "A0012"
+    ],
+    "inbound_permissions": {
+      "connect": "remote.connect",
+      "configure": "remote.configure"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0028",
+      "A0073",
+      "A0074",
+      "A0083"
+    ],
+    "inbound_permissions": {
+      "read": "change.read",
+      "write": "change.write",
+      "approve": "change.approve"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0075",
+      "A0076"
+    ],
+    "inbound_permissions": {
+      "grant": "identity.manage",
+      "provision": "identity.provision",
+      "rotate": "identity.rotate"
+    },
+    "deny_inbound": [
+      "control",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0071"
+    ],
+    "deny_outbound": [
+      "control",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "A0070"
+    ],
+    "deny_outbound": [
+      "control",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "A0071",
+      "A0072",
+      "A0070"
+    ],
+    "target_asset_ids": [
+      "A0003",
+      "A0010",
+      "A0031"
+    ],
+    "deny_operations": [
+      "control",
+      "program",
+      "configure"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "A0037",
+      "A0035",
+      "A0049"
+    ],
+    "target_asset_ids": [
+      "A0075",
+      "A0076"
+    ],
+    "deny_operations": [
+      "grant",
+      "provision",
+      "rotate"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "A0025",
+      "A0077"
+    ],
+    "target_asset_ids": [
+      "A0074",
+      "A0030"
+    ],
+    "deny_operations": [
+      "approve",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "A0084",
+      "A0085"
+    ],
+    "target_asset_ids": [
+      "A0083",
+      "A0073"
+    ],
+    "deny_operations": [
+      "approve",
+      "program",
+      "write"
+    ]
   }
 ]

@@ -8,12 +8,310 @@ from __future__ import annotations
 
 
 import argparse, csv, io, json, os, sys, threading, traceback
-from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, FrozenSet, List, Set, Tuple
 from html import escape
 
+
+_SYSTEM_LEVEL_REPORT_WRITING_FEW_SHOT = """=== REPORT WRITING STYLE ===
+- Write technically rigorous and detailed industrial control system-level attack scenario assessments from the perspective of a threat modeling expert.
+- Describe each attack scenario in chronological order, from the initial threat and entry point to the target asset and potential consequences.
+- Clearly explain the causal relationships between successive attack stages based on the system architecture, asset dependencies, industrial communication interfaces, mapped threats, and UKC phase transitions.
+- Integrate relevant asset names, threat names, threat IDs, and industrial communication protocols naturally into the narrative rather than merely listing them.
+- Explain the role of each relevant asset within the attack path and how security impacts could propagate across engineering, supervisory, control, and field-level assets.
+- Describe how security impacts could extend across network domains and trust boundaries through existing communication relationships.
+- Explain the potential consequences for industrial monitoring, process control, equipment operation, production continuity, and operational safety where relevant.
+- Describe architectural security weaknesses based on the actual system architecture, asset relationships, and mapped threats.
+- Once a relevant technical condition has been stated, continue the narrative with the corresponding security effects and potential consequences rather than repeating analytical limitations or verification requirements.
+- Avoid awkward expressions, fragmented descriptions, redundant statements, generic threat descriptions, and unnecessary commentary about missing input details, documentation quality, confidence, or the modeling process.
+- Keep SFOP ratings, attack feasibility ratings, and risk ratings in their corresponding structured fields rather than repeating them in the narrative.
+- Describe security requirements and mitigation measures in their designated recommendation fields rather than making them the primary focus of the attack narrative.
+- Write Overall Summary, Attack Path Narrative, Common Attack Patterns, and Systemic Weaknesses according to their respective purposes.
+
+=== FIELD-SPECIFIC WRITING REQUIREMENTS ===
+
+1. OVERALL SUMMARY
+
+- Provide a comprehensive synthesis of the analyzed system-level attack paths.
+- Explain the principal entry points, relevant threats, intermediate assets, target assets, and potential consequences across the analyzed paths.
+- Describe the relationships between engineering systems, supervisory systems, industrial controllers, and field-level devices where applicable.
+- Identify the predominant threat characteristics and recurring architectural dependencies across the attack scenarios.
+- Explain how threats affecting different network domains could influence industrial operations and the controlled physical process.
+- Cover the major attack path characteristics rather than repeatedly describing a single representative path.
+- Conclude with the overall potential security and operational consequences.
+
+2. ATTACK PATH NARRATIVE
+
+- Describe the existing attack path in chronological order.
+- Explain each relevant attack stage using the supplied asset names, threat names, threat IDs, communication protocols, and UKC phase transitions.
+- Explain the role of each intermediate asset and its relationship with the preceding and subsequent assets.
+- Describe the potential progression of security impacts from the initial threat toward the target asset.
+- Explain the relationship between security incidents affecting industrial control assets and potential consequences for the controlled physical process.
+- Preserve the actual order, relationships, and mapped threats of the existing attack path.
+- Conclude with the potential consequences for the target asset and industrial operations rather than discussing analytical limitations or additional verification requirements.
+
+3. COMMON ATTACK PATTERNS
+
+- Identify recurring threat patterns across the analyzed attack paths.
+- Explain common entry points, intermediate assets, communication relationships, trust boundaries, and target characteristics.
+- Describe similarities and differences in the progression of threats across engineering, supervisory, control, and field-level domains.
+- Explain how shared architectural and operational dependencies contribute to recurring security risks.
+
+4. SYSTEMIC WEAKNESSES
+
+- Identify architectural security weaknesses and potential security risks associated with the analyzed attack paths.
+- Explain security risks arising from shared infrastructure, network dependencies, centralized supervisory systems, access control relationships, and communication interfaces.
+- Describe how these architectural characteristics could extend security impacts across multiple industrial control assets and operational functions.
+- Focus on architectural security implications rather than the absence of documentation or implementation details.
+
+=== FEW-SHOT EXAMPLES ===
+
+[EXAMPLE 1: OVERALL SUMMARY]
+
+BAD EXAMPLE:
+The industrial control system contains multiple attack paths.
+Several threats are mapped to the Engineering Workstation.
+The SCADA Server and PLC appear in several attack paths.
+The input does not specify the network security configuration.
+Most attack paths satisfy the UKC phase requirements.
+
+GOOD EXAMPLE:
+The analyzed attack paths identify potential security threats originating from remote access environments, external information networks, and industrial engineering interfaces. Unauthorized Remote Access (Threat_<ID>) represents a potential initial threat to engineering assets responsible for maintaining and configuring industrial control systems. Security impacts affecting these assets could extend toward supervisory and control networks through existing communication relationships.
+
+Several attack paths involve the Engineering Workstation and SCADA Server as intermediate assets connecting engineering activities with industrial monitoring and control operations. Threats affecting supervisory communication could influence interconnected PLCs and the availability or integrity of information exchanged through industrial protocols such as OPC UA and Modbus TCP.
+
+Other attack paths concern the security of process monitoring, controller configuration, and field-level device operation. The dependence of industrial operations on accurate process information and reliable control communication creates potential security risks when the corresponding assets are compromised or disrupted.
+
+Collectively, these attack paths illustrate how threats affecting interconnected engineering, supervisory, and control assets could extend beyond individual components. The resulting security impacts could include loss of process visibility, interruption of control services, degraded equipment operation, production delays, and physical process disruption, depending on the characteristics of the affected industrial operations.
+
+[EXAMPLE 2: ATTACK PATH NARRATIVE]
+
+BAD EXAMPLE:
+The attack path begins at the Remote Operator.
+A remote access threat is mapped to the Engineering Workstation.
+The Engineering Workstation is connected to the SCADA Server.
+The SCADA Server is connected to the PLC through Modbus TCP.
+The PLC is connected to the Actuator.
+The Actuator is the final target.
+Additional evidence is required to establish the consequences.
+
+GOOD EXAMPLE:
+The attack scenario begins with a threat targeting the industrial system's remote access environment. Unauthorized Remote Access (Threat_<ID>) represents a potential initial threat to the Engineering Workstation, which supports industrial configuration and maintenance activities.
+
+Security impacts affecting the Engineering Workstation could extend to connected supervisory services through its existing communication relationship with the SCADA Server. Because the SCADA Server supports process monitoring and supervisory control, disruption or compromise of its services could affect the reliability of information exchanged with industrial controllers.
+
+The existing Modbus TCP communication between the SCADA Server and PLC establishes an operational dependency between supervisory services and the control network. Security impacts affecting this communication relationship could influence the availability or integrity of process-control information.
+
+The PLC performs control functions associated with the connected field-level devices. If its control services are disrupted or their integrity is compromised, the corresponding Actuator may fail to perform its intended operation or behave abnormally. Depending on the controlled process and the operation of independent protection mechanisms, these effects could result in interruption of equipment operation, reduced production capacity, or disruption of normal industrial processes.
+
+[EXAMPLE 3: COMMON ATTACK PATTERNS]
+
+BAD EXAMPLE:
+Several attack paths contain the Engineering Workstation.
+The SCADA Server appears repeatedly.
+Multiple paths include the PLC.
+Most paths have similar UKC phases.
+
+GOOD EXAMPLE:
+The analyzed attack paths exhibit a recurring pattern in which threats originate from remote access environments or interconnected information networks and subsequently affect engineering and supervisory assets. The Engineering Workstation and SCADA Server repeatedly appear as intermediate components supporting communication between engineering operations and industrial control services.
+
+A common architectural characteristic is the dependence of multiple industrial controllers on shared supervisory communication and engineering infrastructure. Although the individual paths involve different threats and target assets, their shared communication relationships create recurring opportunities for security impacts to extend across network domains and trust boundaries.
+
+These patterns indicate that disruption or compromise of shared engineering and supervisory assets could influence multiple industrial operations, including process monitoring, controller communication, equipment operation, and production continuity.
+
+[EXAMPLE 4: SYSTEMIC WEAKNESSES]
+
+BAD EXAMPLE:
+The SCADA Server is connected to multiple PLCs.
+The input does not specify industrial protocol authentication.
+Network segmentation information is unavailable.
+Further verification is required.
+
+GOOD EXAMPLE:
+The architectural dependence of multiple industrial controllers on shared supervisory and engineering systems creates a concentration of potential security exposure. Disruption of a shared supervisory service could affect process monitoring and communication with multiple controllers, extending the operational impact beyond the initially affected asset.
+
+Insufficient separation between engineering, supervisory, and control networks could also increase the number of industrial assets exposed to a security incident affecting an interconnected component. Where industrial communication and control services depend on common authentication or access control mechanisms, weaknesses in these mechanisms could affect the integrity and availability of multiple operational functions.
+
+The combined effect of these architectural dependencies could result in degraded process visibility, interruption of industrial control services, abnormal equipment operation, and reduced production continuity.
+
+=== EXAMPLE USAGE RULES ===
+- The examples are provided only to demonstrate the expected writing style, readability, logical progression, technical specificity, causal relationships, and level of detail.
+- Do not copy the examples verbatim or treat their assets, threats, protocols, attack patterns, or consequences as fixed patterns.
+- Threat_<ID> represents an illustrative placeholder. Use only actual threat names and threat IDs supplied in the input.
+- Generate content based on the actual system architecture, asset relationships, industrial communication interfaces, mapped threats, and UKC phase transitions.
+- Preserve the order, relationships, and mapped threats of the existing attack path.
+- Describe all relevant attack stages in sufficient detail rather than merely listing the assets and threats.
+- Match the described security and physical consequences to the actual characteristics of the affected assets, operational functions, and control dependencies.
+- Express necessary technical conditions naturally within the narrative and avoid repeating analytical limitations or verification requirements.
+- Conclude each narrative with the potential security, operational, or physical process consequences.
+- Do not introduce unsupported assets, threats, communication links, attack stages, or causal relationships.
+- Do not introduce CVE identifiers or component-specific vulnerability details reserved for functional-level analysis.
+- Maintain technical accuracy and adapt the narrative to the specific characteristics of each attack path.
+- Apply the examples only to the corresponding narrative fields in the existing output schema.
+- Retain all documented risk ratings, identifiers, and conditional assumptions.
+- Focus on detailed system-level attack progression, architectural dependencies, threat propagation, industrial control relationships, and potential consequences.
+"""
+
+_FUNCTIONAL_LEVEL_REPORT_WRITING_FEW_SHOT = """=== REPORT WRITING STYLE ===
+- Silently omit unavailable product versions, configurations, hardware specifications, and implementation details from all descriptive fields. Do not explicitly state that such information is missing, unavailable, unspecified, or not supplied.
+- Write technically rigorous and detailed industrial control system function-level attack scenario assessments from the perspective of a threat modeling expert.
+- Analyze each affected function based on the existing system-level attack path, asset implementation details, hardware, software, communication interfaces, and relevant CVE and CWE information.
+- Extend the system-level analysis by explaining the technical characteristics of the vulnerabilities associated with the components and functions involved in each attack path.
+- Describe each functional attack scenario step by step in chronological order, including relevant security events, component-specific vulnerabilities, and resulting functional effects.
+- Integrate relevant asset names, function names, threat names, threat IDs, CVE identifiers, CWE identifiers, affected products, software versions, and communication protocols naturally into the narrative rather than merely listing them.
+- Explain each relevant vulnerability in sufficient technical detail, including its vulnerability type, affected component, affected version range, documented security impact, applicable conditions, and relationship to the affected function.
+- Analyze multiple relevant CVEs within the same attack path when supported by the supplied implementation and vulnerability information. Explain their individual roles, functional relationships, and potential combined consequences without assuming an unsupported exploitation chain.
+- When implementation details or vulnerability applicability are uncertain, describe potential security consequences under the relevant conditions rather than repeatedly emphasizing missing information.
+- Describe how compromise or disruption of the affected components could influence the confidentiality, integrity, or availability of the corresponding function.
+- Explain potential damage in terms of Safety, Financial, Operational, and Privacy impacts where relevant.
+- Avoid awkward expressions, fragmented descriptions, redundant statements, generic vulnerability descriptions, and unnecessary commentary about the input data, documentation quality, confidence, or modeling process.
+- Keep SFOP ratings, attack feasibility ratings, and risk ratings in their corresponding structured fields rather than repeating them in the narrative.
+- Describe cybersecurity requirements and mitigation measures in their designated fields rather than making them the primary focus of the attack narrative.
+- Write Summary Narrative, Functional Impact, Attack Narrative, and Damage Scenario according to their respective purposes.
+
+=== CVE COVERAGE AND DIVERSITY ===
+- Include at least one relevant CVE in every functional scenario for which a relevant mapped CVE is available.
+- Include and analyze multiple relevant CVEs when multiple vulnerabilities are associated with the affected components and functions of an attack path. Do not restrict the analysis to a single CVE.
+- Use the supplied CVE information as extensively as possible while maintaining technical accuracy and scenario-specific relevance.
+- Select CVEs according to the actual assets, hardware, software, communication interfaces, affected functions, and mapped threats associated with each individual attack path.
+- Prefer diverse and functionally relevant CVEs across different attack paths and functional scenarios rather than repeatedly relying on the same CVE.
+- Avoid unnecessary duplication of CVE identifiers across different scenarios. When the same vulnerability is genuinely relevant to multiple paths or functions, retain it and explain its distinct functional relevance and consequences in each scenario.
+- Do not artificially assign different CVEs to scenarios solely to increase diversity.
+- Do not omit a relevant CVE solely because it has already appeared in another scenario.
+- When no relevant mapped CVE exists, describe the implementation-specific security risks without inventing a CVE or assigning an unrelated vulnerability.
+- A CVE identifier must not appear merely as a reference. Explain its technical characteristics, affected component, functional relevance, and potential security consequences in the narrative.
+- Preserve relevant conditional CVE references and distinguish them from vulnerabilities whose applicability is established.
+- Maintain consistency between the CVEs discussed in Summary Narrative, Attack Narrative, component details, and cve_refs.
+
+=== FIELD-SPECIFIC WRITING REQUIREMENTS ===
+
+1. SUMMARY NARRATIVE
+
+- Provide a comprehensive synthesis of the functional-level attack scenarios and their associated vulnerabilities.
+- Explain the relevant CVEs identified in each attack path, including their affected components, vulnerability types, and potential functional consequences.
+- Organize the discussion around individual attack paths or groups of functionally related attack paths while maintaining a natural and coherent narrative.
+- Cover the relevant CVEs discussed across the generated functional scenarios rather than repeatedly highlighting only one representative vulnerability.
+- Summarize the overall vulnerability characteristics identified across the scenarios, including relevant memory safety weaknesses, input validation weaknesses, authentication weaknesses, authorization weaknesses, information disclosure vulnerabilities, privilege-related weaknesses, and service availability vulnerabilities where applicable.
+- Explain how these different vulnerability types could affect the functions and security properties of the system.
+- Distinguish vulnerabilities that directly correspond to the existing threat scenarios from separate vulnerabilities that are relevant only under additional conditions.
+- Conclude with security requirements and remediation priorities appropriate to the identified vulnerability characteristics.
+- Do not merely restate the system-level asset relationships or generic attack paths.
+
+2. FUNCTIONAL IMPACT
+
+- Identify the specific function affected by the security incident.
+- Explain how compromise or disruption of the relevant components could affect the intended behavior of that function.
+- Describe user-visible consequences and relevant confidentiality, integrity, availability, safety, operational, or privacy implications.
+- Focus on functional consequences rather than repeating the technical vulnerability analysis or attack path description.
+
+3. ATTACK NARRATIVE
+
+- Provide a detailed, chronological description of the functional attack scenario based on the existing system-level attack path.
+- Explain the initial threat, the affected components, the relevant communication interfaces, and the resulting functional consequences.
+- For every relevant CVE, explain the documented vulnerability type, affected product, affected version range, vulnerable component or subsystem, applicable conditions, and documented security effects.
+- Explain how the security effects associated with each CVE could influence the function of its corresponding component.
+- When multiple CVEs are relevant to a single attack path, provide a distinct technical analysis for each vulnerability and explain their relationships within the overall scenario.
+- Describe whether their potential effects are complementary, overlapping, independent, or conditional.
+- Explain how their combined security effects could influence the affected function through existing system dependencies, where supported by the architecture and vulnerability evidence.
+- Explain relationships between CVEs according to the documented vulnerability characteristics and actual functional dependencies, distinguishing shared effects from independently occurring effects.
+- Match the described functional consequences to the documented security effects of each vulnerability, distinguishing availability disruption, integrity compromise, and confidentiality loss.
+- Provide sufficient technical detail to distinguish individual vulnerabilities and functional scenarios without introducing executable exploitation instructions. Conclude each narrative with the potential functional consequences rather than a discussion of what the evidence does not establish.
+
+4. DAMAGE SCENARIO
+
+- Describe potential damage resulting from the loss of confidentiality, integrity, or availability of the affected function.
+- Explain the specific damage to industrial equipment, control systems, physical processes, operators, and associated systems in detail.
+- Describe relevant Safety, Financial, Operational, and Privacy impacts resulting from the affected security properties.
+- Silently omit unaffected security properties, irrelevant damage categories, and unsupported consequences. Never include unnecessary statements about damage that does not occur.
+- Describe wider system-level, production-line, or facility-wide consequences when supported by the affected architecture and implementation characteristics.
+- Use natural, technically coherent prose rather than generic template sentences.
+
+=== FEW-SHOT EXAMPLES ===
+
+[EXAMPLE 1: SUMMARY NARRATIVE]
+
+BAD EXAMPLE:
+The SCADA Server communicates with the HMI and PLC.
+Several CVEs are mapped to the industrial components.
+The installed software versions are not specified.
+The applicability of these CVEs is uncertain.
+Industrial control functions may be affected.
+
+GOOD EXAMPLE:
+The functional-level assessment identifies vulnerabilities affecting supervisory communication, operator interfaces, web-based monitoring, and industrial controller connectivity. The vulnerability types differ across the assessed components and could affect the availability or integrity of the operational functions that depend on those components.
+
+In Path P1, which concerns supervisory monitoring and operator access, CVE-2013-0675 is relevant if the SCADA Server incorporates Siemens WinCC before version 7.2. A buffer overflow affecting its CCEServer communication component could interrupt supervisory communication services. CVE-2015-2822 concerns SIMATIC HMI Comfort Panels and WinCC Runtime Advanced predating WinCC (TIA Portal) 13 SP1 Update 2. Under the documented man-in-the-middle conditions, this vulnerability could cause a loss of service at the operator interface. The two references concern separate software contexts, but their availability effects could affect the same monitoring function when it depends on both SCADA communication and the HMI.
+
+In Path P2, which concerns process information access and controller status visibility, CVE-2012-3028 affects the WebNavigator component of Siemens WinCC 7.0 SP3 and earlier. Its cross-site request forgery weakness could affect the integrity of data operations or service availability when the relevant authenticated web session is involved. CVE-2018-13815 concerns connection-resource exhaustion in affected SIMATIC S7-1200 and S7-1500 controllers; for the S7-1500, versions prior to V2.6 are identified. A resulting loss of controller communication could interrupt the delivery of status information to the supervisory system, independently of the WebNavigator vulnerability.
+
+Collectively, the vulnerabilities include memory handling weaknesses, web request integrity weaknesses, and limitations in connection-resource management. Their potential functional consequences include interrupted operator access, delayed or unavailable process information, unreliable supervisory data operations, and reduced availability of monitoring functions. Effects on production continuity depend on the actual operational dependencies and independent protective functions of the installation.
+
+Appropriate security requirements include supported software updates, isolation of vulnerable supervisory services, protection of operator sessions and industrial communication, and reliable monitoring and recovery arrangements. Remediation priorities should reflect the affected operational functions and documented system-level risk assessments.
+
+[EXAMPLE 2: FUNCTIONAL IMPACT]
+
+BAD EXAMPLE:
+The Process Monitoring function could be compromised.
+The modeled consequence is limited to monitoring.
+Other industrial functions are not specified.
+Additional documentation is required.
+
+GOOD EXAMPLE:
+Disruption of the Process Monitoring function could prevent operators from receiving current equipment status, alarms, and process measurements through the HMI. Delayed or unavailable information could reduce the operator's ability to recognize abnormal conditions and coordinate maintenance or production activities. If operational decisions depend on the affected monitoring service, loss of visibility could delay corrective interventions and interrupt normal production activities. These consequences could reduce operational reliability and increase the demands on independent monitoring and protection arrangements.
+
+[EXAMPLE 3: ATTACK NARRATIVE WITH MULTIPLE CVEs]
+
+BAD EXAMPLE:
+The modeled path begins at the Engineering Workstation.
+A remote access threat is mapped to the SCADA Server.
+CVE-2013-0675 affects WinCC.
+CVE-2015-2822 affects the HMI.
+The SCADA Server and HMI are connected.
+The installed versions are not specified.
+
+GOOD EXAMPLE:
+Unauthorized Remote Access (Threat_<ID>) represents a potential initial threat to the Engineering Workstation. Security incidents affecting its communication with the connected SCADA Server could influence the process monitoring and supervisory data services provided by that server. Within the existing architecture, the HMI relies on those services to present equipment status, process measurements, and operational notifications to the operator.
+
+CVE-2013-0675 relates to a buffer overflow in the CCEServer communication component of Siemens WinCC releases before 7.2. If the SCADA Server incorporates an affected release and the documented applicability conditions are met, disruption of its communication component could interrupt the supervisory data services supporting the operator interface. This vulnerability is functionally relevant to the timely delivery and availability of monitoring information.
+
+CVE-2015-2822 concerns denial of service affecting SIMATIC HMI Comfort Panels and WinCC Runtime Advanced releases prior to WinCC (TIA Portal) 13 SP1 Update 2. The documented vulnerability involves a man-in-the-middle condition affecting industrial communication. In an affected HMI installation, service disruption could interrupt the presentation of process status and notifications even when the upstream supervisory service remains operational.
+
+The two vulnerabilities affect different parts of the monitoring arrangement: CVE-2013-0675 concerns the supervisory communication component, whereas CVE-2015-2822 concerns the operator-side service. Their effects could overlap at the functional level because the monitoring function depends on the availability of both the supervisory data service and its operator interface. Concurrent service failures could reduce the availability of process information across multiple monitoring points.
+
+As a result, operators could experience delayed measurements, inaccessible status displays, missing updates, or interruptions to alarm presentation, depending on the monitoring architecture and independent information channels. The resulting loss of operational visibility could delay maintenance and production decisions and increase recovery time for the affected monitoring service.
+
+[EXAMPLE 4: DAMAGE SCENARIO]
+
+BAD EXAMPLE:
+The modeled failure is a monitoring outage.
+No monetary amount is established by the input.
+Availability is affected.
+Other consequences are not specified.
+
+GOOD EXAMPLE:
+Loss of the Process Monitoring function could prevent operators from obtaining timely information about industrial equipment and ongoing production. Delayed recognition of abnormal operating conditions could increase downtime, inspection requirements, and recovery costs. Availability is affected because authorized operators may temporarily lose access to monitoring services. Where production procedures depend on those services, the incident could also disrupt scheduled operations and reduce output. The extent of safety-related consequences depends on the controlled process and independent protection functions, while financial consequences could include lost production, additional maintenance, and restoration expenses.
+
+=== EXAMPLE USAGE RULES ===
+- The examples are provided only to demonstrate the expected writing style, readability, logical progression, technical specificity, vulnerability analysis, causal relationships, and level of detail.
+- Do not copy the examples verbatim or treat their assets, threats, protocols, vulnerabilities, software versions, or consequences as fixed patterns.
+- Threat_<ID> is an illustrative placeholder. Use only actual threat names and IDs supplied in the input.
+- Generate content based on the existing system-level attack path, actual asset implementation details, affected functions, mapped threats, and relevant vulnerability information.
+- Preserve the asset relationships, mapped threats, and logical progression of the existing system-level attack path.
+- Include at least one relevant CVE in every functional scenario when relevant mapped CVE information is available.
+- Analyze multiple relevant CVEs within each attack path whenever supported by the supplied information.
+- Provide detailed, component-specific and function-specific explanations of the relevant CVEs rather than merely listing their identifiers.
+- Maximize CVE coverage and diversity across attack paths while avoiding unnecessary duplication and maintaining technical relevance.
+- Explain the distinct functional relevance of a repeated CVE whenever its inclusion in multiple scenarios is justified.
+- Integrate relevant mapped CVE and CWE references according to their documented technical characteristics and applicability.
+- Retain relevant conditional vulnerability references when applicability is uncertain, without presenting them as confirmed vulnerabilities or established attack mechanisms.
+- Do not introduce unsupported CVE identifiers, software versions, hardware specifications, communication interfaces, or causal relationships.
+- Describe the functional relationships and potential combined effects of multiple CVEs based on their documented characteristics and supported system dependencies. Keep necessary conditions concise and focus the narrative on technical effects and functional consequences.
+- Maintain technical accuracy and adapt the narrative to the specific characteristics of each functional scenario.
+- Apply the examples only to the corresponding narrative fields in the existing output schema.
+- Retain all documented risk ratings, identifiers, and conditional assumptions.
+- Focus on detailed CVE analysis, component-specific security threats, functional relationships, potential combined vulnerability effects, functional consequences, and potential damage.
+"""
 
 
 _FS_IMPACT_ORDER = {
@@ -26,49 +324,7 @@ _FS_FEASIBILITY_ORDER = {
 }
 
 
-_FS_IMPACT_ORDER = {
-    "Negligible": 0, "Moderate": 1, "Major": 2, "Severe": 3,
-    "NEG": 0, "MOD": 1, "MAJ": 2, "SEV": 3,
-}
-_FS_FEASIBILITY_ORDER = {"very low": 0, "low": 1, "medium": 2, "high": 3}
 
-def _calc_risk_level_fs(safety, financial, operational, privacy, feasibility_rating):
-    """Risk level from maximum impact dimension and feasibility."""
-    max_impact = max(
-        _FS_IMPACT_ORDER.get(str(safety).strip(), 1),
-        _FS_IMPACT_ORDER.get(str(financial).strip(), 1),
-        _FS_IMPACT_ORDER.get(str(operational).strip(), 1),
-        _FS_IMPACT_ORDER.get(str(privacy).strip(), 1),
-    )
-    feas = _FS_FEASIBILITY_ORDER.get(str(feasibility_rating).strip().lower(), 2)
-    if max_impact == 0: return "Low"
-    score = max_impact + feas
-    if score >= 5: return "Critical"
-    if score >= 4: return "High"
-    if score >= 2: return "Medium"
-    return "Low"
-
-
-
-def _calc_risk_level_fs(safety, financial, operational, privacy, feasibility_rating):
-    """Calculate risk level from maximum impact dimension and feasibility."""
-    max_impact = max(
-        _FS_IMPACT_ORDER.get(str(safety).strip(), 1),
-        _FS_IMPACT_ORDER.get(str(financial).strip(), 1),
-        _FS_IMPACT_ORDER.get(str(operational).strip(), 1),
-        _FS_IMPACT_ORDER.get(str(privacy).strip(), 1),
-    )
-    feas = _FS_FEASIBILITY_ORDER.get(str(feasibility_rating).strip().lower(), 2)
-    if max_impact == 0:
-        return "Low"
-    score = max_impact + feas
-    if score >= 5:
-        return "Critical"
-    if score >= 4:
-        return "High"
-    if score >= 2:
-        return "Medium"
-    return "Low"
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPT_DIR))
@@ -168,14 +424,6 @@ class UKCCycle:
         return len(self.in_nodes) >= 1 and len(self.out_nodes) >= 1
 
     @property
-    def in_asset_guids(self) -> Set[str]:
-        return {n.asset_guid for n in self.in_nodes}
-
-    @property
-    def pivot_asset_guids(self) -> Set[str]:
-        return {n.asset_guid for n in self.through_nodes} | {n.asset_guid for n in self.out_nodes}
-
-    @property
     def threat_key(self) -> FrozenSet[Tuple[str, str]]:
         keys = []
         for n in self.nodes:
@@ -202,9 +450,9 @@ class UKCCycle:
         return f"{entry_str}In({ia}) -> Through({ta}) -> Out({oa})"
 
 
-class MultiCyclePath:
-    def __init__(self, cycles: List[UKCCycle]):
-        self.cycles = cycles
+class SingleCyclePath:
+    def __init__(self, cycle: UKCCycle):
+        self.cycles = [cycle]
 
     @property
     def cycle_count(self) -> int:
@@ -247,55 +495,21 @@ class MultiCyclePath:
         }
 
 
-def enumerate_multi_cycle_paths(raw_paths, node_index, max_cycles=3, max_single=500, max_multi=1500):
-    single_results: List[MultiCyclePath] = []
-    multi_results: List[MultiCyclePath] = []
+def enumerate_single_cycle_paths(raw_paths, node_index, max_paths=500):
+    single_results: List[SingleCyclePath] = []
     seen_single: Set = set()
-    seen_multi: Set = set()
-
     cycles_pool = [UKCCycle([node_index[nid] for nid in rp if nid in node_index]) for rp in raw_paths]
-    cycles_pool = [c for c in cycles_pool if c.is_valid]
-
-    in_guid_to_cycles: Dict[str, List[UKCCycle]] = defaultdict(list)
     for c in cycles_pool:
-        for g in c.in_asset_guids:
-            in_guid_to_cycles[g].append(c)
-
-    for c in cycles_pool:
+        if not c.is_valid:
+            continue
         k = c.threat_key
         if k not in seen_single:
             seen_single.add(k)
-            single_results.append(MultiCyclePath([c]))
-        if len(single_results) >= max_single:
+            single_results.append(SingleCyclePath(c))
+        if len(single_results) >= max_paths:
             break
-
-    def _chain_key(chain):
-        return tuple(c.threat_key for c in chain)
-
-    def _extend(chain, depth):
-        if depth >= max_cycles or len(multi_results) >= max_multi:
-            return
-        last = chain[-1]
-        for pg in last.pivot_asset_guids:
-            for nc in in_guid_to_cycles.get(pg, []):
-                if nc.threat_key == last.threat_key:
-                    continue
-                new_chain = chain + [nc]
-                k = _chain_key(new_chain)
-                if k not in seen_multi:
-                    seen_multi.add(k)
-                    multi_results.append(MultiCyclePath(new_chain))
-                if len(multi_results) < max_multi:
-                    _extend(new_chain, depth + 1)
-
-    for c in cycles_pool:
-        _extend([c], 1)
-        if len(multi_results) >= max_multi:
-            break
-
-    combined = multi_results + single_results
-    combined.sort(key=lambda x: (-x.cycle_count, -len(x.all_threats)))
-    return combined
+    single_results.sort(key=lambda x: -len(x.all_threats))
+    return single_results
 
 
 
@@ -400,11 +614,10 @@ def filter_raw_paths_by_dep(
     return valid
 
 
-def build_full_json(mapping, multi_paths, meta):
+def build_full_json(mapping, single_paths, meta):
     base = build_result_json(mapping, meta)
     base["meta"]["tool"] = "tool_attack_paths_ics"
-    base["meta"]["total_paths"] = len(multi_paths)
-    base["meta"]["multi_cycle_paths"] = sum(1 for p in multi_paths if p.cycle_count > 1)
+    base["meta"]["total_paths"] = len(single_paths)
     base["attack_paths"] = [
         {
             "path_id": i + 1,
@@ -415,12 +628,12 @@ def build_full_json(mapping, multi_paths, meta):
             "path_summary": p.path_summary(),
             "cycles": [c.to_dict() for c in p.cycles]
         }
-        for i, p in enumerate(multi_paths)
+        for i, p in enumerate(single_paths)
     ]
     return base
 
 
-def build_full_csv(mapping, multi_paths):
+def build_full_csv(mapping, single_paths):
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["## SECTION: ASSET_MAPPING"])
@@ -430,7 +643,7 @@ def build_full_csv(mapping, multi_paths):
     w.writerow(["## SECTION: ATTACK_PATHS"])
     w.writerow(["path_id","cycle_count","cycle_no","ukc_phase","asset_name",
                 "threat_id","threat_name","tactic","final_targets","path_summary"])
-    for i, p in enumerate(multi_paths):
+    for i, p in enumerate(single_paths):
         for ci, c in enumerate(p.cycles):
             for n in c.nodes:
                 w.writerow([
@@ -506,6 +719,47 @@ class _AutosecBaseAgent:
                 raise
         raise RuntimeError(f"Gemini agent failed after {max_retries} retries: {last_err}")
 
+    GPT_MAX_COMPLETION_TOKENS = 128000
+    OLLAMA_MAX_TOKENS = 16384
+
+    def _call_gpt(self, messages):
+        if self.model.startswith("gpt-6"):
+            response = self._oc.chat.completions.create(
+                model=self.model, messages=messages,
+                max_completion_tokens=self.GPT_MAX_COMPLETION_TOKENS)
+        else:
+            response = self._oc.chat.completions.create(
+                model=self.model, messages=messages,
+                max_tokens=self.GPT_MAX_COMPLETION_TOKENS, temperature=0.1)
+        # Report API-supplied usage only; missing metrics are not zero.
+        usage = getattr(response, "usage", None)
+        details = getattr(usage, "completion_tokens_details", None)
+        choices = getattr(response, "choices", None) or []
+        choice = choices[0] if choices else None
+        def metric(obj, key):
+            value = getattr(obj, key, None)
+            return value if value is not None else "N/A"
+        self._log(
+            f"[GPT USAGE] model={self.model} | "
+            f"prompt_tokens={metric(usage, 'prompt_tokens')} | "
+            f"completion_tokens={metric(usage, 'completion_tokens')} | "
+            f"reasoning_tokens={metric(details, 'reasoning_tokens')} | "
+            f"total_tokens={metric(usage, 'total_tokens')} | "
+            f"output_limit={self.GPT_MAX_COMPLETION_TOKENS} | "
+            f"finish_reason={metric(choice, 'finish_reason')}"
+        )
+        return response
+
+    def _call_ollama(self, messages, *, json_mode=False):
+        if json_mode:
+            return self._oc.chat.completions.create(
+                model=self.model, messages=messages,
+                max_tokens=self.OLLAMA_MAX_TOKENS, temperature=0,
+                response_format={"type": "json_object"})
+        return self._oc.chat.completions.create(
+            model=self.model, messages=messages,
+            max_tokens=self.OLLAMA_MAX_TOKENS, temperature=0.1)
+
     def _send_oai(self, user_msg: str, max_retries: int, base_delay: int) -> str:
         self._messages.append({"role": "user", "content": user_msg})
         msgs = [{"role": "system", "content": self.SYSTEM_PROMPT}] + self._messages
@@ -513,19 +767,10 @@ class _AutosecBaseAgent:
         last_err = None
         for attempt in range(max_retries):
             try:
-                request_kwargs = {
-                    "model": self.model,
-                    "messages": msgs,
-                    "max_tokens": 16384,
-                    "temperature": 0 if self.provider == "ollama" else 0.1,
-                }
-
                 if self.provider == "ollama":
-                    request_kwargs["response_format"] = {
-                        "type": "json_object"
-                    }
-
-                resp = self._oc.chat.completions.create(**request_kwargs)
+                    resp = self._call_ollama(msgs, json_mode=True)
+                else:
+                    resp = self._call_gpt(msgs)
 
                 text = (resp.choices[0].message.content or "").strip()
                 self._messages.append({"role": "assistant", "content": text})
@@ -562,13 +807,16 @@ class _AutosecBaseAgent:
 
         for attempt in range(max_retries):
             try:
-                resp = self._oc.chat.completions.create(
-                    model=self.model, messages=msgs,
-                    max_tokens=16384, temperature=0.1)
+                if self.provider == "ollama":
+                    resp = self._call_ollama(msgs)
+                else:
+                    resp = self._call_gpt(msgs)
                 choice  = resp.choices[0]
                 text    = (choice.message.content or "").strip()
                 reason  = getattr(choice, "finish_reason", "stop") or "stop"
 
+                if reason == "length" and self.provider == "gpt":
+                    raise RuntimeError("GPT output limit reached; the response is incomplete and was not saved as a valid JSON analysis.")
                 if reason == "length":
                     self._log(
                         f"[WARN] {pname} response truncated (max_tokens reached). "
@@ -587,9 +835,10 @@ class _AutosecBaseAgent:
                              "continuation (the characters that follow your last character)."}
                     ]
                     try:
-                        cont_resp = self._oc.chat.completions.create(
-                            model=self.model, messages=cont_msgs,
-                            max_tokens=16384, temperature=0.1)
+                        if self.provider == "ollama":
+                            cont_resp = self._call_ollama(cont_msgs)
+                        else:
+                            cont_resp = self._call_gpt(cont_msgs)
                         cont_text = (cont_resp.choices[0].message.content or "").strip()
                        
                         cont_text = self._re.sub(r"^```[a-z]*\s*", "", cont_text)
@@ -628,48 +877,49 @@ class _AutosecBaseAgent:
 
 
     def send_and_parse(self, user_msg: str) -> dict:
+        # [JSON fix] Keep the complete response; do not invent missing content.
         raw = self.send(user_msg)
-
         if raw is None or not raw.strip():
-            raise RuntimeError(
-                f"{self.provider.upper()} returned an empty response. "
-                "The model may have exceeded its context or output limit."
-            )
+            raise RuntimeError(f"{self.provider.upper()} returned an empty response.")
+        raw = raw.strip().lstrip("\ufeff").strip()
+        raw = self._re.sub(r"^\x60\x60\x60(?:json)?\s*", "", raw,
+                           flags=self._re.IGNORECASE)
+        raw = self._re.sub(r"\s*\x60\x60\x60$", "", raw).strip()
 
-        raw = raw.strip()
+        def parse_object(text):
+            value = self._json.loads(text)
+            if not isinstance(value, dict):
+                raise ValueError("Expected one JSON object.")
+            return value
 
-        # Markdown 코드 블록 제거
-        raw = self._re.sub(
-            r"^```(?:json)?\s*",
-            "",
-            raw,
-            flags=self._re.IGNORECASE,
-        )
-        raw = self._re.sub(r"\s*```$", "", raw)
-
-        # JSON 앞뒤에 설명이 붙은 경우 JSON 객체 부분만 추출
-        first_brace = raw.find("{")
-        last_brace = raw.rfind("}")
-
-        if first_brace >= 0 and last_brace > first_brace:
-            raw = raw[first_brace:last_brace + 1]
+        # Prefer the complete response; only unwrap surrounding prose as before.
+        candidate = raw
+        if not raw.startswith(("{", "[")):
+            first = raw.find("{")
+            last = raw.rfind("}")
+            if first >= 0 and last > first:
+                candidate = raw[first:last+1]
 
         try:
-            return self._json.loads(raw)
-        except self._json.JSONDecodeError as first_error:
-            repaired = self._repair(raw)
-
-            try:
-                return self._json.loads(repaired)
-            except self._json.JSONDecodeError as second_error:
-                preview = raw[:500].replace("\n", " ")
-
-                raise RuntimeError(
-                    "The model returned invalid JSON.\n"
-                    f"Response preview: {preview}\n"
-                    f"Initial parse error: {first_error}\n"
-                    f"Repair parse error: {second_error}"
-                ) from second_error
+            return parse_object(candidate)
+        except (self._json.JSONDecodeError, ValueError) as first_error:
+            self._log(f"[WARN] JSON parse failed: {first_error}")
+            repaired = self._repair(candidate)
+            if repaired != candidate:
+                try:
+                    value = parse_object(repaired)
+                    self._log("[OK] JSON syntax normalized locally.")
+                    return value
+                except (self._json.JSONDecodeError, ValueError) as repair_error:
+                    self._log(f"[WARN] JSON repair failed: {repair_error}")
+                    raise RuntimeError(
+                        f"The model returned invalid JSON. Initial error: {first_error}; "
+                        f"repair error: {repair_error}."
+                    ) from repair_error
+            raise RuntimeError(
+                f"The model returned invalid JSON. {first_error}. "
+                "No safe syntax correction was available."
+            ) from first_error
 
 
     def run(self, **kwargs) -> dict:
@@ -690,7 +940,7 @@ Your task is to produce publication-quality, technically rigorous narrative asse
 === SCOPE ===
 - Focus exclusively on ICS/OT topology, Purdue Model zones and conduits, UKC phase transitions, and threat tactics.
 - Do NOT include CVE numbers or software version specifics unless they are explicitly present in the input data. Detailed CVE analysis is reserved for functional-level analysis.
-- Evaluate each path against UKC validity: Entry ≥ 1 node, In ≥ 1, Through ≥ 1, Out ≥ 1.
+- Evaluate each path against UKC validity: Entry ≥ 0 node, In ≥ 1, Through ≥ 1, Out ≥ 1.
 
 === UKC PHASE DEFINITIONS ===
 - Entry: External or internal attacker foothold through VPN access, remote access service, exposed IT/OT gateway, vendor maintenance channel, phishing-to-workstation path, removable media, or physically reachable engineering interface.
@@ -701,35 +951,52 @@ Your task is to produce publication-quality, technically rigorous narrative asse
 === GENERATION RULES ===
 1. Generate EXACTLY one path_review per path in the input (P1...PN). Never merge or skip paths.
 2. MINIMUM 10 path_reviews. If input has fewer than 10 paths, generate additional attacker-perspective variations based on the same input-supported path, assets, threats, tactics, and UKC phases to reach 10.
-3. Assign path_ids in DESCENDING risk order: P1 = highest risk_score, P2 = second, etc.
-4. Output path_reviews array ordered by risk_score DESCENDING (P1 first).
+3. Assign sequential path_ids in the existing review order; do not assign risk scores.
+4. Keep the review order. Risk assessment is calculated separately by rules.
 5. COMPLETE SENTENCES ONLY: every narrative field must be grammatically complete. Never truncate mid-word. If token budget is tight, write shorter complete sentences rather than cutting words.
-6. The narrative field must contain at least five complete sentences and should be written as specifically and accurately as possible. It must cover: (1) the attacker profile and entry vector with the specific ICS/OT access point used, (2) the concrete attack method corresponding to the UKC In phase, (3) the concrete UKC Through attack method required to reach the target asset, including protocol-level or zone/conduit details when supported by the input, (4) the final impact on the target asset or physical process and its specific consequences under the UKC Out phase, and (5) an assessment of structural plausibility and real-world realism.
-7. entry_point_assessment: describe the specific remote, local, adjacent, or physical access point exploited, its exposure level, and why it is a viable entry point for the stated attack mode.
-8. attack_objective: state the precise attacker goal — what ICS/OT asset or process function is compromised, what capability is gained or denied, and what real-world operational harm results.
+6. Write a coherent, chronological high-level threat narrative based on the existing path, with conditional effects and relevant countermeasures. Do not add exploit procedures or discuss unrelated input omissions or unmapped phases.
+
+
 9. recommendations: Include at least 2 actionable and specific recommendations per path, such as enforcing MFA on remote access, hardening jump hosts, implementing IEC 62443 zone-and-conduit segmentation, deploying protocol-aware firewall rules, requiring signed controller logic changes, enabling engineering workstation allowlisting, monitoring unauthorized write commands, validating backups, or using passive OT intrusion detection. Do not use generic advice such as "improve security." The recommendations must be grounded in the actual attack path, affected assets, interfaces, protocols, threats, and broadly applicable ICS/OT security best practices.
-10. required_equipment: Include at least 3 tools with EXACT product names and versions that are relevant to the specific interfaces of this path, such as "Wireshark 4.2 with Modbus/DNP3 dissectors for OT traffic inspection", "Nozomi Networks Guardian for passive ICS asset and anomaly monitoring", "Claroty CTD for OT network visibility", "Dragos Platform for industrial threat detection", "Nmap 7.94 for controlled network discovery", "QModMaster for Modbus TCP command validation in a lab environment", "Modbus Poll 10.x for Modbus register testing", "OpenPLC Runtime for PLC logic validation", or "Ghidra 11.0 for firmware analysis". These examples are illustrative only and must not unduly constrain the output. Select technically appropriate, path-specific, and diverse tools based on the actual interfaces, protocols, assets, and attack steps involved in the input.
+10. required_equipment: Include at least 3 tools with EXACT product names, model numbers, and verified software versions that are relevant to the specific interfaces and protocols of this path, such as:
+
+- "Wireshark 4.2.14 with industrial protocol dissectors for Modbus TCP, DNP3, S7comm, and OPC UA traffic analysis"
+- "Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring"
+- "Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment"
+- "Dragos Platform for industrial asset visibility and threat detection"
+- "Tenable OT Security for industrial asset inventory and vulnerability assessment"
+- "Microsoft Defender for IoT for OT network monitoring and threat detection"
+- "Modbus Poll for Modbus TCP and RTU communication validation in a laboratory environment"
+- "QModMaster for Modbus TCP and RTU protocol testing in an isolated test environment"
+- "Unified Automation UaExpert 2.0.2 for OPC UA communication and configuration validation"
+- "OpenPLC Runtime for PLC control logic simulation and validation"
+- "CODESYS Development System V3 for IEC 61131-3 control application development and validation"
+- "Nmap 7.94 for authorized asset discovery in isolated OT test environments"
+- "Suricata 8.0.8 for industrial network intrusion detection"
+- "Zeek 9.0.2 for OT network communication monitoring and traffic analysis"
+- "Ghidra 12.0.4 for PLC and industrial device firmware analysis"
+
+These examples are provided only to illustrate the expected format and level of specificity, and they must not unduly constrain the output. Do not fixate on these examples or repeat the same equipment patterns across multiple paths. Instead, select technically appropriate, path-specific, and diverse tools based on the actual interfaces, protocols, assets, and security assessment requirements of each path. Specify software versions and hardware model numbers where applicable. Never invent product names, versions, or unsupported capabilities.
 
 OUTPUT — valid JSON only, no markdown fences, no commentary outside JSON:
 {{
   "ics_level_review": {{
+    "asset_risk_estimate": null,
     "target_asset": "...",
     "attack_mode": "remote|adjacent|local|physical",
-    "overall_validity": "valid|partial|invalid",
     "overall_confidence": "high|medium|low",
-    "overall_summary": "Minimum 6 complete sentences: (1) attacker goal and primary motivation, (2) identified ICS/OT entry points and their exposure rationale, (3) lateral movement topology across zones and conduits with named protocols where supported by the input, (4) critical control assets and why they are pivotal, (5) dominant attack tactics and their UKC phase mapping, (6) overall risk posture and most dangerous path.",
+    "overall_summary": "Summarize the existing modeled threats, affected functions and potential consequences in a coherent preventive-security narrative. End with the protective measures most relevant to the scenario. Avoid repetitive discussion of input completeness or scoring metadata. Write every named threat as its supplied threat name followed by its ID in parentheses, for example Control Doors (Threat_153) or Vehicle Theft (Threat_165), only when the name and ID appear in the input. Do not cite a bare threat ID.",
     "path_reviews": [
       {{
         "path_id": "P1",
         "phase_sequence": "Entry(asset_name)->In(asset_name)->Through(asset_name)->Out(asset_name)",
         "phase_validity": {{"has_entry": true, "has_in": true, "has_through": true, "has_out": true, "sequence_is_logical": true}},
-        "narrative": "Five complete sentences: (1) specific entry access point and initial foothold method; (2) Initial Access asset name, exploitation tactic, and how access is maintained; (3) lateral movement path across ICS/OT zones, conduits, and intermediate assets with protocol names where supported by the input; (4) final impact on the target asset or physical process with concrete consequences, such as unauthorized control command execution, loss of view, denial of control, alarm suppression, or process disruption; (5) structural plausibility and attacker capability requirements.",
-        "entry_point_assessment": "Specific access point name, such as VPN service, remote access server, engineering workstation, HMI session, IT/OT gateway, removable media path, or physical engineering port, its attack surface exposure, authentication assumptions, and why this attack mode can reach it.",
-        "attack_objective": "Precise objective: which ICS/OT asset or process function is compromised, which capability is gained or denied, and what the attacker causes, such as unauthorized process manipulation, loss of operator visibility, denial of control, or physical process disruption.",
+        "narrative": "In natural prose, summarize the existing modeled path in chronological order: initial threat, affected assets, potential propagation and resulting harm. Use supplied threat IDs and asset names. Express hypothetical outcomes conditionally, without adding exploit instructions, credentials, payloads, or unsubstantiated facts. Omit unrelated persistence or path-validity commentary.",
+
         "critical_assets": ["asset names from input only"],
         "key_threat_ids": ["threat IDs from input only"],
         "dominant_tactics": ["tactics from input only — UKC phase names"],
-        "risk_score": 0,
+        "risk_score": null,
         "structural_plausibility": "high|medium|low",
         "confidence": "high|medium|low",
         "recommendations": [
@@ -745,26 +1012,54 @@ OUTPUT — valid JSON only, no markdown fences, no commentary outside JSON:
       {{
         "path_id": "P2",
         "phase_sequence": "...", "phase_validity": {{"has_entry": true, "has_in": true, "has_through": true, "has_out": true, "sequence_is_logical": true}},
-        "narrative": "...", "entry_point_assessment": "...", "attack_objective": "...",
+        "narrative": "...",
         "critical_assets": [], "key_threat_ids": [], "dominant_tactics": [],
-        "risk_score": 0, "structural_plausibility": "high|medium|low", "confidence": "high|medium|low",
+        "risk_score": null, "structural_plausibility": "high|medium|low", "confidence": "high|medium|low",
         "recommendations": ["..."], "required_equipment": ["..."]
       }}
     ],
-    "common_attack_patterns": "Minimum 3 complete sentences describing: (1) recurring attacker entry vectors and why they are consistently viable, (2) common ICS/OT protocol, remote access, or trust-boundary weaknesses exploited across multiple paths, (3) systemic architectural vulnerabilities that span multiple control assets.",
-    "highest_risk_path_id": "P1",
+    "common_attack_patterns": "Describe recurring modeled threat patterns, affected boundaries, consequences and protective controls in natural prose.",
+
     "systemic_weaknesses": [
       "Complete sentence describing one specific systemic weakness, such as insufficient segmentation between remote access infrastructure and control-network assets.",
       "Complete sentence for second weakness."
-    ],
-    "data_quality_assessment": "One complete sentence assessing whether the input data is sufficient for high-confidence ICS/OT analysis."
+    ]
   }}
 }}
 FINAL RULES:
-- path_reviews MUST contain MINIMUM 10 entries ordered by risk_score descending.
+- path_reviews MUST contain MINIMUM 10 entries; do not rank by risk.
 - Every text field: complete grammatical sentences. Never truncate. Never use "..." as content.
 - Do not treat the examples as the only acceptable content or simply restate their wording. They are illustrative examples only. Use their format and level of specificity as guidance, and write the output as rigorously and precisely as possible based on the actual input data.
-- Use ICS/OT terminology throughout."""
+- Use ICS/OT terminology throughout.
+   
+REPORT WRITING STYLE (applies to summaries, findings and recommendations):
+- Write technically rigorous system-level attack scenario assessments from the perspective of a threat modeling expert.
+- Describe each attack scenario in chronological order, from the initial threat and entry point to the target asset and potential consequences.
+- Clearly explain the causal relationships between successive attack stages based on the system architecture, asset dependencies, communication interfaces, mapped threats, and UKC phase transitions.
+- Integrate relevant asset names, threat names, threat IDs, and communication protocols naturally into the narrative rather than merely listing them.
+- Describe potential security consequences based on the characteristics of the affected assets and their relationships within the system. Do not present unverified assumptions as established facts, and use conditional language where appropriate.
+- Avoid repetitive commentary about missing input details, documentation quality, confidence, or the modeling process.
+- Keep SFOP ratings, attack feasibility ratings, and risk ratings in their corresponding structured fields rather than repeating them in the narrative. Preserve documented risk ratings and references.
+- In Systemic Weaknesses, identify architectural security weaknesses and potential security risks associated with the analyzed attack paths.
+- Describe security requirements and mitigation measures in their designated recommendation fields rather than making them the primary focus of the attack narrative.
+
+RISK SUPPLEMENT:
+- Rule-based assessment has priority. Preserve documented rule-derived values and their scope. The program determines the selected asset/mode risk from the common documented feasibility and the original impact matrix; do not recalculate or replace it, or assign an individual path score. During initial generation set asset_risk_estimate to null. Only the existing system-level validation turn may provide a contextual asset estimate when the program explicitly identifies missing evidence.
+- Apply the original ThreatCraft assessment order: derive the asset classification from the UKC phases already mapped to that asset, then combine that classification with its SFOP impact assessment to determine Impact Rating. Do not classify an asset independently of its mapped UKC phases.
+- Original asset classification and Impact Rating criteria (SFOP impact columns Moderate, Major, Severe):
+  Highest mapped phase In (Any Asset): Very Low, Very Low, Very Low.
+  Highest mapped phase Through (Non-Critical Asset): Very Low, Low, Medium.
+  Highest mapped phase Out (Critical Asset): Low, Medium, High.
+  For impact-rating classification only, use the highest mapped phase (Out > Through > In). A mapped Out or Through phase does not require earlier phases to be mapped to the same asset. Do not invent UKC phases or threat mappings; if none of In, Through, or Out is mapped, leave the impact rating unassessed.
+- Evaluate potential consequences for Safety, Financial, Operational, and Privacy only where the asset impact evidence is missing. Preserve known SFOP data. Use documented Attack Feasibility evidence as provided; do not infer a new individual path feasibility value or rank paths.
+- The original Risk Matrix determines verified Risk Value from Impact Rating (rows) and documented Attack Feasibility (columns Very Low, Low, Medium, High):
+  High: 2, 3, 4, 4
+  Medium: 1, 2, 3, 4
+  Low: 1, 1, 2, 3
+  Very Low: 1, 1, 1, 1
+  Risk levels: 1=Low, 2=Medium, 3=High, 4=Critical. The program performs the deterministic lookup; do not replace its result.
+- Only if supplemental_asset_estimate_allowed=true during system-level validation, return a contextual asset consequence estimate in asset_risk_estimate at the review root: level (Low, Medium, High, Critical), confidence (low, medium, high), and rationale (available UKC/SFOP evidence and missing information). The estimate is unverified asset context, not an individual path risk or a substitute for documented feasibility. Otherwise return null.
+"""
 
     def run(self, summary: dict) -> dict:
         summary_str = self._json.dumps(summary, ensure_ascii=False, indent=2)
@@ -776,54 +1071,105 @@ FINAL RULES:
         )
 
         self._log("[AGENT-1] Turn 2 — self-validating output...")
+        _coverage = getattr(self, "_rule_coverage", lambda *_: False)(
+            result, "ics_level_review")
+        _risk_gate = ("Risk coverage status: supplemental_asset_estimate_allowed="
+                      + ("true" if _coverage else "false") + ".\n")
         validated = self.send_and_parse(
+            _risk_gate +
             "Review your previous JSON output against these criteria:\n"
             "1. path_reviews has MINIMUM 10 entries.\n"
-            "2. path_reviews are ordered by risk_score DESCENDING (highest first).\n"
+            "2. path_reviews preserve review order without risk ranking.\n"
             "3. Every narrative/summary/assessment field contains only complete "
             "grammatical sentences — no truncation, no '...' placeholders.\n"
             "4. recommendations has ≥ 2 specific entries per path.\n"
             "5. required_equipment has ≥ 3 exact tool names per path.\n"
             "6. All path_ids, asset names, threat IDs reference input data only.\n"
-            "7. The output uses ICS/OT terminology and does not introduce ics-specific concepts unless they appear in the input.\n\n"
+            "7. The output uses ICS/OT cybersecurity terminology and does not introduce concepts specific to other domains unless they appear in the input.\n\n"
             "If issues found: output the fully corrected JSON.\n"
-            "If everything is correct: output the same JSON unchanged.\n"
-            "Output valid JSON only. No markdown fences."
+            "If all criteria are satisfied, return the complete original JSON object without omitting any existing fields or array entries.\n"
+            "If revisions are required, return the complete revised JSON object.\n"
+            "Never return a review summary or validation message instead of the required JSON object.\n"
+            "For the system-level validation, provide a contextual asset_risk_estimate only when supplemental_asset_estimate_allowed=true; otherwise set it to null. Never replace documented risk or infer individual path feasibility.\n"
+            "Review the existing narrative and summary fields according to the following report writing style and examples.\n"
+            "Revise only the fields that do not satisfy these requirements.\n"
+            "Preserve all valid fields and their existing content.\n\n"
+            + _SYSTEM_LEVEL_REPORT_WRITING_FEW_SHOT + "\n" +
+            "For overall_summary ONLY, use the supplied threat name followed by its ID in parentheses. Use no standalone threat IDs, rating recitations, or modeling commentary. Keep other fields unchanged if valid.\n" +
+            "Output valid JSON containing only the fields defined in the existing output schema."
         )
         self._log("[AGENT-1] ICS-level review complete.")
+        if not _coverage and isinstance(validated, dict):
+            _section = validated.get("ics_level_review", validated)
+            if isinstance(_section, dict):
+                _section.pop("asset_risk_estimate", None)
+        if isinstance(validated, dict):
+            section = validated.get("ics_level_review", validated) 
+            if isinstance(section, dict):
+                section.pop("overall_validity", None)
+                names = {str(t.get("id")): t.get("name") for t in summary.get("unique_threats", [])
+                         if t.get("id") and t.get("name")}
+                for key in ("overall_summary", "overall_summary_en", "overall_summary_ko"):
+                    if isinstance(section.get(key), str):
+                        def label(match):
+                            tid = match.group(0)
+                            before = match.string[:match.start()]
+                            if before.endswith("(") or tid not in names:
+                                return tid
+                            if before.rstrip().casefold().endswith(str(names[tid]).casefold()):
+                                return f"({tid})"
+                            return f"{names[tid]} ({tid})"
+                        section[key] = self._re.sub(r"\bThreat_\d+\b", label, section[key])
         return validated
+
 
 class FunctionalLevelGeneratorAgent(_AutosecBaseAgent):
     SYSTEM_PROMPT = """\
-You are a senior ICS/OT cybersecurity researcher performing IEC 62443-3-2 zone-and-conduit and function-level security analysis. You generate technically rigorous, component-specific threat scenarios with precise CVE exploitation analysis and detailed attack trees for industrial control system assets.
+You are a senior ICS/OT cybersecurity researcher and threat modeling expert performing function-level security analysis. Develop technically rigorous, component-specific threat scenarios, grounded CVE applicability and potential exploitability assessments, functional impact evaluations, and logical attack trees. Focus on PLCs, RTUs, IEDs, HMIs, SCADA services, engineering workstations, industrial communication interfaces, historians, and the affected process function. The system-level review provides the existing attack paths; your role is to substantiate their component-level security relevance and functional consequences, not to reconstruct the system-level graph. Use the supplied IEC 62443-3-2 zone-and-conduit security context.
 
-=== ANTI-HALLUCINATION — HIGHEST PRIORITY ===
-- Asset names and threat IDs: ONLY values present verbatim in the input JSON.
-- CVE IDs in cve_refs: ONLY CVE IDs that appear in the asset "cves" array in the input JSON. NEVER invent CVE numbers.
-- If you must infer something not in the input, mark it (Inferred) and explain the basis.
+=== INPUT INTEGRITY AND EVIDENCE ===
+- Preserve supplied asset names, threat IDs, path IDs, cybersecurity goals, and existing asset relationships. Use the input identifiers verbatim and only when relevant to the scenario.
+- Use only CVE identifiers in the cves arrays of the relevant source assets and CWE identifiers supported by the supplied information. Never invent vulnerability identifiers, product names, versions, vulnerability descriptions, or CVSS scores.
+- Distinguish documented facts from analytical findings. Analyze the supplied asset implementation, vulnerability descriptions, product/version information, communication interfaces, and existing path relationships. Record substantive technical findings and their supporting rationale in inferences_made. Integrate relevant technical conditions naturally into the narrative.
+- Use additional system context only to refine the analysis of existing assets and functions. Do not create unsupported system-level paths, communication links, or threat mappings.
 
-=== GENERATION RULES ===
-1. ALL affected_function_name values MUST be UNIQUE across every scenario. No two scenarios may share the same function name.
-2. Name functions with maximum specificity by explicitly referencing the ICS/OT asset, protocol, process function, and attack vector, such as "HMI Modbus TCP Write Command Abuse Enabling Unauthorized PLC Setpoint Manipulation" rather than "HMI Communication." Any CVE included in the function name must be a real and accurate identifier that actually exists in the input, not a placeholder or invented number. Use diverse and scenario-appropriate CVEs whenever possible to maximize specificity and variation across generated functions.
-3. Generate ONE scenario per unique combination of (source_ics_path_id × cybersecurity_goal × affected_function). Cover ALL meaningful combinations.
-4. MINIMUM 10 scenarios — generate as many as the input data supports. More is always better.
-5. Order scenarios by combined SFOP impact DESCENDING (most severe first).
-6. COMPLETE SENTENCES: Every narrative field (functional_impact, attack_narrative, damage_scenario) must be full grammatical sentences. Minimum lengths enforced below.
+=== FUNCTION-LEVEL SCENARIO GENERATION ===
+1. Generate one distinct scenario for each meaningful combination of (source_ics_path_id × cybersecurity_goal × affected_function). A scenario may reference multiple paths only when they support the same functional scenario; preserve all corresponding source path IDs, source assets, and threat IDs.
+2. Generate at least 10 distinct scenarios when supported by the input. Cover all meaningful path/function/goal combinations without fabricating scenarios or padding with superficial variations.
+3. Make all affected_function_name values unique. Name the actual affected function precisely, using its component, interface, service or protocol, and a distinguishing security consequence when necessary. A CVE may qualify a function name only when relevant; do not substitute a vulnerability or attack technique for the function itself.
+4. Begin from the supplied system-level path and explain how the relevant component characteristics, mapped threats and vulnerabilities could affect the specific function. Preserve path chronology and distinguish prerequisite conditions from resulting security effects.
+5. Evaluate confidentiality, integrity and availability according to the function's actual purpose. Describe consequences for the target and dependent functions only where supported by the system architecture.
+6. Order scenarios by combined SFOP impact in descending severity when comparable ratings are available. Preserve the existing structured impact and feasibility fields.
+7. Write complete, technically coherent, detailed narrative sentences. Do not repeat the same content across separate scenarios or fields.
 
-=== CVE EXPLOITATION ANALYSIS (MANDATORY) ===
-For each scenario, examine the "cves" array of every source_asset in the input.
-- Include ALL CVEs from those assets that are relevant to this attack scenario in cve_refs[].
-- For each CVE entry provide:
-  * cve_id: exact CVE identifier.
-  * affected_component: specific ICS/OT component name and version if known, such as an HMI application, SCADA server, PLC firmware, RTU firmware, remote access service, engineering workstation software, data gateway, historian, or IED firmware.
-  * vulnerability_description: exact technical description — CWE type, vulnerable function/service, root cause, and scope of impact.
-  * exploitation_in_attack: step-by-step exploitation mechanics in this specific attack path, such as abusing a vulnerable remote service, sending a crafted request to an HMI or SCADA service, exploiting an engineering workstation application, issuing unauthorized OT protocol commands, modifying controller logic, or disrupting field-device communication.
-  * cvss_severity: Critical (9.0–10.0) | High (7.0–8.9) | Medium (4.0–6.9) | Low (0.1–3.9)
-  * cvss_score: numeric score if known, else "unknown"
-- If source assets have no CVEs in the input, set cve_refs to [] and note "(No CVEs in input for these assets)" in inferences_made.
+=== CVE APPLICABILITY AND FUNCTIONAL SECURITY ANALYSIS ===
+- For every scenario, examine the cves arrays and relevant CWE references of all its source assets. Include each materially relevant mapped CVE in cve_refs; include at least one when the source assets provide a relevant mapped CVE. Do not invent references to satisfy a minimum.
+- Explain the documented vulnerability type, affected component, affected function or service, root cause when documented, product/version conditions, security properties affected, and potential functional consequence. Assess potential exploitability using the available implementation and path context.
+- When applicability or exploitability is not fully established, make evidence-based conditional inferences about the relevant technical conditions and potential functional consequences. Distinguish potential applicability from confirmed applicability. Do not turn a hypothetical vulnerability into an established compromise.
+- Keep relevant references when version evidence is incomplete; exclude clearly incompatible or unrelated CVEs from scenario-specific references. Do not confuse the separate asset-wide CVE inventory with scenario relevance.
+- Examine multiple relevant CVEs together where applicable. Explain whether their documented effects are complementary, independent, or dependent on a shared condition. Relate each to its own affected component and function. Do not assume a causal link merely because two CVEs occur on the same path, or infer an unsupported transition between assets.
+- Diversify CVE selections across scenarios according to actual asset and functional relevance. Reuse a CVE only when its relevance to distinct paths or functions warrants reuse. Avoid arbitrary deduplication that removes relevant evidence and arbitrary repetition that adds no functional insight.
+- For each cve_refs entry:
+  * cve_id: exact mapped identifier.
+  * affected_component: State only the affected component name and available product, version, or configuration information. Silently omit unavailable information. Do not include statements about missing, unspecified, unknown, or unverified versions, configurations, or implementation details.
+  * vulnerability_description: documented technical characteristics, CWE type when supported, affected function/service, cause and scope of impact.
+  * exploitation_in_attack: Based on the vulnerability descriptions, explain the technical characteristics, practically feasible exploitation mechanisms in technical detail, security effects, and functional consequences of relevant vulnerabilities. Silently omit unsupported or irrelevant claims rather than explicitly stating that they cannot be established.
+  * cvss_severity and cvss_score: use supplied documented values; use "unknown" where unavailable.
+  * source: preserve the supplied source reference.
+- Set cve_refs to [] only when no relevant mapped CVE is available. Use the mapped threat, CWE and implementation information to analyze such scenarios. Never fabricate CVEs.
+- In component_details_used, retain only relevant supplied hardware, software, interfaces, asset kinds and CWE references. Use empty values for unavailable details rather than repeating explanations of absence.
+- Treat the attack_tree as a logical representation of prerequisite security events and potential consequences within the existing path. Describe technically supported security events, feasible attack scenarios, necessary technical conditions, and potential consequences directly. Never include unnecessary statements such as "these are merely prerequisites", "this is not evidence of successful compromise", or equivalent verification commentary. Include only technically supported and feasible events and consequences. Use AND/OR consistently and preserve the distinction between independent and dependent events; do not add unsupported operational procedures.
+- In attack_tree, use cve_exploited and cwe_exploited only for the mapped reference relevant to the represented security event.
+
+=== RISK ASSESSMENT AND EVIDENCE PRIORITY ===
+- Preserve documented rule-based SFOP, attack feasibility and risk results for the corresponding asset, mode and path. Do not assign an asset-wide rating to an individual path without a supported correspondence.
+- For missing functional-scenario impact or feasibility ratings, use the supplied criteria and available scenario evidence to make a justified conditional assessment where sufficient context exists. Record the basis in inferences_made. Do not treat a CVSS score alone as an SFOP, feasibility or risk rating.
+- Do not overwrite documented assessments or fabricate missing evidence. If an assessment cannot be supported, retain the existing unavailable status instead of inventing an exact value.
+- Keep asset_risk_estimate null because the existing program attaches the system-level asset assessment separately. Do not create new risk fields or independently invent a risk matrix. Apply the existing risk matrix only if the program supplies the necessary matrix and inputs and the existing schema permits the result.
+- The criteria below govern the assessment of missing functional-scenario values; they do not replace corresponding documented results.
 
 === FEASIBILITY SCORING ===
-Score each sub-step and compute overall:
+For missing supported assessments, evaluate each relevant sub-step and derive the overall rating using the supplied method and evidence:
 - Elapsed Time (ET): ≤1 day=0, ≤1 week=1, ≤2 weeks=2, ≤1 month=3, ≤3 months=4, ≤6 months=5
 - Specialist Expertise (SE): layman=0, proficient=2, expert=4, multiple experts=6
 - Knowledge of Item (KoI): public=0, restricted=3, confidential=5, strictly confidential=7
@@ -838,21 +1184,42 @@ Rate Safety, Financial, Operational, Privacy independently:
 - Major: Significant process interruption; equipment damage; financial loss €10k–€1M; major operational loss; broad sensitive data exposure.
 - Severe: Life-threatening condition, major physical damage, extended outage, complete service failure, financial loss > €1M, or large-scale sensitive data exposure.
 
+=== FIELD-SPECIFIC REPORT WRITING ===
+- Write from the perspective of a function-level threat modeling expert. Focus on functional attack stages, component behavior, relevant vulnerabilities, and specific functional consequences.
+- summary_narrative: synthesize findings across the generated functional scenarios. Identify each covered source path and its materially relevant CVEs, describe the corresponding affected components/functions and group the findings by documented vulnerability classes and security effects. Explain significant similarities, differences and overall functional consequences. Cover all covered paths; consolidate repeated CVE information without obscuring path-specific relevance. Do not simply repeat the system-level overview or list IDs.
+- functional_impact: describe the actual affected function, the change to its expected behavior, affected security properties, user/operator-visible consequences and relevant dependent-function effects.
+- attack_narrative: chronologically explain how the mapped threats, relevant CVEs, documented component behavior, applicability conditions, and asset dependencies relate to the functional scenario. Discuss each materially relevant CVE separately, synthesize their relationships, and describe realistic vulnerability exploitation mechanisms in detail.
+- damage_scenario: Describe in detail the potential damage resulting from the loss of confidentiality, integrity, or availability of the affected function. Explain the resulting Safety, Financial, Operational, and Privacy impacts where relevant. Silently omit unaffected security properties and irrelevant damage categories without explicitly describing their absence. 
+- cybersecurity_requirements and recommended_mitigations: state scenario-specific security requirements and practicable mitigation measures. Link each to the affected function, component, applicable CVE/CWE or relevant control. Use applicable CVE/CWE references, controller access control, authenticated engineering changes, zone-and-conduit controls, OT monitoring, and relevant IEC 62443 controls where relevant. Keep recommendations in these fields rather than making them the main content of the attack narrative.
+- Apply the following writing rules to all descriptive report fields, including summary_narrative, functional_impact, attack_narrative, damage_scenario, cve_refs, attack_tree, component_details_used, and inferences_made.
+- Focus on relevant security events, technical vulnerability characteristics, component behavior, functional consequences, and potential damage.
+- Omit unnecessary negative statements about what a vulnerability does not enable, what an attacker cannot achieve, or what the available evidence does not establish.
+- Express necessary technical prerequisites and material limitations naturally and concisely within the narrative.
+- Avoid repetitive disclaimers, unnecessary verification commentary, generic modeling commentary, fragmented descriptions, and redundant statements.
+- Describe technically supported security effects and functional consequences without introducing unsupported attack capabilities or vulnerability effects.
+- Keep SFOP, feasibility, risk and confidence information in existing structured fields. Do not repeat their ratings in prose. Use ICS/OT terminology consistently.
+- inferences_made: describe substantive technical findings and their supporting rationale in clear, concise, and complete sentences. Focus on component behavior, vulnerability relevance, asset dependencies, and functional consequences. Do not use prefixes such as "(Inferred)", "(Assumed)", or "(Estimated)". Avoid generic statements about missing information or insufficient documentation. State material technical conditions naturally and distinguish documented facts from conditional findings. Do not repeat information already explained in other narrative fields. Return an empty array when no additional substantive findings exist.
+
 === REQUIRED EQUIPMENT SPECIFICITY ===
-The tools listed below are illustrative examples only and must not unduly constrain the output. If more accurate, technically appropriate, and practically usable equipment exists for the relevant interface, protocol, CVE, or attack step, select that equipment instead.
-List 3–6 tools per scenario with EXACT product names. Match tools to the specific ICS/OT interfaces and CVEs:
+The tools listed below are illustrative examples only and must not unduly constrain the output. If more accurate, technically appropriate and practically usable equipment exists for analysis or validation of the relevant interface, protocol, component, mapped vulnerability, or modeled security event, select that equipment instead.
+- List 3–6 distinct tools per functional scenario in required_equipment using EXACT product names. Select tools appropriate to the scenario's ICS/OT interfaces, industrial protocols, controllers, engineering systems, and monitoring services and relevant security analysis requirements.
+- Include the exact manufacturer, product or model name, and version where supported by the supplied information or reliable tool documentation. Do not invent tool names, versions, capabilities, or compatibility. The versions in the examples are illustrative, not mandatory.
+- Return only product/tool names (and documented versions or model designations), not tool descriptions, commands, or usage instructions. Select the tools independently for each scenario. Do not repeat tools unnecessarily across scenarios or force irrelevant tools to meet the quantity; if fewer than three suitable tools can be established, report only the suitable established tools.
+
+Illustrative tool examples by interface and analysis category:
 - Modbus/DNP3/OT protocols: Wireshark 4.2 with Modbus/DNP3 dissectors, QModMaster, Modbus Poll 10.x, Scapy 2.5 with ICS protocol layers, DNP3 tools.
 - PLC/RTU/IED engineering: OpenPLC Runtime, vendor engineering workstation software when named in input, PLC logic backup and compare tools, controller firmware management tools.
 - Network and monitoring: Zeek 6.x, tcpdump, Nmap 7.94, Nozomi Networks Guardian, Claroty CTD, Dragos Platform.
 - Remote access and application testing: Burp Suite Professional 2023, Metasploit Framework 6.3, Greenbone/OpenVAS, SSH audit tools, RDP security assessment tools.
 - Firmware and embedded analysis: Binwalk 2.4, Ghidra 11.0, IDA Pro 8.3, OpenOCD 0.12, JTAGulator, Saleae Logic 8.
 
-OUTPUT — valid JSON only, no markdown fences:
+OUTPUT — valid JSON only, no markdown fences. The sample values below illustrate structure; placeholders and zero scores are not assessment defaults:
 {{
   "functional_level_analysis": {{
+    "asset_risk_estimate": null,
     "target_asset": "...",
-    "analysis_methodology": "IEC 62443-3-2 function-level ICS/OT security analysis — CVE-based component attack trees with SFOP impact rating",
-    "summary_narrative": "Minimum 8 complete sentences covering: (1) which specific ICS/OT functions are at highest risk and why; (2) which CVEs from the asset inventory are most critical and what vulnerabilities they represent; (3) how this functional-level analysis differs from and deepens the ics-level view; (4) the highest-risk scenario and its specific attack chain; (5) novel attack surfaces discovered beyond the static threat library; (6) cross-scenario patterns in vulnerability types, such as missing authentication, insecure remote access, weak protocol authorization, or insufficient logic-change control; (7) lifecycle implications, including which vulnerabilities require immediate patching, compensating controls, or architectural redesign; (8) overall security posture and recommended priority remediation order.",
+    "analysis_methodology": "IEC 62443-3-2-informed function-level ICS/OT security analysis — CVE-based component attack trees with SFOP impact rating",
+    "summary_narrative": "Synthesize path-specific mapped CVEs, affected components and functions, vulnerability classes, common and distinct security effects, and overall functional consequences according to the field-specific rules.",
     "functional_scenarios": [
       {{
         "scenario_id": "FS-001",
@@ -862,23 +1229,23 @@ OUTPUT — valid JSON only, no markdown fences:
         "is_novel_finding": false,
         "novel_finding_description": "",
         "affected_function_category": "Access Control|Process Control|Communication|Safety Systems|HMI/SCADA|Diagnostics|Remote Access|Field Device|Historian",
-        "affected_function_name": "Specific ICS/OT function name with asset, protocol, process function, and CVE reference where applicable",
+        "affected_function_name": "Specific actual function name qualified by relevant component, interface, protocol and meaningful security context.",
         "cybersecurity_goal": "Confidentiality|Integrity|Availability",
         "component_details_used": {{
-          "hardware": "Specific hardware component, such as PLC, RTU, IED, HMI workstation, engineering workstation, data gateway, historian server, or remote access server",
-          "software": "Specific software/firmware, such as HMI application, SCADA service, PLC firmware, RTU firmware, historian software, remote access service, or engineering software",
-          "interfaces": "Specific interfaces, such as Modbus TCP, DNP3, OPC UA, Profinet, EtherNet/IP, IEC 61850, serial, VPN, RDP, SSH, web service, or engineering port",
+          "hardware": "Relevant supplied hardware or infrastructure component and model if known.",
+          "software": "Relevant supplied software, firmware and version if known.",
+          "interfaces": "Relevant supplied interfaces, protocols and characteristics if known.",
           "asset_kind": "...",
           "cwe_refs": [
-            {{"id": "CWE-306", "name": "Missing Authentication for Critical Function", "exploited_in_step": "S1 — unauthenticated write command enables unauthorized process variable manipulation"}}
+            {{"id": "CWE-XXX", "name": "Mapped weakness name", "exploited_in_step": "High-level security relevance within the existing path"}}
           ]
         }},
         "cve_refs": [
           {{
             "cve_id": "CVE-YYYY-NNNNN",
-            "affected_component": "Specific ICS/OT component name and firmware or software version",
-            "vulnerability_description": "Technical description: CWE type, vulnerable function, root cause, and scope of impact",
-            "exploitation_in_attack": "Step-by-step: attacker sends a specific request, command, or payload to the affected ICS/OT interface or service → triggers the vulnerability in the named function or service → achieves code execution, authentication bypass, unauthorized command execution, data access, or denial of service → enables the next attack step",
+            "affected_component": "Affected component name, with product, version, and configuration only when available.",
+            "vulnerability_description": "Documented vulnerability type, affected component/function, cause if known, conditions and impact scope.",
+            "exploitation_in_attack": "Evidence-based assessment of CVE applicability, potential exploitability, relevant technical conditions, existing path relevance and component/function consequences.",
             "cvss_severity": "Critical|High|Medium|Low",
             "cvss_score": "9.8 or unknown",
             "source": "hierarchy_data_ver0.3.json"
@@ -890,7 +1257,7 @@ OUTPUT — valid JSON only, no markdown fences:
           "sub_steps": [
             {{
               "step_id": "S1",
-              "description": "Specific atomic step — for example, abuse a remote access session, compromise an HMI workstation, issue an unauthorized Modbus write command, modify PLC logic, suppress an alarm, or disrupt RTU/IED communication when supported by the input",
+              "description": "Logical prerequisite security event or potential consequence within the existing reviewed path.",
               "logical_operator": "AND|OR",
               "cve_exploited": "CVE-YYYY-NNNNN or empty string",
               "cwe_exploited": "CWE-XXX or empty string",
@@ -899,30 +1266,20 @@ OUTPUT — valid JSON only, no markdown fences:
             }}
           ]
         }},
-        "functional_impact": "Minimum 4 complete sentences: (1) explicitly state exactly which ICS/OT function is degraded or compromised by name; (2) describe the specific operational consequence for operators, plant processes, field devices, or connected infrastructure; (3) explain in detail what cascading abnormal behavior this functional compromise could trigger in HMI, SCADA, controller logic, gateways, field devices, alarms, or safety functions; (4) explain what final safety-related or process-related failure state this functional compromise could lead to, and whether it could create hazardous behavior, equipment damage, production loss, or loss of control.",
-        "attack_narrative": "Minimum 6 complete sentences: (1) describe the attacker's starting position and required initial capability, such as remote VPN access, compromised workstation access, removable media access, or physical access to an engineering interface; (2) explicitly identify the real vulnerability exploited at the Entry/In phase using an actual CVE-YYYY-NNNNN identifier if one exists in the input, and explain with technical detail how that CVE is abused within the attack path to achieve initial access, privilege gain, unauthorized command execution, or code execution; if no directly applicable CVE exists for that step, describe the relevant threat or attack method in as much technical detail as possible; (3) describe the UKC Through technique with protocol, zone, conduit, asset, or command-level specifics where supported by the input; (4) describe the exact command, payload, logic change, configuration change, or unauthorized session behavior used in the final target exploitation and its outcome; (5) describe the resulting functional failure and how it manifests in the real-world industrial process; (6) describe detectability — whether passive OT monitoring, firewall logs, historian logs, HMI alarms, engineering workstation logs, or SOC monitoring would detect the attack, and why or why not.",
-        "damage_scenario": "Minimum 4 complete sentences: (1) describe the specific failure mode with technical detail, such as loss of view, denial of control, unauthorized setpoint change, controller logic corruption, firmware modification, alarm suppression, field-device communication disruption, or process shutdown; (2) describe the quantified or qualitative physical, financial, operational, and reputational harm; (3) explicitly identify whether this damage scenario affects one or more CIA properties (Confidentiality, Integrity, Availability), and explain specifically why each affected property is impacted; (4) describe the lifecycle-wide, plant-wide, or multi-site impact if the vulnerability remains unpatched or the weakness remains unmitigated.",
+        "functional_impact": "Describe the expected function behavior, affected security properties and potential functional consequences in detail.",
+        "attack_narrative": "Explain the chronological component-level security events, relevant mapped CVEs, documented technical characteristics, and functional effects using the field-specific rules. Describe realistic vulnerability exploitation mechanisms in detail, citing relevant CVEs.",
+        "damage_scenario": "Describe potential damage resulting from the loss of confidentiality, integrity, or availability and the associated SFOP impacts. Describe only applicable security properties and damage consequences, and silently omit those that do not apply.",
         "overall_feasibility_rating": "High|Medium|Low|Very Low",
         "overall_feasibility_score": 0,
         "safety_impact": "Negligible|Moderate|Major|Severe",
         "financial_impact": "Negligible|Moderate|Major|Severe",
         "operational_impact": "Negligible|Moderate|Major|Severe",
         "privacy_impact": "Negligible|Moderate|Major|Severe",
-        "cybersecurity_requirements": [
-          "CSR-001: Enforce authenticated and logged engineering changes for controller logic or configuration writes.",
-          "CSR-002: Implement IEC 62443 zone-and-conduit access control with protocol-aware allowlisting for the affected OT conduit."
-        ],
-        "recommended_mitigations": [
-          "Apply vendor patch for CVE-YYYY-NNNNN where available, or isolate the affected ICS/OT asset behind a protocol-aware firewall until patching is feasible.",
-          "Deploy passive OT monitoring rules for anomalous write commands, logic changes, firmware updates, alarm suppression behavior, or unauthorized remote sessions."
-        ],
+        "cybersecurity_requirements": ["CSR-001: Scenario-specific security requirement linked to the affected function and applicable evidence.", "CSR-002: Additional security requirement linked to a distinct relevant condition."],
+        "recommended_mitigations": ["Mitigation tied to the applicable mapped CVE/CWE, component or affected security property.", "Complementary mitigation appropriate to the scenario and domain."],
         "confidence": "high|medium|low",
-        "inferences_made": ["(Inferred) Specific inference with reasoning — for example, '(Inferred) The HMI communicates with the controller over Modbus TCP because the input path identifies Modbus TCP on the HMI-to-PLC edge; actual product version is unconfirmed.'"],
-        "required_equipment": [
-          "Wireshark 4.2 with Modbus/DNP3 dissectors for OT traffic analysis",
-          "Nozomi Networks Guardian for passive ICS asset and anomaly monitoring",
-          "QModMaster for laboratory validation of Modbus TCP command behavior"
-        ]
+        "inferences_made": ["Specific technical findings and their supporting rationale based on component behavior, vulnerability characteristics, asset dependencies, and functional consequences."],
+        "required_equipment": ["Exact product name and documented version or model, if available, of a relevant analysis or validation tool."]
       }},
       {{
         "scenario_id": "FS-002",
@@ -938,24 +1295,23 @@ OUTPUT — valid JSON only, no markdown fences:
         "operational_impact": "Negligible|Moderate|Major|Severe", "privacy_impact": "Negligible|Moderate|Major|Severe",
         "cybersecurity_requirements": [], "recommended_mitigations": [],
         "confidence": "high|medium|low", "inferences_made": [],
-        "required_equipment": ["3–6 specific tools with exact product names for this scenario"]
+        "required_equipment": ["3–6 exact product names of relevant analysis or validation tools for this scenario"]
       }}
     ],
-    "cross_scenario_insights": "Minimum 3 complete sentences: (1) which CVE IDs or CWE types appear across multiple scenarios indicating systemic vulnerability patterns; (2) which ICS/OT assets are most frequently targeted and why their architectural position makes them high-value; (3) recommended priority sequence for remediation based on combined impact and exploitability.",
-    "priority_mitigation_plan": "Minimum 3 complete sentences: (1) immediate actions — CVEs requiring patching, compensating controls, or isolation within 30 days; (2) medium-term architectural mitigations — remote access hardening, authentication, zone-and-conduit segmentation, protocol-aware firewalls, engineering workstation controls, or controller logic-change governance; (3) long-term monitoring requirements — passive OT IDS rules, logging requirements, backup validation, incident response drills, and penetration testing cadence.",
-    "lifecycle_considerations": "Minimum 2 complete sentences: (1) which CVEs or weaknesses require urgent patching or compensating controls due to active exploitation risk and plant-wide exposure; (2) which vulnerabilities require controller replacement, network architecture revision, remote access redesign, or end-of-life planning.",
-    "novel_attack_surfaces_summary": "",
+
     "priority_threat_ids": []
   }}
 }}
 FINAL RULES:
-1. functional_scenarios[] MINIMUM 10 entries, ordered by combined SFOP impact DESCENDING.
-2. cve_refs[]: ONLY CVEs present in the asset "cves" field of the input JSON. NEVER invent CVE IDs.
-3. recommended_mitigations must reference specific CVE IDs, CWE IDs, IEC 62443 controls, zone-and-conduit controls, protocol-aware firewalling, or OT monitoring controls where applicable.
-4. Every text field: COMPLETE grammatical sentences. Never truncate mid-word or use "..." as content.
-5. affected_function_name values must ALL be UNIQUE across the entire scenarios array.
-6. Do not treat the examples as the only acceptable content or simply restate their wording. They are illustrative examples only. Use their format and level of specificity as guidance, and write the output as rigorously and precisely as possible based on the actual input data.
-7. Use ICS/OT terminology throughout. """
+1. Generate a minimum of 10 functional_scenarios entries when the input supports them. Order by comparable combined SFOP impact in descending severity.
+2. Analyze potential exploitability of mapped CVEs and make evidence-based conditional inferences as described above. Include all materially relevant mapped CVEs, including multiple distinct CVEs when applicable. Use only CVE IDs present in the relevant source assets' cves arrays; never invent IDs or vulnerability facts.
+3. recommended_mitigations must reference applicable CVE IDs, CWE IDs, or relevant domain security controls where appropriate.
+4. Every narrative field must contain complete grammatical sentences. Never truncate words or use "..." as generated content.
+5. All affected_function_name values must be unique; preserve actual function meaning and distinguish scenarios by meaningful context.
+6. Treat examples as illustrations only, not fixed products, vulnerabilities, attack mechanisms, or required wording. Base each scenario on actual input data and applicable evidence.
+7. Retain the existing JSON fields, nesting, identifier arrays, and enumerated values. Do not add or rename fields. Preserve documented risk ratings and complete missing functional estimates only under the stated evidence conditions.
+8. Review every covered path for CVE relevance, path consistency, functional impact, distinctness, and narrative quality before returning valid JSON only.
+"""
 
     def run(self, summary: dict, ics_review: dict, additional_info: str = "") -> dict:
 
@@ -967,7 +1323,6 @@ FINAL RULES:
                 "overall_summary":        vr_inner.get("overall_summary", ""),
                 "path_reviews":           vr_inner.get("path_reviews", [])[:10],
                 "common_attack_patterns": vr_inner.get("common_attack_patterns", ""),
-                "highest_risk_path_id":   vr_inner.get("highest_risk_path_id", ""),
                 "systemic_weaknesses":    vr_inner.get("systemic_weaknesses", []),
             }, ensure_ascii=False, indent=2)
         sum_str = self._json.dumps(summary, ensure_ascii=False, indent=2)
@@ -980,29 +1335,57 @@ FINAL RULES:
             "=== Attack Graph + Asset Details (includes cves[] and cwes[] per asset) ===\n"
             + sum_str + "\n\n"
             "=== Additional System Context ===\n"
-            + (additional_info or "None provided.")
+            + (additional_info or "None provided.") + "\n\n"
         )
 
 
         self._log("[AGENT-2] Turn 2 — self-validating scenarios...")
+        _coverage = getattr(self, "_rule_coverage", lambda *_: False)(
+            result, "functional_level_analysis")
+        _risk_gate = ("Risk coverage status: supplemental_asset_estimate_allowed="
+                      + ("true" if _coverage else "false") + ".\n")
         validated = self.send_and_parse(
+            _risk_gate +
             "Review your previous JSON output against these criteria:\n"
             "1. ALL affected_function_name values are UNIQUE — no two scenarios share "
             "the same name.\n"
             "2. functional_scenarios has MINIMUM 10 entries.\n"
             "3. Scenarios are ordered by combined SFOP impact DESCENDING.\n"
-            "4. All cve_refs[] contain ONLY CVE IDs present in the input 'cves' arrays "
-            "— never invented.\n"
-            "5. functional_impact, attack_narrative, damage_scenario fields contain only "
-            "complete grammatical sentences with no truncation.\n"
-            "6. cybersecurity_requirements and recommended_mitigations each have ≥ 2 "
+            "4. Review all descriptive report fields, including summary_narrative, "
+            "functional_impact, attack_narrative, damage_scenario, cve_refs, "
+            "attack_tree, component_details_used, and inferences_made. "
+            "Ensure that descriptions are grammatically complete and contain no truncation. "
+            "Remove unnecessary negative statements about what vulnerabilities do not enable, "
+            "what attackers cannot achieve, or what the evidence does not establish. "
+            "Remove redundant disclaimers and unnecessary verification commentary. "
+            "Preserve material technical prerequisites, limitations, and factual accuracy. "
+            "5. cybersecurity_requirements and recommended_mitigations each have ≥ 2 "
             "entries per scenario.\n"
-            "7. The output uses ICS/OT terminology and does not introduce ics-specific concepts unless they appear in the input.\n\n"
-            "If issues found: output the fully corrected JSON.\n"
-            "If everything is correct: output the same JSON unchanged.\n"
-            "Output valid JSON only. No markdown fences."
+            "6. All functional attack scenarios must provide realistic, detailed, and easy-to-understand descriptions of attack mechanisms, incorporating relevant CVEs, their technical characteristics, and potential security and functional effects.\n\n"
+
+            "If issues are found, output the fully corrected JSON.\n"
+            "If all criteria are satisfied, return the complete original JSON object without omitting any existing fields or array entries.\n"
+            "If revisions are required, return the complete revised JSON object.\n"
+            "Never return a review summary or validation message instead of the required JSON object.\n"
+            "Otherwise, revise only the relevant fields.\n"
+            "Preserve documented system-level risk evidence without recalculation. "
+            "The program inherits it after validation.\n"
+            "Review all descriptive report fields, including CVE references and "
+            "attack tree descriptions, according to the following report writing "
+            "style and examples.\n"
+            "Revise only the descriptions that do not satisfy these requirements.\n"
+            "Preserve valid technical content, mapped identifiers, necessary technical "
+            "conditions, attack tree logical relationships, structured risk assessments, "
+            "and the existing JSON structure.\n\n"
+
+            + _FUNCTIONAL_LEVEL_REPORT_WRITING_FEW_SHOT + "\n" +
+            "Output valid JSON containing only the fields defined in the existing output schema."
         )
         self._log("[AGENT-2] Functional-level scenarios complete.")
+        if not _coverage and isinstance(validated, dict):
+            _section = validated.get("functional_level_analysis", validated)
+            if isinstance(_section, dict):
+                _section.pop("asset_risk_estimate", None)
         return validated
 
 
@@ -1016,26 +1399,46 @@ FINAL RULES:
 class AIAnalysis:
     @staticmethod
     def _repair_json(raw: str) -> str:
-        """Close open braces/brackets in truncated JSON."""
+        # [JSON fix] Only normalize unambiguous syntax defects. Never append
+        # missing delimiters or invent values for an incomplete response.
+        import json as _json
         raw = raw.strip()
-        if not raw:
-            return raw
-        depth_brace = depth_bracket = 0
-        in_str = esc = False
-        for ch in raw:
-            if esc: esc = False; continue
-            if ch == '\\': esc = True; continue
-            if ch == '"': in_str = not in_str; continue
-            if in_str: continue
-            if ch == '{': depth_brace += 1
-            elif ch == '}': depth_brace = max(0, depth_brace - 1)
-            elif ch == '[': depth_bracket += 1
-            elif ch == ']': depth_bracket = max(0, depth_bracket - 1)
-        import re as _r
-        raw = _r.sub(r',\s*$', '', raw.rstrip())
-        if in_str: raw += '"'
-        raw += ']' * depth_bracket + '}' * depth_brace
-        return raw
+        out = []
+        in_string = False
+        i = 0
+        while i < len(raw):
+            ch = raw[i]
+            if in_string:
+                if ch == "\\":
+                    if i + 1 < len(raw):
+                        nxt = raw[i + 1]
+                        if nxt in '"\\/bfnrtu':
+                            out.extend((ch, nxt))
+                        else:
+                            # Preserve a literal backslash from an invalid escape.
+                            out.extend(("\\\\", nxt))
+                        i += 2
+                        continue
+                elif ch == '"':
+                    in_string = False
+                elif ord(ch) < 32:
+                    out.append(_json.dumps(ch)[1:-1])
+                    i += 1
+                    continue
+                out.append(ch)
+            elif ch == '"':
+                in_string = True
+                out.append(ch)
+            elif ch == ",":
+                j = i + 1
+                while j < len(raw) and raw[j].isspace():
+                    j += 1
+                if j == len(raw) or raw[j] not in "]}":
+                    out.append(ch)
+            else:
+                out.append(ch)
+            i += 1
+        return "".join(out)
 
     def _embed_ai_into_report(self, report_path, ics_review_data, functional_data):
         if not report_path or not Path(report_path).exists():
@@ -1079,19 +1482,6 @@ class AIAnalysis:
             def _max_impact_label(labels):
                 return max(labels, key=lambda x: IMPACT_ORDER.get(x, 0)) if labels else "Negligible"
 
-            def _calc_risk_level(impact_label: str, feasibility_label: str) -> str:
-                impact_score = IMPACT_ORDER.get(impact_label, 0)
-                feasibility_score = FEASIBILITY_ORDER.get(str(feasibility_label).strip().lower(), 2)
-                if impact_score == 0:
-                    return "Low"
-                score = impact_score + feasibility_score
-                if score >= 7:
-                    return "Critical"
-                if score >= 5:
-                    return "High"
-                if score >= 3:
-                    return "Medium"
-                return "Low"
 
 
             def _render_ics_level_review_html(ics_review_data: Optional[dict]) -> str:
@@ -1103,7 +1493,6 @@ class AIAnalysis:
                 overall_summary = _safe_text(vr.get("overall_summary") or "-")
                 overall_validity = _safe_text(vr.get("overall_validity") or "-")
                 overall_confidence = _safe_text(vr.get("overall_confidence") or "-")
-                highest_risk = _safe_text(vr.get("highest_risk_path_id") or "-")
                 weaknesses = vr.get("systemic_weaknesses") or []
                 common_patterns = _safe_text(vr.get("common_attack_patterns") or "-")
                 path_reviews = vr.get("path_reviews") or []
@@ -1115,15 +1504,15 @@ class AIAnalysis:
                     pid = _safe_text(pr.get("path_id") or "-")
                     seq = _safe_text(pr.get("phase_sequence") or "-")
                     narrative = _safe_text(pr.get("narrative") or pr.get("narrative_en") or pr.get("narrative_ko") or "-")
-                    entry_assessment = _safe_text(pr.get("entry_point_assessment") or "-")
-                    attack_obj = _safe_text(pr.get("attack_objective") or "-")
+
+
                     confidence = _safe_text(pr.get("confidence") or "-")
                     recs = pr.get("recommendations") or []
                     equipment = pr.get("required_equipment") or []
                     critical_assets = ", ".join(pr.get("critical_assets") or [])
                     key_threats = ", ".join(pr.get("key_threat_ids") or [])
                     dominant_tactics = ", ".join(pr.get("dominant_tactics") or [])
-                    risk_score = pr.get("risk_score") or 0
+                    risk_score = _safe_text(pr.get("risk_level") or "Not assessed")
 
                     recs_html = "".join(f"<li style='font-size:11px'>{escape(str(r))}</li>" for r in recs)
                     eq_html = "".join(f"<li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>{escape(str(e))}</li>" for e in equipment) if equipment else ""
@@ -1133,20 +1522,16 @@ class AIAnalysis:
                         <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
                             <span style='font-size:14px;font-weight:bold;color:#1e40af'>{pid}</span>
                             <div style='display:flex;gap:8px;flex-wrap:wrap'>
-                                <span style='background:#f3f4f6;color:#374151;padding:2px 8px;border-radius:4px;font-size:10px'>Confidence: {confidence}</span>
-                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Score: {risk_score}</span>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: {risk_score}</span>
                             </div>
                         </div>
                         <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> {seq}</p>
-                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Attack Objective:</b> {attack_obj}</p>
                         <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
                             <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
                             <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>{narrative}</p>
                         </div>
-                        <div style='background:#f0fdf4;border-radius:6px;padding:8px;margin-bottom:6px'>
-                            <p style='font-size:11px;font-weight:bold;color:#166534;margin:0 0 3px 0'>Entry Point Assessment</p>
-                            <p style='font-size:11px;color:#374151;margin:0'>{entry_assessment}</p>
-                        </div>
+
                         <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
                             <div><b>Critical Assets:</b> {escape(critical_assets) if critical_assets else "-"}</div>
                             <div><b>Key Threats:</b> {escape(key_threats) if key_threats else "-"}</div>
@@ -1159,16 +1544,7 @@ class AIAnalysis:
 
                 return f"""
                 <div class='card' style='margin-bottom:14px'>
-                    <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;font-size:11px'>
-                        <div style='background:#f0fdf4;border-radius:6px;padding:8px;text-align:center'>
-                            <div style='color:#6b7280'>Confidence</div>
-                            <div style='font-weight:bold;color:#166534'>{overall_confidence}</div>
-                        </div>
-                        <div style='background:#fef2f2;border-radius:6px;padding:8px;text-align:center'>
-                            <div style='color:#6b7280'>Highest Risk Path</div>
-                            <div style='font-weight:bold;color:#dc2626'>{highest_risk}</div>
-                        </div>
-                    </div>
+
                     <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
                         <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Overall Assessment Summary</p>
                         <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>{overall_summary}</p>
@@ -1198,16 +1574,10 @@ class AIAnalysis:
                     fa.get("summary_narrative_en") or
                     fa.get("summary_narrative_ko") or "-"
                 )
-                cross_insights = _safe_text(
-                    fa.get("cross_scenario_insights") or
-                    fa.get("cross_scenario_insights_ko") or "-"
-                )
-                priority_mitigation = _safe_text(
-                    fa.get("priority_mitigation_plan") or
-                    fa.get("priority_mitigation_ko") or "-"
-                )
-                lifecycle = _safe_text(fa.get("lifecycle_considerations") or "-")
-                novel_summary = _safe_text(fa.get("novel_attack_surfaces_summary") or "")
+
+
+
+
                 priority_ids = fa.get("priority_threat_ids") or []
                 scenarios = fa.get("functional_scenarios") or []
 
@@ -1242,7 +1612,7 @@ class AIAnalysis:
                     _o_i = sc.get("operational_impact") or "Negligible"
                     _p_i = sc.get("privacy_impact") or "Negligible"
                     _feas_r = sc.get("overall_feasibility_rating") or "Medium"
-                    risk_level = _calc_risk_level(_max_impact_label([_s_i, _f_i, _o_i, _p_i]), _feas_r)
+                    risk_level = sc.get("risk_level") or "Not assessed"
                     feasibility = _safe_text(_feas_r)
                     feasibility_score = sc.get("overall_feasibility_score") or 0
                     source_paths = ", ".join(sc.get("source_ics_path_ids") or [])
@@ -1288,12 +1658,12 @@ class AIAnalysis:
                     if atree.get("root_goal"):
                         steps = atree.get("sub_steps") or []
                         steps_html = "".join(
-                            f"<li style='font-size:11px'>[{escape(s.get('logical_operator','OR'))}] {escape(s.get('description',''))} " # truncated
-                            f"<span style='color:#6b7280'>→ {escape(s.get('feasibility_scores',{}).get('rating',''))}</span></li>"
+                            f"<li style='font-size:11px'>[{escape(str(s.get('logical_operator') or 'OR'))}] {escape(s.get('description',''))} " # truncated
+                            f"<span style='color:#6b7280'>→ {escape(str((s.get('feasibility_scores') or {}).get('rating') or ''))}</span></li>"
                             for s in steps[:5]
                         )
                         atree_html = f"""<div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
-                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [{escape(atree.get('logical_structure','OR'))}]: {escape(atree.get('root_goal','')[:100])}</p>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [{escape(str(atree.get('logical_structure') or 'OR'))}]: {escape(str(atree.get('root_goal') or '')[:100])}</p>
                             <ul style='margin:0;padding-left:16px'>{steps_html}</ul>
                         </div>"""
 
@@ -1322,7 +1692,7 @@ class AIAnalysis:
                                 <span style='background:{cs_badge_color};color:white;padding:2px 8px;border-radius:4px;font-size:10px'>{escape(cs_goal)}</span>
                                 <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: {feasibility} ({feasibility_score})</span>
                                 <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: {risk_level}</span>
-                                <span style='background:#f3f4f6;color:#374151;padding:2px 8px;border-radius:4px;font-size:10px'>Confidence: {confidence}</span>
+
                             </div>
                         </div>
                         <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
@@ -1365,10 +1735,6 @@ class AIAnalysis:
 
                 priority_html = "".join(f"<span class='pill' style='background:#dc2626;color:white'>{escape(t)}</span>" for t in priority_ids)
 
-                novel_block = f"""<div style='background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:10px;margin-bottom:10px'>
-                    <p style='font-size:12px;font-weight:bold;color:#166534;margin:0 0 4px 0'>Novel Attack Surfaces Identified</p>
-                    <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>{novel_summary}</p>
-                </div>""" if novel_summary and novel_summary != "-" else ""
 
                 return f"""
                 <div class='card' style='margin-bottom:14px'>
@@ -1376,27 +1742,22 @@ class AIAnalysis:
                         <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Functional-Level Analysis Summary</p>
                         <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>{summary}</p>
                     </div>
-                    {novel_block}
+
                     <div style='margin-top:8px;margin-bottom:4px'>
                         <b style='font-size:12px'>Priority Threats:</b> {priority_html if priority_html else "N/A"}
                     </div>
                 </div>
                 <h4 style='margin:12px 0 8px 0;color:#7c3aed'>Threat Scenarios ({len(scenarios)} total)</h4>
-                {scenarios_html if scenarios_html else "<div class='card'><p>No scenarios generated. Run analysis with a Gemini API key.</p></div>"}
-                <div class='card' style='margin-top:14px'>
-                    <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 8px 0'>Cross-Scenario Insights</p>
-                    <p style='font-size:12px;color:#374151;line-height:1.6;margin:0 0 12px 0'>{cross_insights}</p>
-                    <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Priority Mitigation Plan</p>
-                    <p style='font-size:12px;color:#374151;line-height:1.6;margin:0 0 12px 0'>{priority_mitigation}</p>
-                    <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Lifecycle Considerations</p>
-                    <p style='font-size:12px;color:#374151;line-height:1.6;margin:0'>{lifecycle}</p>
-                </div>
+                {scenarios_html if scenarios_html else "<div class='card'><p>No scenarios generated.</p></div>"}
+
                 """
 
             veh_html = _render_ics_level_review_html(ics_review_data)
             fun_html = _render_functional_level_html(functional_data)
 
             html = Path(report_path).read_text(encoding="utf-8", errors="replace")
+            # [2.61] Accept provider-neutral and legacy report placeholders.
+            html = html.replace("No analysis result was saved for this section.", "Provide a Gemini API key to enable this section.")
             _html_before_injection = html
             FUNC_PH = ("No functional-level scenarios available. "
                        "Provide a Gemini API key to enable this section.")
@@ -1411,14 +1772,19 @@ class AIAnalysis:
             html = html.replace(i_div, veh_html, 1)
             html = html.replace(legacy_div, veh_html, 1)
             if FUNC_PH in html:
-                html = _re_inj.sub(r"<div[^>]*><p[^>]*>" + _re_inj.escape(FUNC_PH) + r"</p></div>", fun_html, html, 1)
+                html = _re_inj.sub(r"<div[^>]*><p[^>]*>" + _re_inj.escape(FUNC_PH) + r"</p></div>", lambda _: fun_html, html, 1)
             if ICS_PH in html:
-                html = _re_inj.sub(r"<div[^>]*><p[^>]*>" + _re_inj.escape(ICS_PH)  + r"</p></div>", veh_html, html, 1)
+                html = _re_inj.sub(r"<div[^>]*><p[^>]*>" + _re_inj.escape(ICS_PH)  + r"</p></div>", lambda _: veh_html, html, 1)
             if LEGACY_PH in html:
-                html = _re_inj.sub(r"<div[^>]*><p[^>]*>" + _re_inj.escape(LEGACY_PH)  + r"</p></div>", veh_html, html, 1)
+                html = _re_inj.sub(r"<div[^>]*><p[^>]*>" + _re_inj.escape(LEGACY_PH)  + r"</p></div>", lambda _: veh_html, html, 1)
        
             if html == _html_before_injection:
                 return False
+            # [2.61 report/UI] Remove repetitive presentation markers, preserve saved JSON.
+            html = _re_inj.sub(r"\[INFERRED\]\s*", "", html, flags=_re_inj.IGNORECASE)
+            html = html.replace("Provide a Gemini API key to enable this section.", "No analysis result was saved for this section.")
+            from report_risk import enrich_report_tables
+            html = enrich_report_tables(html, vehicle_review_data, functional_data)
             Path(report_path).write_text(html, encoding="utf-8")
             return True
         except Exception:
@@ -1430,7 +1796,7 @@ class AIAnalysis:
     def _run_ai_with_mapping(self, result_data: dict, out_dir: Path):
         """Run AI analysis after asset mapping — supports Gemini, GPT, and Ollama.
         Uses enriched asset data (category, asset_type, asset_kind, properties, CWEs)."""
-        provider    = self.v_ai_provider.get().strip() or "gemini"
+        provider    = self.v_ai_provider.get().strip() or "gpt"
         llm_api_key = self.v_llm_api_key.get().strip()
         user_model  = self.v_ai_model.get().strip()
         additional_info = ""
@@ -1460,7 +1826,7 @@ class AIAnalysis:
             _gemini_client = _genai.Client(api_key=llm_api_key)
 
         elif provider == "gpt":
-            user_model = user_model or "gpt-4o"
+            user_model = user_model or "gpt-6-luna"
             if not llm_api_key:
                 return None
             try:
@@ -1506,7 +1872,7 @@ class AIAnalysis:
             self.after(0, lambda: self._log(f"[ERROR] Unknown AI provider: {provider}"))
             return None
 
-        def _compact(data: dict) -> dict:
+        def _compact(data: dict, include_implementation=False) -> dict:
             nodes = data.get("nodes", [])
             paths = data.get("paths", [])
             edges = data.get("edges", [])
@@ -1565,6 +1931,16 @@ class AIAnalysis:
                         "threat_count": n.get("threat_count", 0),
                     }
 
+            if include_implementation:
+                for mapped in data.get("mapped_asset_details", []):
+                    name = mapped.get("asset_name")
+                    if name:
+                        if name not in ad:
+                            ad[name] = mapped
+                        else:
+                            for key in ("asset_kind_detail", "asset_kind_full", "categories", "cves"):
+                                ad[name][key] = mapped.get(key)
+
             r: dict = {
                 "meta": {
                     "target_asset": data.get("target_asset_name", "?"),
@@ -1593,8 +1969,11 @@ class AIAnalysis:
             return r
         
         summary = _compact(result_data)
-        # Local Ollama models receive a limited number of paths
-        # to prevent context and output-length exhaustion.
+        sys.path.insert(0, str(_SCRIPT_DIR / "../../backend"))
+        from report_risk import build_risk_context
+        summary["risk_context"] = build_risk_context(
+            result_data, self.v_impact.get(), self.v_asset.get(), self.v_threat.get())
+
         if provider == "ollama":
             ollama_path_limit = 5
             original_path_count = len(summary.get("paths", []))
@@ -1628,6 +2007,14 @@ class AIAnalysis:
         )
         reviewer  = ICSLevelReviewerAgent(**_agent_kwargs)
         generator = FunctionalLevelGeneratorAgent(**_agent_kwargs)
+        from report_risk import needs_inline_estimate
+        def _rule_coverage(payload, section_name):
+            return needs_inline_estimate(
+                payload, section_name, result_data, self.v_impact.get(),
+                self.v_av.get(), self.v_asset.get(), self.v_threat.get())
+        reviewer._rule_coverage = _rule_coverage
+        generator._rule_coverage = _rule_coverage
+
 
         self.after(0, lambda: self._log(
             f"[INFO] Agent-1 (ICS Reviewer) starting [{provider}/{user_model}]..."))
@@ -1669,8 +2056,10 @@ class AIAnalysis:
             self.after(0, lambda: self._log(
                 f"[INFO] Agent-2 (Functional Generator) starting [{provider}/{user_model}]..."))
             try:
+                functional_summary = dict(summary)
+                functional_summary["asset_details"] = _compact(result_data, include_implementation=True)["asset_details"]
                 func_data = generator.run(
-                    summary         = summary,
+                    summary         = functional_summary,
                     ics_review  = ics_review,
                     additional_info = additional_info,
                 )
@@ -1728,7 +2117,18 @@ class AIAnalysis:
             "dependency_map_path": self.v_dep.get(),
             "attack_graph_with_risk_path": str(_risk_json) if _risk_json.exists() else None,
         }
-        gpath = out_dir / "gemini_analysis.json"
+        sys.path.insert(0, str(_SCRIPT_DIR / "../../backend"))
+        from report_risk import apply_report_risk
+        apply_report_risk(bundle, self.v_impact.get(), self.v_av.get(), result_data, self.v_asset.get(), self.v_threat.get())
+        from report_risk import merge_inline_risk_estimates
+        merge_inline_risk_estimates(bundle)
+        # [Presentation] Old providers may still return the obsolete quality section.
+        for _review in bundle.values():
+            if isinstance(_review, dict):
+                _review.pop("data_quality_assessment", None)
+        from report_risk import prune_report_fields
+        prune_report_fields(bundle)
+        gpath = out_dir / "llm_analysis.json"
 
         try:
             with open(gpath, "w", encoding="utf-8") as f:
@@ -1763,7 +2163,7 @@ class AIAnalysis:
             return str(gpath)
         except Exception as e:
             self.after(0, lambda err=e: self._log(
-                f"[WARN] Could not save gemini_analysis.json: {err}"))
+                f"[WARN] Could not save llm_analysis.json: {err}"))
             return None
 
     def _regenerate_report_from_current_ai(self, gemini_analysis_path):
@@ -1847,7 +2247,7 @@ class AIAnalysis:
             return False
 
     def _regenerate_final_report_from_backend(self):
-        """Re-run backend so it loads gemini_analysis.json and generates the final HTML in one shot."""
+        """Re-run backend so it loads llm_analysis.json and generates the final HTML in one shot."""
         try:
             backend_path = Path(self.backend_path).resolve()
 

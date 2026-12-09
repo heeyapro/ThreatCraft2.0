@@ -13,6 +13,10 @@
           "name": "Exploit Public-Facing Application"
         },
         {
+          "id": "T0866",
+          "name": "Exploitation of Remote Services"
+        },
+        {
           "id": "T0847",
           "name": "Replication Through Removable Media"
         },
@@ -31,10 +35,6 @@
         {
           "id": "T0865",
           "name": "Spearphishing Attachment"
-        },
-        {
-          "id": "T0866",
-          "name": "Exploitation of Remote Services"
         },
         {
           "id": "T0883",
@@ -78,16 +78,16 @@
           "name": "Default Credentials"
         },
         {
+          "id": "T1693.001",
+          "name": "System Firmware"
+        },
+        {
           "id": "T0889",
           "name": "Modify Program"
         },
         {
           "id": "T1693",
           "name": "Modify Firmware"
-        },
-        {
-          "id": "T1693.001",
-          "name": "System Firmware"
         },
         {
           "id": "T1693.002",
@@ -154,6 +154,14 @@
         {
           "id": "T0885",
           "name": "Commonly Used Port"
+        },
+        {
+          "id": "T0869.001",
+          "name": "DNS"
+        },
+        {
+          "id": "T0869.002",
+          "name": "Publish/Subscribe Protocols"
         }
       ]
     },
@@ -173,6 +181,10 @@
           "name": "Remote System Discovery"
         },
         {
+          "id": "T0887",
+          "name": "Wireless Sniffing"
+        },
+        {
           "id": "T0846.001",
           "name": "Port Scan"
         },
@@ -183,10 +195,6 @@
         {
           "id": "T0846.003",
           "name": "Multicast Discovery"
-        },
-        {
-          "id": "T0887",
-          "name": "Wireless Sniffing"
         },
         {
           "id": "T0888",
@@ -249,6 +257,18 @@
         {
           "id": "T0858",
           "name": "Change Operating Mode"
+        },
+        {
+          "id": "T1701",
+          "name": "Command and Scripting Interpreter"
+        },
+        {
+          "id": "T1701.003",
+          "name": "Unix Shell"
+        },
+        {
+          "id": "T1701.005",
+          "name": "Python"
         }
       ]
     },
@@ -268,16 +288,16 @@
           "name": "Lateral Tool Transfer"
         },
         {
-          "id": "T0886",
-          "name": "Remote Services"
-        },
-        {
           "id": "T1694",
           "name": "Insecure Credentials"
         },
         {
           "id": "T1694.001",
           "name": "Default Credentials"
+        },
+        {
+          "id": "T0886",
+          "name": "Remote Services"
         },
         {
           "id": "T0843",
@@ -394,6 +414,10 @@
           "name": "Activate Firmware Update Mode"
         },
         {
+          "id": "T1693.001",
+          "name": "System Firmware"
+        },
+        {
           "id": "T0814",
           "name": "Denial of Service"
         },
@@ -418,20 +442,16 @@
           "name": "Reporting Message"
         },
         {
-          "id": "T0835",
-          "name": "Manipulate I/O Image"
-        },
-        {
           "id": "T1693",
           "name": "Modify Firmware"
         },
         {
-          "id": "T1693.001",
-          "name": "System Firmware"
-        },
-        {
           "id": "T1693.002",
           "name": "Module Firmware"
+        },
+        {
+          "id": "T0835",
+          "name": "Manipulate I/O Image"
         }
       ]
     },
@@ -451,6 +471,10 @@
           "name": "Modify Parameter"
         },
         {
+          "id": "T1693",
+          "name": "Modify Firmware"
+        },
+        {
           "id": "T1692",
           "name": "Unauthorized Message"
         },
@@ -459,16 +483,12 @@
           "name": "Command Message"
         },
         {
-          "id": "T1692.002",
-          "name": "Reporting Message"
-        },
-        {
-          "id": "T1693",
-          "name": "Modify Firmware"
-        },
-        {
           "id": "T1693.002",
           "name": "Module Firmware"
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message"
         }
       ]
     },
@@ -494,6 +514,30 @@
         {
           "id": "T0813",
           "name": "Denial of Control"
+        },
+        {
+          "id": "T0815",
+          "name": "Denial of View"
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View"
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View"
+        },
+        {
+          "id": "T0837",
+          "name": "Loss of Protection"
+        },
+        {
+          "id": "T0880",
+          "name": "Loss of Safety"
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information"
         }
       ]
     }
@@ -1056,6 +1100,72 @@
       "name": "Denial of Control",
       "tactics": [
         "Impact"
+      ]
+    },
+    "T0815": {
+      "name": "Denial of View",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "T0829": {
+      "name": "Loss of View",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "T0832": {
+      "name": "Manipulation of View",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "T0837": {
+      "name": "Loss of Protection",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "T0869.001": {
+      "name": "DNS",
+      "tactics": [
+        "Command and Control"
+      ]
+    },
+    "T0869.002": {
+      "name": "Publish/Subscribe Protocols",
+      "tactics": [
+        "Command and Control"
+      ]
+    },
+    "T0880": {
+      "name": "Loss of Safety",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "T0882": {
+      "name": "Theft of Operational Information",
+      "tactics": [
+        "Impact"
+      ]
+    },
+    "T1701": {
+      "name": "Command and Scripting Interpreter",
+      "tactics": [
+        "Execution"
+      ]
+    },
+    "T1701.003": {
+      "name": "Unix Shell",
+      "tactics": [
+        "Execution"
+      ]
+    },
+    "T1701.005": {
+      "name": "Python",
+      "tactics": [
+        "Execution"
       ]
     }
   },

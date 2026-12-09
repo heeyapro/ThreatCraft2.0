@@ -3951,7 +3951,9 @@
   {
     "id": "T1614",
     "name": "System Location Discovery",
-    "tactics": [],
+    "tactics": [
+      "Discovery"
+    ],
     "attack_vector": [
       "local"
     ],
@@ -3993,7 +3995,9 @@
   {
     "id": "T1621",
     "name": "Multi-Factor Authentication Request Generation",
-    "tactics": [],
+    "tactics": [
+      "Credential Access"
+    ],
     "attack_vector": [
       "local"
     ],
@@ -4002,7 +4006,10 @@
   {
     "id": "T1622",
     "name": "Debugger Evasion",
-    "tactics": [],
+    "tactics": [
+      "Stealth",
+      "Discovery"
+    ],
     "attack_vector": [
       "local"
     ],
@@ -4022,7 +4029,9 @@
   {
     "id": "T1648",
     "name": "Serverless Execution",
-    "tactics": [],
+    "tactics": [
+      "Execution"
+    ],
     "attack_vector": [
       "local"
     ],
@@ -4074,5 +4083,196 @@
       "local"
     ],
     "feasibility": "medium"
+  },
+  {
+    "id": "T1071.004",
+    "name": "DNS",
+    "tactics": [
+      "Command and Control"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T1087.002",
+    "name": "Domain Account",
+    "tactics": [
+      "Discovery"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T1098.002",
+    "name": "Additional Email Delegate Permissions",
+    "tactics": [
+      "Persistence",
+      "Privilege Escalation"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1098.003",
+    "name": "Additional Cloud Roles",
+    "tactics": [
+      "Persistence",
+      "Privilege Escalation"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1098.005",
+    "name": "Device Registration",
+    "tactics": [
+      "Persistence",
+      "Privilege Escalation"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1098.006",
+    "name": "Additional Container Cluster Roles",
+    "tactics": [
+      "Persistence",
+      "Privilege Escalation"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1213.003",
+    "name": "Code Repositories",
+    "tactics": [
+      "Collection"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T1552.004",
+    "name": "Private Keys",
+    "tactics": [
+      "Credential Access"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1606.002",
+    "name": "SAML Tokens",
+    "tactics": [
+      "Credential Access"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1685",
+    "name": "Disable or Modify Tools",
+    "tactics": [
+      "Defense Impairment"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1685.001",
+    "name": "Disable or Modify Windows Event Log",
+    "tactics": [
+      "Defense Impairment"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1685.002",
+    "name": "Disable or Modify Cloud Log",
+    "tactics": [
+      "Defense Impairment"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1686.001",
+    "name": "Cloud Firewall",
+    "tactics": [
+      "Defense Impairment"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1686.002",
+    "name": "Network Device Firewall",
+    "tactics": [
+      "Defense Impairment"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1698",
+    "name": "Indirect Prompt Injection",
+    "tactics": [
+      "Execution"
+    ],
+    "attack_vector": [
+      "remote"
+    ],
+    "feasibility": "low"
+  },
+  {
+    "id": "T1699",
+    "name": "Direct Prompt Injection",
+    "tactics": [
+      "Execution"
+    ],
+    "attack_vector": [
+      "remote"
+    ],
+    "feasibility": "medium"
+  },
+  {
+    "id": "T1700",
+    "name": "AI-Enabled Exfiltration",
+    "tactics": [
+      "Exfiltration"
+    ],
+    "attack_vector": [
+      "local"
+    ],
+    "feasibility": "low"
   }
 ]

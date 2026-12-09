@@ -65,13 +65,6 @@
           ]
         },
         {
-          "id": "Threat_126",
-          "name": "Cellular Communication",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "Threat_146",
           "name": "CAN Bus Denial of Service",
           "tactics": [
@@ -81,13 +74,6 @@
         {
           "id": "Threat_158",
           "name": "Manipulate Passenger Information System",
-          "tactics": [
-            "Affect Vehicle Function"
-          ]
-        },
-        {
-          "id": "Threat_159",
-          "name": "계기판 제어 (Control Instrument Panel Cluster (IPC))",
           "tactics": [
             "Affect Vehicle Function"
           ]
@@ -107,21 +93,12 @@
           ]
         },
         {
-          "id": "Threat_164",
-          "name": "Odometer fraud",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
           "id": "Threat_169",
           "name": "Theft of Privacy",
           "tactics": [
             "Impact"
           ]
         }
-
-
       ]
     },
     {
@@ -146,15 +123,15 @@
           "id": "Threat_42",
           "name": "Valid Accounts",
           "tactics": [
-            "Persistence",
-            "Defense Evasion"
+            "Persistence"
           ]
         },
         {
           "id": "Threat_62",
           "name": "Abuse Elevation Control Mechanism",
           "tactics": [
-            "Defense Evasion"
+            "Defense Evasion",
+            "Privilege Escalation"
           ]
         },
         {
@@ -189,14 +166,8 @@
           "id": "Threat_97",
           "name": "Location Tracking",
           "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "Threat_62",
-          "name": "Abuse Elevation Control Mechanism",
-          "tactics": [
-            "Privilege Escalation"
+            "Discovery",
+            "Collection"
           ]
         },
         {
@@ -249,13 +220,6 @@
           ]
         },
         {
-          "id": "Threat_97",
-          "name": "Location Tracking",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "Threat_119",
           "name": "Data from Local System",
           "tactics": [
@@ -267,13 +231,6 @@
           "name": "Personal Information Collection",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "Threat_126",
-          "name": "Cellular Communication",
-          "tactics": [
-            "Exfiltration"
           ]
         },
         {
@@ -293,13 +250,6 @@
         {
           "id": "Threat_163",
           "name": "Enable premium features",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "Threat_164",
-          "name": "Odometer fraud",
           "tactics": [
             "Impact"
           ]
@@ -405,7 +355,8 @@
           "id": "Threat_126",
           "name": "Cellular Communication",
           "tactics": [
-            "Command and Control"
+            "Command and Control",
+            "Exfiltration"
           ]
         },
         {
@@ -468,7 +419,8 @@
           "id": "Threat_85",
           "name": "Capture SMS Message",
           "tactics": [
-            "Credential Access"
+            "Credential Access",
+            "Collection"
           ]
         },
         {
@@ -522,13 +474,6 @@
           ]
         },
         {
-          "id": "Threat_85",
-          "name": "Capture SMS Message",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "Threat_125",
           "name": "Vehicle Telemetry Collection",
           "tactics": [
@@ -543,13 +488,6 @@
           ]
         },
         {
-          "id": "Threat_126",
-          "name": "Cellular Communication",
-          "tactics": [
-            "Exfiltration"
-          ]
-        },
-        {
           "id": "Threat_150",
           "name": "Unintended Vehicle Network Message",
           "tactics": [
@@ -559,6 +497,41 @@
         {
           "id": "Threat_160",
           "name": "Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
           "tactics": [
             "Impact"
           ]
@@ -587,7 +560,8 @@
           "id": "Threat_62",
           "name": "Abuse Elevation Control Mechanism",
           "tactics": [
-            "Defense Evasion"
+            "Defense Evasion",
+            "Privilege Escalation"
           ]
         },
         {
@@ -626,24 +600,10 @@
           ]
         },
         {
-          "id": "Threat_62",
-          "name": "Abuse Elevation Control Mechanism",
-          "tactics": [
-            "Privilege Escalation"
-          ]
-        },
-        {
           "id": "Threat_63",
           "name": "Exploit Co-Located Computing Device for Privilege Escalation",
           "tactics": [
             "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "Threat_88",
-          "name": "Network Sniffing",
-          "tactics": [
-            "Credential Access"
           ]
         },
         {
@@ -705,13 +665,6 @@
         {
           "id": "Threat_162",
           "name": "Loss of Control",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "Threat_166",
-          "name": "Loss of Financial",
           "tactics": [
             "Impact"
           ]
@@ -805,6 +758,41 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -836,6 +824,41 @@
         {
           "id": "Threat_167",
           "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
           "tactics": [
             "Impact"
           ]
@@ -926,6 +949,41 @@
         {
           "id": "Threat_160",
           "name": "Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
           "tactics": [
             "Impact"
           ]
@@ -1405,6 +1463,34 @@
           "tactics": [
             "Collection"
           ]
+        },
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1486,6 +1572,34 @@
           "name": "Unintended Vehicle Network Message",
           "tactics": [
             "Affect Vehicle Function"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -1713,13 +1827,6 @@
           ]
         },
         {
-          "id": "Threat_146",
-          "name": "CAN Bus Denial of Service",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
           "id": "Threat_168",
           "name": "Manipulation of Operational",
           "tactics": [
@@ -1786,6 +1893,41 @@
           "tactics": [
             "Affect Vehicle Function"
           ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1842,6 +1984,27 @@
         {
           "id": "Threat_166",
           "name": "Loss of Financial",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
           "tactics": [
             "Impact"
           ]
@@ -1962,10 +2125,24 @@
           ]
         },
         {
-          "id": "Threat_23",
-          "name": "무선 데이터 시스템 공격 (Radio Data System (RDS) Attacks)",
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
           "tactics": [
-            "Initial Access"
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -2010,13 +2187,6 @@
           ]
         },
         {
-          "id": "Threat_18",
-          "name": "Exploit via Removable Media",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "Threat_31",
           "name": "Exploitation of OBD Dongles",
           "tactics": [
@@ -2036,14 +2206,6 @@
           "tactics": [
             "Initial Access"
           ]
-        },
-        {
-          "id": "Threat_41",
-          "name": "Replication Through Removable Media",
-          "tactics": [
-            "Initial Access",
-            "Lateral Movement"
-          ]
         }
       ]
     },
@@ -2057,6 +2219,27 @@
           "tactics": [
             "Manipulate Environment"
           ]
+        },
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2064,18 +2247,59 @@
       "asset_id": "Asset_37",
       "asset_name": "Firmware Data Store",
       "threats": [
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
       ]
     },
     {
       "asset_id": "Asset_38",
       "asset_name": "Environment",
-      "threats": [
-      ]
+      "threats": []
     },
     {
       "asset_id": "Asset_39",
       "asset_name": "V2V Interconnected Car",
       "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
       ]
     },
     {
@@ -2156,13 +2380,6 @@
       "asset_name": "Web Server",
       "threats": [
         {
-          "id": "Threat_16",
-          "name": "Browser Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
           "id": "Threat_33",
           "name": "Unsecured Web APIs",
           "tactics": [
@@ -2182,6 +2399,20 @@
           "tactics": [
             "Credential Access"
           ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2189,20 +2420,6 @@
       "asset_id": "Asset_45",
       "asset_name": "Web Application",
       "threats": [
-        {
-          "id": "Threat_19",
-          "name": "Malicious App",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "Threat_34",
-          "name": "Hacking in-vehicle apps",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
         {
           "id": "Threat_69",
           "name": "Exploit Application Vulnerability",
@@ -2218,10 +2435,24 @@
           ]
         },
         {
-          "id": "Threat_147",
-          "name": "Denial of Service on Vehicle Function",
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
           "tactics": [
-            "Affect Vehicle Function"
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -2235,20 +2466,6 @@
           "name": "Downgrade to Insecure Protocols",
           "tactics": [
             "Manipulate Environment"
-          ]
-        },
-        {
-          "id": "Threat_09",
-          "name": "Rogue Cellular Base Station",
-          "tactics": [
-            "Manipulate Environment"
-          ]
-        },
-        {
-          "id": "Threat_28",
-          "name": "Exploitation via C-V2X",
-          "tactics": [
-            "Initial Access"
           ]
         },
         {
@@ -2270,6 +2487,27 @@
           "tactics": [
             "Collection"
           ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2278,10 +2516,31 @@
       "asset_name": "Web Service",
       "threats": [
         {
-          "id": "Threat_88",
+          "id": "Threat_93",
           "name": "Brute Force",
           "tactics": [
             "Credential Access"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -2300,6 +2559,2295 @@
         {
           "id": "Threat_168",
           "name": "Manipulation of Operational",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_50",
+      "asset_name": "Vehicle Mobile App",
+      "threats": [
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_124",
+          "name": "Personal Information Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_51",
+      "asset_name": "Digital Key Credential Store",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_52",
+      "asset_name": "Digital Key Service",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_53",
+      "asset_name": "Body Domain Controller",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_54",
+      "asset_name": "Vehicle Central Computer",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_55",
+      "asset_name": "Zone Controller",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_56",
+      "asset_name": "Vehicle Ethernet Switch",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_57",
+      "asset_name": "CAN-FD Network Interface",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_58",
+      "asset_name": "LIN Bus Interface",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_59",
+      "asset_name": "Automotive Ethernet PHY",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_60",
+      "asset_name": "Secure Gateway Policy Store",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_61",
+      "asset_name": "Vehicle Hardware Security Module (HSM)",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_62",
+      "asset_name": "Vehicle Secure Boot Root of Trust",
+      "threats": [
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_63",
+      "asset_name": "ECU Calibration Data Store",
+      "threats": [
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_64",
+      "asset_name": "Vehicle Firmware Signing Service",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_65",
+      "asset_name": "Vehicle Update Distribution Service",
+      "threats": [
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_66",
+      "asset_name": "Vehicle Update Manifest Store",
+      "threats": [
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_67",
+      "asset_name": "Vehicle Update Recovery Controller",
+      "threats": [
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_68",
+      "asset_name": "Vehicle Configuration Management Service",
+      "threats": [
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_69",
+      "asset_name": "Vehicle Identity Service",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_70",
+      "asset_name": "Fleet Device Provisioning Service",
+      "threats": [
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_71",
+      "asset_name": "Fleet Operations Portal",
+      "threats": [
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_72",
+      "asset_name": "Fleet Telemetry Ingestion Service",
+      "threats": [
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_73",
+      "asset_name": "Fleet Telemetry Database",
+      "threats": [
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_74",
+      "asset_name": "Vehicle Location History Store",
+      "threats": [
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_75",
+      "asset_name": "Telematics API Gateway",
+      "threats": [
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_76",
+      "asset_name": "Remote Diagnostics Service",
+      "threats": [
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_77",
+      "asset_name": "Diagnostic Trouble Code Store",
+      "threats": [
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_78",
+      "asset_name": "Workshop Diagnostic Tester",
+      "threats": [
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_79",
+      "asset_name": "OBD-II Diagnostic Connector",
+      "threats": [
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_80",
+      "asset_name": "Drive Recorder",
+      "threats": [
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_81",
+      "asset_name": "Vehicle Event Data Recorder (EDR)",
+      "threats": [
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_82",
+      "asset_name": "ADAS Feature Configuration Store",
+      "threats": [
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_83",
+      "asset_name": "Driver Monitoring Camera",
+      "threats": [
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_84",
+      "asset_name": "Surround View Camera",
+      "threats": [
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_85",
+      "asset_name": "Wheel Speed Sensor",
+      "threats": [
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_86",
+      "asset_name": "Steering Angle Sensor",
+      "threats": [
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_87",
+      "asset_name": "Inertial Measurement Unit (IMU)",
+      "threats": [
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_88",
+      "asset_name": "GNSS Receiver",
+      "threats": [
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_89",
+      "asset_name": "Brake-by-Wire Controller",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_90",
+      "asset_name": "Traction Inverter Controller",
+      "threats": [
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_91",
+      "asset_name": "High-Voltage Battery Management Controller",
+      "threats": [
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_92",
+      "asset_name": "High-Voltage Isolation Monitor",
+      "threats": [
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_93",
+      "asset_name": "Onboard Charger",
+      "threats": [
+        {
+          "id": "Threat_202",
+          "name": "Loss of Charging Session Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_94",
+      "asset_name": "DC Fast Charging Controller",
+      "threats": [
+        {
+          "id": "Threat_202",
+          "name": "Loss of Charging Session Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_95",
+      "asset_name": "Electric Vehicle Charging Communication Controller (EVCC)",
+      "threats": [
+        {
+          "id": "Threat_202",
+          "name": "Loss of Charging Session Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_96",
+      "asset_name": "Charging Session Record Store",
+      "threats": [
+        {
+          "id": "Threat_202",
+          "name": "Loss of Charging Session Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_97",
+      "asset_name": "Vehicle Time Synchronization Service",
+      "threats": [
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_98",
+      "asset_name": "Cabin HVAC Controller",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_99",
+      "asset_name": "Front Lighting Controller",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_100",
+      "asset_name": "Instrument Panel Cluster (IPC)",
+      "threats": [
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_101",
+      "asset_name": "Passive Entry and Passive Start Controller",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_102",
+      "asset_name": "Vehicle Service Authorization Server",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_103",
+      "asset_name": "Vehicle Update Approval Service",
+      "threats": [
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_104",
+      "asset_name": "Vehicle Diagnostics Authorization Gateway",
+      "threats": [
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_105",
+      "asset_name": "Vehicle Key Provisioning Workstation",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_210",
+          "name": "Unauthorized Exposure of Vehicle Account Data",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_106",
+      "asset_name": "Vehicle Secure Element",
+      "threats": [
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_107",
+      "asset_name": "Vehicle Maintenance Record Store",
+      "threats": [
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_108",
+      "asset_name": "Vehicle Emergency Call Module",
+      "threats": [
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_109",
+      "asset_name": "Vehicle Tire Pressure Receiver",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_110",
+      "asset_name": "Vehicle Door Position Sensor",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_111",
+      "asset_name": "Seat Occupancy Sensor",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_112",
+      "asset_name": "Powertrain Calibration Server",
+      "threats": [
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_113",
+      "asset_name": "Driver Assistance Configuration Service",
+      "threats": [
+        {
+          "id": "Threat_200",
+          "name": "Loss of Vehicle Software Update Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_205",
+          "name": "Loss of Vehicle Calibration Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_217",
+          "name": "Loss of Vehicle Safety Protection Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_114",
+      "asset_name": "Vehicle Map Data Repository",
+      "threats": [
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_115",
+      "asset_name": "Vehicle Fleet Reporting Service",
+      "threats": [
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_116",
+      "asset_name": "Read-Only Vehicle Telemetry Replica",
+      "threats": [
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_204",
+          "name": "Loss of Vehicle Event Record Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_117",
+      "asset_name": "Vehicle Cabin Audio Gateway",
+      "threats": [
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_169",
+          "name": "Theft of Privacy",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_118",
+      "asset_name": "Vehicle Charging Authorization Service",
+      "threats": [
+        {
+          "id": "Threat_202",
+          "name": "Loss of Charging Session Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_207",
+          "name": "Vehicle Key Material Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_208",
+          "name": "Unauthorized Modification of Vehicle Configuration Data",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_212",
+          "name": "Loss of Vehicle Identity or Credential Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_119",
+      "asset_name": "Vehicle Health Status Dashboard",
+      "threats": [
+        {
+          "id": "Threat_201",
+          "name": "Vehicle Diagnostic Data Loss or Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_203",
+          "name": "Loss of Battery or Charging Telemetry",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_206",
+          "name": "Loss of In-Vehicle Network Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
           "tactics": [
             "Impact"
           ]

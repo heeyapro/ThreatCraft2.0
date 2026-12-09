@@ -205,5 +205,689 @@
     "operational": "Severe",
     "privacy": "Major",
     "score": 4
+  },
+  {
+    "asset_id": "A0024",
+    "asset_name": "Cloud Identity Provider (IdP)",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0025",
+    "asset_name": "Privileged Access Management (PAM) Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0026",
+    "asset_name": "Single Sign-On (SSO) Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0027",
+    "asset_name": "Multi-Factor Authentication (MFA) Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0028",
+    "asset_name": "Cloud IAM Role Store",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0029",
+    "asset_name": "Directory Federation Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0030",
+    "asset_name": "Identity Synchronization Server",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0031",
+    "asset_name": "Enterprise Certificate Authority (CA)",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0032",
+    "asset_name": "Certificate Revocation Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0033",
+    "asset_name": "Secrets Management Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0034",
+    "asset_name": "Cloud Key Management Service (KMS)",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0035",
+    "asset_name": "Hardware Security Module (HSM) Management Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0036",
+    "asset_name": "Cloud Application API Gateway",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0037",
+    "asset_name": "Web Application Firewall (WAF)",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0038",
+    "asset_name": "Cloud Firewall Policy Store",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0039",
+    "asset_name": "Network Device Firewall Management Plane",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0040",
+    "asset_name": "Windows Host Firewall",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0041",
+    "asset_name": "Load Balancer Control Plane",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0042",
+    "asset_name": "DNS Resolver",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0043",
+    "asset_name": "Content Delivery Network (CDN) Control Plane",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0044",
+    "asset_name": "Cloud Audit Log Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0045",
+    "asset_name": "Windows Event Log Collector",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Major",
+    "score": 3
+  },
+  {
+    "asset_id": "A0046",
+    "asset_name": "Central Log Archive",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0047",
+    "asset_name": "Endpoint Detection and Response (EDR) Management Console",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0048",
+    "asset_name": "Security Orchestration Platform (SOAR)",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0049",
+    "asset_name": "Data Loss Prevention (DLP) Management Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0050",
+    "asset_name": "Network Intrusion Detection Sensor",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Major",
+    "score": 3
+  },
+  {
+    "asset_id": "A0051",
+    "asset_name": "Mobile Device Management (MDM) Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0052",
+    "asset_name": "Endpoint Configuration Management Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0053",
+    "asset_name": "Cloud Object Storage",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0054",
+    "asset_name": "Object Storage Access Policy Store",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0055",
+    "asset_name": "Cloud Database Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0056",
+    "asset_name": "Data Warehouse",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0057",
+    "asset_name": "Data Lake",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0058",
+    "asset_name": "Enterprise Search Index",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0059",
+    "asset_name": "Shared Collaboration Workspace",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0060",
+    "asset_name": "Email Archiving Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0061",
+    "asset_name": "SaaS Application Integration Gateway",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0062",
+    "asset_name": "Source Code Repository",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0063",
+    "asset_name": "CI/CD Orchestration Server",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0064",
+    "asset_name": "CI/CD Build Runner",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0065",
+    "asset_name": "Software Artifact Registry",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0066",
+    "asset_name": "Container Image Registry",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0067",
+    "asset_name": "Software Package Mirror",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0068",
+    "asset_name": "Software Signing Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0069",
+    "asset_name": "Kubernetes Control Plane",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0070",
+    "asset_name": "Kubernetes Worker Node",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0071",
+    "asset_name": "Kubernetes Admission Policy Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0072",
+    "asset_name": "Service Mesh Control Plane",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Moderate",
+    "score": 4
+  },
+  {
+    "asset_id": "A0073",
+    "asset_name": "Virtual Machine Image Repository",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0074",
+    "asset_name": "Hypervisor Management Console",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0075",
+    "asset_name": "Backup Object Repository",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0076",
+    "asset_name": "Disaster Recovery Orchestration Server",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0077",
+    "asset_name": "AI Application Gateway",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Major",
+    "score": 3
+  },
+  {
+    "asset_id": "A0078",
+    "asset_name": "Enterprise AI Assistant",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0079",
+    "asset_name": "Retrieval-Augmented Generation Knowledge Store",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0080",
+    "asset_name": "Enterprise AI Document Connector",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0081",
+    "asset_name": "AI Application Audit Log Store",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0082",
+    "asset_name": "Read-Only Reporting Replica",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0083",
+    "asset_name": "Cloud Organization Management Account",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0084",
+    "asset_name": "SaaS Application Permission Registry",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0085",
+    "asset_name": "Enterprise Token Introspection Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0086",
+    "asset_name": "Workload Identity Federation Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0087",
+    "asset_name": "Container Signing Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0088",
+    "asset_name": "Software Attestation Repository",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0089",
+    "asset_name": "Kubernetes Audit Log Collector",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0090",
+    "asset_name": "Cloud Security Policy Repository",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0091",
+    "asset_name": "Data Catalog Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Major",
+    "score": 3
+  },
+  {
+    "asset_id": "A0092",
+    "asset_name": "Data Access Approval Workflow",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0093",
+    "asset_name": "Backup Restore Approval Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0094",
+    "asset_name": "Immutable Audit Archive",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0095",
+    "asset_name": "Business Intelligence Report Server",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0096",
+    "asset_name": "Artifact Provenance Database",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Major",
+    "score": 4
+  },
+  {
+    "asset_id": "A0097",
+    "asset_name": "AI Content Review Service",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0098",
+    "asset_name": "Customer Identity Claim Store",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
+  },
+  {
+    "asset_id": "A0099",
+    "asset_name": "Enterprise Service Account Vault",
+    "safety": "Negligible",
+    "financial": "Major",
+    "operational": "Severe",
+    "privacy": "Severe",
+    "score": 4
   }
 ]

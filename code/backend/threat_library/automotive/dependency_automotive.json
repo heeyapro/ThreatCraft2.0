@@ -1,167 +1,485 @@
 [
   {
     "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_30", "dest_asset": "Asset_16" },
+    "when": {
+      "source_asset": "Asset_30",
+      "dest_asset": "Asset_16"
+    },
     "then": {
       "results": {
         "op": "AND",
         "items": [
-          { "apply_to": "Asset_16", "threats": ["Threat_150"] },
-          { "apply_to": "Asset_30", "threats": ["Threat_04"] }
+          {
+            "apply_to": "Asset_16",
+            "threats": [
+              "Threat_150"
+            ]
+          },
+          {
+            "apply_to": "Asset_30",
+            "threats": [
+              "Threat_04"
+            ]
+          }
         ]
       }
     }
   },
   {
     "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_31", "dest_asset": "Asset_16" },
-    "then": { "results": { "op": "-", "items": [{ "apply_to": "Asset_16", "threats": ["Threat_150"] }] } }
-  },
-  {
-    "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_32", "dest_asset": "Asset_16" },
-    "then": { "results": { "op": "-", "items": [{ "apply_to": "Asset_16", "threats": ["Threat_150"] }] } }
-  },
-  {
-    "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_16", "dest_asset": "Asset_25" },
-    "then": { "results": { "op": "-", "items": [{ "apply_to": "Asset_25", "threats": ["Threat_150"] }] } }
-  },
-  {
-    "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_16", "dest_asset": "Asset_06" },
-    "then": { "results": { "op": "-", "items": [{ "apply_to": "Asset_06", "threats": ["Threat_150"] }] } }
-  },
-  {
-    "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_36", "dest_asset": "Asset_03" },
-    "then": { "results": { "op": "-", "items": [{ "apply_to": "Asset_03", "threats": ["Threat_05"] }] } }
-  },
-  {
-    "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_37", "dest_asset": "Asset_36" },
-    "then": { "results": { "op": "-", "items": [{ "apply_to": "Asset_36", "threats": ["Threat_22"] }] } }
-  },
-  {
-    "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_39", "dest_asset": "Asset_46" },
-    "then": { "results": { "op": "-", "items": [{ "apply_to": "Asset_46", "threats": ["Threat_29"] }] } }
-  },
-  {
-    "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_38", "dest_asset": "Asset_30" },
+    "when": {
+      "source_asset": "Asset_31",
+      "dest_asset": "Asset_16"
+    },
     "then": {
       "results": {
-        "op": "AND",
+        "op": "-",
         "items": [
-          { "apply_to": "Asset_30", "threats": ["Threat_04"] },
-          { "apply_to": "Asset_30", "threats": ["Threat_161"] }
+          {
+            "apply_to": "Asset_16",
+            "threats": [
+              "Threat_150"
+            ]
+          }
         ]
       }
     }
   },
   {
     "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_40", "dest_asset": "Asset_02" },
+    "when": {
+      "source_asset": "Asset_32",
+      "dest_asset": "Asset_16"
+    },
+    "then": {
+      "results": {
+        "op": "-",
+        "items": [
+          {
+            "apply_to": "Asset_16",
+            "threats": [
+              "Threat_150"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "FLOW_IMPLY_THREATS",
+    "when": {
+      "source_asset": "Asset_16",
+      "dest_asset": "Asset_25"
+    },
+    "then": {
+      "results": {
+        "op": "-",
+        "items": [
+          {
+            "apply_to": "Asset_25",
+            "threats": [
+              "Threat_150"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "FLOW_IMPLY_THREATS",
+    "when": {
+      "source_asset": "Asset_16",
+      "dest_asset": "Asset_06"
+    },
+    "then": {
+      "results": {
+        "op": "-",
+        "items": [
+          {
+            "apply_to": "Asset_06",
+            "threats": [
+              "Threat_150"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "FLOW_IMPLY_THREATS",
+    "when": {
+      "source_asset": "Asset_36",
+      "dest_asset": "Asset_03"
+    },
+    "then": {
+      "results": {
+        "op": "-",
+        "items": [
+          {
+            "apply_to": "Asset_03",
+            "threats": [
+              "Threat_05"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "FLOW_IMPLY_THREATS",
+    "when": {
+      "source_asset": "Asset_37",
+      "dest_asset": "Asset_36"
+    },
+    "then": {
+      "results": {
+        "op": "-",
+        "items": [
+          {
+            "apply_to": "Asset_36",
+            "threats": [
+              "Threat_22"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "FLOW_IMPLY_THREATS",
+    "when": {
+      "source_asset": "Asset_39",
+      "dest_asset": "Asset_46"
+    },
+    "then": {
+      "results": {
+        "op": "-",
+        "items": [
+          {
+            "apply_to": "Asset_46",
+            "threats": [
+              "Threat_29"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "FLOW_IMPLY_THREATS",
+    "when": {
+      "source_asset": "Asset_38",
+      "dest_asset": "Asset_30"
+    },
+    "then": {
+      "results": {
+        "op": "AND",
+        "items": [
+          {
+            "apply_to": "Asset_30",
+            "threats": [
+              "Threat_04"
+            ]
+          },
+          {
+            "apply_to": "Asset_30",
+            "threats": [
+              "Threat_161"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "FLOW_IMPLY_THREATS",
+    "when": {
+      "source_asset": "Asset_40",
+      "dest_asset": "Asset_02"
+    },
     "then": {
       "results": {
         "op": "OR",
         "items": [
-          { "apply_to": "Asset_02", "threats": ["Threat_25"] },
-          { "apply_to": "Asset_02", "threats": ["Threat_42"] },
-          { "apply_to": "Asset_02", "threats": ["Threat_26"] },
-          { "apply_to": "Asset_02", "threats": ["Threat_124"] },
-          { "apply_to": "Asset_02", "threats": ["Threat_169"] }
+          {
+            "apply_to": "Asset_02",
+            "threats": [
+              "Threat_25"
+            ]
+          },
+          {
+            "apply_to": "Asset_02",
+            "threats": [
+              "Threat_42"
+            ]
+          },
+          {
+            "apply_to": "Asset_02",
+            "threats": [
+              "Threat_26"
+            ]
+          },
+          {
+            "apply_to": "Asset_02",
+            "threats": [
+              "Threat_124"
+            ]
+          },
+          {
+            "apply_to": "Asset_02",
+            "threats": [
+              "Threat_169"
+            ]
+          }
         ]
       }
     }
   },
   {
     "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_41", "dest_asset": "Asset_25" },
+    "when": {
+      "source_asset": "Asset_41",
+      "dest_asset": "Asset_25"
+    },
     "then": {
       "results": {
         "op": "AND",
         "items": [
-          { "apply_to": "Asset_11", "threats": ["Threat_168"] },
-          { "apply_to": "Asset_16", "threats": ["Threat_149"] }
+          {
+            "apply_to": "Asset_11",
+            "threats": [
+              "Threat_168"
+            ]
+          },
+          {
+            "apply_to": "Asset_16",
+            "threats": [
+              "Threat_149"
+            ]
+          }
         ]
       }
     }
   },
   {
     "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_41", "dest_asset": "Asset_23" },
+    "when": {
+      "source_asset": "Asset_41",
+      "dest_asset": "Asset_23"
+    },
     "then": {
       "results": {
         "op": "AND",
         "items": [
-          { "apply_to": "Asset_11", "threats": ["Threat_168"] },
-          { "apply_to": "Asset_16", "threats": ["Threat_149"] }
+          {
+            "apply_to": "Asset_11",
+            "threats": [
+              "Threat_168"
+            ]
+          },
+          {
+            "apply_to": "Asset_16",
+            "threats": [
+              "Threat_149"
+            ]
+          }
         ]
       }
     }
   },
   {
     "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_01", "dest_asset": "Asset_43" },
-    "then": { "results": { "op": "-", "items": [{ "apply_to": "Asset_43", "threats": ["Threat_168"] }] } }
+    "when": {
+      "source_asset": "Asset_01",
+      "dest_asset": "Asset_43"
+    },
+    "then": {
+      "results": {
+        "op": "-",
+        "items": [
+          {
+            "apply_to": "Asset_43",
+            "threats": [
+              "Threat_168"
+            ]
+          }
+        ]
+      }
+    }
   },
   {
     "type": "FLOW_IMPLY_THREATS",
-    "when": { "source_asset": "Asset_34", "dest_asset": "Asset_02" },
+    "when": {
+      "source_asset": "Asset_34",
+      "dest_asset": "Asset_02"
+    },
     "then": {
       "results": {
         "op": "OR",
         "items": [
-          { "apply_to": "Asset_34", "threats": ["Threat_15"] },
-          { "apply_to": "Asset_34", "threats": ["Threat_18"] },
-          { "apply_to": "Asset_34", "threats": ["Threat_41"] }
+          {
+            "apply_to": "Asset_34",
+            "threats": [
+              "Threat_15"
+            ]
+          },
+          {
+            "apply_to": "Asset_34",
+            "threats": [
+              "Threat_18"
+            ]
+          },
+          {
+            "apply_to": "Asset_34",
+            "threats": [
+              "Threat_41"
+            ]
+          }
         ]
       }
     }
   },
-
   {
     "type": "PRE_THREAT_ENABLES_POST_THREAT",
-    "when": { "pre_threats": { "op": "OR", "items": ["Threat_04", "Threat_12", "Threat_13"] } },
-    "then": { "post_threats": { "op": "-", "items": ["Threat_161"] } }
+    "when": {
+      "pre_threats": {
+        "op": "OR",
+        "items": [
+          "Threat_04",
+          "Threat_12",
+          "Threat_13"
+        ]
+      }
+    },
+    "then": {
+      "post_threats": {
+        "op": "-",
+        "items": [
+          "Threat_161"
+        ]
+      }
+    }
   },
   {
     "type": "PRE_THREAT_ENABLES_POST_THREAT",
-    "when": { "pre_threats": { "op": "-", "items": ["Threat_52"] } },
-    "then": { "post_threats": { "op": "OR", "items": ["Threat_58", "Threat_78", "Threat_111"] } }
+    "when": {
+      "pre_threats": {
+        "op": "-",
+        "items": [
+          "Threat_52"
+        ]
+      }
+    },
+    "then": {
+      "post_threats": {
+        "op": "OR",
+        "items": [
+          "Threat_58",
+          "Threat_78",
+          "Threat_111"
+        ]
+      }
+    }
   },
   {
     "type": "PRE_THREAT_ENABLES_POST_THREAT",
-    "when": { "pre_threats": { "op": "-", "items": ["Threat_56"] } },
-    "then": { "post_threats": { "op": "OR", "items": ["Threat_75", "Threat_73"] } }
+    "when": {
+      "pre_threats": {
+        "op": "-",
+        "items": [
+          "Threat_56"
+        ]
+      }
+    },
+    "then": {
+      "post_threats": {
+        "op": "OR",
+        "items": [
+          "Threat_75",
+          "Threat_73"
+        ]
+      }
+    }
   },
   {
     "type": "PRE_THREAT_ENABLES_POST_THREAT",
-    "when": { "pre_threats": { "op": "OR", "items": ["Threat_45", "Threat_52", "Threat_107", "Threat_117"] } },
-    "then": { "post_threats": { "op": "-", "items": ["Threat_145"] } }
+    "when": {
+      "pre_threats": {
+        "op": "OR",
+        "items": [
+          "Threat_45",
+          "Threat_52",
+          "Threat_107",
+          "Threat_117"
+        ]
+      }
+    },
+    "then": {
+      "post_threats": {
+        "op": "-",
+        "items": [
+          "Threat_145"
+        ]
+      }
+    }
   },
-
   {
     "type": "TARGET_ASSET_FORBIDS_THREATS",
-    "when": { "target_asset": "Asset_30" },
-    "then": { "forbid_threats": { "op": "-", "items": ["Threat_42"] } }
+    "when": {
+      "target_asset": "Asset_30"
+    },
+    "then": {
+      "forbid_threats": {
+        "op": "-",
+        "items": [
+          "Threat_42"
+        ]
+      }
+    }
   },
   {
     "type": "TARGET_ASSET_FORBIDS_THREATS",
-    "when": { "target_asset": "Asset_31" },
-    "then": { "forbid_threats": { "op": "-", "items": ["Threat_42"] } }
+    "when": {
+      "target_asset": "Asset_31"
+    },
+    "then": {
+      "forbid_threats": {
+        "op": "-",
+        "items": [
+          "Threat_42"
+        ]
+      }
+    }
   },
   {
     "type": "TARGET_ASSET_FORBIDS_THREATS",
-    "when": { "target_asset": "Asset_32" },
-    "then": { "forbid_threats": { "op": "-", "items": ["Threat_42"] } }
+    "when": {
+      "target_asset": "Asset_32"
+    },
+    "then": {
+      "forbid_threats": {
+        "op": "-",
+        "items": [
+          "Threat_42"
+        ]
+      }
+    }
   },
-
   {
     "type": "THREAT_FORBIDS_THREATS",
-    "when": { "pre_threats": { "op": "OR", "items": ["Threat_04", "Threat_12", "Threat_13", "Threat_06", "Threat_07", "Threat_23"] } },
+    "when": {
+      "pre_threats": {
+        "op": "OR",
+        "items": [
+          "Threat_04",
+          "Threat_12",
+          "Threat_13",
+          "Threat_06",
+          "Threat_07",
+          "Threat_23"
+        ]
+      }
+    },
     "then": {
       "forbid_threats": {
         "op": "AND",
@@ -181,5 +499,272 @@
         ]
       }
     }
+  },
+  {
+    "type": "DFD_REVIEW_POLICY",
+    "check_duplicate_flows": true,
+    "check_boundary_authorization": true,
+    "check_one_way_conflicts": true
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_50",
+      "Asset_71",
+      "Asset_119"
+    ],
+    "inbound_permissions": {},
+    "deny_inbound": [
+      "control",
+      "calibrate",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_102",
+      "Asset_69",
+      "Asset_118",
+      "Asset_52"
+    ],
+    "inbound_permissions": {
+      "grant": "identity.manage",
+      "configure": "identity.configure",
+      "sign": "identity.sign"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_105",
+      "Asset_61",
+      "Asset_106",
+      "Asset_51"
+    ],
+    "inbound_permissions": {
+      "provision": "key.provision",
+      "sign": "key.sign",
+      "rotate": "key.rotate"
+    },
+    "deny_inbound": [
+      "control"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_64",
+      "Asset_103"
+    ],
+    "inbound_permissions": {
+      "sign": "release.sign",
+      "approve": "release.approve"
+    },
+    "deny_inbound": [
+      "control"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_07",
+      "Asset_65",
+      "Asset_67"
+    ],
+    "inbound_permissions": {
+      "program": "update.install",
+      "approve": "update.approve",
+      "rollback": "update.rollback"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_37",
+      "Asset_66",
+      "Asset_114",
+      "Asset_107"
+    ],
+    "inbound_permissions": {
+      "read": "artifact.read",
+      "write": "artifact.write",
+      "delete": "artifact.delete"
+    },
+    "deny_inbound": [
+      "control"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_05",
+      "Asset_104",
+      "Asset_76"
+    ],
+    "inbound_permissions": {
+      "read": "diagnostic.read",
+      "configure": "diagnostic.configure",
+      "calibrate": "diagnostic.calibrate",
+      "program": "diagnostic.program"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_63",
+      "Asset_112",
+      "Asset_82",
+      "Asset_113"
+    ],
+    "inbound_permissions": {
+      "read": "calibration.read",
+      "write": "calibration.write",
+      "approve": "calibration.approve"
+    },
+    "deny_inbound": [
+      "control"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_04",
+      "Asset_55",
+      "Asset_56",
+      "Asset_60"
+    ],
+    "inbound_permissions": {
+      "configure": "network.configure",
+      "write": "network.policy.write"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_06",
+      "Asset_89",
+      "Asset_10",
+      "Asset_25",
+      "Asset_90"
+    ],
+    "inbound_permissions": {
+      "control": "actuator.control",
+      "calibrate": "controller.calibrate",
+      "configure": "controller.configure",
+      "program": "controller.program"
+    },
+    "deny_inbound": []
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_116"
+    ],
+    "inbound_permissions": {
+      "read": "telemetry.read",
+      "replicate": "telemetry.replicate"
+    },
+    "deny_inbound": [
+      "write",
+      "delete",
+      "control",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_81",
+      "Asset_80",
+      "Asset_73"
+    ],
+    "inbound_permissions": {
+      "read": "record.read",
+      "replicate": "record.replicate",
+      "delete": "record.delete"
+    },
+    "deny_inbound": [
+      "control",
+      "calibrate"
+    ]
+  },
+  {
+    "type": "DFD_ACCESS_POLICY",
+    "asset_ids": [
+      "Asset_116"
+    ],
+    "deny_outbound": [
+      "control",
+      "program",
+      "calibrate"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "Asset_37",
+      "Asset_66"
+    ],
+    "target_asset_ids": [
+      "Asset_06",
+      "Asset_89",
+      "Asset_10"
+    ],
+    "deny_operations": [
+      "program",
+      "control"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "Asset_116",
+      "Asset_115"
+    ],
+    "target_asset_ids": [
+      "Asset_112",
+      "Asset_104"
+    ],
+    "deny_operations": [
+      "approve",
+      "calibrate",
+      "program"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "Asset_119",
+      "Asset_107"
+    ],
+    "target_asset_ids": [
+      "Asset_52",
+      "Asset_105"
+    ],
+    "deny_operations": [
+      "grant",
+      "sign",
+      "rotate"
+    ]
+  },
+  {
+    "type": "DFD_LINK_POLICY",
+    "source_asset_ids": [
+      "Asset_110",
+      "Asset_111"
+    ],
+    "target_asset_ids": [
+      "Asset_103",
+      "Asset_64"
+    ],
+    "deny_operations": [
+      "approve",
+      "sign"
+    ]
   }
 ]
