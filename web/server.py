@@ -1,11 +1,17 @@
-"""Local browser interface for the existing ThreatCraft engines."""
 from __future__ import annotations
 import base64, dataclasses, importlib, json, mimetypes, os, re, subprocess, sys, threading, time, uuid, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
-from urllib.parse import urlparse, unquote, parse_qs
+from urllib.parse import urlparse, unquote, parse_qs, urlencode
+from urllib.request import Request, urlopen
 from functools import lru_cache
+from datetime import datetime
+
+if __package__:
+    from . import dfd_builder
+else:
+    import dfd_builder
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'web'
@@ -32,7 +38,17 @@ def decode(s): return base64.b64decode(s, validate=True)
 def safe_name(s): return re.sub(r'[^\w. -]', '_', Path(str(s).replace('\\','/')).name) or 'input'
 def val(x): return SimpleNamespace(get=lambda: str(x or ''))
 def new_job(d):
-    key=uuid.uuid4().hex; p=RUNS/key; p.mkdir(parents=True)
+    # [Saved Results] Use host-local date and time; avoid collisions without random hashes.
+    stem = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
+    key, suffix = stem, 0
+    while True:
+        p = RUNS / key
+        try:
+            p.mkdir(parents=True)
+            break
+        except FileExistsError:
+            suffix += 1
+            key = f'{stem}-{suffix:02d}'
     job={'id':key,'domain':d,'dir':p,'status':'ready','progress':0,'message':'Ready','logs':[],'files':{},'elements':[],'dfd':None,'analysis_clock':(0.0,None)}
     JOBS[key]=job; return job
 
@@ -57,10 +73,42 @@ def task(j,fn,*args):
         except Exception as e:
             stop_analysis_clock(j);j.update(status='error',message=str(e),error=str(e));log(j,'[ERROR] '+str(e))
         finally:
-            if 'cfg' in j: j['cfg'].pop('key',None) if j['status'] in ('complete','error') else None
+            if 'cfg' in j: j['cfg'].pop('key',None) if j['status'] in ('complete','partial','error') else None
     accumulated = elapsed_seconds(j) if j['status']=='mapping' else 0.0
     j['analysis_clock']=(accumulated,time.monotonic())
     j.update(status='running',error=None); threading.Thread(target=worker,daemon=True).start()
+
+def review_dfd_for_job(j, libs):
+    from xml.etree.ElementTree import ParseError
+    from threat_library.validate_dfd import read_tm7, review
+
+    progress(j, 'Reviewing DFD dependencies…', 5)
+    try:
+        result = review(
+            j['domain'], read_tm7(j['tm7']),
+            asset_path=libs['asset'], dependency_path=libs['dep'],
+        )
+    except (OSError, ValueError, TypeError, KeyError, ParseError) as exc:
+        result = {'domain':j['domain'], 'status':'error', 'error':str(exc), 'findings':[]}
+
+    if result['status'] == 'complete':
+        log(j, f"DFD dependency review: {len(result['findings'])} findings across {result['flow_count']} flows.")
+    elif result['status'] == 'not_configured':
+        log(j, 'DFD dependency review: the selected dependency library has no DFD review policy.')
+    else:
+        log(j, f"DFD dependency review failed: {result['error']}")
+
+    destination = j['dir'] / FINAL_FILES['dfd_review']
+    temporary = destination.with_suffix('.json.tmp')
+    try:
+        write(temporary, result)
+        temporary.replace(destination)
+    except OSError as exc:
+        log(j, f"Could not save DFD dependency review: {exc}")
+    else:
+        j['files']['dfd_review'] = destination
+        log(j, f"DFD dependency review saved: {destination.name}")
+
 
 def rule(j,cfg):
     d=j['domain']; p=j['dir']; a,m,b=modules(d); j['cfg']=cfg
@@ -72,10 +120,11 @@ def rule(j,cfg):
         if dest!=p.resolve():
             import shutil
             dest=dest/j['id'] if dest.name!=j['id'] else dest
-            if dest.exists(): raise ValueError('Output folder already exists. Choose another folder.')
-            dest.parent.mkdir(parents=True,exist_ok=True)
-            old=p; shutil.move(str(old),str(dest)); p=dest; j['dir']=p
-            if j['tm7'].parent==old: j['tm7']=p/j['tm7'].name
+            if dest != p.resolve():
+                if dest.exists(): raise ValueError('Output folder already exists. Choose another folder.')
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                old=p; shutil.move(str(old),str(dest)); p=dest; j['dir']=p
+                if j['tm7'].parent==old: j['tm7']=p/j['tm7'].name
     libs={k:default_lib(d,k) for k in LIBS}
     for k,v in cfg.get('libraries',{}).items():
         if k not in LIBS: continue
@@ -84,9 +133,10 @@ def rule(j,cfg):
     target=str(cfg.get('target','')).strip(); boundary=str(cfg.get('boundary','')).strip(); mode=cfg.get('mode','remote')
     if not target or mode not in ('remote','adjacent','local','physical'): raise ValueError('Target Asset and Attack Mode are required.')
     if not boundary: raise ValueError('Trust Boundary is required.')
-    for key,default in [('depth',30),('cycles',4),('max_paths',2000)]:
+    for key,default in [('depth',30),('max_paths',500)]:
         cfg[key]=int(cfg.get(key,default));
         if cfg[key]<1: raise ValueError('Analysis options must be positive.')
+    review_dfd_for_job(j, libs)
     out=p/'_ag_tmp_web.json'; report=p/'attack_report.html'; graph=p/'attack_graph'
     cmd=[sys.executable,str(ROOT/'code'/'backend'/f'parse_attack_graph_{d}.py'),'--tm7',str(j['tm7']),'--type',mode,'--target',target,'--boundary',boundary,'--max-depth',str(cfg['depth']),'--out',str(out),'--render-merged-graph','--merged-graph-out',str(graph),'--merged-graph-format','png','--no-render-attack-tree','--detection-report',str(report)]
     for k,flag in [('asset','asset-map'),('threat','threat-map'),('av','attack-vector-map'),('dep','dependency-map'),('impact','impact-map')]: cmd += ['--'+flag,str(libs[k])]
@@ -120,12 +170,208 @@ def make_mapping(j, selections):
         mapping.append(m._MapRow.to_dict(row))
     return mapping
 
+def mapped_cve_records(item):
+    """Flatten existing library associations without treating them as confirmed findings."""
+    found={}
+    def add(entry,cwe=None):
+        if isinstance(entry,str): entry={'id':entry}
+        if not isinstance(entry,dict): return
+        cid=str(entry.get('id') or entry.get('cve_id') or '').strip().upper()
+        if not re.fullmatch(r'CVE-\d{4}-\d{4,}',cid): return
+        record=found.setdefault(cid,dict(entry,id=cid,source='local CWE/CVE library'))
+        if cwe is not None:
+            refs=record.setdefault('cwe_ids',[])
+            if str(cwe) not in refs: refs.append(str(cwe))
+    for key in ('cves','cve_list'):
+        for entry in item.get(key) or []: add(entry)
+    for cwe in item.get('cwes') or []:
+        if isinstance(cwe,dict):
+            for entry in cwe.get('cves') or []: add(entry,cwe.get('id'))
+    return list(found.values())
+
+
+def excluded_mapped_cves(item):
+    """Exclude only explicit incompatible simple version ranges for one identified product."""
+    categories=[c for c in item.get('categories',[]) if c.get('category')=='Software']
+    if len(categories)!=1: return set()
+    cat=categories[0]; product=str(cat.get('asset_kind','')).strip()
+    version=str(cat.get('asset_kind_detail','')).strip()
+    if not product or not re.fullmatch(r'\d+(?:\.\d+){1,3}',version): return set()
+    def ver(v): return tuple(map(int,v.split('.'))) + (0,)*(4-len(v.split('.')))
+    current=ver(version); excluded=set()
+    vpat=r'(\d+(?:\.\d+){1,3})'
+    for row in mapped_cve_records(item):
+        desc=str(row.get('description',''))
+        if not re.search(r'\b'+re.escape(product)+r'\b',desc,re.I): continue
+        # Do not interpret disjoint branches, exceptions or complex version prose.
+        if re.search(r'\b(?:except|unless|or|backport|versions? also)\b',desc,re.I): continue
+        ranges=re.findall(r'\baffects\s+(?:all\s+)?(?:'+re.escape(product)+r'\s+)?(?:kernels?\s+)?'+vpat+r'\s*[–—-]\s*'+vpat,desc,re.I)
+        before=re.findall(r'\baffects\s+(?:'+re.escape(product)+r'\s+)?(?:kernels?\s+)?before\s+'+vpat,desc,re.I)
+        if len(ranges)==1 and not before:
+            lo,hi=map(ver,ranges[0])
+            if lo<=hi and not lo<=current<=hi: excluded.add(row['id'])
+        elif len(before)==1 and not ranges and current>=ver(before[0]):
+            excluded.add(row['id'])
+    return excluded
+
+
+def remove_excluded_cves(value,excluded):
+    """Keep CWE and threat associations, omitting incompatible CVE references only."""
+    if isinstance(value,dict):
+        for k,v in list(value.items()):
+            if k in ('cves','cve_list') and isinstance(v,list):
+                value[k]=[r for r in v if str((r.get('id') or r.get('cve_id') or '') if isinstance(r,dict) else r).upper() not in excluded]
+            remove_excluded_cves(value[k],excluded)
+    elif isinstance(value,list):
+        for v in value: remove_excluded_cves(v,excluded)
+
+
+def filter_local_cve_inventory(mapping,j):
+    for item in mapping:
+        excluded=excluded_mapped_cves(item)
+        if excluded:
+            remove_excluded_cves(item,excluded)
+            log(j,'[INFO] Excluded '+str(len(excluded))+' non-matching local CVE reference(s) for '+str(item.get('name','asset'))+'.')
+        item['cves']=mapped_cve_records(item)
+
+
+# [CVE review] Keep the complete mapped inventory for audit/display only.
+# This separate view does not change the existing AI input, paths or risk ratings.
+def cve_review_inventory(mapping):
+    from copy import deepcopy
+    inventories=[]
+    for item in deepcopy(mapping):
+        excluded=excluded_mapped_cves(item)
+        records=[]
+        for row in mapped_cve_records(item):
+            record=dict(row)
+            record['status']=('Version mismatch indicated by local data'
+                              if row['id'] in excluded else 'Mapped candidate — applicability not confirmed')
+            record['reference_url']='https://nvd.nist.gov/vuln/detail/'+row['id']
+            records.append(record)
+        inventories.append(records)
+    return inventories
+
+
+# [CVE review] Fetch public metadata automatically for the review inventory.
+# Keep the data out of the attack-path generator and risk-scoring input.
+_NVD_LOCK=threading.Lock()
+_NVD_LAST_REQUEST=0.0
+_NVD_CACHE={}
+_NVD_CACHE_SECONDS=900
+
+
+def _nvd_record(entry):
+    cid=entry['id']
+    descriptions=entry.get('descriptions') or []
+    description=next((v.get('value') for v in descriptions if v.get('lang')=='en'),'')
+    cvss=[]
+    for key in ('cvssMetricV40','cvssMetricV31','cvssMetricV30','cvssMetricV2'):
+        for m in (entry.get('metrics') or {}).get(key,[]):
+            d=m.get('cvssData') or {}
+            if d.get('baseScore') is not None:
+                cvss.append({'version':d.get('version'),'score':d['baseScore'],
+                             'severity':d.get('baseSeverity') or m.get('baseSeverity'),
+                             'source':m.get('source')})
+    return {'id':cid,'description':description,'record_status':entry.get('vulnStatus'),
+            'cvss':cvss,'published':entry.get('published'),'last_modified':entry.get('lastModified'),
+            'retrieved_at':datetime.now().astimezone().isoformat(timespec='seconds'),
+            'source':'NVD','reference_url':'https://nvd.nist.gov/vuln/detail/'+cid,
+            'applicability':'Public record only — verify product/version applicability separately.'}
+
+
+def _nvd_review_batch(ids):
+    global _NVD_LAST_REQUEST
+    ids=list(dict.fromkeys(ids))
+    if not 1<=len(ids)<=100 or any(not re.fullmatch(r'CVE-\d{4}-\d{4,}',cid) for cid in ids):
+        raise ValueError('Invalid CVE identifiers or batch size.')
+    with _NVD_LOCK:
+        now=time.monotonic()
+        cached={cid:_NVD_CACHE[cid][1] for cid in ids
+                if cid in _NVD_CACHE and now-_NVD_CACHE[cid][0]<_NVD_CACHE_SECONDS}
+        missing=[cid for cid in ids if cid not in cached]
+        if not missing:
+            return cached
+        delay=6.1-(time.monotonic()-_NVD_LAST_REQUEST)
+        if delay>0:
+            time.sleep(delay)
+        _NVD_LAST_REQUEST=time.monotonic()
+        url='https://services.nvd.nist.gov/rest/json/cves/2.0?'+urlencode({'cveIds':','.join(missing)})
+        headers={'Accept':'application/json','User-Agent':'ThreatCraft-CVE-Review/1.0'}
+        api_key=os.getenv('NVD_API_KEY','').strip()
+        if api_key:
+            headers['apiKey']=api_key
+        req=Request(url,headers=headers)
+        with urlopen(req,timeout=15) as res:
+            data=json.loads(res.read(32_000_000))
+        records={}
+        for row in data.get('vulnerabilities') or []:
+            entry=row.get('cve') or {}
+            cid=entry.get('id')
+            if cid in missing:
+                records[cid]=_nvd_record(entry)
+                _NVD_CACHE[cid]=(time.monotonic(),records[cid])
+        return {**cached,**records}
+
+
+def enrich_cve_review(inventories,j):
+    """Automatic, non-destructive review enrichment; preserve all local candidates."""
+    ids=list(dict.fromkeys(row['id'] for group in inventories for row in group))
+    records={}; errors=set()
+    for offset in range(0,len(ids),100):
+        batch=ids[offset:offset+100]
+        try:
+            records.update(_nvd_review_batch(batch))
+        except Exception:
+            errors.update(batch)
+            log(j,'[WARN] NVD batch lookup unavailable; local CVE candidates retained.')
+            # Avoid repeated delays after a service outage or rate limit.
+            errors.update(ids[offset+100:])
+            break
+    for group in inventories:
+        for row in group:
+            cid=row['id']
+            if cid in records:
+                row['nvd']=records[cid]
+                row['nvd_lookup_status']='Retrieved'
+            else:
+                row['nvd_lookup_status']='Unavailable' if cid in errors else 'Not returned'
+    return {'requested':len(ids),'retrieved':len(records),
+            'unavailable':len(errors-set(records)),
+            'not_returned':len(set(ids)-set(records)-errors),
+            'checked_at':datetime.now().astimezone().isoformat(timespec='seconds')}
+
+
+def functional_cve_review(full,ai):
+    """Verify references already produced by Agent-2 against fetched public records.
+    This reporting-only pass never creates CVE-to-scenario associations.
+    """
+    catalog={row['id']:row for asset in full.get('assets',[])
+             for row in asset.get('review_cves',[])}
+    section=ai.get('functional_level_analysis') or {}
+    output=[]
+    for index,scenario in enumerate(section.get('functional_scenarios') or []):
+        references=[]
+        for ref in scenario.get('cve_refs') or []:
+            cid=str(ref.get('cve_id') or ref.get('id') or '' if isinstance(ref,dict) else ref).strip().upper()
+            if cid not in catalog or any(r['id']==cid for r in references):
+                continue
+            row=catalog[cid]; nvd=row.get('nvd') or {}
+            references.append({'id':cid,'lookup_status':row.get('nvd_lookup_status'),
+                               'record_status':nvd.get('record_status'),'cvss':nvd.get('cvss',[]),
+                               'last_modified':nvd.get('last_modified'),'source_url':row.get('reference_url'),
+                               'applicability':'Not established by NVD record lookup alone'})
+        output.append({'scenario_index':index,'scenario_id':scenario.get('scenario_id'),
+                       'references':references})
+    return output
+
+
 class WebAnalysis:
     def __init__(self,j,a):
         self.j=j; self.a=a; cfg=j['cfg']; self.backend_path=ROOT/'code'/'backend'/f'parse_attack_graph_{j["domain"]}.py'
         self._report_html_path=str(j['files']['report']);self._raw_result_for_gemini=j['result']
         self._mapping_cache=j['mapping'];self._paths_cache=j['paths']
-        for k,v in {'ai_provider':cfg.get('provider','gemini'),'llm_api_key':cfg.get('key',''),'ai_model':cfg.get('model',''),'tm7':j['tm7'],'mode':cfg['mode'],'target':cfg['target'],'boundary':cfg.get('boundary',''),'depth':cfg['depth'],'out_dir':j['dir'],'additional_info':cfg.get('additional_info','')}.items(): setattr(self,'v_'+k,val(v))
+        for k,v in {'ai_provider':cfg.get('provider','gpt'),'llm_api_key':cfg.get('key',''),'ai_model':cfg.get('model',''),'tm7':j['tm7'],'mode':cfg['mode'],'target':cfg['target'],'boundary':cfg.get('boundary',''),'depth':cfg['depth'],'out_dir':j['dir'],'additional_info':cfg.get('additional_info','')}.items(): setattr(self,'v_'+k,val(v))
         for k,p in j['libs'].items(): setattr(self,'v_'+k,val(p))
     def after(self,ms,callback): callback()
     def _log(self,s): log(self.j,s)
@@ -137,20 +383,180 @@ class WebAnalysis:
         except KeyError: raise AttributeError(n) from None
         return descriptor.__get__(self,type(self))
 
+# [2.61 report/UI] Read existing rule-derived scores, separate from AI review IDs.
+# No recalculation, no assumption that a model-assigned P-number identifies a rule path.
+def existing_rule_risk(j):
+    try:
+        data = read(j['dir'] / 'attack_graph_with_risk_temp.json')
+        raw = j.get('result', {})
+        raw_paths = {tuple(p) for p in raw.get('paths', []) if isinstance(p, list)}
+        values = []
+        for item in data.get('paths', []):
+            if not isinstance(item, dict) or not isinstance(item.get('path'), list):
+                continue
+            score = item.get('risk')
+            parts = item.get('risk_per_asset')
+            if (tuple(item['path']) in raw_paths and type(score) in (int, float)
+                    and isinstance(parts, list) and len(parts) == len(item['path'])
+                    and any(type(v) in (int, float) for v in parts)):
+                values.append(score)
+        if values:
+            return {'count': len(values), 'total_paths': len(raw_paths),
+                    'minimum': min(values), 'maximum': max(values),
+                    'source': 'Existing rule-based path scores (separate from AI review IDs)'}
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    return None
+
+# [Saved Results] One package contains the data needed to restore the UI.
+SAVED_NAME = 'analysis_result.json'
+SAVED_ID = re.compile(r'^(?:[a-fA-F0-9]{32}|[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}(?:-[0-9]{2,})?)$')
+FINAL_FILES = {'json':'attack_paths.json', 'csv':'attack_paths.csv', 'ai':'llm_analysis.json',
+               'graph':'attack_graph.png', 'report':'attack_report.html', 'pdf':'attack_report.pdf',
+               'saved':SAVED_NAME, 'dfd_review':'dfd_review.json'}
+
+def saved_file(p, name):
+    candidate = p / name
+    return candidate if candidate.is_file() and not candidate.is_symlink() else None
+
+def saved_directory(key):
+    if not isinstance(key, str) or not SAVED_ID.fullmatch(key):
+        raise ValueError('Invalid result folder.')
+    p = RUNS / key
+    if p.is_symlink() or not p.is_dir() or p.resolve().parent != RUNS.resolve():
+        raise ValueError('Saved result folder was not found.')
+    return p
+
+def saved_data(p):
+    package = saved_file(p, SAVED_NAME)
+    if package:
+        data = read(package)
+    else:
+        raw, full = saved_file(p, '_ag_tmp_web.json'), saved_file(p, 'attack_paths.json')
+        if not raw or not full:
+            raise ValueError('No completed analysis result in this folder.')
+        af = saved_file(p, 'llm_analysis.json')
+        data = {'raw':read(raw), 'full':read(full), 'ai':read(af) if af else {}, 'dfd':None}
+    if not isinstance(data, dict) or not isinstance(data.get('raw'), dict) or not isinstance(data.get('full'), dict):
+        raise ValueError('Invalid saved result data.')
+    if not data['raw'].get('ok') or 'attack_paths' not in data['full']:
+        raise ValueError('Incomplete result.')
+    if not any(saved_file(p, name) for name in ('attack_report.html', 'attack_report.pdf')):
+        raise ValueError('Report was not saved.')
+    ai = data.get('ai') or {}
+    if not isinstance(ai, dict):
+        raise ValueError('Invalid AI result.')
+    # Domain metadata for new runs; legacy folders can be identified from their schema.
+    d = data.get('domain') or (data['full'].get('meta') or {}).get('domain')
+    if d not in DOMAINS:
+        d = next((name for name, key in [('automotive','vehicle_level_review'),
+                                         ('ics','ics_level_review'),('enterprise','enterprise_level_review')]
+                  if key in ai), None)
+    if d not in DOMAINS:
+        filename = str(data['raw'].get('tm7_path') or '').lower()
+        d = next((name for name in DOMAINS if name in filename), None)
+    data['domain'] = d
+    return data
+
+def list_saved_results():
+    entries = []
+    if not RUNS.is_dir():
+        return entries
+    for p in RUNS.iterdir():
+        if not SAVED_ID.fullmatch(p.name) or p.is_symlink() or not p.is_dir():
+            continue
+        if p.name in JOBS and JOBS[p.name].get('status') not in ('complete','partial'):
+            continue
+        try:
+            data = saved_data(p)
+            raw = data['raw']
+            entries.append({'id':p.name,'domain':data.get('domain'),
+                            'target':raw.get('target_asset_name'), 'mode':raw.get('mode'),
+                            'date':data.get('saved_at') or datetime.fromtimestamp(p.stat().st_mtime).strftime('%Y-%m-%d %H:%M:%S')})
+        except (OSError, ValueError, TypeError):
+            continue
+    return sorted(entries, key=lambda x:x['date'], reverse=True)
+
+def load_saved_result(key, fallback_domain=None):
+    p = saved_directory(key)
+    if key in JOBS:
+        j = JOBS[key]
+        if j.get('status') not in ('complete','partial'):
+            raise ValueError('Analysis is not complete.')
+        return j
+    data = saved_data(p)
+    d = domain(data.get('domain') or fallback_domain)
+    ff = {k:v for k,n in FINAL_FILES.items() if (v:=saved_file(p,n))}
+    j = {'id':key,'domain':d,'dir':p,'status':'partial' if data.get('status')=='partial' else 'complete','progress':100,
+         'message':'Saved partial results loaded (AI incomplete)' if data.get('status')=='partial' else 'Saved results loaded','logs':['Saved results loaded (no AI/API call).'],
+         'elements':[],'dfd':data.get('dfd'),'files':ff,
+         'result':data['raw'],'full':data['full'],'ai':data.get('ai') or {},
+         'analysis_clock':(float(data.get('elapsed_seconds') or 0),None)}
+    modules(d)
+    from report_risk import prune_report_fields
+    prune_report_fields(j['ai'])
+    j['rule_path_risk_summary'] = data.get('rule_path_risk_summary') or existing_rule_risk(j)
+    JOBS[key] = j
+    return j
+
+def save_result_snapshot(j):
+    p = j['dir']
+    risk = existing_rule_risk(j)
+    j['rule_path_risk_summary'] = risk
+    package = {'version':1,'domain':j['domain'],'saved_at':datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+               'elapsed_seconds':int(elapsed_seconds(j)), 'dfd':j.get('dfd'),
+               'raw':j.get('result',{}),'full':j.get('full',{}),'ai':j.get('ai') or {},
+               'rule_path_risk_summary':risk, 'status':j.get('status','complete')}
+    # Keep original evaluation evidence within the snapshot for later auditing.
+    risk_file = saved_file(p, 'attack_graph_with_risk_temp.json')
+    if risk_file:
+        package['rule_risk_evidence'] = read(risk_file)
+    temporary = p / (SAVED_NAME + '.tmp')
+    write(temporary, package)
+    temporary.replace(p / SAVED_NAME)
+    j['files']['saved'] = p / SAVED_NAME
+    # Intermediate raw data and the copied inputs are kept together, off the
+    # top-level result list, rather than deleting potentially useful evidence.
+    source_files = [p/'_ag_tmp_web.json',p/'attack_graph_with_risk_temp.json']
+    tm7 = j.get('tm7')
+    if isinstance(tm7, Path) and tm7.parent == p:
+        source_files.append(tm7)
+    source_files.extend(v for v in j.get('libs',{}).values() if isinstance(v,Path) and v.parent == p)
+    import shutil
+    source = p / '_source'
+    for item in dict.fromkeys(source_files):
+        if item.is_file() and not item.is_symlink():
+            source.mkdir(exist_ok=True)
+            destination = source / item.name
+            if not destination.exists():
+                shutil.move(str(item),str(destination))
+                if item == tm7: j['tm7'] = destination
+                if item == p/'_ag_tmp_web.json': j['files'].pop('raw',None)
+
+
 def finalize(j,selections):
     a,m,b=modules(j['domain']); cfg=j['cfg']; p=j['dir']; result=j['result']
     progress(j,'Enumerating paths…',45)
-    mapping=make_mapping(j,selections); j['mapping']=mapping
+    mapping=make_mapping(j,selections)
+    # [CVE review] Capture candidates before the existing analysis filter.
+    review_inventory=cve_review_inventory(mapping)
+    filter_local_cve_inventory(mapping,j); j['mapping']=mapping
     a._build_tactic_map(read(j['libs']['threat']).get('UnifiedKillChain',{}))
     ni={n['node_id']:a.PathNode(n) for n in result.get('nodes',[]) if n.get('node_id')}
-    raw=result.get('paths',[]); paths=a.enumerate_multi_cycle_paths(raw,ni,max_cycles=cfg['cycles'],max_single=cfg['max_paths']//4,max_multi=cfg['max_paths']-cfg['max_paths']//4);j['paths']=paths
-    meta={'project':cfg.get('project',''),'tm7':str(j['tm7']),'mode':cfg['mode'],'target':cfg['target'],'boundary':cfg.get('boundary',''),'raw_path_count':len(raw)}
-    full=a.build_full_json(mapping,paths,meta); j['full']=full
+    raw=result.get('paths',[]); paths=a.enumerate_single_cycle_paths(raw,ni,max_paths=cfg['max_paths']);j['paths']=paths
+    meta={'domain':j['domain'],'project':cfg.get('project',''),'tm7':str(j['tm7']),'mode':cfg['mode'],'target':cfg['target'],'boundary':cfg.get('boundary',''),'raw_path_count':len(raw)}
+    full=a.build_full_json(mapping,paths,meta)
+    # Export the unfiltered references separately from cves (AI input).
+    for asset, candidates in zip(full.get('assets',[]),review_inventory):
+        asset['review_cves']=candidates
+    j['full']=full
     jp=p/'attack_paths.json'; cp=p/'attack_paths.csv'; write(jp,full);cp.write_text(a.build_full_csv(mapping,paths),encoding='utf-8-sig');j['files'].update(json=jp,csv=cp)
-    by_name={m['name']:m for m in mapping}; enrich=dict(result); enrich['nodes']=[]
+    by_guid={m['asset_guid']:m for m in mapping}; by_name={m['name']:m for m in mapping}
+    enrich=dict(result); enrich['nodes']=[]
+    enrich['mapped_asset_details']=[dict(m, asset_name=m['name']) for m in mapping]
     for n in result.get('nodes',[]):
-        n=dict(n); mm=by_name.get(n.get('asset_name'),{})
-        for k in ('category','asset_type','asset_kind','asset_properties','cwes','cwe_count','threats','threat_count','source'):
+        n=dict(n); mm=by_guid.get(n.get('asset_guid')) or by_name.get(n.get('asset_name'),{})
+        for k in ('category','asset_type','asset_kind','asset_kind_detail','asset_kind_full','categories','asset_properties','cwes','cves','cwe_count','threats','threat_count','source'):
             if k in mm: n[k]=mm[k] or n.get(k) if k in ('category','asset_type','asset_kind') else mm[k]
         enrich['nodes'].append(n)
     if cfg.get('key') or cfg.get('provider')=='ollama':
@@ -167,28 +573,49 @@ def finalize(j,selections):
                     import shutil
                     dest=p/'attack_report.html'; shutil.copyfile(j['files']['report'],dest);j['files']['report']=dest
         except Exception as e: log(j,'[ERROR] AI analysis: '+str(e))
+    # [CVE review] Verify existing Agent-2 references for the saved review output.
+    # Do not revise the generated scenario, attack mechanisms, feasibility or risk.
+    full['functional_cve_review']=functional_cve_review(full,j.get('ai') or {})
+    write(jp,full)
     report=j['files']['report']; pdf=report.with_suffix('.pdf')
-    if report.exists() and (not pdf.exists() or report.stat().st_mtime>pdf.stat().st_mtime):
+    if report.exists() and (j['files'].get('ai') or not pdf.exists() or report.stat().st_mtime>pdf.stat().st_mtime):
         progress(j,'Generating final report…',95)
         try: b._convert_html_to_pdf(report,pdf)
         except Exception as e: log(j,'[WARN] PDF: '+str(e))
     if pdf.exists(): j['files']['pdf']=pdf
-    progress(j,'Done',100);stop_analysis_clock(j);j['status']='complete'
+    ai_requested = bool(cfg.get('key') or cfg.get('provider')=='ollama')
+    ai_data = j.get('ai') or {}
+    system = next((v for k, v in ai_data.items() if k.endswith('_level_review') and isinstance(v, dict)), {})
+    functional = ai_data.get('functional_level_analysis') or {}
+    system_ok = isinstance(system.get('path_reviews'), list) and bool(system['path_reviews'])
+    functional_ok = isinstance(functional, dict) and isinstance(functional.get('functional_scenarios'), list) and bool(functional['functional_scenarios'])
+    j['status'] = 'partial' if ai_requested and not (system_ok and functional_ok) else 'complete'
+    if j['status'] == 'partial':
+        message = 'Rule-based results saved; AI analysis incomplete. See Analysis Log.'
+        log(j, '[ERROR] AI analysis did not return the required result sections.')
+    else:
+        message = 'Done'
+    stop_analysis_clock(j)
+    save_result_snapshot(j)
+    progress(j,message,100)
 
 def api_test(cfg):
-    provider=cfg.get('provider'); model=cfg.get('model'); key=cfg.get('key','')
+    provider=cfg.get('provider') or 'gpt'; model=cfg.get('model') or {'gpt':'gpt-6-luna','gemini':'gemini-3.1-flash-lite-preview','ollama':'llama3.1:8b'}[provider]; key=cfg.get('key','')
     if provider=='gemini':
         from google import genai
         from google.genai import types
         if not key: raise ValueError('Enter an API key.')
         r=genai.Client(api_key=key).models.generate_content(model=model,contents='Reply with exactly: OK',config=types.GenerateContentConfig(max_output_tokens=10));return r.text
     from openai import OpenAI
+    messages=[{'role':'user','content':'Reply with exactly: OK'}]
     if provider=='ollama':
         url=key or os.getenv('OLLAMA_BASE_URL','http://localhost:11434/v1/');url=url.rstrip('/');url=url if url.endswith('/v1') else url+'/v1';c=OpenAI(base_url=url,api_key='ollama',timeout=25)
-    else:
-        if not key: raise ValueError('Enter an API key.')
-        c=OpenAI(api_key=key,timeout=25)
-    return c.chat.completions.create(model=model,messages=[{'role':'user','content':'Reply with exactly: OK'}],max_tokens=10).choices[0].message.content
+        return c.chat.completions.create(model=model,messages=messages,max_tokens=10).choices[0].message.content
+    if not key: raise ValueError('Enter an API key.')
+    c=OpenAI(api_key=key,timeout=25)
+    if model.startswith('gpt-6'):
+        return c.chat.completions.create(model=model,messages=messages,max_completion_tokens=128).choices[0].message.content
+    return c.chat.completions.create(model=model,messages=messages,max_tokens=10).choices[0].message.content
 
 # Responsive screen-only styles for the embedded report. The original HTML/PDF stay unchanged.
 EMBEDDED_REPORT_STYLE = """<style id="threatcraft-embedded-layout">
@@ -237,6 +664,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             route=unquote(urlparse(self.path).path);parts=route.strip('/').split('/')
+            if route in ('/dfd-builder.js', '/dfd-builder.css') or route.startswith('/api/dfd-builder/job/'):
+                return dfd_builder.get(self, route)
             if route=='/':return self.send_file(WEB/'index.html')
             if route in ('/app.js','/style.css'):return self.send_file(WEB/route[1:])
             if route=='/logo.png':return self.send_file(ROOT/'asset'/'logo.png')
@@ -247,14 +676,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(read(ROOT/'code'/'frontend'/domain(parts[2])/f'hierarchy_data_{parts[2]}.json'))
             if len(parts)==4 and parts[:2]==['api','library'] and parts[3] in LIBS:
                 return self.send_json(read(default_lib(domain(parts[2]),parts[3])))
+            if route=='/api/saved-results':return self.send_json(list_saved_results())
             if len(parts)==3 and parts[:2]==['api','job']:return self.send_json(public(JOBS[parts[2]]))
             if len(parts)==3 and parts[:2]==['api','result']:
                 j=JOBS[parts[2]];ai=j.get('ai') or {}; risk=[]
                 scenarios=(ai.get('functional_level_analysis') or {}).get('functional_scenarios') or []
                 if scenarios:
-                    a,_,_=modules(j['domain'])
-                    risk=[a._calc_risk_level_fs(*(sc.get(k,'Negligible') for k in ('safety_impact','financial_impact','operational_impact','privacy_impact')),sc.get('overall_feasibility_rating','Medium')) for sc in scenarios]
-                return self.send_json({'raw':j.get('result',{}),'full':j.get('full',{}),'ai':ai,'functional_risk_levels':risk,'files':files(j)})
+                    risk=[sc.get('risk_level','Not assessed') for sc in scenarios]
+                return self.send_json({'raw':j.get('result',{}),'full':j.get('full',{}),'ai':ai,'functional_risk_levels':risk,'rule_path_risk_summary':j.get('rule_path_risk_summary') or existing_rule_risk(j),'files':files(j)})
             if len(parts)==3 and parts[0]=='output':
                 j=JOBS[parts[1]];p=next((x for x in j['files'].values() if x.name==parts[2] and x.parent==j['dir']),None)
                 if p:
@@ -270,6 +699,8 @@ class Handler(BaseHTTPRequestHandler):
             size=int(self.headers.get('Content-Length','0'))
             if size>50*1024*1024:raise ValueError('Input too large')
             cfg=json.loads(self.rfile.read(size));route=urlparse(self.path).path
+            if route in ('/api/dfd-builder/generate', '/api/dfd-builder/preview'):
+                return dfd_builder.post(self, route, cfg)
             if route=='/api/input':
                 d=domain(cfg['domain']);j=new_job(d)
                 if cfg.get('example'):j['tm7']=ROOT/'example'/({'automotive':'Automotive','ics':'ICS','enterprise':'Enterprise'}[d]+'_DFD.tm7')
@@ -278,6 +709,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not name.lower().endswith('.tm7'):raise ValueError('Select a TM7 file.')
                     j['tm7']=j['dir']/name;j['tm7'].write_bytes(decode(cfg['data']))
                 parse_input(j);return self.send_json(public(j))
+            if route=='/api/load-result':return self.send_json(public(load_saved_result(cfg.get('id'),cfg.get('domain'))))
             if route=='/api/test':return self.send_json({'message':api_test(cfg)})
             j=JOBS[cfg['id']]
             if route=='/api/run' and j['status'] in ('ready','error'):

@@ -1,12 +1,90 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ThreatCraft</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=36"></head><body class="domain-view">
-<header id="brandBar" class="brand-bar" hidden><div class="brand-inner"><div class="brand-lockup"><div><strong>ThreatCraft</strong><span>UKC-guided LLM Attack Scenario Generation</span></div></div><div class="brand-actions"><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" id="themeLight" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</button><button type="button" id="themeDark" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.4A8.7 8.7 0 0 1 8.6 3.5 9 9 0 1 0 20.5 15.4Z"/></svg>Dark</button></div><span id="brandDomain" class="brand-domain"></span><button type="button" class="secondary" id="changeDomain">Change Domain</button><button type="button" class="secondary" id="switchWorkspace" hidden>Analysis Settings</button><button type="button" class="secondary" id="resetAnalysis">Reset Analysis</button></div></div></header><main><div class="content">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ThreatCraft</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=37"><link rel="stylesheet" href="/dfd-builder.css?v=2"></head><body class="domain-view">
+<header id="brandBar" class="brand-bar" hidden><div class="brand-inner"><div class="brand-lockup"><div><strong>ThreatCraft</strong><span>UKC-guided LLM Attack Scenario Generation</span></div></div><div class="brand-actions"><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" id="themeLight" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</button><button type="button" id="themeDark" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.4A8.7 8.7 0 0 1 8.6 3.5 9 9 0 1 0 20.5 15.4Z"/></svg>Dark</button></div><span id="brandDomain" class="brand-domain"></span><button type="button" class="secondary" id="loadSavedResults">Load Results</button><button type="button" class="secondary" id="changeDomain">Change Domain</button><button type="button" class="secondary" id="switchWorkspace" hidden>Analysis Settings</button><button type="button" class="secondary" id="resetAnalysis">Reset Analysis</button></div></div></header><main><div class="content">
 <article class="card log-card" id="logCard" hidden><div class="card-head"><h2>Analysis Progress</h2><div class="progress-metrics"><span id="analysisTime" class="analysis-time"><span id="analysisTimeLabel">Elapsed Time</span> <strong id="elapsedTime">00:00:00</strong></span><span class="progress-value"><span class="progress-spinner" aria-hidden="true"></span><span id="percent" class="tag">0%</span></span></div></div><div class="progress" id="progressTrack" role="progressbar" aria-label="Analysis progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div><div id="progressText" class="muted" role="status">Ready</div><details><summary>Analysis Log</summary><pre id="logs">Ready</pre></details></article>
 <section id="domain" class="page domain-page"><div class="domain-panel"><div class="domain-intro"><div class="title-orbit"><div class="orbit-art" aria-hidden="true"><svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-width="1"><ellipse cx="320" cy="120" rx="267" ry="82" transform="rotate(-10 320 120)" stroke="#90bce5" opacity=".19"/><ellipse cx="320" cy="120" rx="248" ry="68" transform="rotate(11 320 120)" stroke="#c1a1ed" opacity=".15"/></g><g transform="rotate(-10 320 120)"><g><path d="M0 -7 1.8 -1.8 7 0 1.8 1.8 0 7 -1.8 1.8 -7 0 -1.8 -1.8Z" fill="#adf0f5"/><animateMotion dur="13s" repeatCount="indefinite" path="M587 120 A267 82 0 1 1 53 120 A267 82 0 1 1 587 120"/></g><circle r="2.2" fill="#9fbdf8"><animateMotion dur="13s" begin="-6s" repeatCount="indefinite" path="M587 120 A267 82 0 1 1 53 120 A267 82 0 1 1 587 120"/></circle></g><g transform="rotate(11 320 120)"><g><path d="M0 -5 1.3 -1.3 5 0 1.3 1.3 0 5 -1.3 1.3 -5 0 -1.3 -1.3Z" fill="#d5b9ff"/><animateMotion dur="17s" begin="-5s" repeatCount="indefinite" path="M72 120 A248 68 0 1 0 568 120 A248 68 0 1 0 72 120"/></g><circle r="2" fill="#a6dcf5"><animateMotion dur="17s" begin="-12s" repeatCount="indefinite" path="M72 120 A248 68 0 1 0 568 120 A248 68 0 1 0 72 120"/></circle></g></svg></div><h1>ThreatCraft</h1></div><p>UKC-guided LLM Attack Scenario Generation</p></div><div class="domain-grid" id="domains" role="group" aria-label="Select the analysis domain"><button data-domain="automotive" class="domain-card selected" aria-pressed="true"><svg viewBox="0 0 48 48"><path d="M8 28l4-12h24l4 12v9h-5v-4H13v4H8zM12 27h24M15 30h3m12 0h3M16 16l2-5h12l2 5"/></svg><span><strong>Automotive / Vehicle</strong><small>Vehicle cybersecurity attack-path analysis</small></span><i></i></button><button data-domain="ics" class="domain-card" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M8 39V20l12 7V16l12 8V9h8v30zM13 34h4m7 0h4m7 0h3"/></svg><span><strong>ICS / OT</strong><small>Industrial control system attack-path analysis</small></span><i></i></button><button data-domain="enterprise" class="domain-card" aria-pressed="false"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="11" rx="2"/><rect x="6" y="26" width="36" height="11" rx="2"/><path d="M12 13h2m5 0h2m-9 18h2m5 0h2m8-18h7m-7 18h7"/></svg><span><strong>Enterprise IT</strong><small>Enterprise attack-path analysis</small></span><i></i></button></div>
 <div class="domain-actions"><button id="start" class="primary">Start</button></div></div></section><section id="setup" class="page" hidden><div class="heading"><div><div class="eyebrow" id="domainLabel">Automotive / Vehicle</div><h1>Configure analysis</h1><p>Rule-Based Attack Path Discovery with LLM-Guided Scenario Generation</p></div></div>
-<div class="cols"><div class="settings-scroll" id="settingsScroll"><article class="card"><div class="card-head"><h2>Input Files / Libraries</h2></div><label for="tm7">TM7 File</label><div id="drop" class="file-row tm7-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17H5a4 4 0 010-8 7 7 0 0114-1 4 4 0 010 9h-2M12 20V10m-4 4 4-4 4 4"/></svg><span id="fileName" class="file-value" title="Choose a TM7 file">Choose a TM7 file</span><button type="button" class="secondary file-browse" id="browseTM7">Browse</button><input type="file" id="tm7" accept=".tm7" hidden></div><div class="line"></div><details><summary>Library File Settings</summary><div id="libSettings"></div></details></article>
-<article class="card"><div class="card-head"><h2>Analysis Options</h2></div><div class="fields"><label class="wide">Target Asset<input id="target" type="text" autocomplete="off" aria-describedby="targetMatch"><span class="match-note" id="targetMatch" aria-live="polite"></span></label><label class="wide">Trust Boundary<input id="boundary" type="text" autocomplete="off" aria-describedby="boundaryMatch"><span class="match-note" id="boundaryMatch" aria-live="polite"></span></label><label class="wide">Attack Mode<select id="mode"><option value="remote" selected>remote</option><option>adjacent</option><option>local</option><option>physical</option></select></label><label>Max Depth<input id="depth" type="number" min="1" value="30"></label><label>Max Cycles<input id="cycles" type="number" min="1" value="4"></label><label>Max Paths<input id="max_paths" type="number" min="1" value="2000"></label></div><label class="output-field">Output Folder<input id="outputFolder" type="text" value="web_output/"></label></article>
-<article class="card"><div class="card-head"><h2>AI Model</h2></div><label>Provider<select id="provider"><option value="gemini">Gemini</option><option value="gpt">GPT</option><option value="ollama">Ollama</option></select></label><label>AI Model Type<input id="model" value="gemini-3.1-flash-lite-preview"></label><label><span id="keyLabel">AI API Key</span><div class="inputrow"><input id="key" type="password" autocomplete="off" placeholder="Optional"><button id="test" class="secondary">Test</button></div></label><div class="muted small" id="apiStatus"></div></article></div><div class="run-action"><span id="setupSave" class="tools"></span><button id="run" class="primary" disabled>Run Analysis <span>→</span></button></div></div>
+<div class="cols"><div class="settings-scroll" id="settingsScroll"><article class="card"><div class="card-head"><h2>Input Files / Libraries</h2></div><button type="button" id="openDfdBuilder" class="secondary dfd-source-button">Generate DFD <span aria-hidden="true">→</span></button><label for="tm7">TM7 File</label><div id="drop" class="file-row tm7-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17H5a4 4 0 010-8 7 7 0 0114-1 4 4 0 010 9h-2M12 20V10m-4 4 4-4 4 4"/></svg><span id="fileName" class="file-value" title="Choose a TM7 file">Choose a TM7 file</span><button type="button" class="secondary file-browse" id="browseTM7">Browse</button><input type="file" id="tm7" accept=".tm7" hidden></div><div class="line"></div><details><summary>Library File Settings</summary><div id="libSettings"></div></details></article>
+<article class="card"><div class="card-head"><h2>Analysis Options</h2></div><div class="fields"><label class="wide">Target Asset<input id="target" type="text" autocomplete="off" aria-describedby="targetMatch"><span class="match-note" id="targetMatch" aria-live="polite"></span></label><label class="wide">Trust Boundary<input id="boundary" type="text" autocomplete="off" aria-describedby="boundaryMatch"><span class="match-note" id="boundaryMatch" aria-live="polite"></span></label><label class="wide">Attack Mode<select id="mode"><option value="remote" selected>remote</option><option>adjacent</option><option>local</option><option>physical</option></select></label><label>Max Depth<input id="depth" type="number" min="1" value="30"></label><label>Max Paths<input id="max_paths" type="number" min="1" value="500"></label></div><label class="output-field">Output Folder<input id="outputFolder" type="text" value="web_output/"></label></article>
+<article class="card"><div class="card-head"><h2>AI Model</h2></div><label>Provider<select id="provider"><option value="gemini">Gemini</option><option value="gpt" selected>GPT</option><option value="ollama">Ollama</option></select></label><label>AI Model Type<input id="model" value="gpt-6-luna"></label><label><span id="keyLabel">AI API Key</span><div class="inputrow"><input id="key" type="password" autocomplete="off" placeholder="Optional"><button id="test" class="secondary">Test</button></div></label><div class="muted small" id="apiStatus"></div></article></div><div class="run-action"><span id="setupSave" class="tools"></span><button id="run" class="primary" disabled>Run Analysis <span>→</span></button></div></div>
 <article class="card diagram-card" id="diagramCard"><div class="card-head"><div><h2>Data Flow Diagram</h2><p id="dfdCount" class="muted small">No TM7 file</p></div><div class="tools dfd-tools"><button class="secondary" id="resetLayout" disabled>Reset layout</button><button class="iconbutton" data-zoom="out" aria-label="Zoom out">−</button><span id="zoomLevel" class="zoom-level">100%</span><button class="iconbutton" data-zoom="in" aria-label="Zoom in">+</button><button class="secondary" data-zoom="fit">Fit</button><button class="secondary" data-zoom="width">Fit width</button><button class="secondary" id="expandDFD" disabled>Full screen</button></div></div><div class="dfd-legend"><span><i class="legend-target"></i>Target Asset</span><span><i class="legend-boundary"></i>Trust Boundary</span></div><div class="diagram" id="dfd"><div class="empty"><span>◇</span>Data Flow Diagram</div></div></article>
+</section>
+<section id="dfdBuilder" class="page" hidden aria-labelledby="builderTitle">
+  <div class="heading">
+    <div>
+      <h1 id="builderTitle" tabindex="-1">Generate DFD</h1>
+      <p>Build a data flow diagram from a state machine and use case.</p>
+    </div>
+    <button id="builderBack" type="button" class="secondary"><span aria-hidden="true">←</span> Back to Analysis Settings</button>
+  </div>
+  <div class="builder-grid">
+    <article class="card builder-inputs">
+      <div class="card-head"><h2>Input Files</h2></div>
+      <form id="builderGenerate" class="builder-fields">
+        <div class="builder-field">
+          <label for="builderDomain">Domain</label>
+          <select id="builderDomain">
+            <option value="automotive">Automotive / Vehicle</option>
+            <option value="ics">ICS / OT</option>
+            <option value="enterprise">Enterprise IT</option>
+          </select>
+        </div>
+        <div class="builder-field">
+          <label for="builderState">State Machine (Papyrus UML/XMI or JSON)</label>
+          <div class="file-row tm7-row">
+            <span class="file-value" id="builderStateName">Choose a state machine file</span>
+            <button id="browseBuilderState" type="button" class="secondary file-browse" aria-label="Browse for State Machine (Papyrus UML/XMI or JSON)">Browse</button>
+            <input type="file" id="builderState" accept=".uml,.xmi,.json" hidden>
+          </div>
+        </div>
+        <div class="builder-field">
+          <label for="builderUseCase">Use Case TXT</label>
+          <div class="file-row tm7-row">
+            <span class="file-value" id="builderUseCaseName">Choose a TXT file</span>
+            <button id="browseBuilderUseCase" type="button" class="secondary file-browse" aria-label="Browse for Use Case TXT">Browse</button>
+            <input type="file" id="builderUseCase" accept=".txt,text/plain" hidden>
+          </div>
+        </div>
+        <div class="builder-field">
+          <label for="builderKey">OpenAI API Key</label>
+          <input id="builderKey" type="password" autocomplete="off" required>
+        </div>
+        <button id="builderRun" class="primary" type="submit">Generate DFD</button>
+      </form>
+      <progress id="builderProgress" max="100" value="0" aria-label="DFD generation progress" hidden></progress>
+      <p id="builderStatus" class="builder-status small" role="status"></p>
+    </article>
+    <article class="card diagram-card builder-preview" id="builderDiagramCard">
+      <div class="card-head">
+        <div>
+          <h2>Data Flow Diagram</h2>
+          <p id="builderCount" class="muted small">No DFD loaded</p>
+        </div>
+        <div class="tools">
+          <button id="builderJson" class="secondary" type="button" disabled>Download DFD JSON</button>
+          <button id="builderApply" class="primary" type="button" disabled>Use in ThreatCraft <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <fieldset id="builderCandidatePicker" hidden>
+        <legend>Trust Boundaries to Include</legend>
+        <div id="builderCandidates"></div>
+      </fieldset>
+      <div class="builder-viewbar dfd-tools">
+        <button class="iconbutton" type="button" data-builder-zoom="out" aria-label="Zoom out" disabled>−</button>
+        <span class="zoom-level" id="builderZoomLevel">100%</span>
+        <button class="iconbutton" type="button" data-builder-zoom="in" aria-label="Zoom in" disabled>+</button>
+        <button class="secondary" type="button" data-builder-zoom="fit" disabled>Fit</button>
+        <button class="secondary" type="button" data-builder-zoom="width" disabled>Fit width</button>
+        <button class="secondary" type="button" id="builderExpand" disabled>Full screen</button>
+      </div>
+      <div id="builderCanvas" class="diagram">
+        <div class="empty">Generate a DFD or open an existing DFD JSON file.</div>
+      </div>
+      <details id="builderDetails" hidden>
+        <summary>Assets, Data Flows, and Trust Boundaries</summary>
+        <div id="builderModelDetails"></div>
+      </details>
+    </article>
+  </div>
 </section>
 <section id="mapping" class="page" hidden><div class="heading"><div><div class="eyebrow">02 / ASSET MAPPING</div><h1>Asset implementation details</h1></div><div class="tools"><button class="secondary" id="resetMapping">Reset All</button><button class="secondary" id="cancelMapping">Cancel</button><button class="primary" id="finalize">OK · Analyze →</button></div></div><div class="metrics" id="mappingMetrics"></div><article class="card"><div class="card-head"><h2>Identified Assets / Data Flows</h2><input class="search" id="mapSearch" placeholder="Search nodes or edges"></div><div id="mapList"></div></article></section>
 <section id="results" class="page" hidden>
@@ -21,4 +99,4 @@
 <section id="libraries" class="page" hidden><div class="heading"><div><div class="eyebrow">THREAT LIBRARIES</div><h1>Threat libraries</h1><p>Existing domain-specific library data</p></div></div><div class="tabs" id="libraryTabs"></div><article class="card" id="libraryBody"></article></section>
 <section id="example" class="page" hidden><div class="heading"><div><div class="eyebrow">EXAMPLE REPORT</div><h1>Example report</h1><p>Original Automotive example supplied with ThreatCraft.</p></div><a class="secondary" href="/example-report" target="_blank" rel="noopener">Open report ↗</a></div><article class="card report-card"><iframe id="exampleFrame" title="Example report" sandbox="allow-scripts allow-downloads allow-popups"></iframe></article></section>
 
-<div id="pageActions" class="page-actions" hidden></div></div></main><footer class="site-footer" aria-label="Project information"><div class="footer-inner"><div class="footer-project"><strong>ThreatCraft @ ASE 2026</strong><span>Presented at the IEEE/ACM International Conference on Automated Software Engineering</span></div><div class="footer-credits"><div><a href="https://github.com/heeyapro" target="_blank" rel="noopener noreferrer">GitHub · heeyapro</a></div><div><a href="https://sites.google.com/view/seceng/home" target="_blank" rel="noopener noreferrer">Security Automation aNd Engineering Lab (SANE Lab)</a></div></div></div></footer><div id="toast" role="status" hidden></div><dialog id="detailDialog"><div class="card-head"><h2 id="detailTitle">Details</h2><button class="iconbutton" id="closeDetail">×</button></div><div id="detailContent"></div></dialog><script src="/app.js?v=36"></script></body></html>
+<div id="pageActions" class="page-actions" hidden></div></div></main><footer class="site-footer" aria-label="Project information"><div class="footer-inner"><div class="footer-project"><strong>ThreatCraft @ ASE 2026</strong><span>Presented at the IEEE/ACM International Conference on Automated Software Engineering</span></div><div class="footer-credits"><div><a href="https://github.com/heeyapro" target="_blank" rel="noopener noreferrer">GitHub · heeyapro</a></div><div><a href="https://sites.google.com/view/seceng/home" target="_blank" rel="noopener noreferrer">Security Automation aNd Engineering Lab (SANE Lab)</a></div></div></div></footer><div id="toast" role="status" hidden></div><dialog id="savedResultsDialog"><div class="card-head"><h2>Load Saved Results</h2><button type="button" class="iconbutton" id="closeSavedResults">×</button></div><p class="muted small">Completed results in web_output. Loading does not rerun analysis.</p><div id="savedResultsList"></div></dialog><dialog id="detailDialog"><div class="card-head"><h2 id="detailTitle">Details</h2><button class="iconbutton" id="closeDetail">×</button></div><div id="detailContent"></div></dialog><script src="/app.js?v=40"></script><script src="/dfd-builder.js?v=2"></script></body></html>

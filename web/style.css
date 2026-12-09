@@ -834,16 +834,16 @@ html[data-workspace-theme] body:not(.domain-view) .brand-actions .theme-switch b
 html[data-workspace-theme] body:not(.domain-view) .brand-actions .theme-switch button:hover{background:var(--control-hover);color:var(--text)}
 .theme-switch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* SVG presentation attributes are kept in source; these rules theme only the live view. */
-html[data-workspace-theme] #dfd .dfd-node :is(rect,ellipse):not([fill="#fee2e2"]){fill:var(--graph-node);stroke:var(--graph-line)}
-html[data-workspace-theme] #dfd .dfd-node :is(rect,ellipse)[fill="#fee2e2"]{fill:var(--target-fill);stroke:#ee606a}
-html[data-workspace-theme] #dfd .dfd-node text{fill:var(--graph-label)}
-html[data-workspace-theme] #dfd .dfd-node path,html[data-workspace-theme] #dfd path[marker-end]{stroke:var(--graph-line)}
-html[data-workspace-theme] #dfd #dfdArrow path{fill:var(--graph-line)}
-html[data-workspace-theme] #dfd .dfd-edge-label,html[data-workspace-theme] body.results-view #graphSvg .ag-edge-label{fill:var(--graph-label);stroke:var(--canvas)}
-html[data-workspace-theme] #dfd .dfd-boundary rect{fill:var(--boundary-neutral);stroke:var(--boundary-neutral-stroke)}
-html[data-workspace-theme] #dfd .dfd-boundary rect[fill="#fce6bb"]{fill:var(--boundary-fill);stroke:var(--boundary-stroke)}
-html[data-workspace-theme] #dfd .dfd-boundary text{fill:var(--boundary-neutral-label)}
-html[data-workspace-theme] #dfd .dfd-boundary text[fill="#945d10"]{fill:var(--boundary-label)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-node :is(rect,ellipse):not([fill="#fee2e2"]){fill:var(--graph-node);stroke:var(--graph-line)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-node :is(rect,ellipse)[fill="#fee2e2"]{fill:var(--target-fill);stroke:#ee606a}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-node text{fill:var(--graph-label)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-node path,html[data-workspace-theme] :is(#dfd,#builderCanvas) path[marker-end]{stroke:var(--graph-line)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-arrow path{fill:var(--graph-line)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-edge-label,html[data-workspace-theme] body.results-view #graphSvg .ag-edge-label{fill:var(--graph-label);stroke:var(--canvas)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-boundary rect{fill:var(--boundary-neutral);stroke:var(--boundary-neutral-stroke)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-boundary rect[fill="#fce6bb"]{fill:var(--boundary-fill);stroke:var(--boundary-stroke)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-boundary text{fill:var(--boundary-neutral-label)}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-boundary text[fill="#945d10"]{fill:var(--boundary-label)}
 html[data-workspace-theme] #graphSvg .ag-edge{stroke:var(--graph-line)}
 html[data-workspace-theme] #graphSvg #agArrow path{fill:var(--graph-line)}
 html[data-workspace-theme] #graphSvg .ag-node text:first-of-type{fill:var(--graph-label)}
@@ -864,8 +864,8 @@ html[data-workspace-theme="dark"] body:not(.domain-view) .legend-target{backgrou
 html[data-workspace-theme="dark"] body:not(.domain-view) .legend-boundary{background:var(--boundary-fill);border-color:var(--boundary-stroke)}
 html[data-workspace-theme] body:not(.domain-view) #aiBody{background:var(--surface);border-color:var(--border)}
 html[data-workspace-theme] body:not(.domain-view) #aiBody .ai-records .tablewrap{background:var(--field);border-color:var(--border)}
-html[data-workspace-theme] #dfd .dfd-node :is(rect,ellipse)[stroke="#176e80"]{stroke:#57abc2}
-html[data-workspace-theme] #dfd .dfd-boundary rect[stroke="#176e80"]{stroke:#57abc2}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-node :is(rect,ellipse)[stroke="#176e80"]{stroke:#57abc2}
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-boundary rect[stroke="#176e80"]{stroke:#57abc2}
 html[data-workspace-theme="dark"] body:not(.domain-view) .tag{background:var(--subtle);border-color:var(--border);color:var(--text)}
 html[data-workspace-theme="dark"] body:not(.domain-view) .step .phase:not(.Entry):not(.In):not(.Through):not(.Out){background:var(--subtle);color:var(--text)}
 html[data-workspace-theme] body.setup-view #setup .dfd-legend{color:var(--secondary-text)}
@@ -921,7 +921,7 @@ html[data-workspace-theme="dark"] body:not(.domain-view) #mappingMetrics{backgro
 html[data-workspace-theme="dark"] body:not(.domain-view) .brand-actions .theme-switch button[aria-pressed=true]{background:#435d88;border-color:#758bb3;color:#fff}
 html[data-workspace-theme="light"] body:not(.domain-view) .brand-actions .theme-switch button[aria-pressed=true]{background:#e2ecff;border-color:#b7cae8;color:#254878}
 /* A nearly opaque label halo makes diagram text legible over crossing edges. */
-html[data-workspace-theme] #dfd .dfd-edge-label,
+html[data-workspace-theme] :is(#dfd,#builderCanvas) .dfd-edge-label,
 html[data-workspace-theme] body.results-view #graphSvg .ag-edge-label{stroke:var(--canvas);stroke-width:2.5px;paint-order:stroke}
 
 
@@ -1078,18 +1078,20 @@ body.results-view #logCard {
 }
 
 /* Shared geometry for settings and results. */
-body:is(.setup-view,.results-view) .content {
+body:is(.setup-view,.results-view,.dfd-builder-view) .content {
     max-width: 2200px;
     padding: 45px clamp(16px, 2vw, 36px) 26px;
 }
-body:is(.setup-view,.results-view) #logCard {
+body:is(.setup-view,.results-view,.dfd-builder-view) #logCard {
     margin-bottom: 36px;
 }
 body.setup-view #setup > .heading,
+body.dfd-builder-view #dfdBuilder > .heading,
 body.results-view #results > .result-heading {
     margin-bottom: 30px;
 }
 body.setup-view #setup > .heading h1,
+body.dfd-builder-view #dfdBuilder > .heading h1,
 body.results-view #results > .result-heading h1 {
     font-size: 34px;
     line-height: 1.15;
@@ -1097,6 +1099,7 @@ body.results-view #results > .result-heading h1 {
     font-weight: 720;
 }
 body.setup-view #setup > .heading p,
+body.dfd-builder-view #dfdBuilder > .heading p,
 body.results-view #results > .result-heading p {
     margin-top: 5px;
     font-size: 16px;
@@ -1107,27 +1110,63 @@ body.results-view #results > .result-heading .eyebrow {
     display: none;
 }
 @media (max-width: 740px) {
-    body:is(.setup-view,.results-view) .content {
+    body:is(.setup-view,.results-view,.dfd-builder-view) .content {
         padding-top: 24px;
     }
-    body:is(.setup-view,.results-view) #logCard {
+    body:is(.setup-view,.results-view,.dfd-builder-view) #logCard {
         margin-bottom: 24px;
     }
     body.setup-view #setup > .heading,
+    body.dfd-builder-view #dfdBuilder > .heading,
     body.results-view #results > .result-heading {
         margin-bottom: 18px;
     }
     body.setup-view #setup > .heading h1,
+    body.dfd-builder-view #dfdBuilder > .heading h1,
     body.results-view #results > .result-heading h1 {
         font-size: 28px;
     }
 }
 
-body:is(.setup-view,.results-view) .brand-lockup strong {
+body:is(.setup-view,.results-view,.dfd-builder-view) .brand-lockup strong {
     font-size: clamp(30px, 2.2vw, 36px);
     line-height: 1.05;
     letter-spacing: -0.8px;
 }
-body:is(.setup-view,.results-view) .brand-bar::after {
+body:is(.setup-view,.results-view,.dfd-builder-view) .brand-bar::after {
     display: none;
+}
+
+/* Keep the sticky analysis progress card opaque in both themes. */
+html[data-workspace-theme="light"] body:not(.domain-view) #logCard[data-status="running"] {
+    background: #f7f9fd;
+}
+html[data-workspace-theme="dark"] body:not(.domain-view) #logCard[data-status="running"] {
+    background: #293950;
+}
+
+/* Priority threat identifiers occupy the full summary row. */
+#aiBody .ai-facts > .ai-priority-threats {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(120px, 18%) minmax(0, 1fr);
+}
+#aiBody .ai-priority-threats .ai-inline-list {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+@media (max-width:600px) {
+    #aiBody .ai-facts > .ai-priority-threats {grid-template-columns: 1fr;}
+}
+
+/* Keep saved-results dialog opaque above the dimmed workspace. */
+#savedResultsDialog {
+    opacity: 1;
+    background: #f7f9fd;
+    box-shadow: 0 20px 70px rgba(0,0,0,.28);
+}
+html[data-workspace-theme="light"] #savedResultsDialog {
+    background: #f7f9fd;
+}
+html[data-workspace-theme="dark"] #savedResultsDialog {
+    background: #293950;
 }
