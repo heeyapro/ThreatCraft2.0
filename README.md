@@ -29,7 +29,7 @@
 
   <li>
     <b>Run ThreatCraft</b><br/>
-
+    :
     <pre><code>python run_web.py</code></pre>
   </li>
 </ol>
