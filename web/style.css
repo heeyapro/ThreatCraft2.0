@@ -1170,3 +1170,34 @@ html[data-workspace-theme="light"] #savedResultsDialog {
 html[data-workspace-theme="dark"] #savedResultsDialog {
     background: #293950;
 }
+
+/* Keep node details readable above the workspace in either theme. */
+html[data-workspace-theme] body #detailDialog {
+    background: #f7f9fd;
+    opacity: 1;
+    box-shadow: 0 20px 70px rgba(0,0,0,.28);
+    overscroll-behavior: contain;
+}
+html[data-workspace-theme="dark"] body #detailDialog {
+    background: #25344b;
+}
+#detailDialog::backdrop {
+    background: rgba(12,20,34,.66);
+}
+.graph-node-detail {
+    display: grid;
+    gap: 16px;
+}
+.graph-node-detail > section { min-width: 0; }
+.graph-node-detail h3 { margin-bottom: 6px; }
+.graph-node-phases {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+}
+.graph-node-detail .tablewrap { margin: 0; }
+.graph-node-detail :is(th,td) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

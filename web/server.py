@@ -617,7 +617,7 @@ def api_test(cfg):
         return c.chat.completions.create(model=model,messages=messages,max_completion_tokens=128).choices[0].message.content
     return c.chat.completions.create(model=model,messages=messages,max_tokens=10).choices[0].message.content
 
-# Responsive screen-only styles for the embedded report. The original HTML/PDF stay unchanged.
+# Responsive screen-only styles for the embedded report.
 EMBEDDED_REPORT_STYLE = """<style id="threatcraft-embedded-layout">
 @media screen {
  html,body{width:100%;margin:0;box-sizing:border-box;overflow-x:hidden;background:#dce3ec;color:#20344c;font-family:Arial,sans-serif;font-size:16px;line-height:1.55}
@@ -646,19 +646,25 @@ EMBEDDED_REPORT_LIGHT = """<style id="threatcraft-embedded-light">
 }
 </style>"""
 
-def embedded_report_bytes(p,theme='dark'):
-    html=p.read_text(encoding='utf-8-sig')
+def embedded_report_html(html,theme='dark'):
     if not re.search(r'<meta[^>]+name=["\']viewport["\']',html,re.I):
         html=re.sub(r'</head\s*>','<meta name="viewport" content="width=device-width, initial-scale=1"></head>',html,count=1,flags=re.I)
     html=re.sub(r'</head\s*>',lambda _:EMBEDDED_REPORT_STYLE+(EMBEDDED_REPORT_LIGHT if theme=='light' else '')+'</head>',html,count=1,flags=re.I)
+    return html
+
+def report_bytes(p, embedded=False, theme='dark'):
+    from report_overview import format_saved_report
+    html = format_saved_report(p)
+    if embedded:
+        html = embedded_report_html(html, theme)
     return html.encode('utf-8')
 
 class Handler(BaseHTTPRequestHandler):
     def send_json(self,obj,code=200):
         b=json.dumps(obj,ensure_ascii=False,default=str).encode();self.send_response(code);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(b)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(b)
-    def send_file(self,p,attachment=False,embedded=False,theme='dark'):
+    def send_file(self,p,attachment=False,embedded=False,theme='dark',report=False):
         if not p.is_file(): return self.send_error(404)
-        b=embedded_report_bytes(p,theme) if embedded and p.suffix.lower()=='.html' else p.read_bytes();self.send_response(200);self.send_header('Content-Type',{'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8'}.get(p.suffix.lower()) or mimetypes.guess_type(str(p))[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(b)));self.send_header('X-Content-Type-Options','nosniff');self.send_header('Cache-Control','no-store')
+        b=report_bytes(p,embedded,theme) if report else p.read_bytes();self.send_response(200);self.send_header('Content-Type',{'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8'}.get(p.suffix.lower()) or mimetypes.guess_type(str(p))[0] or 'application/octet-stream');self.send_header('Content-Length',str(len(b)));self.send_header('X-Content-Type-Options','nosniff');self.send_header('Cache-Control','no-store')
         if attachment:self.send_header('Content-Disposition',f'attachment; filename="{p.name}"')
         self.end_headers();self.wfile.write(b)
     def do_GET(self):
@@ -688,7 +694,8 @@ class Handler(BaseHTTPRequestHandler):
                 j=JOBS[parts[1]];p=next((x for x in j['files'].values() if x.name==parts[2] and x.parent==j['dir']),None)
                 if p:
                     query=parse_qs(urlparse(self.path).query)
-                    return self.send_file(p,embedded=(p==j['files'].get('report') and query.get('view')==['embedded']),theme=query.get('theme',['dark'])[0])
+                    return self.send_file(p,embedded=query.get('view')==['embedded'],
+                                          theme=query.get('theme',['dark'])[0],report=p==j['files'].get('report'))
             return self.send_error(404)
         except Exception as e:self.send_json({'error':str(e)},400)
     def do_POST(self):

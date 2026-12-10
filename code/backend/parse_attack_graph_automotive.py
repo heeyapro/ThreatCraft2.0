@@ -981,9 +981,10 @@ def generate_html_report(
     vehicle_review_html = re.sub(r"\[INFERRED\]\s*", "", vehicle_review_html, flags=re.IGNORECASE)
     functional_level_html = re.sub(r"\[INFERRED\]\s*", "", functional_level_html, flags=re.IGNORECASE)
 
-    ai_badge = ""
-    if gemini_vehicle_review or gemini_functional:
-        ai_badge = "<span style='background:#8b5cf6;color:white;padding:2px 10px;border-radius:4px;font-size:11px;margin-left:8px'>Included AI analysis</span>"
+    from report_overview import format_report, render_report_overview
+    report_overview = render_report_overview(
+        target_asset_name, mode, boundary_name, relevant_threat_count, impact_record, impact_label,
+    )
 
     html = f"""
 <!DOCTYPE html>
@@ -1004,9 +1005,6 @@ def generate_html_report(
         .section {{ margin-top: 22px; break-inside: avoid-page; page-break-inside: avoid; }}
         .ai-section {{ margin-top: 22px; border: 2px solid #8b5cf6; border-radius: 10px; padding: 16px; background: #faf5ff; }}
         .ai-section h2 {{ border-left-color: #8b5cf6; }}
-        .grid {{ display: grid; grid-template-columns: repeat(3, minmax(160px, 1fr)); gap: 10px; break-inside: avoid-page; page-break-inside: avoid; }}
-        .metric {{ background: #ffffff; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; }}
-        .metric b {{ display: block; font-size: 12px; color: #374151; margin-bottom: 4px; }}
         table {{ width: 100%; border-collapse: collapse; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; font-size: 12px; table-layout: fixed; }}
         th, td {{ border: 1px solid #d1d5db; padding: 7px 8px; text-align: left; vertical-align: top; }}
         th {{ background: #eef2f7; font-size: 12px; }}
@@ -1019,7 +1017,7 @@ def generate_html_report(
         .path-id-col {{ white-space: nowrap; width: 72px; }}
         ul {{ margin-top: 6px; }}
         thead {{ display: table-header-group; }}
-        tr, img, .metric, .card, .figure-wrap {{ break-inside: avoid-page; page-break-inside: avoid; }}
+        tr, img, .card, .figure-wrap {{ break-inside: avoid-page; page-break-inside: avoid; }}
         p, li, td, th {{ orphans: 3; widows: 3; }}
         .diagram-section {{ border: 1px solid #d1d5db; border-radius: 10px; padding: 14px; margin-top: 10px; background: #fff; break-inside: avoid-page; page-break-inside: avoid; }}
         .diagram-layout {{ display: grid; grid-template-columns: 300px 1fr; gap: 12px; height: 640px; }}
@@ -1029,8 +1027,6 @@ def generate_html_report(
         .detail-pre {{ margin: 10px 0 0 0; padding: 10px; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }}
         .screen-only {{ display: block; }}
         .print-only {{ display: none; }}
-        .impact-grid {{ display:flex; gap:6px; }}
-        .impact-grid .metric {{ flex:1 1 0; min-width:0; box-sizing:border-box; overflow-wrap:break-word; }}
         table {{ max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }}
         th, td {{ box-sizing:border-box; min-width:0; overflow-wrap:break-word; word-wrap:break-word; }}
         .graph-image {{ box-sizing:border-box; padding:0; }}
@@ -1048,9 +1044,6 @@ def generate_html_report(
             th,td {{ padding:4px; overflow-wrap:break-word; }}
             .section,.ai-section {{ break-inside:auto; page-break-inside:auto; }}
             .card {{ max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }}
-            .impact-grid {{ display:flex; gap:3px; }}
-            .impact-grid .metric {{ padding:5px 3px; font-size:8pt; }}
-            .impact-grid .metric b {{ font-size:7.5pt; }}
             .figure-wrap {{ display:block; }}
             .graph-image {{ max-width:100%; max-height:120mm; }}
             .note, .small {{ font-size: 9pt; }}
@@ -1062,38 +1055,10 @@ def generate_html_report(
 </head>
 <body>
     <div class="container">
-    <h1>Threat Analysis and Risk Assessment Report {ai_badge}</h1>
+    <h1>Threat Analysis and Risk Assessment Report</h1>
     <p class=\"note\">This report summarizes the identified attack paths, threat scenarios, impact ratings, and risk treatment decisions for the selected system.</p>
 
-    <div class=\"section\">
-    <h2>1. Item Definition</h2>
-    <div class=\"grid\">
-        <div class=\"metric\"><b>Target Asset</b>{_safe_text(target_asset_name)}</div>
-        <div class=\"metric\"><b>Attack Vector Mode</b>{_safe_text(mode)}</div>
-        <div class=\"metric\"><b>Boundary</b>{_safe_text(boundary_name)}</div>
-    </div>
-    </div>
-
-    <div class=\"section\">
-    <h2>2. Asset Identification</h2>
-    <div class=\"card\">
-        <p><b>Asset:</b> {_safe_text(target_asset_name)}</p>
-        <p><b>Relevant Threat Count:</b> {relevant_threat_count}</p>
-
-    </div>
-    </div>
-
-    <div class=\"section\">
-    <h2>3. Impact Rating</h2>
-    <div class=\"grid impact-grid\">
-        <div class=\"metric\"><b>Safety</b>{_safe_text(impact_record.get('safety'))}</div>
-        <div class=\"metric\"><b>Financial</b>{_safe_text(impact_record.get('financial'))}</div>
-        <div class=\"metric\"><b>Operational</b>{_safe_text(impact_record.get('operational'))}</div>
-        <div class=\"metric\"><b>Privacy</b>{_safe_text(impact_record.get('privacy'))}</div>
-        <div class=\"metric\"><b>Maximum Impact</b>{_safe_text(impact_label)}</div>
-        <div class=\"metric\"><b>Impact Score</b>{_safe_text(impact_record.get('score'))}</div>
-    </div>
-    </div>
+    {report_overview}
 
     <div class=\"section\">
     <h2>4. Damage Scenario Identification</h2>
@@ -1186,7 +1151,8 @@ def generate_html_report(
 
     with open(report_path, "w", encoding="utf-8") as f:
         from report_risk import enrich_report_tables
-        f.write(enrich_report_tables(html, gemini_vehicle_review, gemini_functional))
+        enriched = enrich_report_tables(html, gemini_vehicle_review, gemini_functional)
+        f.write(format_report(enriched))
 
     print(f"[+] HTML report generated: {report_path}")
 
