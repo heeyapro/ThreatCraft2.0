@@ -4853,6 +4853,214 @@
           ]
         }
       ]
+    },
+    {
+      "asset_id": "Asset_120",
+      "asset_name": "Telematics Server",
+      "threats": [
+        {
+          "id": "Threat_07",
+          "name": "Manipulate Communications",
+          "tactics": [
+            "Manipulate Environment"
+          ]
+        },
+        {
+          "id": "Threat_125",
+          "name": "Vehicle Telemetry Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_209",
+          "name": "Vehicle Location Data Disclosure",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_121",
+      "asset_name": "Smart\r\nPhone - Server\r\n Connect",
+      "threats": [
+        {
+          "id": "Threat_07",
+          "name": "Manipulate Communications",
+          "tactics": [
+            "Manipulate Environment"
+          ]
+        },
+        {
+          "id": "Threat_92",
+          "name": "Adversary-in-the-Middle",
+          "tactics": [
+            "Credential Access",
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_125",
+          "name": "Vehicle Telemetry Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_122",
+      "asset_name": "Smart Phone",
+      "threats": [
+        {
+          "id": "Threat_85",
+          "name": "Capture SMS Message",
+          "tactics": [
+            "Credential Access",
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_07",
+          "name": "Manipulate Communications",
+          "tactics": [
+            "Manipulate Environment"
+          ]
+        },
+        {
+          "id": "Threat_124",
+          "name": "Personal Information Collection",
+          "tactics": [
+            "Collection"
+          ]
+        },
+        {
+          "id": "Threat_213",
+          "name": "Loss of Time or Session Coordination Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_214",
+          "name": "Loss of Vehicle Service Availability",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_123",
+      "asset_name": "Brake Solenoid Valve",
+      "threats": [
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_147",
+          "name": "Denial of Service on Vehicle Function",
+          "tactics": [
+            "Affect Vehicle Function"
+          ]
+        },
+        {
+          "id": "Threat_162",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_168",
+          "name": "Manipulation of Operational",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_167",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "Asset_124",
+      "asset_name": "Wheel Sensor",
+      "threats": [
+        {
+          "id": "Threat_04",
+          "name": "Analog Sensor Attacks",
+          "tactics": [
+            "Manipulate Environment",
+            "Affect Vehicle Function"
+          ]
+        },
+        {
+          "id": "Threat_211",
+          "name": "Loss of Vehicle Signal Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_216",
+          "name": "Loss of Vehicle Monitoring Integrity",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "Threat_147",
+          "name": "Denial of Service on Vehicle Function",
+          "tactics": [
+            "Affect Vehicle Function"
+          ]
+        },
+        {
+          "id": "Threat_167",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
     }
   ]
 }

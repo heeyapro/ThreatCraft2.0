@@ -1069,5 +1069,50 @@
     "operational": "Severe",
     "privacy": "Moderate",
     "score": 4
+  },
+  {
+    "asset_id": "Asset_120",
+    "asset_name": "Telematics Server",
+    "safety": "Moderate",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Major",
+    "score": 3
+  },
+  {
+    "asset_id": "Asset_121",
+    "asset_name": "Smart\r\nPhone - Server\r\n Connect",
+    "safety": "Negligible",
+    "financial": "Moderate",
+    "operational": "Major",
+    "privacy": "Major",
+    "score": 3
+  },
+  {
+    "asset_id": "Asset_122",
+    "asset_name": "Smart Phone",
+    "safety": "Negligible",
+    "financial": "Moderate",
+    "operational": "Moderate",
+    "privacy": "Major",
+    "score": 3
+  },
+  {
+    "asset_id": "Asset_123",
+    "asset_name": "Brake Solenoid Valve",
+    "safety": "Major",
+    "financial": "Major",
+    "operational": "Major",
+    "privacy": "Negligible",
+    "score": 3
+  },
+  {
+    "asset_id": "Asset_124",
+    "asset_name": "Wheel Sensor",
+    "safety": "Major",
+    "financial": "Moderate",
+    "operational": "Major",
+    "privacy": "Negligible",
+    "score": 3
   }
 ]

@@ -16,7 +16,10 @@ from html import escape
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 from graphviz import Digraph
-from report_risk import asset_phases, calculate_level, matrix_severity, SEVERITY_LABEL, UNKNOWN, canonical_risk_phases
+from report_risk import (
+    SEVERITY_LABEL, UNKNOWN, asset_phases, calculate_level, canonical_risk_phases,
+    describe_report_rows, matrix_severity,
+)
 
 
 
@@ -277,20 +280,6 @@ def _split_tactics(tactic_text: str) -> List[str]:
 def _is_out_tactic(tactic_text: str) -> bool:
     tactics = _split_tactics(tactic_text)
     return any(t.lower() in OUT_TACTICS for t in tactics)
-
-
-def _make_damage_scenario_text(target_asset_name: str, mode: str, threat_name: str, impact_label: str) -> str:
-    return (
-        f"This technique can directly cause damage to {target_asset_name} via {mode} access by enabling "
-        f"{threat_name}, resulting in {impact_label.lower()} impact on the target asset."
-    )
-
-
-def _make_threat_scenario_text(target_asset_name: str, mode: str, threat_name: str, impact_label: str) -> str:
-    return (
-        f"This technique can be used as a threat scenario against {target_asset_name} via {mode} access and "
-        f"can contribute to a subsequent damage scenario that leads to {impact_label.lower()} impact."
-    )
 
 
 def _find_browser_executable() -> Optional[str]:
@@ -1004,7 +993,6 @@ def generate_html_report(
             "threat_name": threat_name,
             "tactic": tactic,
             "scenario_type": "Threat Scenario",
-            "scenario_text": _make_threat_scenario_text(target_asset_name, mode, threat_name, impact_label),
             "feasibility": feasibility_label,
             "risk_level": risk_level,
             "treatment": treatment,
@@ -1031,13 +1019,14 @@ def generate_html_report(
             "threat_name": threat_name,
             "tactic": tactic,
             "scenario_type": "Damage Scenario",
-            "scenario_text": _make_damage_scenario_text(target_asset_name, mode, threat_name, impact_label),
             "feasibility": feasibility_label,
             "risk_level": risk_level,
             "treatment": treatment,
         }
         scenario_rows.append(row)
         damage_scenario_rows.append(row)
+
+    describe_report_rows(scenario_rows, data, impact_record)
 
     threat_rows_html = "".join(
         f"""
@@ -1071,7 +1060,7 @@ def generate_html_report(
             <td>{_safe_text(row['feasibility'])}</td>
             <td>{_safe_text(row['risk_level'])}</td>
             <td>{_safe_text(cal_label)}</td>
-            <td>{_safe_text(row['treatment'])}</td>
+            <td data-default-control="{_safe_text(row['default_control'])}">{_safe_text(row['treatment'])}</td>
         </tr>
         """
         for row in scenario_rows
@@ -1357,7 +1346,7 @@ def path_phase_counts_remote(path_node_ids: List[str], graph_nodes: Dict[str, di
 
 def is_valid_attack_path_remote(path_node_ids: List[str], graph_nodes: Dict[str, dict]) -> bool:
     cnt = path_phase_counts_remote(path_node_ids, graph_nodes)
-    return (cnt["Entry"] >= 1 and cnt["In"] >= 1 and cnt["Through"] >= 1 and cnt["Out"] == 1)
+    return (cnt["Entry"] >= 1 and cnt["In"] >= 1 and cnt["Through"] >= 1 and cnt["Out"] >= 1)
 
 def path_phase_counts_local(path_node_ids: List[str], graph_nodes: Dict[str, dict]) -> Dict[str, int]:
     cnt = {"In": 0, "Through": 0, "Out": 0}
@@ -1369,7 +1358,7 @@ def path_phase_counts_local(path_node_ids: List[str], graph_nodes: Dict[str, dic
 
 def is_valid_attack_path_local(path_node_ids: List[str], graph_nodes: Dict[str, dict]) -> bool:
     cnt = path_phase_counts_local(path_node_ids, graph_nodes)
-    return (cnt["In"] >= 1 and cnt["Through"] >= 1 and cnt["Out"] == 1)
+    return (cnt["In"] >= 1 and cnt["Through"] >= 1 and cnt["Out"] >= 1)
 
 def dedupe_paths(paths: List[List[str]]) -> List[List[str]]:
     seen: Set[Tuple[str, ...]] = set()

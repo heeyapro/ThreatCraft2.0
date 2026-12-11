@@ -70,13 +70,6 @@
           ]
         },
         {
-          "id": "T0881",
-          "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0814",
           "name": "Denial of Service",
           "tactics": [
@@ -119,6 +112,20 @@
           ]
         },
         {
+          "id": "T1694.001",
+          "name": "Default Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0872",
+          "name": "Indicator Removal on Host",
+          "tactics": [
+            "Defense Evasion"
+          ]
+        },
+        {
           "id": "T0823",
           "name": "Graphical User Interface",
           "tactics": [
@@ -140,43 +147,8 @@
           ]
         },
         {
-          "id": "T0861",
-          "name": "Point & Tag Identification",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0893",
-          "name": "Data from Local System",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0878",
-          "name": "Alarm Suppression",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0815",
           "name": "Denial of View",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T0829",
-          "name": "Loss of View",
           "tactics": [
             "Impact"
           ]
@@ -189,13 +161,6 @@
           ]
         },
         {
-          "id": "T1691.002",
-          "name": "Reporting Message",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0881",
           "name": "Service Stop",
           "tactics": [
@@ -205,13 +170,6 @@
         {
           "id": "T0814",
           "name": "Denial of Service",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -570,13 +528,6 @@
           ]
         },
         {
-          "id": "T0893",
-          "name": "Data from Local System",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T0809",
           "name": "Data Destruction",
           "tactics": [
@@ -598,13 +549,6 @@
           ]
         },
         {
-          "id": "T0882",
-          "name": "Theft of Operational Information",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
           "id": "T1691.002",
           "name": "Reporting Message",
           "tactics": [
@@ -614,6 +558,13 @@
         {
           "id": "T0872",
           "name": "Indicator Removal on Host",
+          "tactics": [
+            "Defense Evasion"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
           "tactics": [
             "Defense Evasion"
           ]
@@ -761,38 +712,10 @@
           ]
         },
         {
-          "id": "T0893",
-          "name": "Data from Local System",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T0890",
           "name": "Exploitation for Privilege Escalation",
           "tactics": [
             "Privilege Escalation"
-          ]
-        },
-        {
-          "id": "T0811",
-          "name": "Data from Information Repositories",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0881",
-          "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         },
         {
@@ -807,6 +730,111 @@
           "name": "Indicator Removal on Host",
           "tactics": [
             "Defense Evasion"
+          ]
+        },
+        {
+          "id": "T0819",
+          "name": "Exploit Public-Facing Application",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0886",
+          "name": "Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1694",
+          "name": "Insecure Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.001",
+          "name": "Default Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.002",
+          "name": "Hardcoded Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0862",
+          "name": "Supply Chain Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0871",
+          "name": "Execution through API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0834",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0807",
+          "name": "Command-Line Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0853",
+          "name": "Scripting",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0846",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
           ]
         },
         {
@@ -1182,6 +1210,13 @@
       "asset_id": "A0013",
       "asset_name": "Field I/O",
       "threats": [
+        {
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
         {
           "id": "T0801",
           "name": "Monitor Process State",
@@ -1750,6 +1785,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1779,17 +1821,17 @@
           ]
         },
         {
-          "id": "T0829",
-          "name": "Loss of View",
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
             "Impact"
           ]
         },
         {
-          "id": "T0832",
-          "name": "Manipulation of View",
+          "id": "T0859",
+          "name": "Valid Accounts",
           "tactics": [
-            "Impact"
+            "Persistence"
           ]
         }
       ]
@@ -1806,13 +1848,6 @@
           ]
         },
         {
-          "id": "T0829",
-          "name": "Loss of View",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
           "id": "T0815",
           "name": "Denial of View",
           "tactics": [
@@ -1820,10 +1855,17 @@
           ]
         },
         {
-          "id": "T0881",
-          "name": "Service Stop",
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
-            "Inhibit Response Function"
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
           ]
         }
       ]
@@ -1874,6 +1916,21 @@
       "asset_name": "SCADA Master Station",
       "threats": [
         {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence",
+            "Lateral Movement"
+          ]
+        },
+        {
+          "id": "T0848",
+          "name": "Rogue Master",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
           "id": "T0801",
           "name": "Monitor Process State",
           "tactics": [
@@ -1900,6 +1957,125 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Defense Evasion"
+          ]
+        },
+        {
+          "id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0886",
+          "name": "Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T1694",
+          "name": "Insecure Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.001",
+          "name": "Default Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.002",
+          "name": "Hardcoded Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0862",
+          "name": "Supply Chain Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0849",
+          "name": "Masquerading",
+          "tactics": [
+            "Defense Evasion"
+          ]
+        },
+        {
+          "id": "T0890",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T0823",
+          "name": "Graphical User Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0871",
+          "name": "Execution through API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0834",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0807",
+          "name": "Command-Line Interface",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0853",
+          "name": "Scripting",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0846",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
         }
       ]
     },
@@ -1907,13 +2083,6 @@
       "asset_id": "A0024",
       "asset_name": "SCADA Alarm Server",
       "threats": [
-        {
-          "id": "T0838",
-          "name": "Modify Alarm Settings",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
         {
           "id": "T0878",
           "name": "Alarm Suppression",
@@ -1936,10 +2105,10 @@
           ]
         },
         {
-          "id": "T1691.002",
+          "id": "T1692.002",
           "name": "Reporting Message",
           "tactics": [
-            "Inhibit Response Function"
+            "Defense Evasion"
           ]
         }
       ]
@@ -1956,15 +2125,22 @@
           ]
         },
         {
-          "id": "T0882",
-          "name": "Theft of Operational Information",
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
             "Impact"
           ]
         },
         {
-          "id": "T0832",
-          "name": "Manipulation of View",
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
           "tactics": [
             "Impact"
           ]
@@ -1995,6 +2171,20 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0809",
+          "name": "Data Destruction",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
         }
       ]
     },
@@ -2010,17 +2200,17 @@
           ]
         },
         {
-          "id": "T0882",
-          "name": "Theft of Operational Information",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
           "id": "T0809",
           "name": "Data Destruction",
           "tactics": [
             "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -2056,6 +2246,13 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2083,6 +2280,22 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1693",
+          "name": "Modify Firmware",
+          "tactics": [
+            "Persistence",
+            "Impair Process Control",
+            "Inhibit Response Function"
+          ]
         }
       ]
     },
@@ -2100,6 +2313,27 @@
         {
           "id": "T0880",
           "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0831",
+          "name": "Manipulation of Control",
           "tactics": [
             "Impact"
           ]
@@ -2130,6 +2364,20 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2156,6 +2404,20 @@
           "name": "Reporting Message",
           "tactics": [
             "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -2191,6 +2453,13 @@
           "tactics": [
             "Impair Process Control"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2210,6 +2479,27 @@
           "name": "Reporting Message",
           "tactics": [
             "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -2231,6 +2521,27 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
         }
       ]
     },
@@ -2250,6 +2561,27 @@
           "name": "Command Message",
           "tactics": [
             "Impair Process Control"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0831",
+          "name": "Manipulation of Control",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -2271,6 +2603,27 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0801",
+          "name": "Monitor Process State",
+          "tactics": [
+            "Collection"
+          ]
         }
       ]
     },
@@ -2291,6 +2644,27 @@
           "tactics": [
             "Impair Process Control"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0831",
+          "name": "Manipulation of Control",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2308,6 +2682,27 @@
         {
           "id": "T0829",
           "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0880",
+          "name": "Loss of Safety",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
             "Impact"
           ]
@@ -2338,6 +2733,20 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2362,6 +2771,20 @@
         {
           "id": "T0829",
           "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
             "Impact"
           ]
@@ -2399,6 +2822,13 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2423,6 +2853,20 @@
         {
           "id": "T0829",
           "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
             "Impact"
           ]
@@ -2453,6 +2897,20 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2470,6 +2928,27 @@
         {
           "id": "T0837",
           "name": "Loss of Protection",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0831",
+          "name": "Manipulation of Control",
           "tactics": [
             "Impact"
           ]
@@ -2500,6 +2979,20 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2526,6 +3019,20 @@
           "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -2554,6 +3061,20 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0827",
+          "name": "Loss of Control",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2569,13 +3090,6 @@
           ]
         },
         {
-          "id": "T0811",
-          "name": "Data from Information Repositories",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T1691.002",
           "name": "Reporting Message",
           "tactics": [
@@ -2583,10 +3097,108 @@
           ]
         },
         {
-          "id": "T0829",
-          "name": "Loss of View",
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
             "Impact"
+          ]
+        },
+        {
+          "id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0886",
+          "name": "Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694",
+          "name": "Insecure Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.002",
+          "name": "Hardcoded Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0862",
+          "name": "Supply Chain Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0849",
+          "name": "Masquerading",
+          "tactics": [
+            "Defense Evasion"
+          ]
+        },
+        {
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0846",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0890",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T0871",
+          "name": "Execution through API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0834",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
           ]
         }
       ]
@@ -2610,10 +3222,122 @@
           ]
         },
         {
-          "id": "T0829",
-          "name": "Loss of View",
+          "id": "T0826",
+          "name": "Loss of Availability",
           "tactics": [
             "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1692.002",
+          "name": "Reporting Message",
+          "tactics": [
+            "Defense Evasion"
+          ]
+        },
+        {
+          "id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0886",
+          "name": "Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694",
+          "name": "Insecure Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.001",
+          "name": "Default Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.002",
+          "name": "Hardcoded Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0862",
+          "name": "Supply Chain Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0846",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0890",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T0871",
+          "name": "Execution through API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0834",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
           ]
         }
       ]
@@ -2642,6 +3366,20 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2666,6 +3404,20 @@
         {
           "id": "T1691.002",
           "name": "Reporting Message",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -2696,6 +3448,20 @@
           "tactics": [
             "Impair Process Control"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2723,6 +3489,20 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2747,6 +3527,20 @@
         {
           "id": "T0814",
           "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0816",
+          "name": "Device Restart/Shutdown",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -2777,6 +3571,20 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
         }
       ]
     },
@@ -2801,6 +3609,20 @@
         {
           "id": "T1695.002",
           "name": "Ethernet",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -2831,6 +3653,20 @@
           "tactics": [
             "Discovery"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
         }
       ]
     },
@@ -2858,6 +3694,20 @@
           "tactics": [
             "Collection"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
         }
       ]
     },
@@ -2878,6 +3728,27 @@
           "tactics": [
             "Discovery"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0881",
+          "name": "Service Stop",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0814",
+          "name": "Denial of Service",
+          "tactics": [
+            "Inhibit Response Function"
+          ]
         }
       ]
     },
@@ -2893,17 +3764,17 @@
           ]
         },
         {
-          "id": "T1691.002",
-          "name": "Reporting Message",
+          "id": "T0814",
+          "name": "Denial of Service",
           "tactics": [
             "Inhibit Response Function"
           ]
         },
         {
-          "id": "T0814",
-          "name": "Denial of Service",
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         }
       ]
@@ -2939,6 +3810,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2954,17 +3832,17 @@
           ]
         },
         {
-          "id": "T0882",
-          "name": "Theft of Operational Information",
+          "id": "T0826",
+          "name": "Loss of Availability",
           "tactics": [
             "Impact"
           ]
         },
         {
-          "id": "T1691.002",
-          "name": "Reporting Message",
+          "id": "T0832",
+          "name": "Manipulation of View",
           "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         }
       ]
@@ -2981,17 +3859,17 @@
           ]
         },
         {
-          "id": "T0809",
-          "name": "Data Destruction",
+          "id": "T0826",
+          "name": "Loss of Availability",
           "tactics": [
-            "Inhibit Response Function"
+            "Impact"
           ]
         },
         {
-          "id": "T0882",
-          "name": "Theft of Operational Information",
+          "id": "T0881",
+          "name": "Service Stop",
           "tactics": [
-            "Impact"
+            "Inhibit Response Function"
           ]
         }
       ]
@@ -3012,6 +3890,27 @@
           "name": "Point & Tag Identification",
           "tactics": [
             "Collection"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -3040,6 +3939,20 @@
           "tactics": [
             "Persistence"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0882",
+          "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -3067,6 +3980,20 @@
           "tactics": [
             "Collection"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0832",
+          "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -3091,6 +4018,20 @@
         {
           "id": "T0882",
           "name": "Theft of Operational Information",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
           "tactics": [
             "Impact"
           ]
@@ -3128,6 +4069,13 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -3155,6 +4103,20 @@
           "tactics": [
             "Inhibit Response Function"
           ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0829",
+          "name": "Loss of View",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -3167,20 +4129,6 @@
           "name": "Data from Information Repositories",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "T0882",
-          "name": "Theft of Operational Information",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1691.002",
-          "name": "Reporting Message",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         },
         {
@@ -3348,13 +4296,6 @@
           ]
         },
         {
-          "id": "T0892",
-          "name": "Change Credential",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0881",
           "name": "Service Stop",
           "tactics": [
@@ -3373,6 +4314,76 @@
           "name": "Data from Local System",
           "tactics": [
             "Collection"
+          ]
+        },
+        {
+          "id": "T1694.001",
+          "name": "Default Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0886",
+          "name": "Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0890",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0846",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0834",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0853",
+          "name": "Scripting",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0871",
+          "name": "Execution through API",
+          "tactics": [
+            "Execution"
           ]
         }
       ]
@@ -3405,13 +4416,6 @@
         {
           "id": "T0881",
           "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T0892",
-          "name": "Change Credential",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -3601,13 +4605,6 @@
           ]
         },
         {
-          "id": "T0893",
-          "name": "Data from Local System",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T0882",
           "name": "Theft of Operational Information",
           "tactics": [
@@ -3626,6 +4623,118 @@
           "name": "Data Destruction",
           "tactics": [
             "Inhibit Response Function"
+          ]
+        },
+        {
+          "id": "T0846",
+          "name": "Remote System Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0866",
+          "name": "Exploitation of Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0886",
+          "name": "Remote Services",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0859",
+          "name": "Valid Accounts",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694",
+          "name": "Insecure Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.001",
+          "name": "Default Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1694.002",
+          "name": "Hardcoded Credentials",
+          "tactics": [
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T0862",
+          "name": "Supply Chain Compromise",
+          "tactics": [
+            "Initial Access"
+          ]
+        },
+        {
+          "id": "T0840",
+          "name": "Network Connection Enumeration",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0842",
+          "name": "Network Sniffing",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0846.001",
+          "name": "Port Scan",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0888",
+          "name": "Remote System Information Discovery",
+          "tactics": [
+            "Discovery"
+          ]
+        },
+        {
+          "id": "T0890",
+          "name": "Exploitation for Privilege Escalation",
+          "tactics": [
+            "Privilege Escalation"
+          ]
+        },
+        {
+          "id": "T0871",
+          "name": "Execution through API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0834",
+          "name": "Native API",
+          "tactics": [
+            "Execution"
+          ]
+        },
+        {
+          "id": "T0853",
+          "name": "Scripting",
+          "tactics": [
+            "Execution"
           ]
         }
       ]
@@ -3658,6 +4767,13 @@
         {
           "id": "T0832",
           "name": "Manipulation of View",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T0826",
+          "name": "Loss of Availability",
           "tactics": [
             "Impact"
           ]
@@ -3724,22 +4840,8 @@
           ]
         },
         {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
           "id": "T0881",
           "name": "Service Stop",
-          "tactics": [
-            "Inhibit Response Function"
-          ]
-        },
-        {
-          "id": "T1691.002",
-          "name": "Reporting Message",
           "tactics": [
             "Inhibit Response Function"
           ]
@@ -3765,13 +4867,6 @@
           ]
         },
         {
-          "id": "T0882",
-          "name": "Theft of Operational Information",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
           "id": "T0881",
           "name": "Service Stop",
           "tactics": [
@@ -3783,13 +4878,6 @@
           "name": "Manipulation of View",
           "tactics": [
             "Impact"
-          ]
-        },
-        {
-          "id": "T0809",
-          "name": "Data Destruction",
-          "tactics": [
-            "Inhibit Response Function"
           ]
         }
       ]

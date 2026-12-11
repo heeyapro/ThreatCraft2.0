@@ -1860,7 +1860,7 @@ class AIAnalysis:
             html = _re_inj.sub(r"\[INFERRED\]\s*", "", html, flags=_re_inj.IGNORECASE)
             html = html.replace("Provide a Gemini API key to enable this section.", "No analysis result was saved for this section.")
             from report_risk import enrich_report_tables
-            html = enrich_report_tables(html, vehicle_review_data, functional_data)
+            html = enrich_report_tables(html, enterprise_review_data, functional_data)
             Path(report_path).write_text(html, encoding="utf-8")
             return True
         except Exception:

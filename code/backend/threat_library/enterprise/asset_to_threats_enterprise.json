@@ -7,52 +7,10 @@
       "asset_name": "Client / End-User Host",
       "threats": [
         {
-          "id": "T1598",
-          "name": "Phishing for Information",
-          "tactics": [
-            "Reconnaissance"
-          ]
-        },
-        {
-          "id": "T1189",
-          "name": "Drive-by Compromise",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1083",
-          "name": "File and Directory Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
-          "id": "T1003",
-          "name": "OS Credential Dumping",
+          "id": "T1539",
+          "name": "Steal Web Session Cookie",
           "tactics": [
             "Credential Access"
-          ]
-        },
-        {
-          "id": "T1486",
-          "name": "Data Encrypted for Impact",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1685",
-          "name": "Disable or Modify Tools",
-          "tactics": [
-            "Defense Impairment"
           ]
         }
       ]
@@ -1034,39 +992,10 @@
       "asset_name": "Backup Server",
       "threats": [
         {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Initial Access",
-            "Privilege Escalation"
-          ]
-        },
-        {
           "id": "T1490",
           "name": "Inhibit System Recovery",
           "tactics": [
             "Impact"
-          ]
-        },
-        {
-          "id": "T1485",
-          "name": "Data Destruction",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1486",
-          "name": "Data Encrypted for Impact",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1530",
-          "name": "Data from Cloud Storage Object",
-          "tactics": [
-            "Collection"
           ]
         },
         {
@@ -1077,8 +1006,8 @@
           ]
         },
         {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
+          "id": "T1565",
+          "name": "Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -1090,14 +1019,6 @@
       "asset_name": "Log / SIEM Server",
       "threats": [
         {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Initial Access",
-            "Privilege Escalation"
-          ]
-        },
-        {
           "id": "T1685",
           "name": "Disable or Modify Tools",
           "tactics": [
@@ -1105,29 +1026,8 @@
           ]
         },
         {
-          "id": "T1485",
-          "name": "Data Destruction",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
           "id": "T1489",
           "name": "Service Stop",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1490",
-          "name": "Inhibit System Recovery",
           "tactics": [
             "Impact"
           ]
@@ -1225,21 +1125,7 @@
           "id": "T1078.004",
           "name": "Cloud Accounts",
           "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T1098.003",
-          "name": "Additional Cloud Roles",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T1098.005",
-          "name": "Device Registration",
-          "tactics": [
-            "Persistence"
+            "Initial Access"
           ]
         },
         {
@@ -1247,6 +1133,27 @@
           "name": "Steal Application Access Token",
           "tactics": [
             "Credential Access"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1556",
+          "name": "Modify Authentication Process",
+          "tactics": [
+            "Defense Impairment"
+          ]
+        },
+        {
+          "id": "T1069",
+          "name": "Permission Groups Discovery",
+          "tactics": [
+            "Discovery"
           ]
         },
         {
@@ -1289,6 +1196,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1300,14 +1214,7 @@
           "id": "T1078.004",
           "name": "Cloud Accounts",
           "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T1528",
-          "name": "Steal Application Access Token",
-          "tactics": [
-            "Credential Access"
+            "Initial Access"
           ]
         },
         {
@@ -1318,10 +1225,24 @@
           ]
         },
         {
-          "id": "T1531",
-          "name": "Account Access Removal",
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "tactics": [
+            "Credential Access"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
           "tactics": [
             "Impact"
+          ]
+        },
+        {
+          "id": "T1556",
+          "name": "Modify Authentication Process",
+          "tactics": [
+            "Defense Impairment"
           ]
         }
       ]
@@ -1330,6 +1251,20 @@
       "asset_id": "A0027",
       "asset_name": "Multi-Factor Authentication (MFA) Service",
       "threats": [
+         {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1531",
+          "name": "Account Access Removal",
+          "tactics": [
+            "Impact"
+          ]
+        },
         {
           "id": "T1621",
           "name": "Multi-Factor Authentication Request Generation",
@@ -1338,24 +1273,17 @@
           ]
         },
         {
-          "id": "T1098.005",
-          "name": "Device Registration",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T1111",
-          "name": "Two-Factor Authentication Interception",
-          "tactics": [
-            "Credential Access"
-          ]
-        },
-        {
-          "id": "T1531",
-          "name": "Account Access Removal",
+          "id": "T1489",
+          "name": "Service Stop",
           "tactics": [
             "Impact"
+          ]
+        },
+        {
+          "id": "T1556",
+          "name": "Modify Authentication Process",
+          "tactics": [
+            "Defense Impairment"
           ]
         }
       ]
@@ -1391,6 +1319,20 @@
           "tactics": [
             "Persistence"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1485",
+          "name": "Data Destruction",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1422,6 +1364,13 @@
         {
           "id": "T1531",
           "name": "Account Access Removal",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
           "tactics": [
             "Impact"
           ]
@@ -1459,6 +1408,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1493,6 +1449,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1517,6 +1480,20 @@
         {
           "id": "T1485",
           "name": "Data Destruction",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
           "tactics": [
             "Impact"
           ]
@@ -1554,6 +1531,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1585,6 +1569,13 @@
         {
           "id": "T1565.001",
           "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
           "tactics": [
             "Impact"
           ]
@@ -1622,6 +1613,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1490",
+          "name": "Inhibit System Recovery",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1629,13 +1627,6 @@
       "asset_id": "A0036",
       "asset_name": "Cloud Application API Gateway",
       "threats": [
-        {
-          "id": "T1190",
-          "name": "Exploit Public-Facing Application",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
         {
           "id": "T1528",
           "name": "Steal Application Access Token",
@@ -1653,6 +1644,20 @@
         {
           "id": "T1499",
           "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -1683,6 +1688,20 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1485",
+          "name": "Data Destruction",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1709,6 +1728,20 @@
           "name": "Data Destruction",
           "tactics": [
             "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1602",
+          "name": "Data from Configuration Repository",
+          "tactics": [
+            "Collection"
           ]
         }
       ]
@@ -1744,6 +1777,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1770,6 +1810,20 @@
           "name": "Service Stop",
           "tactics": [
             "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1602",
+          "name": "Data from Configuration Repository",
+          "tactics": [
+            "Collection"
           ]
         }
       ]
@@ -1805,6 +1859,13 @@
           "tactics": [
             "Collection"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1831,6 +1892,20 @@
           "name": "Network Device Configuration Dump",
           "tactics": [
             "Collection"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
           ]
         }
       ]
@@ -1859,6 +1934,20 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1874,22 +1963,15 @@
           ]
         },
         {
-          "id": "T1530",
-          "name": "Data from Cloud Storage Object",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T1485",
-          "name": "Data Destruction",
+          "id": "T1489",
+          "name": "Service Stop",
           "tactics": [
             "Impact"
           ]
         },
         {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
+          "id": "T1565",
+          "name": "Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -1917,6 +1999,20 @@
         {
           "id": "T1499",
           "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
           "tactics": [
             "Impact"
           ]
@@ -1954,6 +2050,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -1978,6 +2081,20 @@
         {
           "id": "T1489",
           "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
           "tactics": [
             "Impact"
           ]
@@ -2015,6 +2132,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2049,6 +2173,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2073,6 +2204,20 @@
         {
           "id": "T1489",
           "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -2110,6 +2255,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2144,6 +2296,13 @@
           "tactics": [
             "Defense Impairment"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2159,13 +2318,6 @@
           ]
         },
         {
-          "id": "T1619",
-          "name": "Cloud Storage Object Discovery",
-          "tactics": [
-            "Discovery"
-          ]
-        },
-        {
           "id": "T1485",
           "name": "Data Destruction",
           "tactics": [
@@ -2173,8 +2325,15 @@
           ]
         },
         {
-          "id": "T1490",
-          "name": "Inhibit System Recovery",
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
           "tactics": [
             "Impact"
           ]
@@ -2212,6 +2371,13 @@
           "tactics": [
             "Collection"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2241,8 +2407,8 @@
           ]
         },
         {
-          "id": "T1490",
-          "name": "Inhibit System Recovery",
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
           "tactics": [
             "Impact"
           ]
@@ -2280,6 +2446,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2314,6 +2487,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2341,6 +2521,20 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2356,22 +2550,15 @@
           ]
         },
         {
-          "id": "T1530",
-          "name": "Data from Cloud Storage Object",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T1531",
-          "name": "Account Access Removal",
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
           "tactics": [
             "Impact"
           ]
         },
         {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
           "tactics": [
             "Impact"
           ]
@@ -2409,6 +2596,13 @@
           "tactics": [
             "Collection"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2417,13 +2611,13 @@
       "asset_name": "SaaS Application Integration Gateway",
       "threats": [
         {
-          "id": "T1528",
-          "name": "Steal Application Access Token",
+          "id": "T1526",
+          "name": "Cloud Service Discovery",
           "tactics": [
-            "Credential Access"
+            "Discovery"
           ]
         },
-        {
+        {    
           "id": "T1550.001",
           "name": "Application Access Token",
           "tactics": [
@@ -2431,15 +2625,29 @@
           ]
         },
         {
-          "id": "T1098.001",
-          "name": "Additional Cloud Credentials",
+          "id": "T1199",
+          "name": "Trusted Relationship",
           "tactics": [
-            "Persistence"
+            "Initial Access"
           ]
         },
         {
           "id": "T1499",
           "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565",
+          "name": "Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -2477,6 +2685,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2508,6 +2723,13 @@
         {
           "id": "T1489",
           "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -2545,6 +2767,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2576,6 +2805,13 @@
         {
           "id": "T1565.001",
           "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
           "tactics": [
             "Impact"
           ]
@@ -2613,6 +2849,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2644,6 +2887,13 @@
         {
           "id": "T1565.001",
           "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
           "tactics": [
             "Impact"
           ]
@@ -2681,6 +2931,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2712,6 +2969,13 @@
         {
           "id": "T1489",
           "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -2749,6 +3013,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2780,6 +3051,13 @@
         {
           "id": "T1485",
           "name": "Data Destruction",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -2817,6 +3095,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2848,6 +3133,13 @@
         {
           "id": "T1490",
           "name": "Inhibit System Recovery",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
           "tactics": [
             "Impact"
           ]
@@ -2885,6 +3177,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -2907,17 +3206,24 @@
           ]
         },
         {
-          "id": "T1530",
-          "name": "Data from Cloud Storage Object",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
           "id": "T1565.001",
           "name": "Stored Data Manipulation",
           "tactics": [
             "Impact"
+          ]
+        },
+        {
+          "id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1213",
+          "name": "Data from Information Repositories",
+          "tactics": [
+            "Collection"
           ]
         }
       ]
@@ -2941,17 +3247,10 @@
           ]
         },
         {
-          "id": "T1485",
-          "name": "Data Destruction",
+          "id": "T1565",
+          "name": "Data Manipulation",
           "tactics": [
             "Impact"
-          ]
-        },
-        {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Persistence"
           ]
         }
       ]
@@ -2984,6 +3283,13 @@
         {
           "id": "T1499",
           "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
           "tactics": [
             "Impact"
           ]
@@ -3021,6 +3327,13 @@
           "tactics": [
             "Collection"
           ]
+        },
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -3052,6 +3365,13 @@
         {
           "id": "T1565.001",
           "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1485",
+          "name": "Data Destruction",
           "tactics": [
             "Impact"
           ]
@@ -3089,6 +3409,13 @@
           "tactics": [
             "Exfiltration"
           ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -3123,6 +3450,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1489",
+          "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
         }
       ]
     },
@@ -3135,20 +3469,6 @@
           "name": "Data from Information Repositories",
           "tactics": [
             "Collection"
-          ]
-        },
-        {
-          "id": "T1530",
-          "name": "Data from Cloud Storage Object",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T1485",
-          "name": "Data Destruction",
-          "tactics": [
-            "Impact"
           ]
         },
         {
@@ -3205,40 +3525,6 @@
           "tactics": [
             "Defense Impairment"
           ]
-        }
-      ]
-    },
-    {
-      "asset_id": "A0084",
-      "asset_name": "SaaS Application Permission Registry",
-      "threats": [
-        {
-          "id": "T1098.001",
-          "name": "Additional Cloud Credentials",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T1098.003",
-          "name": "Additional Cloud Roles",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T1528",
-          "name": "Steal Application Access Token",
-          "tactics": [
-            "Credential Access"
-          ]
-        },
-        {
-          "id": "T1531",
-          "name": "Account Access Removal",
-          "tactics": [
-            "Impact"
-          ]
         },
         {
           "id": "T1565.001",
@@ -3250,14 +3536,34 @@
       ]
     },
     {
+      "asset_id": "A0084",
+      "asset_name": "SaaS Application Permission Registry",
+      "threats": [
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1485",
+          "name": "Data Destruction",
+          "tactics": [
+            "Impact"
+          ]
+        }
+      ]
+    },
+    {
       "asset_id": "A0085",
       "asset_name": "Enterprise Token Introspection Service",
       "threats": [
-        {
-          "id": "T1528",
-          "name": "Steal Application Access Token",
+          {
+          "id": "T1556",
+          "name": "Modify Authentication Process",
           "tactics": [
-            "Credential Access"
+            "Defense Impairment"
           ]
         },
         {
@@ -3268,10 +3574,17 @@
           ]
         },
         {
-          "id": "T1531",
-          "name": "Account Access Removal",
+          "id": "T1078",
+          "name": "Valid Accounts",
           "tactics": [
-            "Impact"
+            "Persistence"
+          ]
+        },
+        {
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "tactics": [
+            "Credential Access"
           ]
         },
         {
@@ -3284,6 +3597,13 @@
         {
           "id": "T1499",
           "name": "Endpoint Denial of Service",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565",
+          "name": "Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -3492,6 +3812,13 @@
           "tactics": [
             "Impact"
           ]
+        },
+        {
+          "id": "T1602",
+          "name": "Data from Configuration Repository",
+          "tactics": [
+            "Collection"
+          ]
         }
       ]
     },
@@ -3541,36 +3868,15 @@
       "asset_name": "Data Access Approval Workflow",
       "threats": [
         {
-          "id": "T1098",
-          "name": "Account Manipulation",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
-          "id": "T1528",
-          "name": "Steal Application Access Token",
-          "tactics": [
-            "Credential Access"
-          ]
-        },
-        {
-          "id": "T1531",
-          "name": "Account Access Removal",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
           "id": "T1489",
           "name": "Service Stop",
+          "tactics": [
+            "Impact"
+          ]
+        },
+        {
+          "id": "T1565",
+          "name": "Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -3582,20 +3888,6 @@
       "asset_name": "Backup Restore Approval Service",
       "threats": [
         {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1098",
-          "name": "Account Manipulation",
-          "tactics": [
-            "Persistence"
-          ]
-        },
-        {
           "id": "T1490",
           "name": "Inhibit System Recovery",
           "tactics": [
@@ -3610,8 +3902,8 @@
           ]
         },
         {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
+          "id": "T1565",
+          "name": "Data Manipulation",
           "tactics": [
             "Impact"
           ]
@@ -3623,38 +3915,10 @@
       "asset_name": "Immutable Audit Archive",
       "threats": [
         {
-          "id": "T1530",
-          "name": "Data from Cloud Storage Object",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T1485",
-          "name": "Data Destruction",
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
           "tactics": [
             "Impact"
-          ]
-        },
-        {
-          "id": "T1490",
-          "name": "Inhibit System Recovery",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1565.001",
-          "name": "Stored Data Manipulation",
-          "tactics": [
-            "Impact"
-          ]
-        },
-        {
-          "id": "T1685.002",
-          "name": "Disable or Modify Cloud Log",
-          "tactics": [
-            "Defense Impairment"
           ]
         }
       ]
@@ -3664,36 +3928,15 @@
       "asset_name": "Business Intelligence Report Server",
       "threats": [
         {
-          "id": "T1078",
-          "name": "Valid Accounts",
-          "tactics": [
-            "Initial Access"
-          ]
-        },
-        {
-          "id": "T1213",
-          "name": "Data from Information Repositories",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T1530",
-          "name": "Data from Cloud Storage Object",
-          "tactics": [
-            "Collection"
-          ]
-        },
-        {
-          "id": "T1485",
-          "name": "Data Destruction",
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
           "tactics": [
             "Impact"
           ]
         },
         {
-          "id": "T1499",
-          "name": "Endpoint Denial of Service",
+          "id": "T1565",
+          "name": "Data Manipulation",
           "tactics": [
             "Impact"
           ]
