@@ -1,0 +1,1474 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<uml:Model xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:version="20131001" xmi:id="_vehicle_model" name="Automotive Vehicle Behavioral Model">
+  <ownedComment xmi:id="_model_comment">
+    <body>Synthetic functional test model reconstructed from the supplied vehicle DFD. State machines model normal data exchange; the external zone represents a trust boundary. Sensor and actuator actors are external to the modeled software processes, not necessarily external to the physical vehicle.</body>
+  </ownedComment>
+  <packagedElement xmi:id="_external_zone" xmi:type="uml:Package" name="External Vehicle Boundary">
+    <ownedComment xmi:id="_boundary_comment">
+      <body>Trust Boundary: external vehicle domain. Data exchanges between this package and the remaining vehicle domain cross the boundary.</body>
+    </ownedComment>
+    <packagedElement xmi:id="_asset_03" xmi:type="uml:Class" name="Telematics Server">
+      <ownedComment xmi:id="_asset_03_store">
+        <body>Persistent data store for telematics records; receives and returns telematics data.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_asset_07" xmi:type="uml:Component" name="Smart Phone - Server Connect" classifierBehavior="_asset_07_sm">
+      <ownedBehavior xmi:id="_asset_07_sm" xmi:type="uml:StateMachine" name="Smart Phone - Server Connect">
+        <region xmi:id="_asset_07_region" name="Behavior">
+          <subvertex xmi:id="_asset_07_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+          <subvertex xmi:id="_asset_07_active" xmi:type="uml:State" name="Smart Phone - Server Connect">
+            <entry xmi:id="_asset_07_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+              <language>Natural language</language>
+              <body>Initialize normal Smart Phone - Server Connect operation and communication interfaces.</body>
+            </entry>
+            <exit xmi:id="_asset_07_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+              <language>Natural language</language>
+              <body>Release active operation resources for Smart Phone - Server Connect.</body>
+            </exit>
+          </subvertex>
+          <transition xmi:id="_asset_07_start" name="Initialize" source="_asset_07_initial" target="_asset_07_active"/>
+          <transition xmi:id="_asset_07_F01_tx" name="Send Telematics data to Telematics Server" source="_asset_07_active" target="_asset_07_active" kind="internal" guard="_asset_07_F01_tx_guard">
+            <trigger xmi:id="_asset_07_F01_tx_trigger" name="Telematics data available for Telematics Server" event="_F01_publish"/>
+            <ownedRule xmi:id="_asset_07_F01_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+              <specification xmi:id="_asset_07_F01_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+                <language>Natural language</language>
+                <body>Telematics data is available for normal communication</body>
+              </specification>
+            </ownedRule>
+            <effect xmi:id="_asset_07_F01_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Telematics data to Telematics Server">
+              <language>Natural language</language>
+              <body>Smart Phone - Server Connect delivers Telematics data to Telematics Server; Smart Phone - Server Connect supplies the outbound information to Telematics Server.</body>
+            </effect>
+          </transition>
+          <transition xmi:id="_asset_07_F02_rx" name="Receive Telematics data from Telematics Server" source="_asset_07_active" target="_asset_07_active" kind="internal" guard="_asset_07_F02_rx_guard">
+            <trigger xmi:id="_asset_07_F02_rx_trigger" name="Receive Telematics data from Telematics Server" event="_F02_event"/>
+            <ownedRule xmi:id="_asset_07_F02_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+              <specification xmi:id="_asset_07_F02_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+                <language>Natural language</language>
+                <body>Telematics data is available and accepted for normal processing</body>
+              </specification>
+            </ownedRule>
+            <effect xmi:id="_asset_07_F02_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Telematics data from Telematics Server">
+              <language>Natural language</language>
+              <body>Telematics Server delivers Telematics data to Smart Phone - Server Connect; Smart Phone - Server Connect accepts and processes the received information.</body>
+            </effect>
+          </transition>
+          <transition xmi:id="_asset_07_F03_rx" name="Receive Telematics data from Smart Phone" source="_asset_07_active" target="_asset_07_active" kind="internal" guard="_asset_07_F03_rx_guard">
+            <trigger xmi:id="_asset_07_F03_rx_trigger" name="Receive Telematics data from Smart Phone" event="_F03_event"/>
+            <ownedRule xmi:id="_asset_07_F03_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+              <specification xmi:id="_asset_07_F03_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+                <language>Natural language</language>
+                <body>Telematics data is available and accepted for normal processing</body>
+              </specification>
+            </ownedRule>
+            <effect xmi:id="_asset_07_F03_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Telematics data from Smart Phone">
+              <language>Natural language</language>
+              <body>Smart Phone delivers Telematics data to Smart Phone - Server Connect; Smart Phone - Server Connect accepts and processes the received information.</body>
+            </effect>
+          </transition>
+          <transition xmi:id="_asset_07_F04_tx" name="Send Telematics data to Smart Phone" source="_asset_07_active" target="_asset_07_active" kind="internal" guard="_asset_07_F04_tx_guard">
+            <trigger xmi:id="_asset_07_F04_tx_trigger" name="Telematics data available for Smart Phone" event="_F04_publish"/>
+            <ownedRule xmi:id="_asset_07_F04_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+              <specification xmi:id="_asset_07_F04_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+                <language>Natural language</language>
+                <body>Telematics data is available for normal communication</body>
+              </specification>
+            </ownedRule>
+            <effect xmi:id="_asset_07_F04_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Telematics data to Smart Phone">
+              <language>Natural language</language>
+              <body>Smart Phone - Server Connect delivers Telematics data to Smart Phone; Smart Phone - Server Connect supplies the outbound information to Smart Phone.</body>
+            </effect>
+          </transition>
+        </region>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:id="_asset_08" xmi:type="uml:Actor" name="Smart Phone">
+      <ownedComment xmi:id="_asset_08_actor">
+        <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_asset_21" xmi:type="uml:Actor" name="Artificial satellite">
+      <ownedComment xmi:id="_asset_21_actor">
+        <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+      </ownedComment>
+    </packagedElement>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_02" xmi:type="uml:Component" name="Body Control Module (BCM)" classifierBehavior="_asset_02_sm">
+    <ownedBehavior xmi:id="_asset_02_sm" xmi:type="uml:StateMachine" name="Body Control Module (BCM)">
+      <region xmi:id="_asset_02_region" name="Behavior">
+        <subvertex xmi:id="_asset_02_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_02_active" xmi:type="uml:State" name="Body Control Module (BCM)">
+          <entry xmi:id="_asset_02_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal Body Control Module (BCM) operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_02_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for Body Control Module (BCM).</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_02_start" name="Initialize" source="_asset_02_initial" target="_asset_02_active"/>
+        <transition xmi:id="_asset_02_F12_rx" name="Receive B-CAN data from Gateway" source="_asset_02_active" target="_asset_02_active" kind="internal" guard="_asset_02_F12_rx_guard">
+          <trigger xmi:id="_asset_02_F12_rx_trigger" name="Receive B-CAN data from Gateway" event="_F12_event"/>
+          <ownedRule xmi:id="_asset_02_F12_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_02_F12_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>B-CAN data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_02_F12_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive B-CAN data from Gateway">
+            <language>Natural language</language>
+            <body>Gateway delivers B-CAN data to Body Control Module (BCM); Body Control Module (BCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_02_F13_tx" name="Send B-CAN data to Gateway" source="_asset_02_active" target="_asset_02_active" kind="internal" guard="_asset_02_F13_tx_guard">
+          <trigger xmi:id="_asset_02_F13_tx_trigger" name="B-CAN data available for Gateway" event="_F13_publish"/>
+          <ownedRule xmi:id="_asset_02_F13_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_02_F13_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>B-CAN data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_02_F13_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send B-CAN data to Gateway">
+            <language>Natural language</language>
+            <body>Body Control Module (BCM) delivers B-CAN data to Gateway; Body Control Module (BCM) supplies the outbound information to Gateway.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_02_F14_tx" name="Send Left/Right Signal to Head light" source="_asset_02_active" target="_asset_02_active" kind="internal" guard="_asset_02_F14_tx_guard">
+          <trigger xmi:id="_asset_02_F14_tx_trigger" name="Left/Right Signal available for Head light" event="_F14_publish"/>
+          <ownedRule xmi:id="_asset_02_F14_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_02_F14_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Left/Right Signal is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_02_F14_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Left/Right Signal to Head light">
+            <language>Natural language</language>
+            <body>Body Control Module (BCM) delivers Left/Right Signal to Head light; Body Control Module (BCM) supplies the outbound information to Head light.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_02_F27_rx" name="Receive Lock / Unlock status from Door" source="_asset_02_active" target="_asset_02_active" kind="internal" guard="_asset_02_F27_rx_guard">
+          <trigger xmi:id="_asset_02_F27_rx_trigger" name="Receive Lock / Unlock status from Door" event="_F27_event"/>
+          <ownedRule xmi:id="_asset_02_F27_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_02_F27_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Lock / Unlock status is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_02_F27_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Lock / Unlock status from Door">
+            <language>Natural language</language>
+            <body>Door delivers Lock / Unlock status to Body Control Module (BCM); Body Control Module (BCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_02_F28_tx" name="Send Lock / Unlock operation to Door" source="_asset_02_active" target="_asset_02_active" kind="internal" guard="_asset_02_F28_tx_guard">
+          <trigger xmi:id="_asset_02_F28_tx_trigger" name="Lock / Unlock operation available for Door" event="_F28_publish"/>
+          <ownedRule xmi:id="_asset_02_F28_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_02_F28_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Lock / Unlock operation is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_02_F28_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Lock / Unlock operation to Door">
+            <language>Natural language</language>
+            <body>Body Control Module (BCM) delivers Lock / Unlock operation to Door; Body Control Module (BCM) supplies the outbound information to Door.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_02_F29_rx" name="Receive Opened / Closed status from Door" source="_asset_02_active" target="_asset_02_active" kind="internal" guard="_asset_02_F29_rx_guard">
+          <trigger xmi:id="_asset_02_F29_rx_trigger" name="Receive Opened / Closed status from Door" event="_F29_event"/>
+          <ownedRule xmi:id="_asset_02_F29_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_02_F29_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Opened / Closed status is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_02_F29_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Opened / Closed status from Door">
+            <language>Natural language</language>
+            <body>Door delivers Opened / Closed status to Body Control Module (BCM); Body Control Module (BCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_04" xmi:type="uml:Component" name="GPS" classifierBehavior="_asset_04_sm">
+    <ownedBehavior xmi:id="_asset_04_sm" xmi:type="uml:StateMachine" name="GPS">
+      <region xmi:id="_asset_04_region" name="Behavior">
+        <subvertex xmi:id="_asset_04_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_04_active" xmi:type="uml:State" name="GPS">
+          <entry xmi:id="_asset_04_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal GPS operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_04_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for GPS.</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_04_start" name="Initialize" source="_asset_04_initial" target="_asset_04_active"/>
+        <transition xmi:id="_asset_04_F10_rx" name="Receive GPS data from Artificial satellite" source="_asset_04_active" target="_asset_04_active" kind="internal" guard="_asset_04_F10_rx_guard">
+          <trigger xmi:id="_asset_04_F10_rx_trigger" name="Receive GPS data from Artificial satellite" event="_F10_event"/>
+          <ownedRule xmi:id="_asset_04_F10_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_04_F10_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>GPS data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_04_F10_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive GPS data from Artificial satellite">
+            <language>Natural language</language>
+            <body>Artificial satellite delivers GPS data to GPS; GPS accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_04_F11_tx" name="Send GPS data to TCU" source="_asset_04_active" target="_asset_04_active" kind="internal" guard="_asset_04_F11_tx_guard">
+          <trigger xmi:id="_asset_04_F11_tx_trigger" name="GPS data available for TCU" event="_F11_publish"/>
+          <ownedRule xmi:id="_asset_04_F11_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_04_F11_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>GPS data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_04_F11_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send GPS data to TCU">
+            <language>Natural language</language>
+            <body>GPS delivers GPS data to TCU; GPS supplies the outbound information to TCU.</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_05" xmi:type="uml:Component" name="Gateway" classifierBehavior="_asset_05_sm">
+    <ownedBehavior xmi:id="_asset_05_sm" xmi:type="uml:StateMachine" name="Gateway">
+      <region xmi:id="_asset_05_region" name="Behavior">
+        <subvertex xmi:id="_asset_05_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_05_active" xmi:type="uml:State" name="Gateway">
+          <entry xmi:id="_asset_05_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal Gateway operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_05_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for Gateway.</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_05_start" name="Initialize" source="_asset_05_initial" target="_asset_05_active"/>
+        <transition xmi:id="_asset_05_F09_rx" name="Receive CAN Data from OBD-II" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F09_rx_guard">
+          <trigger xmi:id="_asset_05_F09_rx_trigger" name="Receive CAN Data from OBD-II" event="_F09_event"/>
+          <ownedRule xmi:id="_asset_05_F09_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F09_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>CAN Data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F09_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive CAN Data from OBD-II">
+            <language>Natural language</language>
+            <body>OBD-II delivers CAN Data to Gateway; Gateway accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F12_tx" name="Send B-CAN data to Body Control Module (BCM)" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F12_tx_guard">
+          <trigger xmi:id="_asset_05_F12_tx_trigger" name="B-CAN data available for Body Control Module (BCM)" event="_F12_publish"/>
+          <ownedRule xmi:id="_asset_05_F12_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F12_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>B-CAN data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F12_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send B-CAN data to Body Control Module (BCM)">
+            <language>Natural language</language>
+            <body>Gateway delivers B-CAN data to Body Control Module (BCM); Gateway supplies the outbound information to Body Control Module (BCM).</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F13_rx" name="Receive B-CAN data from Body Control Module (BCM)" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F13_rx_guard">
+          <trigger xmi:id="_asset_05_F13_rx_trigger" name="Receive B-CAN data from Body Control Module (BCM)" event="_F13_event"/>
+          <ownedRule xmi:id="_asset_05_F13_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F13_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>B-CAN data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F13_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive B-CAN data from Body Control Module (BCM)">
+            <language>Natural language</language>
+            <body>Body Control Module (BCM) delivers B-CAN data to Gateway; Gateway accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F15_rx" name="Receive Acceleration data from Engine Control Module (ECM)" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F15_rx_guard">
+          <trigger xmi:id="_asset_05_F15_rx_trigger" name="Receive Acceleration data from Engine Control Module (ECM)" event="_F15_event"/>
+          <ownedRule xmi:id="_asset_05_F15_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F15_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Acceleration data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F15_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Acceleration data from Engine Control Module (ECM)">
+            <language>Natural language</language>
+            <body>Engine Control Module (ECM) delivers Acceleration data to Gateway; Gateway accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F16_tx" name="Send RPM to Engine Control Module (ECM)" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F16_tx_guard">
+          <trigger xmi:id="_asset_05_F16_tx_trigger" name="RPM available for Engine Control Module (ECM)" event="_F16_publish"/>
+          <ownedRule xmi:id="_asset_05_F16_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F16_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>RPM is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F16_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send RPM to Engine Control Module (ECM)">
+            <language>Natural language</language>
+            <body>Gateway delivers RPM to Engine Control Module (ECM); Gateway supplies the outbound information to Engine Control Module (ECM).</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F18_rx" name="Receive C-CAN data from Chassis Control Module (CCM)" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F18_rx_guard">
+          <trigger xmi:id="_asset_05_F18_rx_trigger" name="Receive C-CAN data from Chassis Control Module (CCM)" event="_F18_event"/>
+          <ownedRule xmi:id="_asset_05_F18_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F18_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>C-CAN data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F18_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive C-CAN data from Chassis Control Module (CCM)">
+            <language>Natural language</language>
+            <body>Chassis Control Module (CCM) delivers C-CAN data to Gateway; Gateway accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F19_tx" name="Send C-CAN data to Chassis Control Module (CCM)" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F19_tx_guard">
+          <trigger xmi:id="_asset_05_F19_tx_trigger" name="C-CAN data available for Chassis Control Module (CCM)" event="_F19_publish"/>
+          <ownedRule xmi:id="_asset_05_F19_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F19_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>C-CAN data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F19_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send C-CAN data to Chassis Control Module (CCM)">
+            <language>Natural language</language>
+            <body>Gateway delivers C-CAN data to Chassis Control Module (CCM); Gateway supplies the outbound information to Chassis Control Module (CCM).</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F30_tx" name="Send CAN Data to OBD-II" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F30_tx_guard">
+          <trigger xmi:id="_asset_05_F30_tx_trigger" name="CAN Data available for OBD-II" event="_F30_publish"/>
+          <ownedRule xmi:id="_asset_05_F30_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F30_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>CAN Data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F30_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send CAN Data to OBD-II">
+            <language>Natural language</language>
+            <body>Gateway delivers CAN Data to OBD-II; Gateway supplies the outbound information to OBD-II.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F31_rx" name="Receive CAN from TCU" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F31_rx_guard">
+          <trigger xmi:id="_asset_05_F31_rx_trigger" name="Receive CAN from TCU" event="_F31_event"/>
+          <ownedRule xmi:id="_asset_05_F31_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F31_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>CAN is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F31_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive CAN from TCU">
+            <language>Natural language</language>
+            <body>TCU delivers CAN to Gateway; Gateway accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F32_tx" name="Send CAN to TCU" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F32_tx_guard">
+          <trigger xmi:id="_asset_05_F32_tx_trigger" name="CAN available for TCU" event="_F32_publish"/>
+          <ownedRule xmi:id="_asset_05_F32_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F32_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>CAN is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F32_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send CAN to TCU">
+            <language>Natural language</language>
+            <body>Gateway delivers CAN to TCU; Gateway supplies the outbound information to TCU.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F33_rx" name="Receive Transmission data from Transmission Control Module(TCM)" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F33_rx_guard">
+          <trigger xmi:id="_asset_05_F33_rx_trigger" name="Receive Transmission data from Transmission Control Module(TCM)" event="_F33_event"/>
+          <ownedRule xmi:id="_asset_05_F33_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F33_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Transmission data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F33_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Transmission data from Transmission Control Module(TCM)">
+            <language>Natural language</language>
+            <body>Transmission Control Module(TCM) delivers Transmission data to Gateway; Gateway accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_05_F34_tx" name="Send Transmission data to Transmission Control Module(TCM)" source="_asset_05_active" target="_asset_05_active" kind="internal" guard="_asset_05_F34_tx_guard">
+          <trigger xmi:id="_asset_05_F34_tx_trigger" name="Transmission data available for Transmission Control Module(TCM)" event="_F34_publish"/>
+          <ownedRule xmi:id="_asset_05_F34_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_05_F34_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Transmission data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_05_F34_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Transmission data to Transmission Control Module(TCM)">
+            <language>Natural language</language>
+            <body>Gateway delivers Transmission data to Transmission Control Module(TCM); Gateway supplies the outbound information to Transmission Control Module(TCM).</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_06" xmi:type="uml:Actor" name="OBD-II">
+    <ownedComment xmi:id="_asset_06_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_09" xmi:type="uml:Component" name="Engine Control Module (ECM)" classifierBehavior="_asset_09_sm">
+    <ownedBehavior xmi:id="_asset_09_sm" xmi:type="uml:StateMachine" name="Engine Control Module (ECM)">
+      <region xmi:id="_asset_09_region" name="Behavior">
+        <subvertex xmi:id="_asset_09_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_09_active" xmi:type="uml:State" name="Engine Control Module (ECM)">
+          <entry xmi:id="_asset_09_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal Engine Control Module (ECM) operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_09_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for Engine Control Module (ECM).</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_09_start" name="Initialize" source="_asset_09_initial" target="_asset_09_active"/>
+        <transition xmi:id="_asset_09_F15_tx" name="Send Acceleration data to Gateway" source="_asset_09_active" target="_asset_09_active" kind="internal" guard="_asset_09_F15_tx_guard">
+          <trigger xmi:id="_asset_09_F15_tx_trigger" name="Acceleration data available for Gateway" event="_F15_publish"/>
+          <ownedRule xmi:id="_asset_09_F15_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_09_F15_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Acceleration data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_09_F15_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Acceleration data to Gateway">
+            <language>Natural language</language>
+            <body>Engine Control Module (ECM) delivers Acceleration data to Gateway; Engine Control Module (ECM) supplies the outbound information to Gateway.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_09_F16_rx" name="Receive RPM from Gateway" source="_asset_09_active" target="_asset_09_active" kind="internal" guard="_asset_09_F16_rx_guard">
+          <trigger xmi:id="_asset_09_F16_rx_trigger" name="Receive RPM from Gateway" event="_F16_event"/>
+          <ownedRule xmi:id="_asset_09_F16_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_09_F16_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>RPM is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_09_F16_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive RPM from Gateway">
+            <language>Natural language</language>
+            <body>Gateway delivers RPM to Engine Control Module (ECM); Engine Control Module (ECM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_09_F17_rx" name="Receive Acceleration input from Accelerator Pedal Module" source="_asset_09_active" target="_asset_09_active" kind="internal" guard="_asset_09_F17_rx_guard">
+          <trigger xmi:id="_asset_09_F17_rx_trigger" name="Receive Acceleration input from Accelerator Pedal Module" event="_F17_event"/>
+          <ownedRule xmi:id="_asset_09_F17_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_09_F17_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Acceleration input is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_09_F17_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Acceleration input from Accelerator Pedal Module">
+            <language>Natural language</language>
+            <body>Accelerator Pedal Module delivers Acceleration input to Engine Control Module (ECM); Engine Control Module (ECM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_10" xmi:type="uml:Actor" name="Automatic Transmission (AT) System">
+    <ownedComment xmi:id="_asset_10_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_11" xmi:type="uml:Actor" name="Transmission Park Position Sensor">
+    <ownedComment xmi:id="_asset_11_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_12" xmi:type="uml:Component" name="Airbag Control Unit" classifierBehavior="_asset_12_sm">
+    <ownedBehavior xmi:id="_asset_12_sm" xmi:type="uml:StateMachine" name="Airbag Control Unit">
+      <region xmi:id="_asset_12_region" name="Behavior">
+        <subvertex xmi:id="_asset_12_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_12_active" xmi:type="uml:State" name="Airbag Control Unit">
+          <entry xmi:id="_asset_12_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal Airbag Control Unit operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_12_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for Airbag Control Unit.</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_12_start" name="Initialize" source="_asset_12_initial" target="_asset_12_active"/>
+        <transition xmi:id="_asset_12_F20_rx" name="Receive Diagnostic data from Chassis Control Module (CCM)" source="_asset_12_active" target="_asset_12_active" kind="internal" guard="_asset_12_F20_rx_guard">
+          <trigger xmi:id="_asset_12_F20_rx_trigger" name="Receive Diagnostic data from Chassis Control Module (CCM)" event="_F20_event"/>
+          <ownedRule xmi:id="_asset_12_F20_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_12_F20_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Diagnostic data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_12_F20_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Diagnostic data from Chassis Control Module (CCM)">
+            <language>Natural language</language>
+            <body>Chassis Control Module (CCM) delivers Diagnostic data to Airbag Control Unit; Airbag Control Unit accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_12_F21_rx" name="Receive Colision detection data from Collision detection sensor" source="_asset_12_active" target="_asset_12_active" kind="internal" guard="_asset_12_F21_rx_guard">
+          <trigger xmi:id="_asset_12_F21_rx_trigger" name="Receive Colision detection data from Collision detection sensor" event="_F21_event"/>
+          <ownedRule xmi:id="_asset_12_F21_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_12_F21_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Colision detection data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_12_F21_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Colision detection data from Collision detection sensor">
+            <language>Natural language</language>
+            <body>Collision detection sensor delivers Colision detection data to Airbag Control Unit; Airbag Control Unit accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_12_F22_tx" name="Send Airbag open to Airbag" source="_asset_12_active" target="_asset_12_active" kind="internal" guard="_asset_12_F22_tx_guard">
+          <trigger xmi:id="_asset_12_F22_tx_trigger" name="Airbag open available for Airbag" event="_F22_publish"/>
+          <ownedRule xmi:id="_asset_12_F22_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_12_F22_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Airbag open is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_12_F22_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Airbag open to Airbag">
+            <language>Natural language</language>
+            <body>Airbag Control Unit delivers Airbag open to Airbag; Airbag Control Unit supplies the outbound information to Airbag.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_12_F23_tx" name="Send Airbag system log to Chassis Control Module (CCM)" source="_asset_12_active" target="_asset_12_active" kind="internal" guard="_asset_12_F23_tx_guard">
+          <trigger xmi:id="_asset_12_F23_tx_trigger" name="Airbag system log available for Chassis Control Module (CCM)" event="_F23_publish"/>
+          <ownedRule xmi:id="_asset_12_F23_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_12_F23_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Airbag system log is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_12_F23_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Airbag system log to Chassis Control Module (CCM)">
+            <language>Natural language</language>
+            <body>Airbag Control Unit delivers Airbag system log to Chassis Control Module (CCM); Airbag Control Unit supplies the outbound information to Chassis Control Module (CCM).</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_12_F24_rx" name="Receive Braking data from Chassis Control Module (CCM)" source="_asset_12_active" target="_asset_12_active" kind="internal" guard="_asset_12_F24_rx_guard">
+          <trigger xmi:id="_asset_12_F24_rx_trigger" name="Receive Braking data from Chassis Control Module (CCM)" event="_F24_event"/>
+          <ownedRule xmi:id="_asset_12_F24_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_12_F24_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Braking data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_12_F24_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Braking data from Chassis Control Module (CCM)">
+            <language>Natural language</language>
+            <body>Chassis Control Module (CCM) delivers Braking data to Airbag Control Unit; Airbag Control Unit accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_12_F25_tx" name="Send Diagnostic data to Chassis Control Module (CCM)" source="_asset_12_active" target="_asset_12_active" kind="internal" guard="_asset_12_F25_tx_guard">
+          <trigger xmi:id="_asset_12_F25_tx_trigger" name="Diagnostic data available for Chassis Control Module (CCM)" event="_F25_publish"/>
+          <ownedRule xmi:id="_asset_12_F25_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_12_F25_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Diagnostic data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_12_F25_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Diagnostic data to Chassis Control Module (CCM)">
+            <language>Natural language</language>
+            <body>Airbag Control Unit delivers Diagnostic data to Chassis Control Module (CCM); Airbag Control Unit supplies the outbound information to Chassis Control Module (CCM).</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_12_F26_tx" name="Send Airbag Pre-tensioner operation data to Safety belt Pretensioner" source="_asset_12_active" target="_asset_12_active" kind="internal" guard="_asset_12_F26_tx_guard">
+          <trigger xmi:id="_asset_12_F26_tx_trigger" name="Airbag Pre-tensioner operation data available for Safety belt Pretensioner" event="_F26_publish"/>
+          <ownedRule xmi:id="_asset_12_F26_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_12_F26_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Airbag Pre-tensioner operation data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_12_F26_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Airbag Pre-tensioner operation data to Safety belt Pretensioner">
+            <language>Natural language</language>
+            <body>Airbag Control Unit delivers Airbag Pre-tensioner operation data to Safety belt Pretensioner; Airbag Control Unit supplies the outbound information to Safety belt Pretensioner.</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_13" xmi:type="uml:Component" name="Chassis Control Module (CCM)" classifierBehavior="_asset_13_sm">
+    <ownedBehavior xmi:id="_asset_13_sm" xmi:type="uml:StateMachine" name="Chassis Control Module (CCM)">
+      <region xmi:id="_asset_13_region" name="Behavior">
+        <subvertex xmi:id="_asset_13_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_13_active" xmi:type="uml:State" name="Chassis Control Module (CCM)">
+          <entry xmi:id="_asset_13_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal Chassis Control Module (CCM) operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_13_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for Chassis Control Module (CCM).</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_13_start" name="Initialize" source="_asset_13_initial" target="_asset_13_active"/>
+        <transition xmi:id="_asset_13_F18_tx" name="Send C-CAN data to Gateway" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F18_tx_guard">
+          <trigger xmi:id="_asset_13_F18_tx_trigger" name="C-CAN data available for Gateway" event="_F18_publish"/>
+          <ownedRule xmi:id="_asset_13_F18_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F18_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>C-CAN data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F18_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send C-CAN data to Gateway">
+            <language>Natural language</language>
+            <body>Chassis Control Module (CCM) delivers C-CAN data to Gateway; Chassis Control Module (CCM) supplies the outbound information to Gateway.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F19_rx" name="Receive C-CAN data from Gateway" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F19_rx_guard">
+          <trigger xmi:id="_asset_13_F19_rx_trigger" name="Receive C-CAN data from Gateway" event="_F19_event"/>
+          <ownedRule xmi:id="_asset_13_F19_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F19_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>C-CAN data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F19_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive C-CAN data from Gateway">
+            <language>Natural language</language>
+            <body>Gateway delivers C-CAN data to Chassis Control Module (CCM); Chassis Control Module (CCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F20_tx" name="Send Diagnostic data to Airbag Control Unit" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F20_tx_guard">
+          <trigger xmi:id="_asset_13_F20_tx_trigger" name="Diagnostic data available for Airbag Control Unit" event="_F20_publish"/>
+          <ownedRule xmi:id="_asset_13_F20_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F20_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Diagnostic data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F20_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Diagnostic data to Airbag Control Unit">
+            <language>Natural language</language>
+            <body>Chassis Control Module (CCM) delivers Diagnostic data to Airbag Control Unit; Chassis Control Module (CCM) supplies the outbound information to Airbag Control Unit.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F23_rx" name="Receive Airbag system log from Airbag Control Unit" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F23_rx_guard">
+          <trigger xmi:id="_asset_13_F23_rx_trigger" name="Receive Airbag system log from Airbag Control Unit" event="_F23_event"/>
+          <ownedRule xmi:id="_asset_13_F23_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F23_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Airbag system log is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F23_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Airbag system log from Airbag Control Unit">
+            <language>Natural language</language>
+            <body>Airbag Control Unit delivers Airbag system log to Chassis Control Module (CCM); Chassis Control Module (CCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F24_tx" name="Send Braking data to Airbag Control Unit" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F24_tx_guard">
+          <trigger xmi:id="_asset_13_F24_tx_trigger" name="Braking data available for Airbag Control Unit" event="_F24_publish"/>
+          <ownedRule xmi:id="_asset_13_F24_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F24_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Braking data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F24_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Braking data to Airbag Control Unit">
+            <language>Natural language</language>
+            <body>Chassis Control Module (CCM) delivers Braking data to Airbag Control Unit; Chassis Control Module (CCM) supplies the outbound information to Airbag Control Unit.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F25_rx" name="Receive Diagnostic data from Airbag Control Unit" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F25_rx_guard">
+          <trigger xmi:id="_asset_13_F25_rx_trigger" name="Receive Diagnostic data from Airbag Control Unit" event="_F25_event"/>
+          <ownedRule xmi:id="_asset_13_F25_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F25_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Diagnostic data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F25_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Diagnostic data from Airbag Control Unit">
+            <language>Natural language</language>
+            <body>Airbag Control Unit delivers Diagnostic data to Chassis Control Module (CCM); Chassis Control Module (CCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F38_tx" name="Send Damping Control to Brake Solenoid Valve" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F38_tx_guard">
+          <trigger xmi:id="_asset_13_F38_tx_trigger" name="Damping Control available for Brake Solenoid Valve" event="_F38_publish"/>
+          <ownedRule xmi:id="_asset_13_F38_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F38_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Damping Control is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F38_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Damping Control to Brake Solenoid Valve">
+            <language>Natural language</language>
+            <body>Chassis Control Module (CCM) delivers Damping Control to Brake Solenoid Valve; Chassis Control Module (CCM) supplies the outbound information to Brake Solenoid Valve.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F39_rx" name="Receive Brake Pedal push data from Brake Pedal Module" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F39_rx_guard">
+          <trigger xmi:id="_asset_13_F39_rx_trigger" name="Receive Brake Pedal push data from Brake Pedal Module" event="_F39_event"/>
+          <ownedRule xmi:id="_asset_13_F39_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F39_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Brake Pedal push data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F39_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Brake Pedal push data from Brake Pedal Module">
+            <language>Natural language</language>
+            <body>Brake Pedal Module delivers Brake Pedal push data to Chassis Control Module (CCM); Chassis Control Module (CCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F40_rx" name="Receive Acceleration data from Wheel Sensor" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F40_rx_guard">
+          <trigger xmi:id="_asset_13_F40_rx_trigger" name="Receive Acceleration data from Wheel Sensor" event="_F40_event"/>
+          <ownedRule xmi:id="_asset_13_F40_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F40_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Acceleration data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F40_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Acceleration data from Wheel Sensor">
+            <language>Natural language</language>
+            <body>Wheel Sensor delivers Acceleration data to Chassis Control Module (CCM); Chassis Control Module (CCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F41_tx" name="Send Braking Control to Electronic Parking Brake (EPB) System" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F41_tx_guard">
+          <trigger xmi:id="_asset_13_F41_tx_trigger" name="Braking Control available for Electronic Parking Brake (EPB) System" event="_F41_publish"/>
+          <ownedRule xmi:id="_asset_13_F41_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F41_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Braking Control is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F41_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Braking Control to Electronic Parking Brake (EPB) System">
+            <language>Natural language</language>
+            <body>Chassis Control Module (CCM) delivers Braking Control to Electronic Parking Brake (EPB) System; Chassis Control Module (CCM) supplies the outbound information to Electronic Parking Brake (EPB) System.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_13_F42_rx" name="Receive Up&amp;Down Acceleration data from Wheel Sensor" source="_asset_13_active" target="_asset_13_active" kind="internal" guard="_asset_13_F42_rx_guard">
+          <trigger xmi:id="_asset_13_F42_rx_trigger" name="Receive Up&amp;Down Acceleration data from Wheel Sensor" event="_F42_event"/>
+          <ownedRule xmi:id="_asset_13_F42_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_13_F42_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Up&amp;Down Acceleration data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_13_F42_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Up&amp;Down Acceleration data from Wheel Sensor">
+            <language>Natural language</language>
+            <body>Wheel Sensor delivers Up&amp;Down Acceleration data to Chassis Control Module (CCM); Chassis Control Module (CCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_14" xmi:type="uml:Actor" name="Collision detection sensor">
+    <ownedComment xmi:id="_asset_14_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_15" xmi:type="uml:Actor" name="Airbag">
+    <ownedComment xmi:id="_asset_15_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_16" xmi:type="uml:Actor" name="Safety belt Pretensioner">
+    <ownedComment xmi:id="_asset_16_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_17" xmi:type="uml:Component" name="Door" classifierBehavior="_asset_17_sm">
+    <ownedBehavior xmi:id="_asset_17_sm" xmi:type="uml:StateMachine" name="Door">
+      <region xmi:id="_asset_17_region" name="Behavior">
+        <subvertex xmi:id="_asset_17_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_17_active" xmi:type="uml:State" name="Door">
+          <entry xmi:id="_asset_17_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal Door operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_17_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for Door.</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_17_start" name="Initialize" source="_asset_17_initial" target="_asset_17_active"/>
+        <transition xmi:id="_asset_17_F27_tx" name="Send Lock / Unlock status to Body Control Module (BCM)" source="_asset_17_active" target="_asset_17_active" kind="internal" guard="_asset_17_F27_tx_guard">
+          <trigger xmi:id="_asset_17_F27_tx_trigger" name="Lock / Unlock status available for Body Control Module (BCM)" event="_F27_publish"/>
+          <ownedRule xmi:id="_asset_17_F27_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_17_F27_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Lock / Unlock status is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_17_F27_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Lock / Unlock status to Body Control Module (BCM)">
+            <language>Natural language</language>
+            <body>Door delivers Lock / Unlock status to Body Control Module (BCM); Door supplies the outbound information to Body Control Module (BCM).</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_17_F28_rx" name="Receive Lock / Unlock operation from Body Control Module (BCM)" source="_asset_17_active" target="_asset_17_active" kind="internal" guard="_asset_17_F28_rx_guard">
+          <trigger xmi:id="_asset_17_F28_rx_trigger" name="Receive Lock / Unlock operation from Body Control Module (BCM)" event="_F28_event"/>
+          <ownedRule xmi:id="_asset_17_F28_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_17_F28_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Lock / Unlock operation is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_17_F28_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Lock / Unlock operation from Body Control Module (BCM)">
+            <language>Natural language</language>
+            <body>Body Control Module (BCM) delivers Lock / Unlock operation to Door; Door accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_17_F29_tx" name="Send Opened / Closed status to Body Control Module (BCM)" source="_asset_17_active" target="_asset_17_active" kind="internal" guard="_asset_17_F29_tx_guard">
+          <trigger xmi:id="_asset_17_F29_tx_trigger" name="Opened / Closed status available for Body Control Module (BCM)" event="_F29_publish"/>
+          <ownedRule xmi:id="_asset_17_F29_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_17_F29_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Opened / Closed status is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_17_F29_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Opened / Closed status to Body Control Module (BCM)">
+            <language>Natural language</language>
+            <body>Door delivers Opened / Closed status to Body Control Module (BCM); Door supplies the outbound information to Body Control Module (BCM).</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_18" xmi:type="uml:Component" name="TCU" classifierBehavior="_asset_18_sm">
+    <ownedBehavior xmi:id="_asset_18_sm" xmi:type="uml:StateMachine" name="TCU">
+      <region xmi:id="_asset_18_region" name="Behavior">
+        <subvertex xmi:id="_asset_18_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_18_active" xmi:type="uml:State" name="TCU">
+          <entry xmi:id="_asset_18_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal TCU operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_18_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for TCU.</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_18_start" name="Initialize" source="_asset_18_initial" target="_asset_18_active"/>
+        <transition xmi:id="_asset_18_F05_tx" name="Send Telematics data to Telematics Server" source="_asset_18_active" target="_asset_18_active" kind="internal" guard="_asset_18_F05_tx_guard">
+          <trigger xmi:id="_asset_18_F05_tx_trigger" name="Telematics data available for Telematics Server" event="_F05_publish"/>
+          <ownedRule xmi:id="_asset_18_F05_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_18_F05_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Telematics data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_18_F05_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Telematics data to Telematics Server">
+            <language>Natural language</language>
+            <body>TCU delivers Telematics data to Telematics Server; TCU supplies the outbound information to Telematics Server.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_18_F06_rx" name="Receive Telematic data from Telematics Server" source="_asset_18_active" target="_asset_18_active" kind="internal" guard="_asset_18_F06_rx_guard">
+          <trigger xmi:id="_asset_18_F06_rx_trigger" name="Receive Telematic data from Telematics Server" event="_F06_event"/>
+          <ownedRule xmi:id="_asset_18_F06_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_18_F06_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Telematic data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_18_F06_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Telematic data from Telematics Server">
+            <language>Natural language</language>
+            <body>Telematics Server delivers Telematic data to TCU; TCU accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_18_F07_tx" name="Send Call/SMS to Smart Phone" source="_asset_18_active" target="_asset_18_active" kind="internal" guard="_asset_18_F07_tx_guard">
+          <trigger xmi:id="_asset_18_F07_tx_trigger" name="Call/SMS available for Smart Phone" event="_F07_publish"/>
+          <ownedRule xmi:id="_asset_18_F07_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_18_F07_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Call/SMS is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_18_F07_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Call/SMS to Smart Phone">
+            <language>Natural language</language>
+            <body>TCU delivers Call/SMS to Smart Phone; TCU supplies the outbound information to Smart Phone.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_18_F08_rx" name="Receive Call/SMS from Smart Phone" source="_asset_18_active" target="_asset_18_active" kind="internal" guard="_asset_18_F08_rx_guard">
+          <trigger xmi:id="_asset_18_F08_rx_trigger" name="Receive Call/SMS from Smart Phone" event="_F08_event"/>
+          <ownedRule xmi:id="_asset_18_F08_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_18_F08_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Call/SMS is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_18_F08_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Call/SMS from Smart Phone">
+            <language>Natural language</language>
+            <body>Smart Phone delivers Call/SMS to TCU; TCU accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_18_F11_rx" name="Receive GPS data from GPS" source="_asset_18_active" target="_asset_18_active" kind="internal" guard="_asset_18_F11_rx_guard">
+          <trigger xmi:id="_asset_18_F11_rx_trigger" name="Receive GPS data from GPS" event="_F11_event"/>
+          <ownedRule xmi:id="_asset_18_F11_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_18_F11_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>GPS data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_18_F11_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive GPS data from GPS">
+            <language>Natural language</language>
+            <body>GPS delivers GPS data to TCU; TCU accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_18_F31_tx" name="Send CAN to Gateway" source="_asset_18_active" target="_asset_18_active" kind="internal" guard="_asset_18_F31_tx_guard">
+          <trigger xmi:id="_asset_18_F31_tx_trigger" name="CAN available for Gateway" event="_F31_publish"/>
+          <ownedRule xmi:id="_asset_18_F31_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_18_F31_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>CAN is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_18_F31_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send CAN to Gateway">
+            <language>Natural language</language>
+            <body>TCU delivers CAN to Gateway; TCU supplies the outbound information to Gateway.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_18_F32_rx" name="Receive CAN from Gateway" source="_asset_18_active" target="_asset_18_active" kind="internal" guard="_asset_18_F32_rx_guard">
+          <trigger xmi:id="_asset_18_F32_rx_trigger" name="Receive CAN from Gateway" event="_F32_event"/>
+          <ownedRule xmi:id="_asset_18_F32_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_18_F32_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>CAN is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_18_F32_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive CAN from Gateway">
+            <language>Natural language</language>
+            <body>Gateway delivers CAN to TCU; TCU accepts and processes the received information.</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_19" xmi:type="uml:Actor" name="Brake Pedal Module">
+    <ownedComment xmi:id="_asset_19_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_20" xmi:type="uml:Component" name="Transmission Control Module(TCM)" classifierBehavior="_asset_20_sm">
+    <ownedBehavior xmi:id="_asset_20_sm" xmi:type="uml:StateMachine" name="Transmission Control Module(TCM)">
+      <region xmi:id="_asset_20_region" name="Behavior">
+        <subvertex xmi:id="_asset_20_initial" xmi:type="uml:Pseudostate" name="Initial" kind="initial"/>
+        <subvertex xmi:id="_asset_20_active" xmi:type="uml:State" name="Transmission Control Module(TCM)">
+          <entry xmi:id="_asset_20_entry" xmi:type="uml:OpaqueBehavior" name="Initialize operation">
+            <language>Natural language</language>
+            <body>Initialize normal Transmission Control Module(TCM) operation and communication interfaces.</body>
+          </entry>
+          <exit xmi:id="_asset_20_exit" xmi:type="uml:OpaqueBehavior" name="Release operation">
+            <language>Natural language</language>
+            <body>Release active operation resources for Transmission Control Module(TCM).</body>
+          </exit>
+        </subvertex>
+        <transition xmi:id="_asset_20_start" name="Initialize" source="_asset_20_initial" target="_asset_20_active"/>
+        <transition xmi:id="_asset_20_F33_tx" name="Send Transmission data to Gateway" source="_asset_20_active" target="_asset_20_active" kind="internal" guard="_asset_20_F33_tx_guard">
+          <trigger xmi:id="_asset_20_F33_tx_trigger" name="Transmission data available for Gateway" event="_F33_publish"/>
+          <ownedRule xmi:id="_asset_20_F33_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_20_F33_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Transmission data is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_20_F33_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Transmission data to Gateway">
+            <language>Natural language</language>
+            <body>Transmission Control Module(TCM) delivers Transmission data to Gateway; Transmission Control Module(TCM) supplies the outbound information to Gateway.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_20_F34_rx" name="Receive Transmission data from Gateway" source="_asset_20_active" target="_asset_20_active" kind="internal" guard="_asset_20_F34_rx_guard">
+          <trigger xmi:id="_asset_20_F34_rx_trigger" name="Receive Transmission data from Gateway" event="_F34_event"/>
+          <ownedRule xmi:id="_asset_20_F34_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_20_F34_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Transmission data is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_20_F34_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Transmission data from Gateway">
+            <language>Natural language</language>
+            <body>Gateway delivers Transmission data to Transmission Control Module(TCM); Transmission Control Module(TCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_20_F35_rx" name="Receive P/NOT P Position Status from Transmission Park Position Sensor" source="_asset_20_active" target="_asset_20_active" kind="internal" guard="_asset_20_F35_rx_guard">
+          <trigger xmi:id="_asset_20_F35_rx_trigger" name="Receive P/NOT P Position Status from Transmission Park Position Sensor" event="_F35_event"/>
+          <ownedRule xmi:id="_asset_20_F35_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_20_F35_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>P/NOT P Position Status is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_20_F35_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive P/NOT P Position Status from Transmission Park Position Sensor">
+            <language>Natural language</language>
+            <body>Transmission Park Position Sensor delivers P/NOT P Position Status to Transmission Control Module(TCM); Transmission Control Module(TCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_20_F36_tx" name="Send Transmission Control to Automatic Transmission (AT) System" source="_asset_20_active" target="_asset_20_active" kind="internal" guard="_asset_20_F36_tx_guard">
+          <trigger xmi:id="_asset_20_F36_tx_trigger" name="Transmission Control available for Automatic Transmission (AT) System" event="_F36_publish"/>
+          <ownedRule xmi:id="_asset_20_F36_tx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_20_F36_tx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Transmission Control is available for normal communication</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_20_F36_tx_effect" xmi:type="uml:OpaqueBehavior" name="Send Transmission Control to Automatic Transmission (AT) System">
+            <language>Natural language</language>
+            <body>Transmission Control Module(TCM) delivers Transmission Control to Automatic Transmission (AT) System; Transmission Control Module(TCM) supplies the outbound information to Automatic Transmission (AT) System.</body>
+          </effect>
+        </transition>
+        <transition xmi:id="_asset_20_F37_rx" name="Receive Transmission Status from Automatic Transmission (AT) System" source="_asset_20_active" target="_asset_20_active" kind="internal" guard="_asset_20_F37_rx_guard">
+          <trigger xmi:id="_asset_20_F37_rx_trigger" name="Receive Transmission Status from Automatic Transmission (AT) System" event="_F37_event"/>
+          <ownedRule xmi:id="_asset_20_F37_rx_guard" xmi:type="uml:Constraint" name="Exchange condition">
+            <specification xmi:id="_asset_20_F37_rx_guard_expr" xmi:type="uml:OpaqueExpression">
+              <language>Natural language</language>
+              <body>Transmission Status is available and accepted for normal processing</body>
+            </specification>
+          </ownedRule>
+          <effect xmi:id="_asset_20_F37_rx_effect" xmi:type="uml:OpaqueBehavior" name="Receive Transmission Status from Automatic Transmission (AT) System">
+            <language>Natural language</language>
+            <body>Automatic Transmission (AT) System delivers Transmission Status to Transmission Control Module(TCM); Transmission Control Module(TCM) accepts and processes the received information.</body>
+          </effect>
+        </transition>
+      </region>
+    </ownedBehavior>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_22" xmi:type="uml:Actor" name="Accelerator Pedal Module">
+    <ownedComment xmi:id="_asset_22_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_23" xmi:type="uml:Actor" name="Brake Solenoid Valve">
+    <ownedComment xmi:id="_asset_23_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_24" xmi:type="uml:Actor" name="Wheel Sensor">
+    <ownedComment xmi:id="_asset_24_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_25" xmi:type="uml:Actor" name="Electronic Parking Brake (EPB) System">
+    <ownedComment xmi:id="_asset_25_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_asset_26" xmi:type="uml:Actor" name="Head light">
+    <ownedComment xmi:id="_asset_26_actor">
+      <body>Interaction endpoint that supplies or receives information for vehicle software.</body>
+    </ownedComment>
+  </packagedElement>
+  <packagedElement xmi:id="_signals" xmi:type="uml:Package" name="Communication Events">
+    <packagedElement xmi:id="_F01_signal" xmi:type="uml:Signal" name="Telematics data">
+      <ownedComment xmi:id="_F01_signal_description">
+        <body>Smart Phone - Server Connect sends Telematics data to Telematics Server.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F01_event" xmi:type="uml:SignalEvent" name="Receive Telematics data from Smart Phone - Server Connect" signal="_F01_signal"/>
+    <packagedElement xmi:id="_F01_publish" xmi:type="uml:ChangeEvent" name="Telematics data ready for Telematics Server">
+      <changeExpression xmi:id="_F01_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Telematics data is available for transmission to Telematics Server</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F02_signal" xmi:type="uml:Signal" name="Telematics data">
+      <ownedComment xmi:id="_F02_signal_description">
+        <body>Telematics Server sends Telematics data to Smart Phone - Server Connect.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F02_event" xmi:type="uml:SignalEvent" name="Receive Telematics data from Telematics Server" signal="_F02_signal"/>
+    <packagedElement xmi:id="_F03_signal" xmi:type="uml:Signal" name="Telematics data">
+      <ownedComment xmi:id="_F03_signal_description">
+        <body>Smart Phone sends Telematics data to Smart Phone - Server Connect.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F03_event" xmi:type="uml:SignalEvent" name="Receive Telematics data from Smart Phone" signal="_F03_signal"/>
+    <packagedElement xmi:id="_F04_signal" xmi:type="uml:Signal" name="Telematics data">
+      <ownedComment xmi:id="_F04_signal_description">
+        <body>Smart Phone - Server Connect sends Telematics data to Smart Phone.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F04_event" xmi:type="uml:SignalEvent" name="Receive Telematics data from Smart Phone - Server Connect" signal="_F04_signal"/>
+    <packagedElement xmi:id="_F04_publish" xmi:type="uml:ChangeEvent" name="Telematics data ready for Smart Phone">
+      <changeExpression xmi:id="_F04_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Telematics data is available for transmission to Smart Phone</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F05_signal" xmi:type="uml:Signal" name="Telematics data">
+      <ownedComment xmi:id="_F05_signal_description">
+        <body>TCU sends Telematics data to Telematics Server.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F05_event" xmi:type="uml:SignalEvent" name="Receive Telematics data from TCU" signal="_F05_signal"/>
+    <packagedElement xmi:id="_F05_publish" xmi:type="uml:ChangeEvent" name="Telematics data ready for Telematics Server">
+      <changeExpression xmi:id="_F05_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Telematics data is available for transmission to Telematics Server</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F06_signal" xmi:type="uml:Signal" name="Telematic data">
+      <ownedComment xmi:id="_F06_signal_description">
+        <body>Telematics Server sends Telematic data to TCU.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F06_event" xmi:type="uml:SignalEvent" name="Receive Telematic data from Telematics Server" signal="_F06_signal"/>
+    <packagedElement xmi:id="_F07_signal" xmi:type="uml:Signal" name="Call/SMS">
+      <ownedComment xmi:id="_F07_signal_description">
+        <body>TCU sends Call/SMS to Smart Phone.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F07_event" xmi:type="uml:SignalEvent" name="Receive Call/SMS from TCU" signal="_F07_signal"/>
+    <packagedElement xmi:id="_F07_publish" xmi:type="uml:ChangeEvent" name="Call/SMS ready for Smart Phone">
+      <changeExpression xmi:id="_F07_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Call/SMS is available for transmission to Smart Phone</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F08_signal" xmi:type="uml:Signal" name="Call/SMS">
+      <ownedComment xmi:id="_F08_signal_description">
+        <body>Smart Phone sends Call/SMS to TCU.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F08_event" xmi:type="uml:SignalEvent" name="Receive Call/SMS from Smart Phone" signal="_F08_signal"/>
+    <packagedElement xmi:id="_F09_signal" xmi:type="uml:Signal" name="CAN Data">
+      <ownedComment xmi:id="_F09_signal_description">
+        <body>OBD-II sends CAN Data to Gateway.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F09_event" xmi:type="uml:SignalEvent" name="Receive CAN Data from OBD-II" signal="_F09_signal"/>
+    <packagedElement xmi:id="_F10_signal" xmi:type="uml:Signal" name="GPS data">
+      <ownedComment xmi:id="_F10_signal_description">
+        <body>Artificial satellite sends GPS data to GPS.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F10_event" xmi:type="uml:SignalEvent" name="Receive GPS data from Artificial satellite" signal="_F10_signal"/>
+    <packagedElement xmi:id="_F11_signal" xmi:type="uml:Signal" name="GPS data">
+      <ownedComment xmi:id="_F11_signal_description">
+        <body>GPS sends GPS data to TCU.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F11_event" xmi:type="uml:SignalEvent" name="Receive GPS data from GPS" signal="_F11_signal"/>
+    <packagedElement xmi:id="_F11_publish" xmi:type="uml:ChangeEvent" name="GPS data ready for TCU">
+      <changeExpression xmi:id="_F11_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>GPS data is available for transmission to TCU</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F12_signal" xmi:type="uml:Signal" name="B-CAN data">
+      <ownedComment xmi:id="_F12_signal_description">
+        <body>Gateway sends B-CAN data to Body Control Module (BCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F12_event" xmi:type="uml:SignalEvent" name="Receive B-CAN data from Gateway" signal="_F12_signal"/>
+    <packagedElement xmi:id="_F12_publish" xmi:type="uml:ChangeEvent" name="B-CAN data ready for Body Control Module (BCM)">
+      <changeExpression xmi:id="_F12_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>B-CAN data is available for transmission to Body Control Module (BCM)</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F13_signal" xmi:type="uml:Signal" name="B-CAN data">
+      <ownedComment xmi:id="_F13_signal_description">
+        <body>Body Control Module (BCM) sends B-CAN data to Gateway.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F13_event" xmi:type="uml:SignalEvent" name="Receive B-CAN data from Body Control Module (BCM)" signal="_F13_signal"/>
+    <packagedElement xmi:id="_F13_publish" xmi:type="uml:ChangeEvent" name="B-CAN data ready for Gateway">
+      <changeExpression xmi:id="_F13_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>B-CAN data is available for transmission to Gateway</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F14_signal" xmi:type="uml:Signal" name="Left/Right Signal">
+      <ownedComment xmi:id="_F14_signal_description">
+        <body>Body Control Module (BCM) sends Left/Right Signal to Head light.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F14_event" xmi:type="uml:SignalEvent" name="Receive Left/Right Signal from Body Control Module (BCM)" signal="_F14_signal"/>
+    <packagedElement xmi:id="_F14_publish" xmi:type="uml:ChangeEvent" name="Left/Right Signal ready for Head light">
+      <changeExpression xmi:id="_F14_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Left/Right Signal is available for transmission to Head light</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F15_signal" xmi:type="uml:Signal" name="Acceleration data">
+      <ownedComment xmi:id="_F15_signal_description">
+        <body>Engine Control Module (ECM) sends Acceleration data to Gateway.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F15_event" xmi:type="uml:SignalEvent" name="Receive Acceleration data from Engine Control Module (ECM)" signal="_F15_signal"/>
+    <packagedElement xmi:id="_F15_publish" xmi:type="uml:ChangeEvent" name="Acceleration data ready for Gateway">
+      <changeExpression xmi:id="_F15_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Acceleration data is available for transmission to Gateway</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F16_signal" xmi:type="uml:Signal" name="RPM">
+      <ownedComment xmi:id="_F16_signal_description">
+        <body>Gateway sends RPM to Engine Control Module (ECM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F16_event" xmi:type="uml:SignalEvent" name="Receive RPM from Gateway" signal="_F16_signal"/>
+    <packagedElement xmi:id="_F16_publish" xmi:type="uml:ChangeEvent" name="RPM ready for Engine Control Module (ECM)">
+      <changeExpression xmi:id="_F16_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>RPM is available for transmission to Engine Control Module (ECM)</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F17_signal" xmi:type="uml:Signal" name="Acceleration input">
+      <ownedComment xmi:id="_F17_signal_description">
+        <body>Accelerator Pedal Module sends Acceleration input to Engine Control Module (ECM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F17_event" xmi:type="uml:SignalEvent" name="Receive Acceleration input from Accelerator Pedal Module" signal="_F17_signal"/>
+    <packagedElement xmi:id="_F18_signal" xmi:type="uml:Signal" name="C-CAN data">
+      <ownedComment xmi:id="_F18_signal_description">
+        <body>Chassis Control Module (CCM) sends C-CAN data to Gateway.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F18_event" xmi:type="uml:SignalEvent" name="Receive C-CAN data from Chassis Control Module (CCM)" signal="_F18_signal"/>
+    <packagedElement xmi:id="_F18_publish" xmi:type="uml:ChangeEvent" name="C-CAN data ready for Gateway">
+      <changeExpression xmi:id="_F18_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>C-CAN data is available for transmission to Gateway</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F19_signal" xmi:type="uml:Signal" name="C-CAN data">
+      <ownedComment xmi:id="_F19_signal_description">
+        <body>Gateway sends C-CAN data to Chassis Control Module (CCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F19_event" xmi:type="uml:SignalEvent" name="Receive C-CAN data from Gateway" signal="_F19_signal"/>
+    <packagedElement xmi:id="_F19_publish" xmi:type="uml:ChangeEvent" name="C-CAN data ready for Chassis Control Module (CCM)">
+      <changeExpression xmi:id="_F19_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>C-CAN data is available for transmission to Chassis Control Module (CCM)</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F20_signal" xmi:type="uml:Signal" name="Diagnostic data">
+      <ownedComment xmi:id="_F20_signal_description">
+        <body>Chassis Control Module (CCM) sends Diagnostic data to Airbag Control Unit.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F20_event" xmi:type="uml:SignalEvent" name="Receive Diagnostic data from Chassis Control Module (CCM)" signal="_F20_signal"/>
+    <packagedElement xmi:id="_F20_publish" xmi:type="uml:ChangeEvent" name="Diagnostic data ready for Airbag Control Unit">
+      <changeExpression xmi:id="_F20_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Diagnostic data is available for transmission to Airbag Control Unit</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F21_signal" xmi:type="uml:Signal" name="Colision detection data">
+      <ownedComment xmi:id="_F21_signal_description">
+        <body>Collision detection sensor sends Colision detection data to Airbag Control Unit.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F21_event" xmi:type="uml:SignalEvent" name="Receive Colision detection data from Collision detection sensor" signal="_F21_signal"/>
+    <packagedElement xmi:id="_F22_signal" xmi:type="uml:Signal" name="Airbag open">
+      <ownedComment xmi:id="_F22_signal_description">
+        <body>Airbag Control Unit sends Airbag open to Airbag.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F22_event" xmi:type="uml:SignalEvent" name="Receive Airbag open from Airbag Control Unit" signal="_F22_signal"/>
+    <packagedElement xmi:id="_F22_publish" xmi:type="uml:ChangeEvent" name="Airbag open ready for Airbag">
+      <changeExpression xmi:id="_F22_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Airbag open is available for transmission to Airbag</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F23_signal" xmi:type="uml:Signal" name="Airbag system log">
+      <ownedComment xmi:id="_F23_signal_description">
+        <body>Airbag Control Unit sends Airbag system log to Chassis Control Module (CCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F23_event" xmi:type="uml:SignalEvent" name="Receive Airbag system log from Airbag Control Unit" signal="_F23_signal"/>
+    <packagedElement xmi:id="_F23_publish" xmi:type="uml:ChangeEvent" name="Airbag system log ready for Chassis Control Module (CCM)">
+      <changeExpression xmi:id="_F23_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Airbag system log is available for transmission to Chassis Control Module (CCM)</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F24_signal" xmi:type="uml:Signal" name="Braking data">
+      <ownedComment xmi:id="_F24_signal_description">
+        <body>Chassis Control Module (CCM) sends Braking data to Airbag Control Unit.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F24_event" xmi:type="uml:SignalEvent" name="Receive Braking data from Chassis Control Module (CCM)" signal="_F24_signal"/>
+    <packagedElement xmi:id="_F24_publish" xmi:type="uml:ChangeEvent" name="Braking data ready for Airbag Control Unit">
+      <changeExpression xmi:id="_F24_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Braking data is available for transmission to Airbag Control Unit</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F25_signal" xmi:type="uml:Signal" name="Diagnostic data">
+      <ownedComment xmi:id="_F25_signal_description">
+        <body>Airbag Control Unit sends Diagnostic data to Chassis Control Module (CCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F25_event" xmi:type="uml:SignalEvent" name="Receive Diagnostic data from Airbag Control Unit" signal="_F25_signal"/>
+    <packagedElement xmi:id="_F25_publish" xmi:type="uml:ChangeEvent" name="Diagnostic data ready for Chassis Control Module (CCM)">
+      <changeExpression xmi:id="_F25_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Diagnostic data is available for transmission to Chassis Control Module (CCM)</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F26_signal" xmi:type="uml:Signal" name="Airbag Pre-tensioner operation data">
+      <ownedComment xmi:id="_F26_signal_description">
+        <body>Airbag Control Unit sends Airbag Pre-tensioner operation data to Safety belt Pretensioner.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F26_event" xmi:type="uml:SignalEvent" name="Receive Airbag Pre-tensioner operation data from Airbag Control Unit" signal="_F26_signal"/>
+    <packagedElement xmi:id="_F26_publish" xmi:type="uml:ChangeEvent" name="Airbag Pre-tensioner operation data ready for Safety belt Pretensioner">
+      <changeExpression xmi:id="_F26_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Airbag Pre-tensioner operation data is available for transmission to Safety belt Pretensioner</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F27_signal" xmi:type="uml:Signal" name="Lock / Unlock status">
+      <ownedComment xmi:id="_F27_signal_description">
+        <body>Door sends Lock / Unlock status to Body Control Module (BCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F27_event" xmi:type="uml:SignalEvent" name="Receive Lock / Unlock status from Door" signal="_F27_signal"/>
+    <packagedElement xmi:id="_F27_publish" xmi:type="uml:ChangeEvent" name="Lock / Unlock status ready for Body Control Module (BCM)">
+      <changeExpression xmi:id="_F27_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Lock / Unlock status is available for transmission to Body Control Module (BCM)</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F28_signal" xmi:type="uml:Signal" name="Lock / Unlock operation">
+      <ownedComment xmi:id="_F28_signal_description">
+        <body>Body Control Module (BCM) sends Lock / Unlock operation to Door.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F28_event" xmi:type="uml:SignalEvent" name="Receive Lock / Unlock operation from Body Control Module (BCM)" signal="_F28_signal"/>
+    <packagedElement xmi:id="_F28_publish" xmi:type="uml:ChangeEvent" name="Lock / Unlock operation ready for Door">
+      <changeExpression xmi:id="_F28_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Lock / Unlock operation is available for transmission to Door</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F29_signal" xmi:type="uml:Signal" name="Opened / Closed status">
+      <ownedComment xmi:id="_F29_signal_description">
+        <body>Door sends Opened / Closed status to Body Control Module (BCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F29_event" xmi:type="uml:SignalEvent" name="Receive Opened / Closed status from Door" signal="_F29_signal"/>
+    <packagedElement xmi:id="_F29_publish" xmi:type="uml:ChangeEvent" name="Opened / Closed status ready for Body Control Module (BCM)">
+      <changeExpression xmi:id="_F29_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Opened / Closed status is available for transmission to Body Control Module (BCM)</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F30_signal" xmi:type="uml:Signal" name="CAN Data">
+      <ownedComment xmi:id="_F30_signal_description">
+        <body>Gateway sends CAN Data to OBD-II.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F30_event" xmi:type="uml:SignalEvent" name="Receive CAN Data from Gateway" signal="_F30_signal"/>
+    <packagedElement xmi:id="_F30_publish" xmi:type="uml:ChangeEvent" name="CAN Data ready for OBD-II">
+      <changeExpression xmi:id="_F30_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>CAN Data is available for transmission to OBD-II</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F31_signal" xmi:type="uml:Signal" name="CAN">
+      <ownedComment xmi:id="_F31_signal_description">
+        <body>TCU sends CAN to Gateway.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F31_event" xmi:type="uml:SignalEvent" name="Receive CAN from TCU" signal="_F31_signal"/>
+    <packagedElement xmi:id="_F31_publish" xmi:type="uml:ChangeEvent" name="CAN ready for Gateway">
+      <changeExpression xmi:id="_F31_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>CAN is available for transmission to Gateway</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F32_signal" xmi:type="uml:Signal" name="CAN">
+      <ownedComment xmi:id="_F32_signal_description">
+        <body>Gateway sends CAN to TCU.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F32_event" xmi:type="uml:SignalEvent" name="Receive CAN from Gateway" signal="_F32_signal"/>
+    <packagedElement xmi:id="_F32_publish" xmi:type="uml:ChangeEvent" name="CAN ready for TCU">
+      <changeExpression xmi:id="_F32_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>CAN is available for transmission to TCU</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F33_signal" xmi:type="uml:Signal" name="Transmission data">
+      <ownedComment xmi:id="_F33_signal_description">
+        <body>Transmission Control Module(TCM) sends Transmission data to Gateway.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F33_event" xmi:type="uml:SignalEvent" name="Receive Transmission data from Transmission Control Module(TCM)" signal="_F33_signal"/>
+    <packagedElement xmi:id="_F33_publish" xmi:type="uml:ChangeEvent" name="Transmission data ready for Gateway">
+      <changeExpression xmi:id="_F33_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Transmission data is available for transmission to Gateway</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F34_signal" xmi:type="uml:Signal" name="Transmission data">
+      <ownedComment xmi:id="_F34_signal_description">
+        <body>Gateway sends Transmission data to Transmission Control Module(TCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F34_event" xmi:type="uml:SignalEvent" name="Receive Transmission data from Gateway" signal="_F34_signal"/>
+    <packagedElement xmi:id="_F34_publish" xmi:type="uml:ChangeEvent" name="Transmission data ready for Transmission Control Module(TCM)">
+      <changeExpression xmi:id="_F34_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Transmission data is available for transmission to Transmission Control Module(TCM)</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F35_signal" xmi:type="uml:Signal" name="P/NOT P Position Status">
+      <ownedComment xmi:id="_F35_signal_description">
+        <body>Transmission Park Position Sensor sends P/NOT P Position Status to Transmission Control Module(TCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F35_event" xmi:type="uml:SignalEvent" name="Receive P/NOT P Position Status from Transmission Park Position Sensor" signal="_F35_signal"/>
+    <packagedElement xmi:id="_F36_signal" xmi:type="uml:Signal" name="Transmission Control">
+      <ownedComment xmi:id="_F36_signal_description">
+        <body>Transmission Control Module(TCM) sends Transmission Control to Automatic Transmission (AT) System.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F36_event" xmi:type="uml:SignalEvent" name="Receive Transmission Control from Transmission Control Module(TCM)" signal="_F36_signal"/>
+    <packagedElement xmi:id="_F36_publish" xmi:type="uml:ChangeEvent" name="Transmission Control ready for Automatic Transmission (AT) System">
+      <changeExpression xmi:id="_F36_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Transmission Control is available for transmission to Automatic Transmission (AT) System</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F37_signal" xmi:type="uml:Signal" name="Transmission Status">
+      <ownedComment xmi:id="_F37_signal_description">
+        <body>Automatic Transmission (AT) System sends Transmission Status to Transmission Control Module(TCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F37_event" xmi:type="uml:SignalEvent" name="Receive Transmission Status from Automatic Transmission (AT) System" signal="_F37_signal"/>
+    <packagedElement xmi:id="_F38_signal" xmi:type="uml:Signal" name="Damping Control">
+      <ownedComment xmi:id="_F38_signal_description">
+        <body>Chassis Control Module (CCM) sends Damping Control to Brake Solenoid Valve.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F38_event" xmi:type="uml:SignalEvent" name="Receive Damping Control from Chassis Control Module (CCM)" signal="_F38_signal"/>
+    <packagedElement xmi:id="_F38_publish" xmi:type="uml:ChangeEvent" name="Damping Control ready for Brake Solenoid Valve">
+      <changeExpression xmi:id="_F38_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Damping Control is available for transmission to Brake Solenoid Valve</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F39_signal" xmi:type="uml:Signal" name="Brake Pedal push data">
+      <ownedComment xmi:id="_F39_signal_description">
+        <body>Brake Pedal Module sends Brake Pedal push data to Chassis Control Module (CCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F39_event" xmi:type="uml:SignalEvent" name="Receive Brake Pedal push data from Brake Pedal Module" signal="_F39_signal"/>
+    <packagedElement xmi:id="_F40_signal" xmi:type="uml:Signal" name="Acceleration data">
+      <ownedComment xmi:id="_F40_signal_description">
+        <body>Wheel Sensor sends Acceleration data to Chassis Control Module (CCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F40_event" xmi:type="uml:SignalEvent" name="Receive Acceleration data from Wheel Sensor" signal="_F40_signal"/>
+    <packagedElement xmi:id="_F41_signal" xmi:type="uml:Signal" name="Braking Control">
+      <ownedComment xmi:id="_F41_signal_description">
+        <body>Chassis Control Module (CCM) sends Braking Control to Electronic Parking Brake (EPB) System.</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F41_event" xmi:type="uml:SignalEvent" name="Receive Braking Control from Chassis Control Module (CCM)" signal="_F41_signal"/>
+    <packagedElement xmi:id="_F41_publish" xmi:type="uml:ChangeEvent" name="Braking Control ready for Electronic Parking Brake (EPB) System">
+      <changeExpression xmi:id="_F41_ready_expr" xmi:type="uml:OpaqueExpression">
+        <language>Natural language</language>
+        <body>Braking Control is available for transmission to Electronic Parking Brake (EPB) System</body>
+      </changeExpression>
+    </packagedElement>
+    <packagedElement xmi:id="_F42_signal" xmi:type="uml:Signal" name="Up&amp;Down Acceleration data">
+      <ownedComment xmi:id="_F42_signal_description">
+        <body>Wheel Sensor sends Up&amp;Down Acceleration data to Chassis Control Module (CCM).</body>
+      </ownedComment>
+    </packagedElement>
+    <packagedElement xmi:id="_F42_event" xmi:type="uml:SignalEvent" name="Receive Up&amp;Down Acceleration data from Wheel Sensor" signal="_F42_signal"/>
+  </packagedElement>
+</uml:Model>

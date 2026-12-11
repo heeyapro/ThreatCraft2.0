@@ -259,11 +259,9 @@ function table(headers,rows){
 function searchPanel(title,placeholder){return `<div class="card-head"><h2>${esc(title)}</h2><input class="search" id="resultSearch" placeholder="${esc(placeholder)}" value="${esc(state.query)}"></div><div id="rows"></div>`}
 function paged(items,render){const n=20,max=Math.max(1,Math.ceil(items.length/n));state.page=Math.min(state.page,max-1);const visible=items.slice(state.page*n,(state.page+1)*n);$('rows').innerHTML=render(visible)+`<div class="pagination"><span class="muted small">${items.length?state.page*n+1:0}–${Math.min((state.page+1)*n,items.length)} of ${items.length}</span><div class="tools"><button class="secondary" id="prev" ${state.page===0?'disabled':''}>Previous</button><span>${state.page+1} / ${max}</span><button class="secondary" id="next" ${state.page+1>=max?'disabled':''}>Next</button></div></div>`;$('prev').onclick=()=>{state.page--;renderResult()};$('next').onclick=()=>{state.page++;renderResult()}}
 const contains=(x,q)=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase());
-let graphScale=1,graphMode='compact',graphBounds=null,graphNodes=[],graphEdges=[];
-const graphColors={Entry:['#eff6ff','#3f6eb0'],In:['#ecfdf5','#27816c'],Through:['#fff1df','#c66a12'],Out:['#fee2e2','#dc2626']};
+let graphScale=1,graphMode='compact',graphBounds=null;
 function sizeResultGraph(){
  const svg=$('graphSvg'),v=$('graphViewport');if(svg.hasAttribute('hidden')||!graphBounds||!v.clientWidth||!v.clientHeight)return;
- if(!graphBounds.trimmed){try{const b=svg.getBBox();if(b.width>0&&b.height>0){const margin=12;graphBounds={w:b.width+2*margin,h:b.height+2*margin,trimmed:true};svg.setAttribute('viewBox',`${b.x-margin} ${b.y-margin} ${graphBounds.w} ${graphBounds.h}`)}}catch{}}
  const {w,h}=graphBounds,pad=14,full=document.fullscreenElement===$('resultGraph')||$('resultGraph').classList.contains('expanded');
  if(!full){const ideal=(v.clientWidth-2*pad)*h/w+2*pad;v.style.height=Math.round(Math.max(210,Math.min(ideal,440,Math.max(250,window.innerHeight*.43))))+'px'}else v.style.removeProperty('height');
  const aw=Math.max(1,v.clientWidth-2*pad),ah=Math.max(1,v.clientHeight-2*pad);
@@ -274,12 +272,98 @@ function sizeResultGraph(){
  svg.style.marginTop=Math.max(0,Math.floor((v.clientHeight-rh)/2))+'px';svg.style.marginBottom='0';
  $('graphZoom').textContent=Math.round(graphScale*100)+'%';
 }
-function graphWords(name){let lines=[],line='';for(const word of String(name).split(/\s+/)){if(line&&(line+' '+word).length>15){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);return lines}
-function initResultGraph(files){const svg=$('graphSvg'),raw=state.data.raw||{},merged=raw.merged_dfd_subgraph||{},ns=merged.dfd_nodes||[],es=merged.dfd_edges||[];graphScale=1;graphMode='compact';graphNodes=[];graphEdges=[];graphBounds=null;svg.replaceChildren();svg.toggleAttribute('hidden',!ns.length);$('graphEmpty').hidden=!!ns.length;$('graphLinks').innerHTML=link(files.graph,'Original PNG ↗')+link(files.graph,'PNG',true);for(const k of ['gin','gout','gfit','gwhole','gfull'])$(k).disabled=!ns.length;if(!ns.length)return;
-const map=new Map(ns.map(n=>[n.guid,n])),rank=new Map(),starts=(merged.start_asset_guids||[]).filter(g=>map.has(g)),queue=[...starts];for(const g of starts)rank.set(g,0);if(!queue.length){for(const n of ns)if(!es.some(e=>e.target_guid===n.guid)){rank.set(n.guid,0);queue.push(n.guid)}}if(!queue.length){queue.push(ns[0].guid);rank.set(ns[0].guid,0)}for(let i=0;i<queue.length;i++){let g=queue[i];for(const e of es)if(e.source_guid===g&&map.has(e.target_guid)&&!rank.has(e.target_guid)){rank.set(e.target_guid,rank.get(g)+1);queue.push(e.target_guid)}}for(const n of ns)if(!rank.has(n.guid))rank.set(n.guid,0);
-const layers=new Map();for(const n of ns){let r=rank.get(n.guid);if(!layers.has(r))layers.set(r,[]);layers.get(r).push(n)}const cols=[...layers.keys()].sort((a,b)=>a-b),maxRows=Math.max(...[...layers.values()].map(x=>x.length));let w=Math.max(440,cols.length*310+40),h=Math.max(250,maxRows*182+56),by=new Map();cols.forEach((r,i)=>{let arr=layers.get(r);arr.sort((a,b)=>(a.top||0)-(b.top||0));arr.forEach((n,j)=>{const lines=graphWords(n.name||n.guid),phases=[...new Set((raw.nodes||[]).filter(x=>x.asset_guid===n.guid).map(x=>x.phase).filter(Boolean))].sort((a,b)=>['Entry','In','Through','Out'].indexOf(a)-['Entry','In','Through','Out'].indexOf(b));let item={...n,stencil_type:state.job?.dfd?.nodes?.find(x=>x.guid===n.guid)?.stencil_type||n.stencil_type,lines,phases,x:36+i*310,y:(h-arr.length*182)/2+j*182+18,w:146,h:146};by.set(n.guid,item);graphNodes.push(item)})});graphEdges=es.filter(e=>by.has(e.source_guid)&&by.has(e.target_guid));graphBounds={w,h};svg.setAttribute('viewBox',`0 0 ${w} ${h}`);let markup='<defs><marker id="agArrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#778397"/></marker></defs>';
-const edgeX=(n,right,offset=0)=>{const radius=n.w/2;const dx=n.stencil_type==='StencilEllipse'?Math.sqrt(Math.max(0,radius*radius-Math.min(radius-1,Math.abs(offset))**2)):radius;return n.x+radius+(right?dx:-dx)};const pairs=new Map();for(const e of graphEdges){let k=e.source_guid+'|'+e.target_guid;if(!pairs.has(k))pairs.set(k,[]);pairs.get(k).push(e)}for(const e of graphEdges){const a=by.get(e.source_guid),b=by.get(e.target_guid),forward=b.x>a.x,back=b.x<a.x,sy=a.y+a.h/2,ty=b.y+b.h/2,g=pairs.get(e.source_guid+'|'+e.target_guid),off=(g.indexOf(e)-(g.length-1)/2)*18;let d,lx,ly;if(forward){let x=edgeX(a,true,off),u=edgeX(b,false,off),mid=(x+u)/2;d=`M${x} ${sy+off} C${mid} ${sy+off} ${mid} ${ty+off} ${u-3} ${ty+off}`;lx=mid;ly=(sy+ty)/2+off-8}else if(back){let x=edgeX(a,false,off),u=edgeX(b,true,off),mid=(x+u)/2;d=`M${x} ${sy+off} C${mid} ${sy+off-28} ${mid} ${ty+off-28} ${u+3} ${ty+off}`;lx=mid;ly=(sy+ty)/2+off-25}else if(a===b){let x=a.x+a.w,y=sy;d=`M${x} ${y-10} C${x+50} ${y-55-off} ${x+50} ${y+55+off} ${x+3} ${y+10}`;lx=x+45;ly=y-30}else{let x=a.x+a.w,u=b.x+b.w,c=x+30+off;d=`M${x} ${sy} C${c} ${sy} ${c} ${ty} ${u+3} ${ty}`;lx=c;ly=(sy+ty)/2}markup+=`<path class="ag-edge" d="${d}" fill="none" stroke="#778397" stroke-width="1.6" marker-end="url(#agArrow)"><title>${esc(e.label||'')}</title></path>`;if(e.label)markup+=`<text class="ag-edge-label" x="${lx}" y="${ly}" text-anchor="middle" font-size="14" fill="#354155" stroke="#fbfcfe" stroke-width="5" paint-order="stroke">${esc(e.label)}</text>`}
-for(const [i,n] of graphNodes.entries()){const target=n.name===raw.target_asset_name,[fill,stroke]=target?['#fee2e2','#dc2626']:(graphColors[n.phases.includes('Out')?'Out':n.phases[0]]||['#fff','#8190a4']),tag=n.phases.join(' · '),cx=n.x+n.w/2,cy=n.y+n.h/2,sw=target?2.8:1.8;let shape;if(n.stencil_type==='StencilEllipse'){shape=`<circle class="ag-shape" cx="${cx}" cy="${cy}" r="${n.w/2}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`}else if(n.stencil_type==='StencilParallelLines'){const x=n.x,y=n.y,w=n.w,h=n.h,ry=14;shape=`<path class="ag-shape" d="M${x} ${y+ry} A${w/2} ${ry} 0 0 1 ${x+w} ${y+ry} V${y+h-ry} A${w/2} ${ry} 0 0 1 ${x} ${y+h-ry} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/><ellipse cx="${cx}" cy="${y+ry}" rx="${w/2}" ry="${ry}" fill="none" stroke="${stroke}" stroke-width="${sw}"/>`}else{shape=`<rect class="ag-shape" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="0" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`}const textY=cy-(n.lines.length-1)*9-9;markup+=`<g class="ag-node" tabindex="0" role="button" data-ag="${i}" data-stencil="${esc(n.stencil_type)}" aria-label="${esc(n.name)}">${shape}<text x="${cx}" y="${textY}" text-anchor="middle" font-size="15" font-weight="650" fill="#223247">${n.lines.map((l,j)=>`<tspan x="${cx}" dy="${j?18:0}">${esc(l)}</tspan>`).join('')}</text><text x="${cx}" y="${textY+(n.lines.length-1)*18+23}" text-anchor="middle" font-size="13" font-weight="600" fill="${stroke}">${esc(tag)}</text><title>${esc(n.name)}${tag?' · '+esc(tag):''}</title></g>`}svg.innerHTML=markup;qsa('[data-ag]',svg).forEach(g=>{const show=()=>renderGraphNodeDetail(graphNodes[+g.dataset.ag],raw.nodes||[],by);g.onclick=show;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}}});requestAnimationFrame(sizeResultGraph)}
+function existingRiskText(summary){if(!summary||!Number.isFinite(summary.minimum)||!Number.isFinite(summary.maximum))return '';return `Existing rule-based path scores: ${summary.minimum}–${summary.maximum} (${summary.count} / ${summary.total_paths} scored; aggregate only)`}
+async function downloadResultGraph(svg) {
+  const {width, height} = svg.viewBox.baseVal;
+  const snapshot = svg.cloneNode(true);
+  snapshot.removeAttribute('style');
+  snapshot.setAttribute('width', width);
+  snapshot.setAttribute('height', height);
+  const source = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(snapshot)], {type: 'image/svg+xml;charset=utf-8'}));
+  try {
+    const image = new Image();
+    image.src = source;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(2, 8192 / Math.max(width, height));
+    canvas.width = Math.ceil(width * scale);
+    canvas.height = Math.ceil(height * scale);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fbfcfe';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!png) throw new Error('Graph image is unavailable.');
+    const url = URL.createObjectURL(png);
+    const download = document.createElement('a');
+    download.href = url;
+    download.download = 'attack_graph.png';
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (error) {
+    notify(`Could not download the graph PNG. ${error.message}`, true);
+  } finally {
+    URL.revokeObjectURL(source);
+  }
+}
+
+function initResultGraph(files) {
+  const svg = $('graphSvg');
+  const {graph, raw, rule_path_risk_summary: scores} = state.data;
+  const links = $('graphLinks');
+  const hasGraph = Boolean(graph?.svg);
+  graphScale = 1;
+  graphMode = 'compact';
+  graphBounds = null;
+  svg.replaceChildren();
+  svg.toggleAttribute('hidden', !hasGraph);
+  $('graphEmpty').hidden = hasGraph;
+  links.innerHTML = link(files.graph, 'Original PNG ↗') + (
+    hasGraph ? '<button type="button" class="secondary">PNG</button>' : link(files.graph, 'PNG', true)
+  );
+  let riskNote = $('graphRiskNote');
+  if (!riskNote) {
+    riskNote = document.createElement('div');
+    riskNote.id = 'graphRiskNote';
+    riskNote.className = 'muted small';
+    riskNote.style.padding = '8px 16px';
+    $('graphViewport').before(riskNote);
+  }
+  riskNote.textContent = existingRiskText(scores);
+  riskNote.hidden = !riskNote.textContent;
+  for (const control of ['gin', 'gout', 'gfit', 'gwhole', 'gfull']) $(control).disabled = !hasGraph;
+  if (!hasGraph) return;
+
+  const drawing = new DOMParser().parseFromString(graph.svg, 'image/svg+xml').documentElement;
+  svg.setAttribute('viewBox', drawing.getAttribute('viewBox'));
+  svg.setAttribute('font-family', drawing.getAttribute('font-family'));
+  graphBounds = {w: svg.viewBox.baseVal.width, h: svg.viewBox.baseVal.height};
+  svg.replaceChildren(...Array.from(drawing.children, child => document.importNode(child, true)));
+  links.querySelector('button').onclick = () => downloadResultGraph(svg);
+
+  const nodesByGuid = new Map(graph.nodes.map(node => [node.guid, node]));
+  const rawNodes = raw?.nodes || [];
+  const phaseOrder = ['Entry', 'In', 'Through', 'Out'];
+  for (const element of qsa('[data-ag]', svg)) {
+    const node = nodesByGuid.get(element.dataset.ag);
+    if (!node) continue;
+    element.setAttribute('tabindex', '0');
+    element.setAttribute('role', 'button');
+    const show = () => {
+      const assetPhases = new Set(rawNodes.filter(item => item.asset_guid === node.guid).map(item => item.phase));
+      const phases = phaseOrder.filter(value => assetPhases.has(value));
+      renderGraphNodeDetail({...node, phases}, rawNodes, nodesByGuid, graph.edges);
+    };
+    element.onclick = show;
+    element.onkeydown = event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        show();
+      }
+    };
+  }
+  requestAnimationFrame(sizeResultGraph);
+}
 function graphZoom(f){graphScale=Math.max(.25,Math.min(8,graphScale*f));sizeResultGraph()}
 $('gin').onclick=()=>graphZoom(1.25);$('gout').onclick=()=>graphZoom(.8);$('gfit').onclick=()=>{graphMode='width';graphScale=1;sizeResultGraph()};$('gwhole').onclick=()=>{graphMode='all';graphScale=1;sizeResultGraph()};$('gfull').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}const g=$('resultGraph');if(g.classList.toggle('expanded')){try{await g.requestFullscreen();g.classList.remove('expanded')}catch{}}$('gfull').textContent=g.classList.contains('expanded')?'Exit full screen':'Full screen';sizeResultGraph()};document.addEventListener('fullscreenchange',()=>{$('gfull').textContent=document.fullscreenElement===$('resultGraph')?'Exit full screen':'Full screen';sizeResultGraph()});window.addEventListener('resize',sizeResultGraph);
 let graphDrag=null;const gv=$('graphViewport');gv.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('[data-ag]'))return;graphDrag={x:e.clientX,y:e.clientY,l:gv.scrollLeft,t:gv.scrollTop};gv.setPointerCapture(e.pointerId);gv.classList.add('dragging')});gv.addEventListener('pointermove',e=>{if(graphDrag){gv.scrollLeft=graphDrag.l+graphDrag.x-e.clientX;gv.scrollTop=graphDrag.t+graphDrag.y-e.clientY}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])gv.addEventListener(ev,()=>{graphDrag=null;gv.classList.remove('dragging')});gv.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();graphZoom(e.deltaY<0?1.1:1/1.1)}},{passive:false});
@@ -326,14 +410,14 @@ function openDetail(title,content){
   dialog.scrollTop=0;
 }
 function detail(title,obj){openDetail(title,tree(obj))}
-function renderGraphNodeDetail(node,rawNodes,nodesByGuid){
+function renderGraphNodeDetail(node,rawNodes,nodesByGuid,edges){
   const content=document.createElement('div');
   content.className='graph-node-detail';
   const cell=value=>`<td>${esc(display(value))}</td>`;
   const threats=rawNodes.filter(item=>item.asset_guid===node.guid).map(item=>
     `<tr>${cell(item.threat_id)}${cell(item.threat_name)}<td>${phase(item.phase)}</td>${cell(item.tactic)}</tr>`
   );
-  const flows=graphEdges.filter(edge=>edge.source_guid===node.guid||edge.target_guid===node.guid).map(edge=>
+  const flows=edges.filter(edge=>edge.source_guid===node.guid||edge.target_guid===node.guid).map(edge=>
     `<tr>${cell(edge.label)}${cell(nodesByGuid.get(edge.source_guid)?.name)}${cell(nodesByGuid.get(edge.target_guid)?.name)}</tr>`
   );
   content.innerHTML=`
@@ -394,7 +478,7 @@ function aiBlocks(obj,skip=[]){
  return (facts.length?`<dl class="ai-facts">${facts.map(([k,v])=>`<div${k==='priority_threat_ids'?' class="ai-priority-threats"':''}><dt>${esc(aiTitle(k))}</dt><dd>${aiValue(v,k)}</dd></div>`).join('')}</dl>`:'')+blocks.join('');
 }
 function renderAI(){qsa('[data-ai]').forEach(b=>b.classList.toggle('active',b.dataset.ai===state.aiTab));const root=$('aiBody');root.innerHTML='';let ai={...(state.data?.ai||{})},key=Object.keys(ai).find(k=>k.endsWith('_level_review'));if(key&&ai[key]&&typeof ai[key]==='object'){ai[key]={...ai[key]};delete ai[key].highest_risk_path_id;}let system=state.aiTab==='system',content=state.aiTab==='all'?ai:system?ai[key]:ai.functional_level_analysis;if(!content||!Object.keys(content).length){root.innerHTML='<div class="empty">No AI analysis result available.</div>';return}if(state.aiTab==='all'){root.append(tree(content));return}
-const rowsKey=system?'path_reviews':'functional_scenarios',rows=Array.isArray(content[rowsKey])?content[rowsKey]:[],summaryKey=system?'overall_summary':'summary_narrative',summary=content[summaryKey]||content[summaryKey+'_en']||content[summaryKey+'_ko'],idKey=system?'path_id':'scenario_id',summaryFields=system?[]:['target_asset'];const extras=Object.fromEntries(Object.entries(content).filter(([k])=>![rowsKey,'analysis_methodology',...summaryFields].includes(k)&&!( [summaryKey,summaryKey+'_en',summaryKey+'_ko'].includes(k)&&content[k]===summary)));const cell=x=>`<td>${esc(display(x))}</td>`,rated=(x,k)=>`<td>${aiValue(x,k)}</td>`,risk=state.data?.functional_risk_levels||[];const narrative=x=>x.narrative||x.narrative_en||x.narrative_ko||'';const ruleRisk=state.data?.rule_path_risk_summary;const ruleRiskNote=system&&ruleRisk?`<div class="ai-summary"><strong>Existing rule-based path risk scores:</strong> ${esc(ruleRisk.minimum)}–${esc(ruleRisk.maximum)} (${esc(ruleRisk.count)} / ${esc(ruleRisk.total_paths)} paths).</div>`:'';const fallbackNote=x=>x.llm_asset_risk_estimate?.level?`<div class="muted small">Asset estimate: ${esc(x.llm_asset_risk_estimate.level)} (unverified)</div>`:'';
+const rowsKey=system?'path_reviews':'functional_scenarios',rows=Array.isArray(content[rowsKey])?content[rowsKey]:[],summaryKey=system?'overall_summary':'summary_narrative',summary=content[summaryKey]||content[summaryKey+'_en']||content[summaryKey+'_ko'],idKey=system?'path_id':'scenario_id',summaryFields=system?[]:['target_asset'];const extras=Object.fromEntries(Object.entries(content).filter(([k])=>![rowsKey,'analysis_methodology',...summaryFields].includes(k)&&!( [summaryKey,summaryKey+'_en',summaryKey+'_ko'].includes(k)&&content[k]===summary)));const cell=x=>`<td>${esc(display(x))}</td>`,rated=(x,k)=>`<td>${aiValue(x,k)}</td>`,risk=state.data?.functional_risk_levels||[];const narrative=x=>x.narrative||x.narrative_en||x.narrative_ko||'';const ruleRisk=state.data?.rule_path_risk_summary;const ruleRiskNote=existingRiskText(ruleRisk)?`<div class="ai-summary">${esc(existingRiskText(ruleRisk))}</div>`:'';const fallbackNote=x=>x.llm_asset_risk_estimate?.level?`<div class="muted small">Asset estimate: ${esc(x.llm_asset_risk_estimate.level)} (unverified)</div>`:'';
 root.innerHTML=`<div class="ai-overview"><div class="card-head"><h2>${system?'Overall Assessment Summary':'Functional-Level Analysis Summary'}</h2>${link(state.data.files?.ai,'Save JSON',true)}</div>${summaryFields.length?'<div class="ai-meta">':''}${summaryFields.filter(k=>aiPresent(content[k])&&content[k]!=='Not assessed').map(k=>`<div><small>${esc(aiTitle(k))}</small><strong>${aiValue(content[k],k)}</strong></div>`).join('')}${summaryFields.length?'</div>':''}${ruleRiskNote}${summary?`<div class="ai-summary">${aiValue(summary)}</div>`:''}<div class="ai-extra">${aiBlocks(extras)}</div></div><div class="ai-records"><div class="card-head"><h2>${system?'Path Reviews':'Functional-Level Scenarios'} <small class="muted">(${rows.length})</small></h2><input class="search" id="aiSearch" placeholder="${system?'Search path reviews':'Search scenarios'}"></div><div id="aiRows"></div></div><div id="aiDetail" class="ai-detail"></div>`;
 let selected=state.aiSelected?.[state.aiTab]??0;function select(i){selected=i;(state.aiSelected??={})[state.aiTab]=i;const item=rows[i],d=$('aiDetail');qsa('[data-ai-row]',root).forEach(r=>{r.classList.toggle('selected-row',+r.dataset.aiRow===i);r.setAttribute('aria-selected',String(+r.dataset.aiRow===i))});if(!item){d.innerHTML='';return}const title=system?item.path_id:[item.scenario_id,item.affected_function_name].filter(Boolean).join(' — ');d.innerHTML=`<div class="card-head"><h2>${esc(title||'Details')}</h2>${!system&&(risk[i]??item.risk_level)?`<div class="ai-heading-risk">Risk Level: ${aiValue(risk[i]??item.risk_level,'risk_level')}</div>`:''}</div><div class="ai-detail-grid">${aiBlocks(item,[idKey,'llm_asset_risk_estimate',...(!system&&risk[i]===item.risk_level?['risk_level']:[])])}</div>`}
 function draw(){const q=$('aiSearch').value,items=rows.map((item,i)=>({item,i})).filter(({item})=>contains(item,q));$('aiRows').innerHTML=system?table(['Path ID','Risk (asset/mode)','Narrative Summary'],items.map(({item:x,i})=>`<tr tabindex="0" data-ai-row="${i}">${cell(x.path_id)}${`<td>${aiValue(x.risk_level??'Not assessed','risk_level')}${fallbackNote(x)}</td>`}<td class="ai-narrative-cell">${esc(cleanInference(narrative(x)))}</td></tr>`)):table(['ID','Function Name','CS Goal','Safety','Financial','Operational','Privacy','Risk (asset/mode)'],items.map(({item:x,i})=>`<tr tabindex="0" data-ai-row="${i}">${cell(x.scenario_id)}<td>${esc(display(x.affected_function_name))}${x.is_novel_finding?'<span class="novel-mark">Novel finding</span>':''}</td>${cell(x.cybersecurity_goal)}${rated(x.safety_impact,'safety_impact')}${rated(x.financial_impact,'financial_impact')}${rated(x.operational_impact,'operational_impact')}${rated(x.privacy_impact,'privacy_impact')}<td>${aiValue(risk[i]??x.risk_level,'risk_level')}${fallbackNote(x)}</td></tr>`));qsa('[data-ai-row]',root).forEach(r=>{r.onclick=()=>select(+r.dataset.aiRow);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(+r.dataset.aiRow)}}});select(items.some(x=>x.i===selected)?selected:items[0]?.i??-1)}$('aiSearch').oninput=draw;if(state.aiRestoreQuery){$('aiSearch').value=state.aiRestoreQuery;state.aiRestoreQuery=''}draw()}

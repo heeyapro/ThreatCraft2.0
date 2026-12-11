@@ -1,0 +1,1374 @@
+{
+  "ok": true,
+  "mode": "remote",
+  "target_asset_name": "Brake Solenoid Valve",
+  "boundary_name": "External communication domain",
+  "tm7_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-11_17-57-50\\Automotive Vehicle Behavioral Model.tm7",
+  "nodes": [
+    {
+      "node_id": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "asset_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+      "asset_name": "Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_62",
+      "threat_name": "Abuse Elevation Control Mechanism",
+      "phase": "Through",
+      "tactic": "Privilege Escalation"
+    },
+    {
+      "node_id": "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "asset_guid": "0216c087-3f01-456d-9eaf-bec3c84f0fa8",
+      "asset_name": "TCU",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_40",
+      "threat_name": "External Remote Services",
+      "phase": "In",
+      "tactic": "Initial Access"
+    },
+    {
+      "node_id": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "asset_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+      "asset_name": "Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_63",
+      "threat_name": "Exploit Co-Located Computing Device for Privilege Escalation",
+      "phase": "Through",
+      "tactic": "Privilege Escalation"
+    },
+    {
+      "node_id": "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact",
+      "asset_guid": "59986e91-bc54-4725-8599-d6e4dceab583",
+      "asset_name": "Brake Solenoid Valve",
+      "stencil_type": "StencilRectangle",
+      "threat_id": "Threat_162",
+      "threat_name": "Loss of Control",
+      "phase": "Out",
+      "tactic": "Impact"
+    },
+    {
+      "node_id": "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "asset_guid": "1052d237-0d67-4819-a6b4-bacefbb746e6",
+      "asset_name": "Smart Phone",
+      "stencil_type": "StencilRectangle",
+      "phase": "Entry",
+      "threat_id": null,
+      "threat_name": null,
+      "tactic": null
+    },
+    {
+      "node_id": "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact",
+      "asset_guid": "59986e91-bc54-4725-8599-d6e4dceab583",
+      "asset_name": "Brake Solenoid Valve",
+      "stencil_type": "StencilRectangle",
+      "threat_id": "Threat_167",
+      "threat_name": "Loss of Safety",
+      "phase": "Out",
+      "tactic": "Impact"
+    },
+    {
+      "node_id": "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "asset_guid": "549c6038-1256-4d77-a1ac-e0192ff7c80e",
+      "asset_name": "Telematics Server",
+      "stencil_type": "StencilParallelLines",
+      "phase": "Entry",
+      "threat_id": null,
+      "threat_name": null,
+      "tactic": null
+    },
+    {
+      "node_id": "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "asset_guid": "0216c087-3f01-456d-9eaf-bec3c84f0fa8",
+      "asset_name": "TCU",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_24",
+      "threat_name": "Malicious SMS",
+      "phase": "In",
+      "tactic": "Initial Access"
+    },
+    {
+      "node_id": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "asset_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+      "asset_name": "Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_116",
+      "threat_name": "Remote services in In-Vehicle Network",
+      "phase": "Through",
+      "tactic": "Lateral Movement"
+    },
+    {
+      "node_id": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "asset_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+      "asset_name": "Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_88",
+      "threat_name": "Network Sniffing",
+      "phase": "Through",
+      "tactic": "Discovery"
+    },
+    {
+      "node_id": "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact",
+      "asset_guid": "59986e91-bc54-4725-8599-d6e4dceab583",
+      "asset_name": "Brake Solenoid Valve",
+      "stencil_type": "StencilRectangle",
+      "threat_id": "Threat_168",
+      "threat_name": "Manipulation of Operational",
+      "phase": "Out",
+      "tactic": "Impact"
+    },
+    {
+      "node_id": "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact",
+      "asset_guid": "59986e91-bc54-4725-8599-d6e4dceab583",
+      "asset_name": "Brake Solenoid Valve",
+      "stencil_type": "StencilRectangle",
+      "threat_id": "Threat_211",
+      "threat_name": "Loss of Vehicle Signal Integrity",
+      "phase": "Out",
+      "tactic": "Impact"
+    },
+    {
+      "node_id": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "asset_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+      "asset_name": "Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_108",
+      "threat_name": "Bridge Vehicle Networks",
+      "phase": "Through",
+      "tactic": "Lateral Movement"
+    },
+    {
+      "node_id": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "asset_guid": "055832cf-8e36-4253-944b-65a0a5413335",
+      "asset_name": "Chassis Control Module (CCM)",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_109",
+      "threat_name": "Exploit ECU for Lateral Movement",
+      "phase": "Through",
+      "tactic": "Lateral Movement"
+    },
+    {
+      "node_id": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "asset_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+      "asset_name": "Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_115",
+      "threat_name": "Exploitation of Remote Services in In-Vehicle Network",
+      "phase": "Through",
+      "tactic": "Lateral Movement"
+    },
+    {
+      "node_id": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "asset_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+      "asset_name": "Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "Threat_98",
+      "threat_name": "Network Service Scanning",
+      "phase": "Through",
+      "tactic": "Discovery"
+    },
+    {
+      "node_id": "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function",
+      "asset_guid": "59986e91-bc54-4725-8599-d6e4dceab583",
+      "asset_name": "Brake Solenoid Valve",
+      "stencil_type": "StencilRectangle",
+      "threat_id": "Threat_147",
+      "threat_name": "Denial of Service on Vehicle Function",
+      "phase": "Out",
+      "tactic": "Affect Vehicle Function"
+    }
+  ],
+  "edges": [
+    {
+      "from": "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "to": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "dfd_flow_guid": "bec8a310-324a-4241-9b40-5728ce2e042a",
+      "dfd_flow_label": "CAN"
+    },
+    {
+      "from": "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "to": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "dfd_flow_guid": "bec8a310-324a-4241-9b40-5728ce2e042a",
+      "dfd_flow_label": "CAN"
+    },
+    {
+      "from": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "to": "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact",
+      "dfd_flow_guid": "2410deae-464c-483d-bbbf-f2e352a74c67",
+      "dfd_flow_label": "Damping Control"
+    },
+    {
+      "from": "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "to": "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "dfd_flow_guid": "72eef93b-6307-498a-967b-c3999a243a7c",
+      "dfd_flow_label": "Call/SMS"
+    },
+    {
+      "from": "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "to": "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "dfd_flow_guid": "72eef93b-6307-498a-967b-c3999a243a7c",
+      "dfd_flow_label": "Call/SMS"
+    },
+    {
+      "from": "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "to": "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "dfd_flow_guid": "5ba1b231-5cbd-4b04-b510-408a680954a8",
+      "dfd_flow_label": "Telematic data"
+    },
+    {
+      "from": "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "to": "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "dfd_flow_guid": "5ba1b231-5cbd-4b04-b510-408a680954a8",
+      "dfd_flow_label": "Telematic data"
+    },
+    {
+      "from": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "to": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "dfd_flow_guid": "1db24441-aae3-4ba3-bc4e-be43cb7bac89",
+      "dfd_flow_label": "C-CAN data"
+    },
+    {
+      "from": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "to": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "dfd_flow_guid": "1db24441-aae3-4ba3-bc4e-be43cb7bac89",
+      "dfd_flow_label": "C-CAN data"
+    },
+    {
+      "from": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "to": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "dfd_flow_guid": "1db24441-aae3-4ba3-bc4e-be43cb7bac89",
+      "dfd_flow_label": "C-CAN data"
+    },
+    {
+      "from": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "to": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "dfd_flow_guid": "1db24441-aae3-4ba3-bc4e-be43cb7bac89",
+      "dfd_flow_label": "C-CAN data"
+    },
+    {
+      "from": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "to": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "dfd_flow_guid": "1db24441-aae3-4ba3-bc4e-be43cb7bac89",
+      "dfd_flow_label": "C-CAN data"
+    },
+    {
+      "from": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "to": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "dfd_flow_guid": "1db24441-aae3-4ba3-bc4e-be43cb7bac89",
+      "dfd_flow_label": "C-CAN data"
+    },
+    {
+      "from": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "to": "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "dfd_flow_guid": "1db24441-aae3-4ba3-bc4e-be43cb7bac89",
+      "dfd_flow_label": "C-CAN data"
+    }
+  ],
+  "paths": [
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_211::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_147::Out::Affect Vehicle Function"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_162::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_168::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_62::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_98::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_88::Through::Discovery",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_63::Through::Privilege Escalation",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_108::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_115::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_24::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ],
+    [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6::ENTRY",
+      "0216c087-3f01-456d-9eaf-bec3c84f0fa8::Threat_40::In::Initial Access",
+      "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb::Threat_116::Through::Lateral Movement",
+      "055832cf-8e36-4253-944b-65a0a5413335::Threat_109::Through::Lateral Movement",
+      "59986e91-bc54-4725-8599-d6e4dceab583::Threat_167::Out::Impact"
+    ]
+  ],
+  "merged_dfd_subgraph": {
+    "dfd_nodes": [
+      {
+        "guid": "0216c087-3f01-456d-9eaf-bec3c84f0fa8",
+        "name": "TCU",
+        "stencil_type": "StencilEllipse",
+        "left": 519.554,
+        "top": 496.361,
+        "width": 100.0,
+        "height": 100.0
+      },
+      {
+        "guid": "055832cf-8e36-4253-944b-65a0a5413335",
+        "name": "Chassis Control Module (CCM)",
+        "stencil_type": "StencilEllipse",
+        "left": 926.028,
+        "top": 580.499,
+        "width": 148.0,
+        "height": 148.0
+      },
+      {
+        "guid": "1052d237-0d67-4819-a6b4-bacefbb746e6",
+        "name": "Smart Phone",
+        "stencil_type": "StencilRectangle",
+        "left": 402.0,
+        "top": 100.0,
+        "width": 114.0,
+        "height": 114.0
+      },
+      {
+        "guid": "549c6038-1256-4d77-a1ac-e0192ff7c80e",
+        "name": "Telematics Server",
+        "stencil_type": "StencilParallelLines",
+        "left": 64.0,
+        "top": 192.166,
+        "width": 126.0,
+        "height": 126.0
+      },
+      {
+        "guid": "59986e91-bc54-4725-8599-d6e4dceab583",
+        "name": "Brake Solenoid Valve",
+        "stencil_type": "StencilRectangle",
+        "left": 1094.525,
+        "top": 416.499,
+        "width": 132.0,
+        "height": 132.0
+      },
+      {
+        "guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+        "name": "Gateway",
+        "stencil_type": "StencilEllipse",
+        "left": 651.287,
+        "top": 698.337,
+        "width": 106.0,
+        "height": 106.0
+      }
+    ],
+    "dfd_edges": [
+      {
+        "guid": "1db24441-aae3-4ba3-bc4e-be43cb7bac89",
+        "source_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+        "target_guid": "055832cf-8e36-4253-944b-65a0a5413335",
+        "label": "C-CAN data"
+      },
+      {
+        "guid": "2410deae-464c-483d-bbbf-f2e352a74c67",
+        "source_guid": "055832cf-8e36-4253-944b-65a0a5413335",
+        "target_guid": "59986e91-bc54-4725-8599-d6e4dceab583",
+        "label": "Damping Control"
+      },
+      {
+        "guid": "5ba1b231-5cbd-4b04-b510-408a680954a8",
+        "source_guid": "549c6038-1256-4d77-a1ac-e0192ff7c80e",
+        "target_guid": "0216c087-3f01-456d-9eaf-bec3c84f0fa8",
+        "label": "Telematic data"
+      },
+      {
+        "guid": "72eef93b-6307-498a-967b-c3999a243a7c",
+        "source_guid": "1052d237-0d67-4819-a6b4-bacefbb746e6",
+        "target_guid": "0216c087-3f01-456d-9eaf-bec3c84f0fa8",
+        "label": "Call/SMS"
+      },
+      {
+        "guid": "bec8a310-324a-4241-9b40-5728ce2e042a",
+        "source_guid": "0216c087-3f01-456d-9eaf-bec3c84f0fa8",
+        "target_guid": "833d90e9-6cdc-4a19-8c94-a7aaea8bbedb",
+        "label": "CAN"
+      }
+    ],
+    "start_asset_guids": [
+      "1052d237-0d67-4819-a6b4-bacefbb746e6",
+      "549c6038-1256-4d77-a1ac-e0192ff7c80e"
+    ],
+    "end_asset_guids": [
+      "59986e91-bc54-4725-8599-d6e4dceab583"
+    ],
+    "node_count": 6,
+    "edge_count": 5
+  },
+  "phase_order": [
+    "Entry",
+    "In",
+    "Through",
+    "Out"
+  ],
+  "path_constraint": "Entry==1 & In==1 & Through>=1 & Out==1",
+  "in_phase_policy": {
+    "attack_vector_mode": "remote",
+    "attack_vector_map": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\automotive\\attack_vector_feasibility_automotive.json",
+    "note": "Only threats with matching attack_vector are allowed as In."
+  },
+  "dependency_policy": {
+    "dependency_map": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\automotive\\dependency_automotive.json",
+    "note": "All mandatory dependency rules must be satisfied for each path; otherwise the path is filtered out."
+  },
+  "out_phase_policy": "Out phase is allowed only on the target asset in this search.",
+  "boundary_policy": {
+    "boundary_rect": {
+      "left": 30.0,
+      "top": 30.0,
+      "width": 520.0,
+      "height": 434.361
+    },
+    "threat_side": "outside",
+    "entry_side": "inside",
+    "note": "Entry node is chosen from the opposite side of the boundary relative to threat-applicable nodes."
+  }
+}

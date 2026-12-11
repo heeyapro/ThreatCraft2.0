@@ -1,0 +1,2292 @@
+{
+  "ics_level_review": {
+    "target_asset": "Process Quality Analytics Server",
+    "attack_mode": "local",
+    "overall_confidence": "medium",
+    "overall_summary": "The modeled scenarios begin with Valid Accounts (T0859) access on Operator Workstation or Thin Client Operator Terminal and proceed through Human-Machine Interface (HMI), OT User Directory Service, and Application Server to Process Quality Analytics Server. The intermediate stages include lateral movement, graphical-interface execution, privilege escalation, and system discovery or connection enumeration. At the target, Data from Information Repositories (T0811) and Automated Collection (T0802) represent potential collection of stored information, while Service Stop (T0881) could interrupt a target service and Manipulation of View (T0832) could make displayed information unreliable. These consequences could impair the availability or trustworthiness of process-quality information; the modeled paths do not establish direct controller or field-device effects. Prioritize least-privilege access, IEC 62443 zone-and-conduit restrictions, monitoring of service and repository activity, and passive OT network monitoring.",
+    "path_reviews": [
+      {
+        "path_id": "P1",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The scenario starts with Valid Accounts (T0859) access on Operator Workstation, then moves through Human-Machine Interface (HMI) using Valid Accounts (T0859). At OT User Directory Service, Exploitation for Privilege Escalation (T0890) could enable broader access before the path continues to Application Server through Valid Accounts (T0859). If this progression reaches Process Quality Analytics Server, Data from Information Repositories (T0811) could allow collection of stored process-quality information, affecting its confidentiality.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Privilege Escalation",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply IEC 62443 zone-and-conduit rules to allow only required communications from Operator Workstation through Human-Machine Interface (HMI), OT User Directory Service, and Application Server to Process Quality Analytics Server.",
+          "Use separate least-privilege roles for OT User Directory Service and Application Server, and alert on unexpected account use or repository access at Process Quality Analytics Server."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Suricata 8.0.8 for passive monitoring and alerting on suspicious network activity along the modeled path.",
+          "Zeek 9.0.2 for network communication metadata analysis and investigation of unexpected service access."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P2",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The modeled path begins with Valid Accounts (T0859) access on Thin Client Operator Terminal and proceeds to Human-Machine Interface (HMI) through Valid Accounts (T0859). Exploitation for Privilege Escalation (T0890) at OT User Directory Service could increase the access available for subsequent movement to Application Server through Valid Accounts (T0859). If the attacker then reaches Process Quality Analytics Server, Data from Information Repositories (T0811) could enable collection of stored information and reduce confidence in the confidentiality of process-quality records.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Privilege Escalation",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict Thin Client Operator Terminal sessions to required Human-Machine Interface (HMI) functions and deny unnecessary conduits from the terminal or HMI to server assets.",
+          "Assign unique, least-privilege roles for OT User Directory Service, Application Server, and Process Quality Analytics Server, and audit access to target repositories."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Nozomi Networks Guardian for passive ICS asset visibility and anomaly monitoring across the modeled path.",
+          "Zeek 9.0.2 for network communication metadata analysis and investigation of unexpected service access."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P3",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "Valid Accounts (T0859) access on Operator Workstation is followed by execution through Graphical User Interface (T0823) at Human-Machine Interface (HMI). The path then reaches OT User Directory Service, where Exploitation for Privilege Escalation (T0890) could broaden access, and proceeds to Application Server through Valid Accounts (T0859). If Process Quality Analytics Server is reached, Data from Information Repositories (T0811) could expose stored process-quality information and undermine confidence in its confidentiality.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0890",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Privilege Escalation",
+          "Lateral Movement",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Configure role-based authorization on Human-Machine Interface (HMI) so graphical functions do not grant access to OT User Directory Service or Application Server beyond the assigned role.",
+          "Record and review authentication, privilege changes, and repository access across OT User Directory Service, Application Server, and Process Quality Analytics Server."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Claroty Continuous Threat Detection (CTD) for passive OT network visibility and security monitoring.",
+          "Suricata 8.0.8 for passive monitoring and alerting on suspicious network activity along the modeled path."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P4",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The scenario begins with Valid Accounts (T0859) access on Thin Client Operator Terminal, followed by Graphical User Interface (T0823) execution at Human-Machine Interface (HMI). Exploitation for Privilege Escalation (T0890) at OT User Directory Service could support movement to Application Server through Valid Accounts (T0859). If that access reaches Process Quality Analytics Server, Data from Information Repositories (T0811) could permit collection of stored process-quality information.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0890",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Privilege Escalation",
+          "Lateral Movement",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Limit Thin Client Operator Terminal access to approved Human-Machine Interface (HMI) functions and deny unnecessary communication from the HMI to OT User Directory Service and Application Server.",
+          "Separate directory administration, application access, and Process Quality Analytics Server repository permissions into least-privilege roles, with audit logging for each access boundary."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Nozomi Networks Guardian for passive ICS asset visibility and anomaly monitoring across the modeled path.",
+          "Suricata 8.0.8 for passive monitoring and alerting on suspicious network activity along the modeled path."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P5",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path starts with Valid Accounts (T0859) access on Operator Workstation and continues through Human-Machine Interface (HMI) using Valid Accounts (T0859). Remote System Information Discovery (T0888) at OT User Directory Service could reveal information useful for reaching Application Server, where Valid Accounts (T0859) is modeled. If access then reaches Process Quality Analytics Server, Data from Information Repositories (T0811) could permit collection of stored process-quality data.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0888",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict discovery and service-access traffic among Human-Machine Interface (HMI), OT User Directory Service, Application Server, and Process Quality Analytics Server to approved operational flows.",
+          "Monitor OT User Directory Service and Application Server for unexpected discovery activity and alert on subsequent repository access at Process Quality Analytics Server."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Zeek 9.0.2 for network communication metadata analysis and investigation of unexpected discovery activity.",
+          "Dragos Platform for industrial asset visibility and threat detection in the OT environment."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P6",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "Valid Accounts (T0859) access on Thin Client Operator Terminal is followed by movement to Human-Machine Interface (HMI) using Valid Accounts (T0859). Remote System Information Discovery (T0888) at OT User Directory Service could identify reachable systems before the attacker moves to Application Server through Valid Accounts (T0859). If the path reaches Process Quality Analytics Server, Data from Information Repositories (T0811) could allow collection of stored information.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0888",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Constrain Thin Client Operator Terminal communications to required Human-Machine Interface (HMI) functions and block unnecessary conduits to OT User Directory Service and server assets.",
+          "Passively baseline directory-service and application-server communications, and alert on unexpected discovery followed by repository access at Process Quality Analytics Server."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Nozomi Networks Guardian for passive ICS asset visibility and anomaly monitoring across the modeled path.",
+          "Zeek 9.0.2 for network communication metadata analysis and investigation of unexpected discovery activity."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P7",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The scenario starts with Valid Accounts (T0859) access on Operator Workstation, followed by Graphical User Interface (T0823) execution at Human-Machine Interface (HMI). Remote System Information Discovery (T0888) at OT User Directory Service could support identifying reachable services, after which movement to Application Server is modeled through Valid Accounts (T0859). If Process Quality Analytics Server is accessed, Data from Information Repositories (T0811) could expose stored process-quality information.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Discovery",
+          "Lateral Movement",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply least-privilege authorization to Human-Machine Interface (HMI) functions and restrict its permitted connections to OT User Directory Service and Application Server to required dependencies.",
+          "Alert on unexpected discovery at OT User Directory Service and on repository access at Process Quality Analytics Server that is inconsistent with approved roles."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Claroty Continuous Threat Detection (CTD) for passive OT network visibility and security monitoring.",
+          "Zeek 9.0.2 for network communication metadata analysis and investigation of unexpected discovery activity."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P8",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The modeled sequence begins with Valid Accounts (T0859) access on Thin Client Operator Terminal and continues with Graphical User Interface (T0823) execution at Human-Machine Interface (HMI). Remote System Information Discovery (T0888) at OT User Directory Service could inform movement to Application Server through Valid Accounts (T0859). If the attacker reaches Process Quality Analytics Server, Data from Information Repositories (T0811) could enable collection of stored process-quality information.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Discovery",
+          "Lateral Movement",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Use IEC 62443 zone-and-conduit restrictions to separate Thin Client Operator Terminal and Human-Machine Interface (HMI) access from OT User Directory Service, Application Server, and Process Quality Analytics Server.",
+          "Audit account permissions and monitor directory discovery, application access, and target repository access for activity outside approved operational roles."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Nozomi Networks Guardian for passive ICS asset visibility and anomaly monitoring across the modeled path.",
+          "Dragos Platform for industrial asset visibility and threat detection in the OT environment."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P9",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The scenario begins with Valid Accounts (T0859) access on Operator Workstation and continues to Human-Machine Interface (HMI) through Valid Accounts (T0859). Network Connection Enumeration (T0840) at OT User Directory Service could reveal communication relationships before movement to Application Server, where Network Connection Enumeration (T0840) is also modeled. If the attacker reaches Process Quality Analytics Server, Data from Information Repositories (T0811) could enable collection of stored information.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0840",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Allow only required network flows among Human-Machine Interface (HMI), OT User Directory Service, Application Server, and Process Quality Analytics Server, using IEC 62443 zone-and-conduit controls.",
+          "Baseline permitted communications and alert on connection enumeration at either OT User Directory Service or Application Server followed by access to Process Quality Analytics Server."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Zeek 9.0.2 for network communication metadata analysis and investigation of unexpected connection enumeration.",
+          "Suricata 8.0.8 for passive monitoring and alerting on suspicious network activity along the modeled path."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P10",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "Valid Accounts (T0859) access on Thin Client Operator Terminal is followed by movement to Human-Machine Interface (HMI) through Valid Accounts (T0859). Network Connection Enumeration (T0840) at OT User Directory Service and Application Server could reveal reachable communication relationships along the path. If that access progresses to Process Quality Analytics Server, Data from Information Repositories (T0811) could expose stored process-quality information.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0840",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Limit Thin Client Operator Terminal and Human-Machine Interface (HMI) communications to approved operational services, and deny unnecessary conduits to Application Server and Process Quality Analytics Server.",
+          "Monitor OT User Directory Service and Application Server for unexpected connection enumeration, and alert on subsequent target repository access."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of traffic among the modeled endpoints and services.",
+          "Nozomi Networks Guardian for passive ICS asset visibility and anomaly monitoring across the modeled path.",
+          "Suricata 8.0.8 for passive monitoring and alerting on suspicious network activity along the modeled path."
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      }
+    ],
+    "common_attack_patterns": "Across these ten reviewed paths, the modeled starting point is valid-account access on Operator Workstation or Thin Client Operator Terminal. The paths then traverse Human-Machine Interface (HMI), OT User Directory Service, and Application Server before reaching Process Quality Analytics Server. Variations include graphical-interface execution, privilege escalation, remote system information discovery, and network connection enumeration. This repeated progression links operator-facing access and server-side functions; the modeled target outcomes are repository collection, service stopping, or view manipulation. [INFERRED] If these assets are not separated by effective zone-and-conduit controls, a compromise at an operator-facing endpoint could propagate across those service relationships and affect the availability or trustworthiness of process-quality information. Least-privilege access, constrained conduits, service-state and repository auditing, and passive OT monitoring directly address these recurring patterns.",
+    "systemic_weaknesses": [
+      "[INFERRED] Repeated modeled movement from Operator Workstation or Thin Client Operator Terminal through Human-Machine Interface (HMI), OT User Directory Service, and Application Server to Process Quality Analytics Server creates a potential cross-asset propagation path if access between these functions is not constrained.",
+      "[INFERRED] Valid Accounts (T0859) is mapped repeatedly across operator-facing and server assets, so overly broad account permissions could allow access to move beyond the initial endpoint and reach Process Quality Analytics Server.",
+      "[INFERRED] Process Quality Analytics Server is associated with repository collection, service stopping, and view manipulation; these outcomes could affect the availability and trustworthiness of its information if service state and displayed data are not independently monitored."
+    ]
+  },
+  "functional_level_analysis": {
+    "target_asset": "Process Quality Analytics Server",
+    "analysis_methodology": "IEC 62443-3-2-informed function-level ICS/OT security analysis — CVE-based component attack trees with SFOP impact rating",
+    "summary_narrative": "The ten reviewed paths, P1 through P10, converge on reading stored process-quality information from Process Quality Analytics Server after a modeled progression through an operator endpoint, Human-Machine Interface (HMI), OT User Directory Service, and Application Server. The paths vary at the HMI and directory-service stages: P1 and P2 include privilege escalation at the directory service; P3 and P4 include HMI graphical-interface execution and directory-service privilege escalation; P5 and P6 include remote system information discovery; P7 and P8 combine HMI graphical-interface execution with directory-service discovery; and P9 and P10 include network connection enumeration at the directory service and Application Server.\n\nThe HMI inventory maps FactoryTalk View SE weaknesses that could affect these functions if that product and an affected release are deployed. CVE-2020-12027 discloses hostnames and file paths to an authenticated remote user, which could support reconnaissance in P5, P6, P9, and P10. CVE-2020-12028 concerns remote handlers that fail to enforce appropriate permissions, potentially exposing HMI endpoint data in P1 and P2. CVE-2024-37367 and CVE-2024-37368 allow remote systems with FactoryTalk View to view an HMI project without proper authentication, making them relevant to confidentiality at the operator-facing HMI boundary in P1 and P2. CVE-2024-37369 allows low-privilege users to edit scripts while bypassing Access Control Lists, potentially weakening the HMI script-authorization boundary in P3, P4, P7, and P8. These effects are distinct: project viewing and metadata disclosure expose information, whereas handler permission failures and ACL-bypassing script edits affect access enforcement. They can inform or weaken intermediate boundaries but do not substitute for the separately modeled directory, Application Server, and target-repository access stages.\n\nAcross all paths, the target consequence is potential disclosure of stored process-quality records and reduced confidence in repository confidentiality. The reviewed paths do not establish an effect on controller logic or field-device operation. Priorities are server-side authorization for every HMI and repository function, role separation, authenticated engineering changes, IEC 62443 zone-and-conduit restrictions, and monitoring of authentication, HMI project or script access, directory discovery, and target repository reads.",
+    "functional_scenarios": [
+      {
+        "scenario_id": "FS-001",
+        "source_ics_path_ids": [
+          "P1"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0811"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read through the Operator Workstation HMI authentication route",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Operator Workstation is identified as Windows.; Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a Quality Analytics Service and custom Process Quality Analytics application.",
+          "interfaces": "The modeled route uses HTTPS from Operator Workstation to Human-Machine Interface (HMI), LDAPS for directory authentication exchanges, and HTTPS from Application Server to Process Quality Analytics Server.",
+          "asset_kind": "Windows; ICS / OT Control Application; Client-Server Service; Quality Analytics Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "An affected FactoryTalk View SE remote handler may fail to check authorization for access to HMI endpoint data."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-12028",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE, all versions.",
+            "vulnerability_description": "Certain remote FactoryTalk View SE handlers do not enforce appropriate permissions, allowing an authenticated remote attacker to interact with data on the remote endpoint.",
+            "exploitation_in_attack": "If the HMI runs FactoryTalk View SE and a vulnerable handler is reachable through the modeled HTTPS service, an authenticated session could invoke the handler without its intended permission check. The immediate effect would be unauthorized interaction with HMI endpoint data, weakening the operator-facing authorization boundary before the path's separate directory-service privilege-escalation and Application Server stages.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-37367",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE v12.",
+            "vulnerability_description": "A remote system with FactoryTalk View can send a packet to the server to view an HMI project without proper authentication verification.",
+            "exploitation_in_attack": "If the HMI uses the affected FactoryTalk View SE v12 function, a remote FactoryTalk View system could request an HMI project without the intended authentication check. Project disclosure affects confidentiality at the HMI boundary and can expose project information during the P1 route; target repository access still follows the separately modeled directory, Application Server, and repository stages.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P1 Operator Workstation route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Operator Workstation and Human-Machine Interface (HMI); if affected FactoryTalk View SE handlers or project-view functions are present, CVE-2020-12028 or CVE-2024-37367 can expose HMI endpoint data or project content.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2020-12028",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S1a",
+                  "description": "Access an affected HMI project-view function from a remote FactoryTalk View system without proper authentication verification under CVE-2024-37367.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-37367",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 2,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 10,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S2",
+              "description": "Progress through the modeled privilege-escalation event at OT User Directory Service and authenticate to Application Server as permitted by the path.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 14,
+                "rating": "Low"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the modeled quality-analysis request to reach Process Quality Analytics Server and read records allowed by the resulting target-side access.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Process Quality Analytics Server is intended to make stored quality information available to authorized analytics functions. Unauthorized reading would disclose process-sensitive records and compromise the confidentiality expected of the repository. Operators and analysts could not treat the affected records as restricted to approved roles, even if the analytics service remains available.",
+        "attack_narrative": "P1 begins with valid-account access on Operator Workstation and continues to Human-Machine Interface (HMI) through valid accounts. If the HMI uses FactoryTalk View SE, CVE-2020-12028 could permit an authenticated remote session to invoke certain handlers without the intended permission check, exposing or interacting with endpoint data. Separately, CVE-2024-37367 applies to FactoryTalk View SE v12 and permits remote project viewing without proper authentication verification. These vulnerabilities have complementary confidentiality effects at the HMI boundary but are not a demonstrated transition between assets. The modeled route then proceeds through privilege escalation at OT User Directory Service and valid-account access to Application Server. Its quality-analysis request reaches Process Quality Analytics Server, where T0811 represents collection of stored records.",
+        "damage_scenario": "Disclosure of process-quality records could reveal operational quality information to unauthorized parties and require an investigation of affected identities, records, and access controls. Reporting and analytics work may be delayed while the organization determines the scope of exposure and restores confidence in repository access. The exposure could also create costs for incident response and operational assurance.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Enforce server-side authorization on every FactoryTalk View SE remote handler and HMI project-view function, and on all Process Quality Analytics Server repository reads.",
+          "CSR-002: Require unique least-privilege identities for operator, directory, application, and repository functions, with access logs that identify the user and requested resource."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2020-12028 and CVE-2024-37367, apply applicable FactoryTalk View SE security updates and enable built-in security features; verify handler permissions and project-view authentication.",
+          "Separate operator access from directory administration, application access, and repository permissions; restrict required HTTPS and LDAPS flows through IEC 62443 zone-and-conduit controls.",
+          "Monitor HMI handler and project access, directory privilege changes, Application Server authentication, and target repository reads using passive OT network monitoring and server-side audit logs."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "CVE-2020-12028 is conditionally relevant to the modeled HMI request because it concerns authenticated remote handlers; its applicability depends on use of FactoryTalk View SE and exposure of an affected handler.",
+          "CVE-2024-37367 is conditionally relevant to the HMI confidentiality boundary because its described project-view function applies to FactoryTalk View SE v12."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Suricata 8.0.8"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-002",
+        "source_ics_path_ids": [
+          "P2"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0811"
+        ],
+        "source_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read through the Thin Client Operator Terminal authentication route",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Thin Client Operator Terminal is a read-only monitoring client.; Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a Quality Analytics Service and custom Process Quality Analytics application.",
+          "interfaces": "The modeled route uses HTTPS from Thin Client Operator Terminal to Human-Machine Interface (HMI), LDAPS for directory authentication exchanges, and HTTPS from Application Server to Process Quality Analytics Server.",
+          "asset_kind": "Read-only Monitoring Client; ICS / OT Control Application; Client-Server Service; Quality Analytics Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "An affected FactoryTalk View SE remote handler may omit an authorization check for endpoint data."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-12028",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE, all versions.",
+            "vulnerability_description": "Certain remote FactoryTalk View SE handlers do not enforce appropriate permissions, allowing an authenticated remote attacker to interact with data on the remote endpoint.",
+            "exploitation_in_attack": "If the HMI uses FactoryTalk View SE and an affected handler is reachable through the thin-client HTTPS route, an authenticated session could invoke it without the intended permission check. The resulting exposure concerns HMI endpoint data and the operator-facing authorization boundary; access to target records remains tied to P2's later directory, Application Server, and repository stages.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-37368",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE.",
+            "vulnerability_description": "A remote system with FactoryTalk View can send a packet to the server to view an HMI project without proper authentication verification.",
+            "exploitation_in_attack": "If the HMI uses an affected FactoryTalk View SE implementation and the project-view request is reachable, an external FactoryTalk View system could obtain HMI project content without the intended authentication check. This independently exposes operator-interface information through the thin-client route and could disclose project details relevant to the confidentiality of HMI configuration.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P2 thin-client route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Thin Client Operator Terminal and Human-Machine Interface (HMI); an affected remote handler under CVE-2020-12028 or project-view function under CVE-2024-37368 may expose HMI data or project content.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2020-12028",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S1a",
+                  "description": "Request an HMI project from a remote FactoryTalk View system through a project-view function without proper authentication verification under CVE-2024-37368.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-37368",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 2,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 10,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S2",
+              "description": "Progress through the modeled privilege-escalation event at OT User Directory Service and authenticate to Application Server as permitted by the path.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 14,
+                "rating": "Low"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the modeled quality-analysis request to reach Process Quality Analytics Server and read records under the resulting target-side access context.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The target repository is intended to provide process-quality records to authorized analytics consumers. Unauthorized reading would expose those records and undermine confidentiality. Although Thin Client Operator Terminal is a read-only monitoring client, P2 models later access through directory and application services, so target permissions remain a distinct functional boundary.",
+        "attack_narrative": "P2 starts with valid-account access on Thin Client Operator Terminal and proceeds to Human-Machine Interface (HMI) through valid accounts. If FactoryTalk View SE is deployed, CVE-2020-12028 could let an authenticated session interact with endpoint data through remote handlers that do not enforce the intended permissions. CVE-2024-37368 separately permits an unauthenticated remote FactoryTalk View system to view an HMI project without proper authentication verification. These CVEs have distinct but overlapping confidentiality effects at the HMI: one concerns handler authorization and the other project viewing. P2 then models privilege escalation at OT User Directory Service, Application Server access, and a quality-analysis request to the target repository.",
+        "damage_scenario": "Disclosure of stored process-quality records could expose operational information beyond approved roles and require investigation of affected identities and records. Analytics and reporting may be delayed while access is reviewed and repository confidentiality is restored. Incident response and assurance activities could result in additional costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Restrict Thin Client Operator Terminal sessions to approved read-only HMI functions and enforce authentication for HMI project viewing.",
+          "CSR-002: Require distinct least-privilege authorization at directory, Application Server, and Process Quality Analytics Server repository boundaries."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2020-12028 and CVE-2024-37368, apply applicable FactoryTalk View SE security updates and verify remote-handler permissions and HMI project-view authentication.",
+          "Separate operator, directory-administration, application, and repository identities, and restrict required HTTPS and LDAPS flows through IEC 62443 zone-and-conduit controls.",
+          "Monitor HMI project and handler requests, privilege changes, and target repository reads using passive OT network monitoring and server audit logs."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "CVE-2024-37368 is relevant to the HMI confidentiality function under the product and request conditions described in its mapping; its project-view disclosure is independent of P2's later target repository access."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Nozomi Networks Guardian",
+          "Zeek 9.0.2"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-003",
+        "source_ics_path_ids": [
+          "P3"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0890",
+          "T0811"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read following Operator Workstation HMI GUI execution",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a custom Process Quality Analytics application.",
+          "interfaces": "The modeled route uses HTTPS for HMI and quality-analysis requests and LDAPS for directory authentication exchanges.",
+          "asset_kind": "ICS / OT Control Application; Quality Analytics Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "CVE-2024-37369 concerns FactoryTalk View SE script editing that bypasses Access Control Lists when applicable."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2024-37369",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE 12.0 and versions before 14.0.",
+            "vulnerability_description": "Low-privilege users can edit scripts while bypassing Access Control Lists, potentially gaining further access within the affected system.",
+            "exploitation_in_attack": "If the HMI uses an affected FactoryTalk View SE release and exposes script editing to the modeled GUI session, a low-privilege user could bypass the script ACL and alter HMI scripts. This affects the integrity of HMI script authorization and may weaken the operator-interface boundary during P3's GUI execution stage. Directory-service privilege escalation and subsequent server access remain separate stages.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-37367",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE v12.",
+            "vulnerability_description": "A remote system with FactoryTalk View can send a packet to the server to view an HMI project without proper authentication verification.",
+            "exploitation_in_attack": "If the affected project-view function is reachable, a remote FactoryTalk View system could obtain HMI project content without the intended authentication check. This is an independent confidentiality effect at the HMI that can coexist with script-ACL bypass where both vulnerable functions are present.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P3 HMI graphical-interface route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Obtain valid-account access on Operator Workstation and execute through the HMI graphical interface; an affected FactoryTalk View SE script editor may permit ACL-bypassing script edits under CVE-2024-37369.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2024-37369",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S1a",
+                  "description": "Access the affected remote HMI project-view function without proper authentication verification under CVE-2024-37367.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-37367",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 2,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 10,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S2",
+              "description": "Progress through the modeled privilege-escalation event at OT User Directory Service and valid-account access to Application Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 14,
+                "rating": "Low"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the existing quality-analysis request to reach Process Quality Analytics Server and read stored records.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The target repository serves stored process-quality records to authorized analytics functions. Unauthorized retrieval compromises record confidentiality. At the HMI, script ACL bypass could separately undermine the integrity of script authorization, while unauthenticated project viewing exposes HMI project content; neither changes the target repository's records by itself.",
+        "attack_narrative": "P3 begins with valid accounts on Operator Workstation and models graphical-interface execution at Human-Machine Interface (HMI). If the HMI is FactoryTalk View SE 12.0 or an affected release before 14.0, CVE-2024-37369 permits low-privilege script editing that bypasses Access Control Lists; this could alter HMI scripts and undermine the intended authorization boundary. If the v12 project-view function is also present, CVE-2024-37367 separately permits remote HMI project viewing without proper authentication verification, creating a complementary confidentiality effect. The path then models privilege escalation at OT User Directory Service and valid-account access to Application Server. Its quality-analysis request reaches Process Quality Analytics Server, where T0811 represents collection of stored records.",
+        "damage_scenario": "Unauthorized reading could expose process-quality records and require review of repository permissions, HMI access, and account activity. Script changes, if made through the applicable HMI weakness, could also require engineering review and restoration of approved HMI scripts. This may delay analytics reporting and increase response and recovery costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Require server-side authorization for HMI script editing and HMI project viewing, and prohibit operator roles from modifying HMI scripts.",
+          "CSR-002: Protect target repository reads with least-privilege authorization and require authenticated, approved changes to HMI scripts."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2024-37369 and CVE-2024-37367, apply applicable FactoryTalk View SE updates and verify script ACL enforcement and project-view authentication.",
+          "Use dedicated engineering identities, authenticated change control, and independent comparison of approved HMI scripts.",
+          "Restrict HMI, directory, Application Server, and target traffic with IEC 62443 zone-and-conduit controls; monitor script changes and repository reads."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "CVE-2024-37369 and CVE-2024-37367 affect different HMI functions—script authorization and project confidentiality—and their effects are independent if both affected functions are deployed."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Claroty Continuous Threat Detection (CTD)",
+          "Suricata 8.0.8"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-004",
+        "source_ics_path_ids": [
+          "P4"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0890",
+          "T0811"
+        ],
+        "source_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read following Thin Client Operator Terminal HMI GUI execution",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Thin Client Operator Terminal is a read-only monitoring client.; Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a Quality Analytics Service.",
+          "interfaces": "HTTPS is modeled for thin-client-to-HMI and Application Server-to-target requests; LDAPS is modeled for directory authentication exchanges.",
+          "asset_kind": "Read-only Monitoring Client; ICS / OT Control Application; Quality Analytics Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "CVE-2024-37369 concerns HMI script editing that bypasses Access Control Lists when the affected FactoryTalk View SE function is present."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2024-37369",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE 12.0 and versions before 14.0.",
+            "vulnerability_description": "Low-privilege users can edit scripts while bypassing Access Control Lists, potentially gaining further access within the affected system.",
+            "exploitation_in_attack": "If an affected HMI exposes script editing to the thin-client graphical session, a low-privilege user could bypass the script ACL and modify HMI scripts. This could compromise the intended separation between read-only monitoring and script-changing functions. P4 separately models directory-service privilege escalation, Application Server access, and the target repository request.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-37368",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE.",
+            "vulnerability_description": "A remote system with FactoryTalk View can send a packet to the server to view an HMI project without proper authentication verification.",
+            "exploitation_in_attack": "If the HMI project-view function is reachable in an affected deployment, a remote FactoryTalk View system could obtain project content without proper authentication. This independently compromises HMI project confidentiality while the P4 route uses a thin-client graphical interface.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P4 thin-client GUI route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Thin Client Operator Terminal and execute through the HMI graphical interface; an affected FactoryTalk View SE script editor may permit ACL bypass under CVE-2024-37369.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2024-37369",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S1a",
+                  "description": "View an HMI project from a remote FactoryTalk View system without proper authentication verification under CVE-2024-37368.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-37368",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 2,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 10,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S2",
+              "description": "Progress through the modeled privilege-escalation event at OT User Directory Service and use valid accounts to reach Application Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 14,
+                "rating": "Low"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the modeled quality-analysis request to reach the target repository and read stored process-quality records.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The target repository-read function is intended for authorized process-quality analytics. Unauthorized retrieval exposes records and compromises confidentiality. At the intermediate HMI, script ACL bypass could affect the integrity of HMI scripts, while project viewing could disclose HMI configuration; these are separate functional effects from target repository collection.",
+        "attack_narrative": "P4 begins with valid accounts on Thin Client Operator Terminal and graphical-interface execution at Human-Machine Interface (HMI). CVE-2024-37369 could allow low-privilege script editing that bypasses ACLs if the HMI is an affected FactoryTalk View SE release and script editing is available. CVE-2024-37368 separately permits remote FactoryTalk View systems to view an HMI project without proper authentication verification. These CVEs affect different HMI functions and have independent integrity and confidentiality effects. The existing route then models privilege escalation at OT User Directory Service, valid-account access to Application Server, and a quality-analysis request to Process Quality Analytics Server, where collection of stored records affects confidentiality.",
+        "damage_scenario": "Unauthorized disclosure of quality records could require an access investigation and review of HMI, directory, application, and repository permissions. If HMI scripts were altered through the applicable ACL weakness, engineering staff may need to compare and restore approved scripts before relying on HMI behavior. These activities could delay analytics and reporting and add incident-response costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Preserve the thin client's read-only role by preventing operator identities from editing HMI scripts or accessing protected HMI project content.",
+          "CSR-002: Require least-privilege authorization at directory, Application Server, and target repository boundaries and log each access."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2024-37369 and CVE-2024-37368, apply applicable FactoryTalk View SE updates and verify ACL enforcement and authentication for project viewing.",
+          "Require authenticated, approved engineering changes and independent review of HMI script changes; keep engineering identities separate from thin-client operator identities.",
+          "Constrain HTTPS and LDAPS flows using IEC 62443 zone-and-conduit controls and monitor HMI project access, script changes, and target repository reads."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The read-only client designation applies to the thin-client function; P4 separately models an HMI GUI stage and downstream server access, each of which requires its own authorization controls."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Nozomi Networks Guardian",
+          "Suricata 8.0.8"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-005",
+        "source_ics_path_ids": [
+          "P5"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0888",
+          "T0811"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read after Operator Workstation directory-service discovery",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Operator Workstation is identified as Windows.; Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a custom Process Quality Analytics application.",
+          "interfaces": "HTTPS is modeled for operator-to-HMI and Application Server-to-target requests; LDAPS is modeled for directory authentication exchanges.",
+          "asset_kind": "Windows; ICS / OT Control Application; Quality Analytics Service"
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-12027",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE, all versions.",
+            "vulnerability_description": "FactoryTalk View SE discloses hostnames and file paths for certain files; an authenticated remote attacker may use that information for reconnaissance.",
+            "exploitation_in_attack": "If the HMI uses FactoryTalk View SE and its affected information is accessible to an authenticated remote session, hostnames and file paths could reveal application and host details useful to reconnaissance along P5. This disclosure can inform, but is distinct from, the modeled Remote System Information Discovery (T0888) at OT User Directory Service. The later Application Server and target repository accesses remain separate functions in the path.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-37367",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE v12.",
+            "vulnerability_description": "A remote system with FactoryTalk View can request and view an HMI project without proper authentication verification.",
+            "exploitation_in_attack": "If the affected project-view function is reachable, a remote FactoryTalk View system could disclose HMI project content without the intended authentication check. This is a direct HMI confidentiality effect that could reveal project structure alongside the separate directory-service discovery activity in P5.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P5 discovery route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Operator Workstation and Human-Machine Interface (HMI); where applicable, CVE-2020-12027 discloses HMI hostnames and file paths, and CVE-2024-37367 permits remote HMI project viewing without proper authentication verification.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2020-12027",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S1a",
+                  "description": "Request an HMI project from a remote FactoryTalk View system through the affected project-view function under CVE-2024-37367.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-37367",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 2,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 10,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S2",
+              "description": "Perform the modeled Remote System Information Discovery (T0888) at OT User Directory Service and use valid accounts to access Application Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 4,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the quality-analysis request relationship to read stored records from Process Quality Analytics Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The target stores process-quality information for authorized analytics. Unauthorized reading compromises confidentiality. The path's directory-service discovery can reveal system information before access to Application Server, while HMI host metadata or project disclosure, if applicable, affects a separate operator-interface function.",
+        "attack_narrative": "P5 begins with valid accounts on Operator Workstation and Human-Machine Interface (HMI). If FactoryTalk View SE is present, CVE-2020-12027 can disclose hostnames and file paths for certain files to an authenticated remote user, providing HMI-side reconnaissance information. CVE-2024-37367 separately affects FactoryTalk View SE v12 project viewing and permits a remote FactoryTalk View system to view an HMI project without proper authentication verification. These two HMI disclosures are independent. P5 then models Remote System Information Discovery (T0888) at OT User Directory Service, valid-account access to Application Server, and the quality-analysis request that reaches Process Quality Analytics Server for T0811 repository collection.",
+        "damage_scenario": "Exposure of stored process-quality records could reveal operational quality information and require review of repository access, HMI project confidentiality, and directory-service activity. Reporting and analytics work may be delayed during investigation and restoration of access controls, and the response may incur operational and financial costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Restrict HMI metadata and project access to authenticated, explicitly authorized identities.",
+          "CSR-002: Limit directory-service discovery and Application Server access to approved roles, and require target-side authorization for repository reads."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2020-12027 and CVE-2024-37367, apply applicable FactoryTalk View SE security updates, enable built-in security features, and restrict access to host, path, and project information.",
+          "Apply IEC 62443 zone-and-conduit restrictions to required HTTPS and LDAPS flows and deny unnecessary discovery traffic between operator and server zones.",
+          "Monitor HMI project and metadata access, directory discovery, Application Server authentication, and target repository reads using passive OT monitoring and server audit logs."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "CVE-2020-12027 can provide reconnaissance information relevant to the operator-to-HMI portion of P5, while CVE-2024-37367 exposes project content through a separate product function; neither substitutes for the modeled directory and target access stages."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Dragos Platform"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-006",
+        "source_ics_path_ids": [
+          "P6"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0888",
+          "T0811"
+        ],
+        "source_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read after Thin Client Operator Terminal directory discovery",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Thin Client Operator Terminal is a read-only monitoring client.; Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a Quality Analytics Service.",
+          "interfaces": "HTTPS is modeled for thin-client-to-HMI and Application Server-to-target requests; LDAPS is modeled for directory authentication exchanges.",
+          "asset_kind": "Read-only Monitoring Client; ICS / OT Control Application; Quality Analytics Service"
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-12027",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE, all versions.",
+            "vulnerability_description": "FactoryTalk View SE discloses hostnames and file paths for certain files, which an authenticated remote attacker may leverage for reconnaissance.",
+            "exploitation_in_attack": "If the HMI uses affected FactoryTalk View SE and the metadata is accessible to the thin-client session, disclosed host and path information could inform reconnaissance along P6. The modeled Remote System Information Discovery (T0888) occurs at OT User Directory Service and is a separate event. The CVE does not provide target repository permissions.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-37368",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE.",
+            "vulnerability_description": "A remote system with FactoryTalk View can send a packet to the server to view an HMI project without proper authentication verification.",
+            "exploitation_in_attack": "If the affected project-view function is reachable, a remote FactoryTalk View system could obtain project content without the intended authentication check. This creates a distinct HMI confidentiality exposure on the thin-client route, independent of the directory-service discovery and later target repository access.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P6 thin-client discovery route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Thin Client Operator Terminal and Human-Machine Interface (HMI); where applicable, CVE-2020-12027 discloses HMI hostnames and paths, while CVE-2024-37368 permits remote HMI project viewing without proper authentication verification.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2020-12027",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S1a",
+                  "description": "Request and view an HMI project from a remote FactoryTalk View system under CVE-2024-37368.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-37368",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 2,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 10,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S2",
+              "description": "Perform Remote System Information Discovery (T0888) at OT User Directory Service and use valid accounts to access Application Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 4,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the modeled quality-analysis request to reach the target repository and read stored process-quality records.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The target repository is intended to provide stored process-quality records to authorized consumers. Unauthorized reads compromise confidentiality. The thin client is a read-only monitoring client, but that function does not specify the authorization applied at the separate directory, Application Server, and target repository boundaries.",
+        "attack_narrative": "P6 begins with valid-account access on Thin Client Operator Terminal and proceeds to Human-Machine Interface (HMI). If FactoryTalk View SE is deployed, CVE-2020-12027 may disclose hostnames and file paths for certain files to an authenticated remote user. CVE-2024-37368 separately permits remote FactoryTalk View systems to view an HMI project without proper authentication verification. Both affect HMI information confidentiality, while the path's explicit T0888 event is Remote System Information Discovery at OT User Directory Service. The path then models valid-account access to Application Server and a quality-analysis request that reaches Process Quality Analytics Server for repository collection.",
+        "damage_scenario": "Disclosure of process-quality records could expose operational information and require review of target access, HMI project access, and directory-service activity. Analytics reporting may be delayed while the organization investigates the extent of access and restores confidence in the confidentiality of its records. Incident response may require additional operational and financial resources.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Restrict thin-client sessions to approved HMI monitoring functions and require authentication and authorization for HMI project access.",
+          "CSR-002: Limit directory discovery and downstream server access to authorized identities and required zone-and-conduit flows."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2020-12027 and CVE-2024-37368, update applicable FactoryTalk View SE installations, enable built-in security, and restrict host/path metadata and project access.",
+          "Enforce least-privilege roles separately on OT User Directory Service, Application Server, and Process Quality Analytics Server.",
+          "Monitor thin-client sessions, HMI project requests, directory discovery, and target repository reads with passive OT monitoring and server audit logs."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "HMI metadata disclosure and HMI project viewing can provide different information to an attacker; both are conditionally relevant to the thin-client path and are separate from the modeled directory-service discovery event."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Nozomi Networks Guardian",
+          "Zeek 9.0.2"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-007",
+        "source_ics_path_ids": [
+          "P7"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0811"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read following operator HMI GUI and directory discovery",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a custom Process Quality Analytics application.",
+          "interfaces": "HTTPS is modeled for HMI and quality-analysis requests; LDAPS is modeled for directory authentication exchanges.",
+          "asset_kind": "ICS / OT Control Application; Quality Analytics Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "CVE-2024-37369 describes FactoryTalk View SE script editing that bypasses Access Control Lists under applicable conditions."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2024-37369",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE 12.0 and versions before 14.0.",
+            "vulnerability_description": "Low-privilege users can edit scripts while bypassing Access Control Lists, potentially gaining further access within the affected system.",
+            "exploitation_in_attack": "If the HMI is an affected FactoryTalk View SE release and script editing is exposed to the GUI session, a low-privilege user could bypass the script ACL and modify HMI scripts. This can undermine integrity of HMI script authorization before P7's directory-service discovery and later server access.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2020-12027",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE, all versions.",
+            "vulnerability_description": "FactoryTalk View SE discloses hostnames and file paths for certain files; an authenticated remote attacker may use this information for reconnaissance.",
+            "exploitation_in_attack": "If the HMI is FactoryTalk View SE and affected information is accessible, hostnames and file paths could provide reconnaissance context during the GUI stage. This disclosure is independent of script ACL bypass and may inform, but does not perform, the separately modeled directory-service discovery event.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P7 GUI and directory-discovery route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Operator Workstation and execute through the HMI GUI; an affected FactoryTalk View SE script function may permit ACL-bypassing edits under CVE-2024-37369, while CVE-2020-12027 may disclose HMI hostnames and paths.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2024-37369",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Perform Remote System Information Discovery (T0888) at OT User Directory Service and use valid accounts to access Application Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 4,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the existing quality-analysis request to reach the target repository and read stored process-quality records.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The target repository serves stored process-quality information to authorized analytics users. Unauthorized collection compromises that function's confidentiality. HMI script authorization and HMI metadata disclosure are separate intermediate effects; target record exposure occurs at the repository-read stage.",
+        "attack_narrative": "P7 begins with valid-account access on Operator Workstation and GUI execution at Human-Machine Interface (HMI). If FactoryTalk View SE 12.0 or an affected release before 14.0 is deployed with script editing reachable, CVE-2024-37369 permits a low-privilege user to bypass script ACLs and alter HMI scripts. CVE-2020-12027 independently could disclose HMI hostnames and file paths to an authenticated remote user. The path then models T0888 discovery at OT User Directory Service, valid-account Application Server access, and the quality-analysis request to the target. The CVEs affect HMI integrity controls and information confidentiality respectively; neither replaces the modeled directory discovery or repository authorization stages.",
+        "damage_scenario": "Unauthorized disclosure of process-quality records could trigger an investigation and review of target access, directory activity, and HMI script integrity. If scripts were changed through the applicable ACL bypass, engineering review and restoration of approved HMI scripts could add work and delay analytics reporting.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Enforce HMI script ACLs and limit GUI functions to the authorized operator role; use authenticated engineering changes for script modification.",
+          "CSR-002: Protect process-quality repository reads with explicit target-side authorization and audit the identity, time, and scope of each access."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2024-37369 and CVE-2020-12027, apply applicable FactoryTalk View SE updates, enforce ACLs, and restrict access to HMI metadata and script-edit functions.",
+          "Separate engineering identities from operator accounts and independently review approved HMI scripts after changes.",
+          "Apply IEC 62443 zone-and-conduit restrictions and passively monitor HMI script changes, directory discovery, and repository reads."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The HMI CVEs have distinct potential effects—script-authorization integrity and metadata confidentiality—and can occur independently within the P7 route."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Claroty Continuous Threat Detection (CTD)",
+          "Zeek 9.0.2"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-008",
+        "source_ics_path_ids": [
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0811"
+        ],
+        "source_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read following thin-client HMI GUI and directory discovery",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Thin Client Operator Terminal is a read-only monitoring client.; Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a Quality Analytics Service.",
+          "interfaces": "HTTPS is modeled for thin-client-to-HMI and Application Server-to-target requests; LDAPS is modeled for directory authentication exchanges.",
+          "asset_kind": "Read-only Monitoring Client; ICS / OT Control Application; Quality Analytics Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "CVE-2024-37369 concerns a FactoryTalk View SE script-edit ACL bypass if that function is deployed."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2024-37369",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE 12.0 and versions before 14.0.",
+            "vulnerability_description": "Low-privilege users can edit scripts while bypassing Access Control Lists, potentially gaining further access within the affected system.",
+            "exploitation_in_attack": "If an affected FactoryTalk View SE script editor is reachable from the thin-client GUI session, a low-privilege user could bypass its ACL and alter HMI scripts. The weakness could compromise the intended separation between read-only monitoring and HMI engineering functions during P8's GUI stage.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2020-12027",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE, all versions.",
+            "vulnerability_description": "FactoryTalk View SE discloses hostnames and file paths for certain files to an authenticated remote attacker, enabling reconnaissance.",
+            "exploitation_in_attack": "If affected HMI information is accessible, disclosed hostnames and file paths could support reconnaissance during the thin-client GUI stage. This information disclosure is independent of the script ACL bypass and is separate from the path's explicit T0888 discovery at OT User Directory Service.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P8 thin-client GUI and discovery route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Thin Client Operator Terminal and execute through the HMI GUI; an affected FactoryTalk View SE script editor may permit ACL bypass under CVE-2024-37369, and CVE-2020-12027 may disclose HMI hostnames and paths.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2024-37369",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Perform Remote System Information Discovery (T0888) at OT User Directory Service and use valid accounts to reach Application Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 4,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the modeled quality-analysis request to read stored process-quality records from the target repository.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Process Quality Analytics Server is intended to serve stored quality records to authorized analytics users. Unauthorized reads compromise confidentiality. HMI script modification and HMI metadata exposure are distinct possible intermediate effects, while the target's functional consequence is exposure of stored repository records.",
+        "attack_narrative": "P8 starts with valid accounts on Thin Client Operator Terminal and GUI execution at Human-Machine Interface (HMI). If affected FactoryTalk View SE script editing is available, CVE-2024-37369 permits low-privilege script edits that bypass ACLs, potentially weakening the thin client's read-only boundary. CVE-2020-12027 separately could disclose HMI hostnames and file paths to an authenticated remote user. P8 then models Remote System Information Discovery (T0888) at OT User Directory Service, valid-account access to Application Server, and the target quality-analysis request. Script ACL bypass and metadata disclosure are independent HMI effects; repository confidentiality is affected only at the later target-read stage.",
+        "damage_scenario": "Unauthorized collection could disclose operational quality records and require assessment of target access, HMI script integrity, and directory-service activity. Review or restoration of HMI scripts, where changes occurred, and investigation of repository reads could delay analytics and reporting and incur response costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Preserve the read-only thin-client role by preventing operator identities from using HMI script-edit functions and limiting access to HMI metadata.",
+          "CSR-002: Enforce least-privilege access to OT User Directory Service, Application Server, and Process Quality Analytics Server, with auditable repository reads."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2024-37369 and CVE-2020-12027, apply applicable FactoryTalk View SE updates, verify HMI ACL enforcement, and restrict metadata and script-edit access.",
+          "Use authenticated engineering changes, role separation, and independent approval for HMI script modifications.",
+          "Apply IEC 62443 zone-and-conduit controls and passively monitor thin-client sessions, directory discovery, script changes, and repository access."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The HMI's possible script ACL bypass and host/path disclosure affect separate functions; either could occur independently, and the target-record disclosure remains a later repository-access consequence."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Nozomi Networks Guardian",
+          "Dragos Platform"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-009",
+        "source_ics_path_ids": [
+          "P9"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0840",
+          "T0811"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read following Operator Workstation connection enumeration",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Operator Workstation is identified as Windows.; Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a Quality Analytics Service.",
+          "interfaces": "HTTPS is modeled for operator-to-HMI and Application Server-to-target requests; LDAPS is modeled for directory authentication exchanges.",
+          "asset_kind": "Windows; ICS / OT Control Application; Quality Analytics Service"
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-12027",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE, all versions.",
+            "vulnerability_description": "FactoryTalk View SE discloses hostnames and file paths for certain files; authenticated remote attackers may use the information for reconnaissance.",
+            "exploitation_in_attack": "If the HMI uses affected FactoryTalk View SE, authenticated access to the disclosed information could provide host and path details during P9's initial HMI stage. P9 separately models Network Connection Enumeration (T0840) at OT User Directory Service and Application Server. The metadata disclosure may inform reconnaissance but does not perform either enumeration event or authorize the target repository read.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-37368",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE.",
+            "vulnerability_description": "A remote system with FactoryTalk View can request and view an HMI project without proper authentication verification.",
+            "exploitation_in_attack": "If the project-view function is exposed in an affected deployment, remote FactoryTalk View access can disclose HMI project content without the intended authentication check. This is an independent HMI confidentiality effect alongside connection enumeration at the directory and Application Server stages.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P9 connection-enumeration route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Operator Workstation and Human-Machine Interface (HMI); where applicable, CVE-2020-12027 discloses hostnames and paths, while CVE-2024-37368 permits remote viewing of an HMI project without proper authentication verification.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2020-12027",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S1a",
+                  "description": "Request HMI project content from a remote FactoryTalk View system through the affected project-view function under CVE-2024-37368.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-37368",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 2,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 10,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S2",
+              "description": "Enumerate network connections at OT User Directory Service and Application Server as modeled by T0840 and progress to the target using the existing request relationship.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 4,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Read stored process-quality records from the target repository under the resulting access context.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Network connection enumeration can disclose relationships among directory and application services, but the confidentiality impact on the target occurs when stored process-quality records are read. Unauthorized target access would breach the repository's intended role-based confidentiality and could require review of which reports and records were accessed.",
+        "attack_narrative": "P9 begins with valid accounts on Operator Workstation and Human-Machine Interface (HMI). If FactoryTalk View SE is used, CVE-2020-12027 can disclose hostnames and file paths for certain files to an authenticated remote user. CVE-2024-37368 independently allows remote FactoryTalk View systems to view an HMI project without proper authentication verification. P9 then models Network Connection Enumeration (T0840) at OT User Directory Service and Application Server, followed by the quality-analysis request to Process Quality Analytics Server. HMI metadata and project disclosure may expose different information; the connection-enumeration stages are separately modeled and precede repository collection.",
+        "damage_scenario": "Disclosure of process-quality records could expose operational information and necessitate a review of connection relationships, identities, and repository access. Analytics reporting may be delayed while the organization determines the scope of exposed data and reassesses access controls, resulting in response and assurance costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Restrict connection enumeration and service access to required flows among HMI, OT User Directory Service, Application Server, and Process Quality Analytics Server.",
+          "CSR-002: Require server-side repository authorization and log identity, requested record scope, and result for target reads."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2020-12027 and CVE-2024-37368, update applicable FactoryTalk View SE deployments and restrict access to HMI metadata and project-view functions.",
+          "Use IEC 62443 zone-and-conduit rules to allow only required HTTPS and LDAPS services and deny unneeded discovery traffic.",
+          "Passively baseline connections at OT User Directory Service and Application Server and alert on enumeration followed by target repository reads."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The HMI information disclosures could provide context during P9 reconnaissance, while T0840 describes separate connection-enumeration events on directory and application services."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Suricata 8.0.8"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      },
+      {
+        "scenario_id": "FS-010",
+        "source_ics_path_ids": [
+          "P10"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0840",
+          "T0811"
+        ],
+        "source_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server repository read following Thin Client Operator Terminal connection enumeration",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Thin Client Operator Terminal is a read-only monitoring client.; Human-Machine Interface (HMI) is an ICS / OT Control Application.; Process Quality Analytics Server is a Quality Analytics Service and custom Process Quality Analytics application.",
+          "interfaces": "HTTPS is modeled for thin-client-to-HMI and Application Server-to-target requests; LDAPS is modeled for directory authentication exchanges.",
+          "asset_kind": "Read-only Monitoring Client; ICS / OT Control Application; Quality Analytics Service"
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-12027",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE, all versions.",
+            "vulnerability_description": "FactoryTalk View SE discloses hostnames and file paths for certain files, which an authenticated remote attacker may use for reconnaissance.",
+            "exploitation_in_attack": "If the HMI uses affected FactoryTalk View SE and the disclosed data is accessible to the modeled thin-client session, host and path information could provide reconnaissance context for P10. The path separately models T0840 connection enumeration at OT User Directory Service and Application Server; the HMI disclosure does not replace those events or confer target repository access.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-37367",
+            "affected_component": "Human-Machine Interface (HMI), Rockwell Automation FactoryTalk View SE v12.",
+            "vulnerability_description": "A remote system with FactoryTalk View can send a packet to the server to view an HMI project without proper authentication verification.",
+            "exploitation_in_attack": "If the HMI uses the affected v12 project-view function and it is reachable, a remote FactoryTalk View system could access project content without the intended authentication check. This is a direct HMI confidentiality effect that can accompany the path's distinct directory and application connection-enumeration events.",
+            "cvss_severity": "unknown",
+            "cvss_score": "unknown",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read stored process-quality records from Process Quality Analytics Server after the P10 thin-client connection-enumeration route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use valid accounts on Thin Client Operator Terminal and Human-Machine Interface (HMI); where applicable, CVE-2020-12027 discloses HMI hostnames and file paths, and CVE-2024-37367 permits remote HMI project viewing without proper authentication verification.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2020-12027",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S1a",
+                  "description": "Request HMI project content from a remote FactoryTalk View system using the affected project-view function under CVE-2024-37367.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-37367",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 2,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 10,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S2",
+              "description": "Enumerate network connections at OT User Directory Service and Application Server as modeled by T0840 and reach the target through the existing quality-analysis request.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 4,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Read stored process-quality records from the target repository under the resulting target-side access context.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The target's repository function is to serve stored process-quality records to authorized analytics users. Unauthorized reads compromise confidentiality. The thin client's read-only role describes its monitoring function, while P10 separately models connection enumeration and later access to server-side services.",
+        "attack_narrative": "P10 starts with valid-account access on Thin Client Operator Terminal and continues to Human-Machine Interface (HMI). If FactoryTalk View SE is deployed, CVE-2020-12027 could disclose hostnames and file paths to an authenticated remote user. CVE-2024-37367 independently permits remote viewing of an HMI project without proper authentication verification when the v12 project-view function applies. P10 then models connection enumeration at OT User Directory Service and Application Server, followed by the quality-analysis request to Process Quality Analytics Server. HMI information disclosure and server connection enumeration are distinct events; the final target consequence occurs when stored repository records are read.",
+        "damage_scenario": "Unauthorized disclosure of process-quality records could require investigation of target access and the identities and service relationships used along the route. Analytics and reporting may be delayed while the organization identifies exposed records and reviews repository permissions, creating operational response work and associated costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Preserve Thin Client Operator Terminal's read-only monitoring role and restrict HMI project and metadata access to authorized identities.",
+          "CSR-002: Allow only required directory, application, and target communications across IEC 62443 zones and enforce repository authorization independently of network access."
+        ],
+        "recommended_mitigations": [
+          "For CVE-2020-12027 and CVE-2024-37367, apply applicable FactoryTalk View SE security updates, enable built-in security features, and restrict HMI host/path and project access.",
+          "Use least-privilege roles for directory, application, and target repository functions, with auditable access to process-quality records.",
+          "Passively monitor connection enumeration and correlate it with subsequent target repository reads; deny unnecessary conduits from thin-client and HMI zones."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The HMI disclosures could expose operator-interface details during P10, while target record exposure depends on the separately modeled Application Server and repository functions."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Nozomi Networks Guardian",
+          "Suricata 8.0.8"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and linked system path access modes",
+        "risk_source": "Highest rule-based risk among rated source paths"
+      }
+    ],
+    "priority_threat_ids": [
+      "T0811",
+      "T0859",
+      "T0890",
+      "T0823",
+      "T0888",
+      "T0840"
+    ]
+  },
+  "target_asset": "Process Quality Analytics Server",
+  "attack_mode": "local",
+  "boundary_name": "OT System Trust Boundary",
+  "additional_info_used": null,
+  "backend_json_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-11_21-21-20\\_ag_tmp_web.json",
+  "tm7_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-11_21-21-20\\ICS.tm7",
+  "asset_map_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\asset_to_threats_ics.json",
+  "threat_map_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\threat_to_tactic_ics.json",
+  "attack_vector_map_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\attack_vector_feasibility_ics.json",
+  "impact_map_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\impact_map_ics.json",
+  "dependency_map_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\dependency_ics.json",
+  "attack_graph_with_risk_path": "C:\\Users\\SANE01\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-11_21-21-20\\attack_graph_with_risk_temp.json"
+}

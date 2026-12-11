@@ -7,6 +7,7 @@ from urllib.parse import urlparse, unquote, parse_qs, urlencode
 from urllib.request import Request, urlopen
 from functools import lru_cache
 from datetime import datetime
+from tempfile import TemporaryDirectory
 
 if __package__:
     from . import dfd_builder
@@ -137,8 +138,8 @@ def rule(j,cfg):
         cfg[key]=int(cfg.get(key,default));
         if cfg[key]<1: raise ValueError('Analysis options must be positive.')
     review_dfd_for_job(j, libs)
-    out=p/'_ag_tmp_web.json'; report=p/'attack_report.html'; graph=p/'attack_graph'
-    cmd=[sys.executable,str(ROOT/'code'/'backend'/f'parse_attack_graph_{d}.py'),'--tm7',str(j['tm7']),'--type',mode,'--target',target,'--boundary',boundary,'--max-depth',str(cfg['depth']),'--out',str(out),'--render-merged-graph','--merged-graph-out',str(graph),'--merged-graph-format','png','--no-render-attack-tree','--detection-report',str(report)]
+    out=p/'_ag_tmp_web.json'; report=p/'attack_report.html'
+    cmd=[sys.executable,str(ROOT/'code'/'backend'/f'parse_attack_graph_{d}.py'),'--tm7',str(j['tm7']),'--type',mode,'--target',target,'--boundary',boundary,'--max-depth',str(cfg['depth']),'--out',str(out),'--no-render-merged-graph','--no-render-attack-tree','--detection-report',str(report)]
     for k,flag in [('asset','asset-map'),('threat','threat-map'),('av','attack-vector-map'),('dep','dependency-map'),('impact','impact-map')]: cmd += ['--'+flag,str(libs[k])]
     progress(j,'Running rule-based analysis…',10)
     r=subprocess.run(cmd,cwd=str(ROOT/'code'/'backend'),capture_output=True,text=True,encoding='utf-8',errors='replace')
@@ -146,7 +147,8 @@ def rule(j,cfg):
     if r.returncode or not out.exists(): raise RuntimeError('Backend execution failed. Check the analysis log.')
     result=read(out); j['result']=result
     if not result.get('ok'): raise RuntimeError(str(result.get('reason','Analysis returned no result.')))
-    j['files'].update(raw=out,report=report,graph=graph.with_suffix('.png'),pdf=report.with_suffix('.pdf'))
+    j['files'].update(raw=out,report=report,pdf=report.with_suffix('.pdf'))
+    save_attack_graph_png(j, graph_for_job(j)['svg'])
     j['elements']=m.extract_elements(result)
     asset_data=read(libs['asset'])
     for el in j['elements']:
@@ -386,26 +388,25 @@ class WebAnalysis:
 # [2.61 report/UI] Read existing rule-derived scores, separate from AI review IDs.
 # No recalculation, no assumption that a model-assigned P-number identifies a rule path.
 def existing_rule_risk(j):
-    try:
-        data = read(j['dir'] / 'attack_graph_with_risk_temp.json')
-        raw = j.get('result', {})
-        raw_paths = {tuple(p) for p in raw.get('paths', []) if isinstance(p, list)}
-        values = []
-        for item in data.get('paths', []):
-            if not isinstance(item, dict) or not isinstance(item.get('path'), list):
+    # Read only evidence belonging to this run; the raw and archived layouts
+    # are both supported. Never assign these aggregate scores to AI review IDs.
+    sys.path.insert(0, str(ROOT/'code'/'backend')) if str(ROOT/'code'/'backend') not in sys.path else None
+    from report_risk import existing_rule_score_summary
+    directory = j['dir']
+    for path in (directory/'attack_graph_with_risk_temp.json',
+                 directory/'_source'/'attack_graph_with_risk_temp.json',
+                 directory/'analysis_result.json'):
+        try:
+            if not path.is_file() or path.is_symlink():
                 continue
-            score = item.get('risk')
-            parts = item.get('risk_per_asset')
-            if (tuple(item['path']) in raw_paths and type(score) in (int, float)
-                    and isinstance(parts, list) and len(parts) == len(item['path'])
-                    and any(type(v) in (int, float) for v in parts)):
-                values.append(score)
-        if values:
-            return {'count': len(values), 'total_paths': len(raw_paths),
-                    'minimum': min(values), 'maximum': max(values),
-                    'source': 'Existing rule-based path scores (separate from AI review IDs)'}
-    except (OSError, ValueError, TypeError, KeyError):
-        pass
+            data = read(path)
+            if path.name == 'analysis_result.json':
+                data = data.get('rule_risk_evidence')
+            summary = existing_rule_score_summary(j.get('result', {}), data)
+            if summary is not None:
+                return summary
+        except (OSError, ValueError, TypeError, KeyError):
+            continue
     return None
 
 # [Saved Results] One package contains the data needed to restore the UI.
@@ -418,6 +419,85 @@ FINAL_FILES = {'json':'attack_paths.json', 'csv':'attack_paths.csv', 'ai':'llm_a
 def saved_file(p, name):
     candidate = p / name
     return candidate if candidate.is_file() and not candidate.is_symlink() else None
+
+def graph_for_job(j):
+    from graph_render import render_graph_svg
+    from report_risk import display_graph, render_graph_svg as render_original_graph
+
+    raw = j.get('result', {})
+    nodes, edges = display_graph(raw, j.get('dfd'))
+    renderer = render_original_graph if j.get('preserve_graph') else render_graph_svg
+    return {'nodes': nodes, 'edges': edges, 'svg': renderer(raw, nodes, edges)}
+
+
+def save_attack_graph_png(j, svg):
+    if not svg:
+        return
+
+    try:
+        from resvg_py import svg_to_bytes
+    except ImportError:
+        log(j, '[WARN] Graph PNG requires resvg-py. Install it with python -m pip install resvg-py.')
+        return
+
+    from xml.etree.ElementTree import fromstring
+
+    destination = j['dir'] / FINAL_FILES['graph']
+    try:
+        size = fromstring(svg).attrib
+        zoom = min(2, 4096 / max(int(size['width']), int(size['height'])))
+        png = svg_to_bytes(svg_string=svg, background='#ffffff', zoom=zoom,
+                           sans_serif_family='Arial' if os.name == 'nt' else 'Liberation Sans')
+        with TemporaryDirectory(dir=destination.parent) as work:
+            temporary = Path(work) / destination.name
+            temporary.write_bytes(png)
+            temporary.replace(destination)
+    except (OSError, SyntaxError, ValueError) as exc:
+        log(j, f'[WARN] Could not save the graph PNG: {exc}')
+        return
+    j['files']['graph'] = destination
+
+
+def refresh_report(j, backend, *, finalize=False):
+    from report_risk import annotate_report_score_summary, replace_report_graph
+
+    if j.get('preserve_graph'):
+        return
+    report = j['files'].get('report')
+    if not report or not report.is_file():
+        return
+    try:
+        original = report.read_bytes().decode('utf-8')
+        svg = graph_for_job(j)['svg']
+        updated = replace_report_graph(original, svg)
+        if not finalize and (updated != original or not j['files'].get('graph')):
+            save_attack_graph_png(j, svg)
+        if finalize:
+            updated = annotate_report_score_summary(updated, existing_rule_risk(j))
+        if updated != original:
+            with TemporaryDirectory(dir=report.parent) as work:
+                temp_html = Path(work) / report.name
+                temp_html.write_bytes(updated.encode('utf-8'))
+                temp_html.replace(report)
+    except OSError as exc:
+        log(j, f'[WARN] Report HTML: {exc}')
+        return
+
+    pdf = report.with_suffix('.pdf')
+    try:
+        if (finalize and j['files'].get('ai')) or not pdf.is_file() or report.stat().st_mtime_ns > pdf.stat().st_mtime_ns:
+            if finalize:
+                progress(j, 'Generating final report…', 95)
+            with TemporaryDirectory(dir=report.parent) as work:
+                temp_pdf = Path(work) / pdf.name
+                if backend._convert_html_to_pdf(report, temp_pdf) and temp_pdf.is_file():
+                    temp_pdf.replace(pdf)
+                else:
+                    log(j, '[WARN] Could not refresh the report PDF. A PDF renderer is required.')
+    except Exception as exc:
+        log(j, f'[WARN] PDF: {exc}')
+    if pdf.is_file():
+        j['files']['pdf'] = pdf
 
 def saved_directory(key):
     if not isinstance(key, str) or not SAVED_ID.fullmatch(key):
@@ -492,10 +572,23 @@ def load_saved_result(key, fallback_domain=None):
          'elements':[],'dfd':data.get('dfd'),'files':ff,
          'result':data['raw'],'full':data['full'],'ai':data.get('ai') or {},
          'analysis_clock':(float(data.get('elapsed_seconds') or 0),None)}
-    modules(d)
+    _, _, backend = modules(d)
+    if not j['dfd'] and (original_name := j['result'].get('tm7_path')):
+        source = p / '_source'
+        name = safe_name(original_name)
+        tm7 = saved_file(p, name) or (saved_file(source, name) if not source.is_symlink() else None)
+        if tm7 and tm7.suffix.lower() == '.tm7':
+            j['tm7'] = tm7
+            try:
+                parse_input(j)
+            except (OSError, SyntaxError, ValueError) as exc:
+                log(j, f'[WARN] Could not load archived DFD: {exc}')
     from report_risk import prune_report_fields
     prune_report_fields(j['ai'])
-    j['rule_path_risk_summary'] = data.get('rule_path_risk_summary') or existing_rule_risk(j)
+    j['rule_path_risk_summary'] = existing_rule_risk(j)
+    # Keep the original drawing for the archived Automotive result.
+    j['preserve_graph'] = d == 'automotive' and key == '2026-12-10_15-52-11'
+    refresh_report(j, backend)
     JOBS[key] = j
     return j
 
@@ -577,12 +670,7 @@ def finalize(j,selections):
     # Do not revise the generated scenario, attack mechanisms, feasibility or risk.
     full['functional_cve_review']=functional_cve_review(full,j.get('ai') or {})
     write(jp,full)
-    report=j['files']['report']; pdf=report.with_suffix('.pdf')
-    if report.exists() and (j['files'].get('ai') or not pdf.exists() or report.stat().st_mtime>pdf.stat().st_mtime):
-        progress(j,'Generating final report…',95)
-        try: b._convert_html_to_pdf(report,pdf)
-        except Exception as e: log(j,'[WARN] PDF: '+str(e))
-    if pdf.exists(): j['files']['pdf']=pdf
+    refresh_report(j, b, finalize=True)
     ai_requested = bool(cfg.get('key') or cfg.get('provider')=='ollama')
     ai_data = j.get('ai') or {}
     system = next((v for k, v in ai_data.items() if k.endswith('_level_review') and isinstance(v, dict)), {})
@@ -689,7 +777,7 @@ class Handler(BaseHTTPRequestHandler):
                 scenarios=(ai.get('functional_level_analysis') or {}).get('functional_scenarios') or []
                 if scenarios:
                     risk=[sc.get('risk_level','Not assessed') for sc in scenarios]
-                return self.send_json({'raw':j.get('result',{}),'full':j.get('full',{}),'ai':ai,'functional_risk_levels':risk,'rule_path_risk_summary':j.get('rule_path_risk_summary') or existing_rule_risk(j),'files':files(j)})
+                return self.send_json({'raw':j.get('result',{}),'full':j.get('full',{}),'ai':ai,'functional_risk_levels':risk,'rule_path_risk_summary':j.get('rule_path_risk_summary') or existing_rule_risk(j),'files':files(j),'graph':graph_for_job(j)})
             if len(parts)==3 and parts[0]=='output':
                 j=JOBS[parts[1]];p=next((x for x in j['files'].values() if x.name==parts[2] and x.parent==j['dir']),None)
                 if p:

@@ -1,0 +1,1357 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>TARA Report for Concept Phase</title>
+    <style>
+        @page { size: A4 portrait; margin: 16mm 14mm; }
+        body { font-family: Arial, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.45; font-size: 13px; background: #f5f7fb; }
+        .container { max-width: 1160px; margin: 16px auto; padding: 0 16px 22px; box-sizing: border-box; }
+        h1 { font-size: 28px; border-bottom: 3px solid #1f2937; padding-bottom: 8px; margin: 0 0 8px 0; break-after: avoid-page; page-break-after: avoid; }
+        h2 { font-size: 20px; margin: 0 0 10px 0; border-left: 6px solid #374151; padding-left: 10px; break-after: avoid-page; page-break-after: avoid; }
+        h3 { font-size: 16px; margin-top: 14px; margin-bottom: 8px; break-after: avoid-page; page-break-after: avoid; }
+        p, li { font-size: 13px; }
+        .note { color: #4b5563; margin-bottom: 14px; font-size: 12px; }
+        .card { background: #f8fafc; border: 1px solid #d1d5db; padding: 12px 14px; border-radius: 8px; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; }
+        .section { margin-top: 22px; break-inside: avoid-page; page-break-inside: avoid; }
+        .ai-section { margin-top: 22px; border: 2px solid #8b5cf6; border-radius: 10px; padding: 16px; background: #faf5ff; }
+        .ai-section h2 { border-left-color: #8b5cf6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; font-size: 12px; table-layout: fixed; }
+        th, td { border: 1px solid #d1d5db; padding: 7px 8px; text-align: left; vertical-align: top; }
+        th { background: #eef2f7; font-size: 12px; }
+        img { max-width: 100%; height: auto; border: 1px solid #d1d5db; padding: 6px; background: #fff; border-radius: 8px; }
+        .figure-wrap { display: flex; justify-content: flex-start; align-items: center; overflow: visible; width: 100%; }
+        .graph-image { display: block; width: 100%; height: auto; max-width: 100%; max-height: 135mm; object-fit: contain; margin: 0; }
+        .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+        .small { font-size: 10px; color: #4b5563; }
+        .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; background: #e5e7eb; font-size: 9px; margin-right: 5px; }
+        .path-id-col { white-space: nowrap; width: 72px; }
+        ul { margin-top: 6px; }
+        thead { display: table-header-group; }
+        tr, img, .card, .figure-wrap { break-inside: avoid-page; page-break-inside: avoid; }
+        p, li, td, th { orphans: 3; widows: 3; }
+        .diagram-section { border: 1px solid #d1d5db; border-radius: 10px; padding: 14px; margin-top: 10px; background: #fff; break-inside: avoid-page; page-break-inside: avoid; }
+        .diagram-layout { display: grid; grid-template-columns: 300px 1fr; gap: 12px; height: 640px; }
+        .side-panel { border: 1px solid #ddd; border-radius: 10px; padding: 12px; overflow: auto; background: #fafafa; }
+        .dfd-area { border: 1px solid #ddd; border-radius: 10px; overflow: hidden; background: #fff; position: relative; }
+        #cy { width: 100%; height: 100%; }
+        .detail-pre { margin: 10px 0 0 0; padding: 10px; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+        .screen-only { display: block; }
+        .print-only { display: none; }
+        table { max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }
+        th, td { box-sizing:border-box; min-width:0; overflow-wrap:break-word; word-wrap:break-word; }
+        .graph-image { box-sizing:border-box; padding:0; }
+        @media print {
+            body { font-size: 10.5pt; line-height: 1.35; background: #ffffff; }
+            .container { max-width: none; margin: 0; padding: 0; }
+            .section { break-inside: avoid-page; page-break-inside: avoid; margin-top: 14px; }
+            .ai-section { break-inside: avoid-page; border: 1px solid #8b5cf6; }
+            h1 { font-size: 16pt; }
+            h2 { font-size: 12pt; }
+            h3 { font-size: 10.5pt; }
+            p, li { font-size: 10.5pt; }
+            table, th, td { font-size: 8.5pt; }
+            table { width:100%; max-width:100%; table-layout:fixed; }
+            th,td { padding:4px; overflow-wrap:break-word; }
+            .section,.ai-section { break-inside:auto; page-break-inside:auto; }
+            .card { max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }
+            .figure-wrap { display:block; }
+            .graph-image { max-width:100%; max-height:120mm; }
+            .note, .small { font-size: 9pt; }
+            .diagram-layout { grid-template-columns: 1fr; height: auto; }
+            .screen-only { display: none !important; }
+            .print-only { display: block !important; }
+        }
+    </style>
+<style id="threatcraft-report-overview" data-report-layout="centered-assessment">
+.container > .report-masthead {
+    margin-bottom: 38px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #aeb4bb;
+    text-align: center;
+    break-inside: avoid;
+}
+.report-masthead .report-date {
+    display: block;
+    margin: 0 0 16px;
+    color: #626971;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.report-masthead h1 {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    letter-spacing: -.025em;
+}
+.report-masthead .note { margin: 0; }
+.report-overview { break-inside: avoid; page-break-inside: avoid; }
+.container > .section { margin-top: 34px; }
+.report-overview > h2.report-heading,
+.container > .section > h2.report-heading,
+.container > .section > .report-subheading {
+    border-left: 0;
+    padding-left: 0;
+}
+.report-heading .section-number {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 1.85em;
+    margin-right: .6em;
+    padding: .1em .32em;
+    border: 1px solid #c4c9cf;
+    border-radius: 3px;
+    background: #f0f2f4;
+    color: #252a30;
+    font-size: .68em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: .12em;
+}
+.report-overview > h2 { margin: 0 0 10px; }
+.container > .section > .report-subheading { margin-top: 16px; }
+.container > .section > h2 + .card { margin: 8px 0; }
+
+.report-overview > .assessment-sheet {
+    width: 100%;
+    margin: 0;
+    border: 1px solid #c9cdd2;
+    border-top: 1.5px solid #bfc5cc;
+    border-bottom: 1.5px solid #bfc5cc;
+    border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.assessment-sheet col.assessment-label { width: 14%; }
+.report-overview > .assessment-sheet :is(th, td) {
+    border: 0;
+    padding: 9px 10px;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+.report-overview > .assessment-sheet th {
+    background: #edf0f3;
+    color: #252a30;
+}
+.assessment-sheet > tbody:first-of-type th { border-radius: 5px 0 0; }
+.assessment-sheet > tbody:last-of-type th { border-radius: 0 0 0 5px; }
+.report-overview > .assessment-sheet td { border-left: 1px solid #d9dde1; }
+.report-overview > .assessment-sheet tr + tr td {
+    border-top: 1px solid #d9dde1;
+}
+.report-overview > .assessment-sheet tbody + tbody tr:first-child > * {
+    border-top: 1.5px solid #bfc5cc;
+}
+.container > .section > table {
+    margin-top: 8px;
+    border-top: 3px solid #202428;
+    background: #fff;
+}
+.container > .section > table :is(th, td) {
+    border: 1px solid #d5d9de;
+    padding: 9px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.container > .section > table th { background: #edf0f3; }
+.container > .section > table td { background: #fff; }
+
+@media screen and (max-width: 700px) {
+    .assessment-sheet col.assessment-label { width: 22%; }
+    .report-overview > .assessment-sheet :is(th, td) { padding: 6px 4px; }
+    .container > .section > table :is(th, td) { padding: 7px 6px; font-size: 13px; }
+}
+@media print {
+    .container > .report-masthead { margin-bottom: 22px; padding-bottom: 14px; }
+    .report-masthead .report-date { font-size: 8pt; margin-bottom: 9px; }
+    .container > .section { margin-top: 20px; }
+    .report-masthead h1 { margin-bottom: 5px; }
+    .report-overview > h2 { margin-bottom: 6px; }
+    .report-overview > .assessment-sheet { font-size: 9pt; }
+    .assessment-sheet col.assessment-label { width: 18%; }
+    .report-overview > .assessment-sheet :is(th, td) { padding: 5px 6px; }
+    .container > .section > table :is(th, td) {
+        padding: 5px 6px;
+        font-size: 9pt;
+        line-height: 1.4;
+    }
+    .container > .section > table :is(th, td):first-child { padding-inline: 4px; }
+    .container > .section > h2 + .card {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body>
+    <div class="container">
+    <header class="report-masthead"><time class="report-date" id="report-generated-date" datetime="2026-12-11T17:58:34+09:00" aria-label="Generated on 2026-12-11 17:58:34">2026-12-11 17:58:34</time><h1>Threat Analysis and Risk Assessment Report</h1><p class="note">This report summarizes the identified attack paths, threat scenarios, impact ratings, and risk treatment decisions for the selected system.</p></header>
+
+    
+    <section class="report-overview" aria-labelledby="assessment-overview">
+        <h2 class="report-heading" id="assessment-overview"><span class="section-number">1</span> Assessment Target Information</h2>
+        <table class="assessment-sheet" aria-labelledby="assessment-overview">
+            <colgroup><col class="assessment-label"><col span="4"></colgroup>
+            <tbody>
+                <tr>
+                    <th scope="rowgroup" rowspan="2">Asset and Scope</th>
+                    <td colspan="2"><strong>Target Asset:</strong> Brake Solenoid Valve</td><td colspan="2"><strong>Attack Mode:</strong> remote</td>
+                </tr>
+                <tr><td colspan="2"><strong>Boundary:</strong> External communication domain</td><td colspan="2"><strong>Relevant Threat Count:</strong> 15</td></tr>
+                
+            </tbody>
+            <tbody>
+                <tr>
+                    <th scope="rowgroup" rowspan="2">Impact Rating</th>
+                    <td colspan="2"><strong>Maximum Impact:</strong> Major</td><td colspan="2"><strong>Impact Score:</strong> 3</td>
+                </tr>
+                <tr><td><strong>Safety:</strong> Major</td><td><strong>Financial:</strong> Major</td><td><strong>Operational:</strong> Major</td><td><strong>Privacy:</strong> Negligible</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">2</span> Damage Scenario Identification</h2>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Damage Scenario</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>Threat_211</td>
+            <td>Loss of Vehicle Signal Integrity</td>
+            <td>Impact</td>
+            <td>If the valve acts on unauthorized or altered damping-control data, brake-related behavior could change and contribute to reduced vehicle control or occupant harm. Inspection, repair, recovery, or vehicle downtime could impose financial costs and disrupt vehicle use.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_147</td>
+            <td>Denial of Service on Vehicle Function</td>
+            <td>Affect Vehicle Function</td>
+            <td>Denial of Service on Vehicle Function is assessed as a direct consequence for Brake Solenoid Valve under the remote access model. The assessment covers disruption of the affected function and the resulting demands on safe recovery. The impact record for Brake Solenoid Valve identifies safety Major, financial Major, operational Major.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_162</td>
+            <td>Loss of Control</td>
+            <td>Impact</td>
+            <td>Loss of Control is assessed as a direct consequence for Brake Solenoid Valve under the remote access model. The assessment covers disruption of the affected function and the resulting demands on safe recovery. The impact record for Brake Solenoid Valve identifies safety Major, financial Major, operational Major.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_168</td>
+            <td>Manipulation of Operational</td>
+            <td>Impact</td>
+            <td>Manipulation of Operational is assessed as a direct consequence for Brake Solenoid Valve under the remote access model. The assessment covers disruption of the affected function and the resulting demands on safe recovery. The impact record for Brake Solenoid Valve identifies safety Major, financial Major, operational Major.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_167</td>
+            <td>Loss of Safety</td>
+            <td>Impact</td>
+            <td>Loss of Safety is assessed as a direct consequence for Brake Solenoid Valve under the remote access model. The assessment covers disruption of the affected function and the resulting demands on safe recovery. The impact record for Brake Solenoid Valve identifies safety Major, financial Major, operational Major.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">3</span> Threat Scenario Identification</h2>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Threat Scenario</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>Threat_62</td>
+            <td>Abuse Elevation Control Mechanism</td>
+            <td>Privilege Escalation</td>
+            <td>The path begins at Telematics Server, with the modeled Call/SMS or Telematic data relationship leading to the TCU. Malicious SMS (Threat_24) represents Initial Access to the TCU. From there, the modeled CAN relationship reaches Gateway, where Abuse Elevation Control Mechanism (Threat_62) represents the Through-stage privilege escalation. The path proceeds over C-CAN data to Chassis Control Module (CCM), where Exploit ECU for Lateral Movement (Threat_109) advances toward the Brake Solenoid Valve. If the progression succeeds, Loss of Vehicle Signal Integrity (Threat_211) could affect brake-related signaling and, in turn, vehicle behavior and control.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_40</td>
+            <td>External Remote Services</td>
+            <td>Initial Access</td>
+            <td>The modeled entry is Telematics Server, from which the TCU is reached through the Call/SMS or Telematic data relationship. External Remote Services (Threat_40) represents Initial Access to the TCU. The path crosses the CAN relationship to Gateway, where Abuse Elevation Control Mechanism (Threat_62) describes privilege escalation, then continues over C-CAN data to Chassis Control Module (CCM). Exploit ECU for Lateral Movement (Threat_109) advances the path toward Brake Solenoid Valve. If the attacker reaches that target, Loss of Vehicle Signal Integrity (Threat_211) could undermine the integrity of brake-related signaling and affect vehicle operation.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_63</td>
+            <td>Exploit Co-Located Computing Device for Privilege Escalation</td>
+            <td>Privilege Escalation</td>
+            <td>Exploit Co-Located Computing Device for Privilege Escalation is assessed at Gateway under the remote access model. The assessment covers the risk of access exceeding the permissions assigned to the original identity. The selected asset for the risk assessment is Brake Solenoid Valve.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_24</td>
+            <td>Malicious SMS</td>
+            <td>Initial Access</td>
+            <td>The path begins at Telematics Server, with the modeled Call/SMS or Telematic data relationship leading to the TCU. Malicious SMS (Threat_24) represents Initial Access to the TCU. From there, the modeled CAN relationship reaches Gateway, where Abuse Elevation Control Mechanism (Threat_62) represents the Through-stage privilege escalation. The path proceeds over C-CAN data to Chassis Control Module (CCM), where Exploit ECU for Lateral Movement (Threat_109) advances toward the Brake Solenoid Valve. If the progression succeeds, Loss of Vehicle Signal Integrity (Threat_211) could affect brake-related signaling and, in turn, vehicle behavior and control.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_116</td>
+            <td>Remote services in In-Vehicle Network</td>
+            <td>Lateral Movement</td>
+            <td>Remote services in In-Vehicle Network is assessed at Gateway under the remote access model. The assessment covers whether existing interfaces can extend the exposure to connected assets. The selected asset for the risk assessment is Brake Solenoid Valve.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_88</td>
+            <td>Network Sniffing</td>
+            <td>Discovery</td>
+            <td>The modeled entry from Telematics Server reaches TCU through Call/SMS or Telematic data, where Malicious SMS (Threat_24) represents Initial Access. The path crosses the CAN relationship to Gateway, where Network Sniffing (Threat_88) represents Discovery. It then follows the C-CAN data relationship to Chassis Control Module (CCM), and Exploit ECU for Lateral Movement (Threat_109) advances toward Brake Solenoid Valve. If the target is reached, Loss of Vehicle Signal Integrity (Threat_211) could compromise brake-related communications and affect vehicle operation.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_108</td>
+            <td>Bridge Vehicle Networks</td>
+            <td>Lateral Movement</td>
+            <td>Bridge Vehicle Networks is assessed at Gateway under the remote access model. The assessment covers whether existing interfaces can extend the exposure to connected assets. The selected asset for the risk assessment is Brake Solenoid Valve.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_109</td>
+            <td>Exploit ECU for Lateral Movement</td>
+            <td>Lateral Movement</td>
+            <td>The path begins at Telematics Server, with the modeled Call/SMS or Telematic data relationship leading to the TCU. Malicious SMS (Threat_24) represents Initial Access to the TCU. From there, the modeled CAN relationship reaches Gateway, where Abuse Elevation Control Mechanism (Threat_62) represents the Through-stage privilege escalation. The path proceeds over C-CAN data to Chassis Control Module (CCM), where Exploit ECU for Lateral Movement (Threat_109) advances toward the Brake Solenoid Valve. If the progression succeeds, Loss of Vehicle Signal Integrity (Threat_211) could affect brake-related signaling and, in turn, vehicle behavior and control.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_115</td>
+            <td>Exploitation of Remote Services in In-Vehicle Network</td>
+            <td>Lateral Movement</td>
+            <td>Exploitation of Remote Services in In-Vehicle Network is assessed at Gateway under the remote access model. The assessment covers whether existing interfaces can extend the exposure to connected assets. The selected asset for the risk assessment is Brake Solenoid Valve.</td>
+        </tr>
+        
+        <tr>
+            <td>Threat_98</td>
+            <td>Network Service Scanning</td>
+            <td>Discovery</td>
+            <td>The path starts at Telematics Server and enters TCU through the modeled Call/SMS or Telematic data relationship, where Malicious SMS (Threat_24) represents Initial Access. The CAN-linked Gateway stage includes Network Service Scanning (Threat_98), which represents Discovery before the path proceeds over C-CAN data to Chassis Control Module (CCM). Exploit ECU for Lateral Movement (Threat_109) then describes movement toward Brake Solenoid Valve. If the target is affected, Loss of Vehicle Signal Integrity (Threat_211) could disrupt brake-related signaling and influence vehicle operation.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">4</span> Attack Path Analysis</h2>
+
+    <h3 class="report-subheading">4-A. Vehicle-Level Attack Paths <span style="font-size:11px;color:#8b5cf6;font-weight:normal">(AI-Generated)</span></h3>
+    <p class="small" style="color:#374151">AI-generated attack path assessments for each UKC path. Each entry includes an attacker-perspective narrative, phase sequence, key assets, tactics, recommendations and required equipment.</p>
+
+    <div class="diagram-section">
+        <h4 style="margin:8px 0">DFD Attack Graph</h4>
+        <div class="figure-wrap avoid-break"><img alt="Attack Graph" class="graph-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjkyIiBoZWlnaHQ9IjM5NCIgdmlld0JveD0iMCAwIDEyOTIgMzk0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImFnQXJyb3ciIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjEwIiByZWZYPSIxMCIgcmVmWT0iNSIgb3JpZW50PSJhdXRvIj48cGF0aCBjbGFzcz0iYWctYXJyb3ciIGQ9Ik0wIDBMMTAgNUwwIDEwWiIgZmlsbD0iIzQ3NTU2OSIvPjwvbWFya2VyPjwvZGVmcz48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTE3Mi4wIDk2LjAgTDI5MC43Nzk1MzYzOTA5MjgxIDE4Ni4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FnQXJyb3cpIj48dGl0bGU+Q2FsbC9TTVM8L3RpdGxlPjwvcGF0aD48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTE3Mi4wIDI5OC4wIEwyOTAuNzc5NTM2MzkwOTI4MSAyMDguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhZ0Fycm93KSI+PHRpdGxlPlRlbGVtYXRpYyBkYXRhPC90aXRsZT48L3BhdGg+PHBhdGggY2xhc3M9ImFnLWVkZ2UiIGQ9Ik00NDguMCAxOTcuMCBMNTY2LjAgMTk3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5DQU48L3RpdGxlPjwvcGF0aD48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTcyNC4wIDE5Ny4wIEw4NDIuMCAxOTcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhZ0Fycm93KSI+PHRpdGxlPkMtQ0FOIGRhdGE8L3RpdGxlPjwvcGF0aD48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTEwMDAuMCAxOTcuMCBMMTExOC4wIDE5Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FnQXJyb3cpIj48dGl0bGU+RGFtcGluZyBDb250cm9sPC90aXRsZT48L3BhdGg+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9IjIzMS4zODk3NjgxOTU0NjQwNiIgeT0iMTA0Ljk5NTY5Mjk0MzA1Nzg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iMjMxLjM4OTc2ODE5NTQ2NDA2IiBkeT0iMCI+Q2FsbC9TTVM8L3RzcGFuPjwvdGV4dD48dGV4dCBjbGFzcz0iYWctZWRnZS1sYWJlbCIgeD0iMjQ3LjM4OTc2ODE5NTQ2NDA2IiB5PSIzMDAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9IjI0Ny4zODk3NjgxOTU0NjQwNiIgZHk9IjAiPlRlbGVtYXRpYyBkYXRhPC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9IjUwNy4wIiB5PSIxODYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9IjUwNy4wIiBkeT0iMCI+Q0FOPC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9Ijc4My4wIiB5PSIxODYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9Ijc4My4wIiBkeT0iMCI+Qy1DQU4gZGF0YTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IGNsYXNzPSJhZy1lZGdlLWxhYmVsIiB4PSIxMDU5LjAiIHk9IjE3NC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iMTA1OS4wIiBkeT0iMCI+RGFtcGluZyBDb250cm9sPC90c3Bhbj48L3RleHQ+PGcgY2xhc3M9ImFnLW5vZGUiIGRhdGEtYWc9IjAyMTZjMDg3LTNmMDEtNDU2ZC05ZWFmLWJlYzNjODRmMGZhOCIgYXJpYS1sYWJlbD0iVENVIj48Y2lyY2xlIGN4PSIzNzAuMCIgY3k9IjE5Ny4wIiByPSI3OC4wIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNjOWY0ZTUiIHN0cm9rZT0iIzE0Njk1MSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSIzNzAuMCIgeT0iMTk0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBzdHlsZT0iZmlsbDojMTYyNzNhIj48dHNwYW4geD0iMzcwLjAiIGR5PSIwIj5UQ1U8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSIzNzAuMCIgeT0iMjEzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iIzE0Njk1MSI+SW48L3RzcGFuPjwvdGV4dD48dGl0bGU+VENVPC90aXRsZT48L2c+PGcgY2xhc3M9ImFnLW5vZGUiIGRhdGEtYWc9IjA1NTgzMmNmLThlMzYtNDI1My05NDRiLTY1YTBhNTQxMzMzNSIgYXJpYS1sYWJlbD0iQ2hhc3NpcyBDb250cm9sIE1vZHVsZSAoQ0NNKSI+PGNpcmNsZSBjeD0iOTIyLjAiIGN5PSIxOTcuMCIgcj0iNzguMCIgY2xhc3M9ImFnLXNoYXBlIiBmaWxsPSIjZmZlNGI4IiBzdHJva2U9IiM5OTUwMDUiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHRleHQgeD0iOTIyLjAiIHk9IjE3Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgc3R5bGU9ImZpbGw6IzE2MjczYSI+PHRzcGFuIHg9IjkyMi4wIiBkeT0iMCI+Q2hhc3NpczwvdHNwYW4+PHRzcGFuIHg9IjkyMi4wIiBkeT0iMTgiPkNvbnRyb2wgTW9kdWxlPC90c3Bhbj48dHNwYW4geD0iOTIyLjAiIGR5PSIxOCI+KENDTSk8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSI5MjIuMCIgeT0iMjMxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iIzk5NTAwNSI+VGhyb3VnaDwvdHNwYW4+PC90ZXh0Pjx0aXRsZT5DaGFzc2lzIENvbnRyb2wgTW9kdWxlIChDQ00pPC90aXRsZT48L2c+PGcgY2xhc3M9ImFnLW5vZGUiIGRhdGEtYWc9IjEwNTJkMjM3LTBkNjctNDgxOS1hNmI0LWJhY2VmYmI3NDZlNiIgYXJpYS1sYWJlbD0iU21hcnQgUGhvbmUiPjxyZWN0IHg9IjE2IiB5PSIxOC4wIiB3aWR0aD0iMTU2IiBoZWlnaHQ9IjE1NiIgY2xhc3M9ImFnLXNoYXBlIiBmaWxsPSIjZTVlZmZmIiBzdHJva2U9IiMyODU5OGYiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHRleHQgeD0iOTQuMCIgeT0iOTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSI5NC4wIiBkeT0iMCI+U21hcnQgUGhvbmU8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSI5NC4wIiB5PSIxMTIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjx0c3BhbiBmaWxsPSIjMjg1OThmIj5FbnRyeTwvdHNwYW4+PC90ZXh0Pjx0aXRsZT5TbWFydCBQaG9uZTwvdGl0bGU+PC9nPjxnIGNsYXNzPSJhZy1ub2RlIiBkYXRhLWFnPSI1NDljNjAzOC0xMjU2LTRkNzctYTFhYy1lMDE5MmZmN2M4MGUiIGFyaWEtbGFiZWw9IlRlbGVtYXRpY3MgU2VydmVyIj48cGF0aCBkPSJNMTYgMjMwLjAgQTc4LjAgMTAgMCAwIDEgMTcyIDIzMC4wIFYzNjYuMCBBNzguMCAxMCAwIDAgMSAxNiAzNjYuMCBaIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNlNWVmZmYiIHN0cm9rZT0iIzI4NTk4ZiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48ZWxsaXBzZSBjeD0iOTQuMCIgY3k9IjIzMC4wIiByeD0iNzguMCIgcnk9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyODU5OGYiLz48dGV4dCB4PSI5NC4wIiB5PSIyODYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSI5NC4wIiBkeT0iMCI+VGVsZW1hdGljczwvdHNwYW4+PHRzcGFuIHg9Ijk0LjAiIGR5PSIxOCI+U2VydmVyPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iOTQuMCIgeT0iMzIzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iIzI4NTk4ZiI+RW50cnk8L3RzcGFuPjwvdGV4dD48dGl0bGU+VGVsZW1hdGljcyBTZXJ2ZXI8L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iNTk5ODZlOTEtYmM1NC00NzI1LTg1OTktZDZlNGRjZWFiNTgzIiBhcmlhLWxhYmVsPSJCcmFrZSBTb2xlbm9pZCBWYWx2ZSI+PHJlY3QgeD0iMTEyMCIgeT0iMTE5LjAiIHdpZHRoPSIxNTYiIGhlaWdodD0iMTU2IiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNmZmQwZDUiIHN0cm9rZT0iI2E5MWQyZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTE5OC4wIiB5PSIxODUuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSIxMTk4LjAiIGR5PSIwIj5CcmFrZSBTb2xlbm9pZDwvdHNwYW4+PHRzcGFuIHg9IjExOTguMCIgZHk9IjE4Ij5WYWx2ZTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjExOTguMCIgeT0iMjIyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iI2E5MWQyZiI+T3V0PC90c3Bhbj48L3RleHQ+PHRpdGxlPkJyYWtlIFNvbGVub2lkIFZhbHZlPC90aXRsZT48L2c+PGcgY2xhc3M9ImFnLW5vZGUiIGRhdGEtYWc9IjgzM2Q5MGU5LTZjZGMtNGExOS04Yzk0LWE3YWFlYThiYmVkYiIgYXJpYS1sYWJlbD0iR2F0ZXdheSI+PGNpcmNsZSBjeD0iNjQ2LjAiIGN5PSIxOTcuMCIgcj0iNzguMCIgY2xhc3M9ImFnLXNoYXBlIiBmaWxsPSIjZmZlNGI4IiBzdHJva2U9IiM5OTUwMDUiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHRleHQgeD0iNjQ2LjAiIHk9IjE5NC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgc3R5bGU9ImZpbGw6IzE2MjczYSI+PHRzcGFuIHg9IjY0Ni4wIiBkeT0iMCI+R2F0ZXdheTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjY0Ni4wIiB5PSIyMTMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjx0c3BhbiBmaWxsPSIjOTk1MDA1Ij5UaHJvdWdoPC90c3Bhbj48L3RleHQ+PHRpdGxlPkdhdGV3YXk8L3RpdGxlPjwvZz48L3N2Zz4="></div><p id="rule-score-summary" style="font-size:12px;color:#475569;margin:8px 0">Existing rule-based path scores: 16–16 (140 / 140 scored; aggregate only). Not an individual scenario rating.</p>
+    </div>
+
+    
+                <div class='card' style='margin-bottom:14px'>
+
+                    <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
+                        <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Overall Assessment Summary</p>
+                        <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The modeled remote attack paths begin at Telematics Server or Smart Phone and reach the TCU through Call/SMS or Telematic data. At the TCU, Malicious SMS (Threat_24) or External Remote Services (Threat_40) represents the modeled Initial Access stage. The paths then cross the CAN-linked TCU-to-Gateway relationship and proceed through Gateway to Chassis Control Module (CCM) over C-CAN data. Gateway activity includes privilege escalation, network service scanning, or network sniffing, while subsequent Exploit ECU for Lateral Movement (Threat_109) describes progression to the chassis control component. The Brake Solenoid Valve is the target, with modeled outcomes including Loss of Vehicle Signal Integrity (Threat_211), Denial of Service on Vehicle Function (Threat_147), Loss of Control (Threat_162), Manipulation of Operational (Threat_168), and Loss of Safety (Threat_167). Depending on the resulting brake-control signal or function impact, these paths could disrupt vehicle communication, impair brake-related operation, or increase risks to vehicle control and occupant safety. The most relevant protective measures are restrictive Gateway routing between external communication and chassis network domains, authenticated and authorized safety-relevant messages, and monitoring and fail-safe handling of anomalous control communications.</p>
+                    </div>
+                    <div style='background:#fff7ed;border-radius:6px;padding:10px;margin-bottom:10px'>
+                        <p style='font-size:12px;font-weight:bold;color:#9a3412;margin:0 0 4px 0'>Systemic Weaknesses</p>
+                        <ul style='margin:0;padding-left:18px'><li style='font-size:12px'>The modeled external-to-chassis route depends on TCU, Gateway, and C-CAN data relationships, making Gateway routing and authorization a shared security boundary whose failure could expose Chassis Control Module (CCM) and Brake Solenoid Valve to impacts originating from external communication paths.</li><li style='font-size:12px'>The Brake Solenoid Valve asset details identify CAN message-origin authentication as a protection concern; if higher-layer authentication and freshness validation are not enforced, a node with access to the relevant bus could potentially send messages that affect signal integrity, control, or availability.</li></ul>
+                    </div>
+                    <div style='background:#faf5ff;border-radius:6px;padding:10px;margin-bottom:10px'>
+                        <p style='font-size:12px;font-weight:bold;color:#6d28d9;margin:0 0 4px 0'>Common Attack Patterns</p>
+                        <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Across these paths, the modeled entry is either Telematics Server or Smart Phone, followed by initial access to TCU through Malicious SMS (Threat_24) or External Remote Services (Threat_40). The TCU-to-Gateway CAN relationship forms the first in-vehicle transition, and Gateway provides the shared point where privilege escalation, service discovery, or traffic observation is modeled. Each path then crosses the Gateway-to-Chassis Control Module (CCM) C-CAN data relationship, with Exploit ECU for Lateral Movement (Threat_109) preceding the Brake Solenoid Valve outcome. The paths differ in the selected TCU threat, Gateway tactic, and target effect, but share the same dependency on external communication, Gateway routing, and chassis-network communication. Consequently, a security impact at an upstream shared component could, if the communication boundaries permit, propagate toward brake-related signaling and vehicle operation.</p>
+                    </div>
+                </div>
+                <h4 style='margin:12px 0 8px 0;color:#1e40af'>Individual Path Reviews (10 paths)</h4>
+                
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P1</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Telematics Server)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins at Telematics Server, with the modeled Call/SMS or Telematic data relationship leading to the TCU. Malicious SMS (Threat_24) represents Initial Access to the TCU. From there, the modeled CAN relationship reaches Gateway, where Abuse Elevation Control Mechanism (Threat_62) represents the Through-stage privilege escalation. The path proceeds over C-CAN data to Chassis Control Module (CCM), where Exploit ECU for Lateral Movement (Threat_109) advances toward the Brake Solenoid Valve. If the progression succeeds, Loss of Vehicle Signal Integrity (Threat_211) could affect brake-related signaling and, in turn, vehicle behavior and control.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_24, Threat_62, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Privilege Escalation, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Enforce an allow-listed routing policy at Gateway that blocks TCU-originated traffic from reaching chassis-control communication unless the source, destination, message type, and vehicle state are explicitly authorized.</li><li style='font-size:11px'>Apply message authentication and freshness validation to safety-relevant CAN traffic reaching Brake Solenoid Valve, and reject invalid or replayed messages while recording the event.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P2</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Smart Phone)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>This path starts at Smart Phone, with the modeled Call/SMS or Telematic data relationship leading to TCU. Malicious SMS (Threat_24) is the Initial Access threat on the TCU. The path then crosses the CAN relationship to Gateway, where Abuse Elevation Control Mechanism (Threat_62) represents privilege escalation, before continuing over C-CAN data to Chassis Control Module (CCM). Exploit ECU for Lateral Movement (Threat_109) describes the next step toward Brake Solenoid Valve. If this progression succeeds, Loss of Vehicle Signal Integrity (Threat_211) could compromise brake-related communication and affect vehicle behavior.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> Smart Phone, TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_24, Threat_62, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Privilege Escalation, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Require server-side authentication, authorization, and replay protection for SMS-triggered TCU functions before any request can influence vehicle-network communication.</li><li style='font-size:11px'>Configure Gateway to deny forwarding from TCU to Chassis Control Module (CCM) unless the message and the vehicle operating state are permitted by a defined security policy.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P3</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Telematics Server)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The modeled entry is Telematics Server, from which the TCU is reached through the Call/SMS or Telematic data relationship. External Remote Services (Threat_40) represents Initial Access to the TCU. The path crosses the CAN relationship to Gateway, where Abuse Elevation Control Mechanism (Threat_62) describes privilege escalation, then continues over C-CAN data to Chassis Control Module (CCM). Exploit ECU for Lateral Movement (Threat_109) advances the path toward Brake Solenoid Valve. If the attacker reaches that target, Loss of Vehicle Signal Integrity (Threat_211) could undermine the integrity of brake-related signaling and affect vehicle operation.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_40, Threat_62, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Privilege Escalation, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Expose only required remote services to TCU, require mutual authentication for service connections, and authorize each vehicle-affecting request independently of connection establishment.</li><li style='font-size:11px'>Restrict Gateway routes between TCU and chassis-control traffic to explicitly approved message types and destinations, with security-event logging for denied communication.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P4</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Smart Phone)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins at Smart Phone, with the modeled Call/SMS or Telematic data relationship leading to TCU. External Remote Services (Threat_40) represents the TCU Initial Access stage. The modeled CAN relationship carries the progression to Gateway, where Abuse Elevation Control Mechanism (Threat_62) represents privilege escalation. The path then uses the C-CAN data relationship to reach Chassis Control Module (CCM), followed by Exploit ECU for Lateral Movement (Threat_109) toward Brake Solenoid Valve. If successful, Loss of Vehicle Signal Integrity (Threat_211) could impair brake-related communications and affect vehicle behavior.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> Smart Phone, TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_40, Threat_62, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Privilege Escalation, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Require authenticated and role-authorized access to remote services on TCU, and prevent a remote service session from implicitly granting vehicle-network privileges.</li><li style='font-size:11px'>Separate Gateway diagnostic access from ordinary remote-service traffic and permit diagnostic or control operations only for authorized roles and approved vehicle states.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P5</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Telematics Server)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path starts at Telematics Server and enters TCU through the modeled Call/SMS or Telematic data relationship, where Malicious SMS (Threat_24) represents Initial Access. The CAN-linked Gateway stage includes Network Service Scanning (Threat_98), which represents Discovery before the path proceeds over C-CAN data to Chassis Control Module (CCM). Exploit ECU for Lateral Movement (Threat_109) then describes movement toward Brake Solenoid Valve. If the target is affected, Loss of Vehicle Signal Integrity (Threat_211) could disrupt brake-related signaling and influence vehicle operation.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_24, Threat_98, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Discovery, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Disable unused Gateway network services and restrict discovery or diagnostic functions to authenticated maintenance access rather than general TCU-originated communication.</li><li style='font-size:11px'>Monitor Gateway for service enumeration followed by new C-CAN communication toward Chassis Control Module (CCM), and alert on sequences that violate the permitted communication policy.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P6</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Smart Phone)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The modeled entry point is Smart Phone, with Call/SMS or Telematic data leading to TCU and Malicious SMS (Threat_24) representing Initial Access. The path crosses the CAN relationship to Gateway, where Network Service Scanning (Threat_98) provides the Discovery stage. It then proceeds over C-CAN data to Chassis Control Module (CCM), where Exploit ECU for Lateral Movement (Threat_109) advances toward Brake Solenoid Valve. If this progression succeeds, Loss of Vehicle Signal Integrity (Threat_211) could impair brake-related communication and affect vehicle behavior.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> Smart Phone, TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_24, Threat_98, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Discovery, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply protocol-aware filtering and rate limits to Gateway services reachable from TCU, and deny service-discovery traffic that is not needed for vehicle operation.</li><li style='font-size:11px'>Validate message origin, freshness, and permitted operating-state transitions for brake-related CAN communication, and define a safe response for messages that fail validation.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P7</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Telematics Server)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>From Telematics Server, the modeled Call/SMS or Telematic data relationship reaches TCU, where External Remote Services (Threat_40) represents Initial Access. Network Service Scanning (Threat_98) at Gateway is the Discovery stage along the CAN-linked route. The path then crosses C-CAN data to Chassis Control Module (CCM), where Exploit ECU for Lateral Movement (Threat_109) leads toward Brake Solenoid Valve. If the progression reaches the target, Loss of Vehicle Signal Integrity (Threat_211) could compromise brake-related communication and affect vehicle operation.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_40, Threat_98, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Discovery, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Constrain TCU-to-Gateway connectivity to necessary services and require authenticated authorization before remote-service traffic can cross into chassis-control communication.</li><li style='font-size:11px'>Correlate Gateway service-discovery events with subsequent C-CAN traffic to Chassis Control Module (CCM), and trigger a security response when the sequence is not operationally authorized.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P8</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Smart Phone)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins at Smart Phone and reaches TCU over the modeled Call/SMS or Telematic data relationship, with External Remote Services (Threat_40) representing Initial Access. Network Service Scanning (Threat_98) at Gateway represents Discovery on the CAN-linked route. The modeled path next crosses C-CAN data to Chassis Control Module (CCM), where Exploit ECU for Lateral Movement (Threat_109) advances toward Brake Solenoid Valve. If successful, Loss of Vehicle Signal Integrity (Threat_211) could disrupt brake-related signaling and affect vehicle behavior.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> Smart Phone, TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_40, Threat_98, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Discovery, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Require mutual authentication and per-service authorization for remote-service requests reaching TCU, and prevent unapproved requests from being forwarded to vehicle-control networks.</li><li style='font-size:11px'>Enforce Gateway message allow-lists at the C-CAN boundary so only required and authorized communication can reach Chassis Control Module (CCM).</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P9</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Telematics Server)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The modeled entry from Telematics Server reaches TCU through Call/SMS or Telematic data, where Malicious SMS (Threat_24) represents Initial Access. The path crosses the CAN relationship to Gateway, where Network Sniffing (Threat_88) represents Discovery. It then follows the C-CAN data relationship to Chassis Control Module (CCM), and Exploit ECU for Lateral Movement (Threat_109) advances toward Brake Solenoid Valve. If the target is reached, Loss of Vehicle Signal Integrity (Threat_211) could compromise brake-related communications and affect vehicle operation.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_24, Threat_88, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Discovery, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply authenticated access controls to Gateway functions that permit observation of in-vehicle traffic, and restrict access to communication domains not required by the TCU.</li><li style='font-size:11px'>Ensure brake-related control messages are independently authenticated and freshness-checked so observation of network traffic does not enable acceptance of forged or replayed commands.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+                        <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                            <span style='font-size:14px;font-weight:bold;color:#1e40af'>P10</span>
+                            <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                            </div>
+                        </div>
+                        <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Smart Phone)-&gt;In(TCU)-&gt;Through(Gateway)-&gt;Through(Chassis Control Module (CCM))-&gt;Out(Brake Solenoid Valve)</p>
+                        <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path starts at Smart Phone, with the modeled Call/SMS or Telematic data relationship leading to TCU and Malicious SMS (Threat_24) representing Initial Access. Network Sniffing (Threat_88) at Gateway is the Discovery stage over the CAN-linked route. The path proceeds over C-CAN data to Chassis Control Module (CCM), where Exploit ECU for Lateral Movement (Threat_109) advances toward Brake Solenoid Valve. If the attacker reaches the target, Loss of Vehicle Signal Integrity (Threat_211) could undermine brake-related communication and affect vehicle behavior.</p>
+                        </div>
+
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                            <div><b>Critical Assets:</b> Smart Phone, TCU, Gateway, Chassis Control Module (CCM), Brake Solenoid Valve</div>
+                            <div><b>Key Threats:</b> Threat_24, Threat_88, Threat_109, Threat_211</div>
+                            <div><b>Dominant Tactics:</b> Initial Access, Discovery, Lateral Movement, Impact</div>
+                        </div>
+                        <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict Gateway traffic-observation and diagnostic functions to authenticated maintenance roles, and log access attempts involving chassis-network communication.</li><li style='font-size:11px'>Deploy message authentication and freshness checks for safety-relevant CAN traffic, with a defined safe response when a message fails validation.</li></ul></div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17 for CAN, LIN, and automotive network traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD for CAN, CAN FD, and LIN communication analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1 for CAN communication analysis and automated laboratory testing</li></ul></div>
+                    </div>
+                    
+                
+
+    <h3 class="report-subheading">4-B. Functional-Level Threat Scenarios <span style="font-size:11px;color:#7c3aed;font-weight:normal">(AI-Generated)</span></h3>
+    <p class="small" style="color:#374151">Function-level threat scenarios derived from vehicle-level paths. Each scenario maps an attack path to a specific vehicle function, with feasibility ratings and SFOP impact assessment per ISO/SAE 21434.</p>
+    
+                <div class='card' style='margin-bottom:14px'>
+                    <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
+                        <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Functional-Level Analysis Summary</p>
+                        <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The scenarios cover P1–P10 and distinguish brake-command integrity risks from confidentiality risks arising from Gateway traffic observation. P1, P2, P5, P6, P9, and P10 model Malicious SMS (Threat_24); P3, P4, P7, and P8 model External Remote Services (Threat_40). Each path proceeds through Gateway to Chassis Control Module (CCM) and the Brake Solenoid Valve, but the Gateway event varies: privilege escalation (Threat_62), service discovery (Threat_98), or network sniffing (Threat_88).
+
+CVE-2023-32233 is a Linux Netfilter nf_tables use-after-free affecting the TCU’s listed Linux 6.0 implementation: through 6.3.1 is identified as affected. Its documented effect is local privilege escalation through arbitrary kernel-memory read and write. It is relevant to the remote-entry paths only if the entry stage provides an unprivileged local process that can reach nf_tables batch processing. Under those conditions, it could increase the process’s influence over TCU services; it does not itself describe a remote SMS or HTTP entry vulnerability.
+
+CVE-2026-72114 concerns Linux CAN Broadcast Manager frame-length validation in certain receive-side response configurations. If that configuration is used at the Gateway and attacker-influenced lengths reach the affected path, CAN handling reliability could be impaired. This is a conditional availability and communication-integrity concern, separate from TCU privilege escalation. The mapped CAN weaknesses (CWE-346, CWE-290, CWE-345, and CWE-693) describe absent or insufficient message-origin and authenticity protection. If the relevant control messages lack upper-layer authentication and freshness checks, an attacker with access to the applicable CAN segment could compromise brake-command integrity. In P9 and P10, Threat_88 additionally models observation of brake-related traffic; disclosure depends on access to those frames and the absence of upper-layer confidentiality protection.
+
+Remediation priorities are to restrict TCU privileges and remote-service authorization, isolate TCU-originated traffic at Gateway, apply authenticated and freshness-protected safety messages, restrict Gateway observation and discovery functions, and assess the affected CAN Broadcast Manager configuration. The documented target-asset SFOP evidence is retained in scenario fields without deriving an asset risk estimate.</p>
+                    </div>
+
+                    <div style='margin-top:8px;margin-bottom:4px'>
+                        <b style='font-size:12px'>Priority Threats:</b> <span class='pill' style='background:#dc2626;color:white'>Threat_211</span><span class='pill' style='background:#dc2626;color:white'>Threat_109</span><span class='pill' style='background:#dc2626;color:white'>Threat_62</span><span class='pill' style='background:#dc2626;color:white'>Threat_24</span><span class='pill' style='background:#dc2626;color:white'>Threat_40</span><span class='pill' style='background:#dc2626;color:white'>Threat_98</span><span class='pill' style='background:#dc2626;color:white'>Threat_88</span>
+                    </div>
+                </div>
+                <h4 style='margin:12px 0 8px 0;color:#7c3aed'>Threat Scenarios (10 total)</h4>
+                
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-001</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Brake Solenoid Valve CAN damping-control command integrity after Telematics Server SMS entry</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Safety Systems</div>
+                            <div><b>Source Paths:</b> P1</div>
+                            <div><b>Source Threats:</b> Threat_24, Threat_62, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Telematic data over HTTP/HTTPS; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The valve is expected to receive valid damping-control commands from CCM. Unauthorized or altered CAN data could cause it to act on a command that does not represent an authorized control decision, compromising brake-related command integrity and potentially affecting vehicle behavior.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The modeled path starts at Telematics Server and reaches TCU through telematic data, where Threat_24 represents Malicious SMS initial access. CVE-2023-32233 affects Netfilter nf_tables batch processing in the TCU’s listed Linux 6.0 kernel; the documented affected range extends through Linux 6.3.1. If initial access supplies a local unprivileged process that can reach the vulnerable batch-processing path, the use-after-free could enable arbitrary kernel-memory read and write and local root privilege, increasing that process’s influence over TCU services. The path then crosses Gateway under Threat_62 and reaches CCM under Threat_109. Independently, CVE-2026-72114 concerns frame-length validation in certain Linux CAN Broadcast Manager receive-side response configurations. If that configuration is present and malformed lengths reach the affected path, Gateway CAN reliability could be impaired. The mapped CAN weaknesses describe absent or insufficient message-origin and authenticity protection; if effective upper-layer controls are absent, a node with access to the relevant segment could present altered brake-related signaling to the receiver.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>If the valve acts on unauthorized or altered damping-control data, brake-related behavior could change and contribute to reduced vehicle control or occupant harm. Inspection, repair, recovery, or vehicle downtime could impose financial costs and disrupt vehicle use.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter brake-related damping-control command integrity at Brake Solenoid Valve through P1.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Telematics Server through the modeled telematic-data relationship and Threat_24. If this provides an unprivileged local process, use the applicable nf_tables use-after-free condition to elevate privileges; then follow the modeled Gateway privilege-escalation stage (Threat_62) and CCM lateral-movement stage (Threat_109). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] Where the relevant CAN receivers lack upper-layer origin, authenticity, and freshness controls, present unauthorized brake-related CAN signaling that could compromise signal integrity (Threat_211). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If Gateway uses the affected CAN Broadcast Manager receive-side response configuration, malformed frame lengths reaching that code path could impair communication reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Brake Solenoid Valve and CCM shall authenticate and freshness-check safety-relevant CAN messages before accepting damping-control commands.</li><li style='font-size:11px'>CSR-002: Gateway shall authorize TCU-originated chassis-network traffic by source, destination, message type, and vehicle state.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Remediate CVE-2023-32233 on the TCU and restrict unprivileged access to nf_tables functionality.</li><li style='font-size:11px'>Assess Gateway use of the receive-side CAN Broadcast Manager configuration affected by CVE-2026-72114 and apply its correction where applicable.</li><li style='font-size:11px'>Use AUTOSAR SecOC or an equivalent authenticated-message mechanism with freshness validation for brake-related CAN traffic.</li><li style='font-size:11px'>Enforce Gateway allow-listed routing and network isolation between telematics and chassis-control domains.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>TCU Linux 6.0 is within the stated affected range for CVE-2023-32233; its relevance to this route depends on local unprivileged execution and access to nf_tables batch processing.</li><li style='font-size:11px;color:#d97706'>CVE-2026-72114 applies to the modeled Gateway function only if the affected receive-side response configuration is used.</li><li style='font-size:11px;color:#d97706'>The brake-related consequence follows from the modeled CCM-to-valve damping-control relationship and mapped CAN weaknesses; the exact command encoding is not specified.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-002</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Brake Solenoid Valve CAN damping-control command integrity after Smart Phone SMS entry</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Safety Systems</div>
+                            <div><b>Source Paths:</b> P2</div>
+                            <div><b>Source Threats:</b> Threat_24, Threat_62, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Call/SMS over cellular; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The valve is expected to act on valid damping-control commands from CCM. If unauthorized messages traverse the modeled route and the receiver lacks message authenticity checks, altered control data could affect valve behavior and compromise brake-command integrity.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The path begins at Smart Phone and reaches TCU through Call/SMS; Threat_24 represents Malicious SMS initial access. The mapped Call/SMS weakness is insufficient authentication for vehicle-control commands. CVE-2023-32233 concerns a local use-after-free in TCU Linux 6.0 Netfilter nf_tables batch processing. If the entry stage yields an unprivileged local process that can reach this path, arbitrary kernel-memory read and write could enable local root privileges. This would increase the process’s influence over TCU services but is distinct from the SMS authentication weakness. The route then crosses Gateway (Threat_62) and reaches CCM (Threat_109). CVE-2026-72114 could impair Gateway CAN reliability if the affected receive-side response configuration is present and malformed frame lengths reach it. Separately, the mapped CAN weaknesses describe missing origin authentication and insufficient authenticity verification; absent effective upper-layer protection, unauthorized brake-related traffic could be accepted.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized damping-control signaling could change valve behavior and affect brake-related vehicle operation, creating a risk to vehicle control and occupant safety. Vehicle recovery, repair, or downtime could produce financial costs and operational disruption.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter brake-related damping-control command integrity at Brake Solenoid Valve through P2.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Smart Phone over the modeled Call/SMS relationship and Threat_24. If this provides a local unprivileged process, exploit the applicable nf_tables use-after-free condition; proceed through Gateway (Threat_62) and CCM (Threat_109). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] Where upper-layer CAN origin, authenticity, and freshness controls are ineffective, present unauthorized brake-related signaling that could compromise command integrity (Threat_211). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If the affected Gateway Broadcast Manager response configuration is used, malformed frame lengths reaching it could impair CAN reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-004: TCU shall authenticate and authorize every SMS-triggered request before it can influence vehicle-network communication.</li><li style='font-size:11px'>CSR-005: Brake Solenoid Valve and CCM shall validate message authenticity and freshness independently of the CAN identifier.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Remediate CVE-2023-32233 and prevent telematics services from obtaining unnecessary local privileges.</li><li style='font-size:11px'>Check Gateway use of the CVE-2026-72114-affected Broadcast Manager response configuration and patch that path where applicable.</li><li style='font-size:11px'>Apply authenticated and freshness-protected safety messages using AUTOSAR SecOC or an equivalent control.</li><li style='font-size:11px'>Enforce Gateway message allow-lists and isolate TCU-originated traffic from chassis-control communication.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>TCU Linux 6.0 is within the stated affected range for CVE-2023-32233; path exploitation depends on local execution and access to the vulnerable nf_tables processing.</li><li style='font-size:11px;color:#d97706'>The Call/SMS edge maps authentication concerns, but does not identify a specific message handler or implementation.</li><li style='font-size:11px;color:#d97706'>CVE-2026-72114 is conditionally relevant to Gateway CAN handling, depending on use of the affected response configuration.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-003</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Brake Solenoid Valve damping-control command integrity after Telematics Server remote-service entry</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Safety Systems</div>
+                            <div><b>Source Paths:</b> P3</div>
+                            <div><b>Source Threats:</b> Threat_40, Threat_62, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Telematic data over HTTP/HTTPS; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The valve should respond to valid damping-control commands from CCM. Unauthorized or altered CAN data could compromise the integrity of that input and affect brake-related behavior.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The path begins at Telematics Server and reaches TCU through telematic data, where Threat_40 represents External Remote Services. The TCU maps improper authentication for telematics requests. CVE-2023-32233 is a local Netfilter nf_tables use-after-free in the listed Linux 6.0 kernel; through 6.3.1 is identified as affected. If remote access provides an unprivileged local process able to reach nf_tables batch processing, arbitrary kernel-memory read and write could enable root privileges and increase the process’s influence over TCU services. The route then crosses Gateway under Threat_62 and proceeds to CCM under Threat_109. CVE-2026-72114 concerns CAN Broadcast Manager frame-length validation; if the affected receive-side response configuration is used, malformed lengths could impair Gateway CAN reliability. The mapped CAN weaknesses independently describe absent origin authentication and insufficient authenticity verification. Without upper-layer protection, unauthorized messages reaching the relevant segment could be accepted as brake-related control data.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Altered valve commands could affect brake-related operation and vehicle control, increasing the risk of occupant harm. Recovery, repair, and loss of vehicle use could cause financial and operational damage.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter brake-related damping-control command integrity at Brake Solenoid Valve through P3.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Telematics Server through telematic data and Threat_40. If access yields an unprivileged local process, exploit the applicable nf_tables use-after-free condition; then follow Gateway (Threat_62) and CCM (Threat_109) in the modeled path. <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] If upper-layer CAN protections do not authenticate and freshness-check brake-related messages, present unauthorized signaling that could compromise valve-command integrity (Threat_211). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If Gateway uses the affected CAN Broadcast Manager response configuration, malformed frame lengths reaching it could impair communication reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-007: TCU remote services shall use mutual authentication and per-request authorization for operations that can influence vehicle-network traffic.</li><li style='font-size:11px'>CSR-008: Gateway shall enforce a deny-by-default policy for TCU-originated chassis-network messages.</li><li style='font-size:11px'>CSR-009: Brake-related commands shall be authenticated, freshness-checked, and validated against permitted operating states.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Remediate CVE-2023-32233 and isolate remote-service processing from privileged TCU functions.</li><li style='font-size:11px'>Assess Gateway use of the CVE-2026-72114-affected Broadcast Manager configuration and apply its correction if relevant.</li><li style='font-size:11px'>Use authenticated CAN communication and freshness validation for brake-control messages.</li><li style='font-size:11px'>Restrict Gateway routes between TCU and C-CAN to explicit message and state allow-lists.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The listed TCU Linux 6.0 kernel is within the stated affected range for CVE-2023-32233, with path relevance dependent on a local process and access to the vulnerable code.</li><li style='font-size:11px;color:#d97706'>The telematic HTTP/HTTPS relationship supports the remote-service entry context; the specific TCU service implementation is not part of the functional scenario.</li><li style='font-size:11px;color:#d97706'>CVE-2026-72114 is conditional on use of its affected Gateway CAN Broadcast Manager response configuration.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>nmap 7.94</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-004</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Brake Solenoid Valve damping-control command integrity after Smart Phone remote-service entry</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Safety Systems</div>
+                            <div><b>Source Paths:</b> P4</div>
+                            <div><b>Source Threats:</b> Threat_40, Threat_62, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Call/SMS over cellular; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The valve is expected to act on valid damping-control commands from CCM. Unauthorized or altered messages could change the data on which it acts, undermining brake-command integrity and potentially affecting vehicle behavior.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The route begins at Smart Phone and reaches TCU over the modeled Call/SMS relationship; Threat_40 represents External Remote Services. CVE-2023-32233 affects local nf_tables batch processing in TCU Linux 6.0, with Linux through 6.3.1 identified as affected. If remote access supplies a local unprivileged process that reaches the vulnerable path, the use-after-free could provide arbitrary kernel-memory read and write and root privileges. That privilege effect is distinct from the Call/SMS entry weakness and could increase influence over TCU communications. The path then crosses Gateway under Threat_62 and reaches CCM under Threat_109. CVE-2026-72114 could impair CAN reliability if Gateway uses the affected receive-side response configuration. Independently, CAN weaknesses mapped to the path describe absent origin authentication and insufficient authenticity checks; absent effective upper-layer protection, altered brake-related signaling could be accepted.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized damping-control data could affect brake-related valve behavior and vehicle control, creating a risk to occupants. Inspection, recovery, or repair could impose financial costs and disrupt vehicle operation.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter brake-related damping-control command integrity at Brake Solenoid Valve through P4.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Smart Phone over Call/SMS and Threat_40. If this yields an unprivileged local process, exploit applicable nf_tables behavior for privilege escalation; continue through Gateway (Threat_62) and CCM (Threat_109). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] Where message origin, authenticity, and freshness are not validated, present altered brake-related CAN data that could compromise valve-command integrity (Threat_211). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If the affected Gateway Broadcast Manager response configuration is used, malformed frame lengths reaching it could impair CAN communication reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-010: TCU shall not allow a remote-service session to inherit vehicle-network privileges.</li><li style='font-size:11px'>CSR-011: Gateway shall authorize each message crossing into C-CAN by source, destination, type, and vehicle state.</li><li style='font-size:11px'>CSR-012: CCM and Brake Solenoid Valve shall reject unauthenticated, stale, or out-of-state brake-related messages.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply the CVE-2023-32233 remediation and isolate TCU remote-service processes using least privilege.</li><li style='font-size:11px'>Verify the Gateway CAN Broadcast Manager configuration associated with CVE-2026-72114 and remediate that path if present.</li><li style='font-size:11px'>Implement authenticated CAN communication and freshness checks for safety-relevant messages.</li><li style='font-size:11px'>Separate diagnostic and remote-service access from chassis-control authorization.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>TCU Linux 6.0 is within CVE-2023-32233’s stated affected range; its path relevance depends on a local process and access to nf_tables batch processing.</li><li style='font-size:11px;color:#d97706'>The Call/SMS relationship does not specify the request handler; the relevant control is authorization before remote requests can affect vehicle-network traffic.</li><li style='font-size:11px;color:#d97706'>CVE-2026-72114 applies to Gateway reliability only if the affected response configuration is used.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-005</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Brake Solenoid Valve command integrity after Telematics Server entry and Gateway service discovery</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Safety Systems</div>
+                            <div><b>Source Paths:</b> P5</div>
+                            <div><b>Source Threats:</b> Threat_24, Threat_98, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Telematic data over HTTP/HTTPS; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The valve should act on valid damping-control signaling from CCM. Service discovery can support later progression, while unauthorized CAN signaling accepted by the control path could alter the valve’s input and compromise command integrity.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The modeled path starts at Telematics Server and enters TCU through telematic data, where Threat_24 represents initial access. If that access creates a local unprivileged process, CVE-2023-32233 could permit local privilege escalation through a use-after-free in Linux 6.0 Netfilter nf_tables batch processing; the affected range extends through Linux 6.3.1. The path’s Gateway event is service scanning (Threat_98), followed by CCM lateral movement (Threat_109). CVE-2026-72114 independently concerns frame-length validation in specific Linux CAN Broadcast Manager receive-side response configurations. If that configuration is used and malformed frame lengths reach it, Gateway CAN handling could become unreliable. The CAN mappings describe absent origin authentication and insufficient message authenticity checks. If the later path reaches the relevant segment and upper-layer protection is ineffective, unauthorized brake-related signaling could be accepted.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>If altered commands reach the valve, brake-related behavior and vehicle control could be affected, creating a risk of occupant harm. Recovery, repair, or vehicle downtime could result in financial loss and operational disruption.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter Brake Solenoid Valve damping-control command integrity through P5 service discovery.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Telematics Server through telematic data and Threat_24. If this provides a local process, exploit applicable nf_tables behavior for privilege escalation; use Gateway service discovery (Threat_98) and continue to CCM (Threat_109). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] If the relevant receivers do not authenticate and freshness-check brake-related CAN messages, present unauthorized signaling that could compromise integrity (Threat_211). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If Gateway uses the affected Broadcast Manager response configuration, malformed frame lengths could impair CAN reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-013: Gateway shall restrict service discovery and diagnostic functions reachable from TCU to authenticated maintenance roles and approved vehicle states.</li><li style='font-size:11px'>CSR-014: Brake-related CAN messages shall be authenticated and freshness-checked at the receiving control function.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Remediate CVE-2023-32233 and restrict TCU local kernel-interface access for telematics services.</li><li style='font-size:11px'>Disable unnecessary Gateway services and assess the CVE-2026-72114-affected CAN Broadcast Manager configuration.</li><li style='font-size:11px'>Use message allow-lists and network isolation to prevent discovery or remote-service traffic from authorizing C-CAN commands.</li><li style='font-size:11px'>Implement AUTOSAR SecOC or equivalent authentication and freshness controls for brake-related traffic.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The TCU’s Linux 6.0 version is within CVE-2023-32233’s stated affected range, but relevance requires local unprivileged execution and access to nf_tables batch processing.</li><li style='font-size:11px;color:#d97706'>Threat_98 is a discovery event, not a command-modification event; the functional integrity consequence depends on later progression and message acceptance.</li><li style='font-size:11px;color:#d97706'>CVE-2026-72114 is conditional on Gateway use of the specific CAN Broadcast Manager response configuration.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>nmap 7.94</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-006</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Brake Solenoid Valve command integrity after Smart Phone entry and Gateway service discovery</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Safety Systems</div>
+                            <div><b>Source Paths:</b> P6</div>
+                            <div><b>Source Threats:</b> Threat_24, Threat_98, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Call/SMS over cellular; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The valve is expected to act on valid damping-control commands from CCM. If the modeled progression reaches the relevant CAN segment and the receiver accepts unauthenticated messages, altered command data could affect valve behavior. Gateway discovery supports progression but does not itself modify a command.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The path begins at Smart Phone and reaches TCU over Call/SMS; Threat_24 represents initial access, and the mapped edge identifies insufficient authentication for SMS-based control. CVE-2023-32233 is a local nf_tables use-after-free affecting Linux kernels through 6.3.1, including the TCU’s listed Linux 6.0. If entry yields an unprivileged local process with access to batch processing, arbitrary kernel-memory read and write could elevate it to root. Gateway service scanning (Threat_98) then precedes progression to CCM (Threat_109). CVE-2026-72114 could impair Gateway CAN handling if the affected receive-side response configuration is used and malformed lengths reach it. Separately, the CAN weaknesses describe missing origin authentication and insufficient authenticity verification; if the attacker reaches the relevant segment and upper-layer controls are ineffective, unauthorized brake-related messages could be accepted.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Altered damping-control commands could affect brake-related operation and vehicle control, creating a risk to occupants. Vehicle recovery, repair, or downtime could impose financial costs and disrupt vehicle use.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter Brake Solenoid Valve damping-control command integrity through P6.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Smart Phone through Call/SMS and Threat_24. If that access yields an unprivileged local process, exploit applicable nf_tables behavior for privilege escalation; perform the modeled Gateway discovery stage (Threat_98) and proceed to CCM (Threat_109). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] If message origin and authenticity are not protected at the relevant receivers, present unauthorized brake-related CAN signaling that could compromise command integrity (Threat_211). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If the affected Gateway Broadcast Manager response configuration is present, malformed frame lengths reaching it could impair CAN reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-016: Authenticate and authorize SMS-triggered TCU functions before they can affect vehicle-network communication.</li><li style='font-size:11px'>CSR-017: Gateway shall restrict service discovery to authorized maintenance access and monitor discovery followed by chassis-network traffic.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch the TCU condition described by CVE-2023-32233 and apply least privilege to telematics processes.</li><li style='font-size:11px'>Determine whether Gateway uses the CVE-2026-72114-affected CAN Broadcast Manager path and apply its correction if so.</li><li style='font-size:11px'>Use authenticated CAN messages, freshness validation, and safe handling of rejected control data.</li><li style='font-size:11px'>Apply protocol-aware Gateway filters and rate limits to TCU-originated discovery and control traffic.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>TCU Linux 6.0 is within the CVE-2023-32233 affected range; path applicability depends on local process execution and access to nf_tables batch processing.</li><li style='font-size:11px;color:#d97706'>Threat_98 is service discovery, while the brake-command consequence requires later progression and a receiver that accepts unauthorized signaling.</li><li style='font-size:11px;color:#d97706'>CVE-2026-72114 depends on Gateway configuration and reachability of the affected receive-side response path.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>nmap 7.94</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-007</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Brake Solenoid Valve command integrity after Telematics Server remote-service entry and Gateway discovery</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Safety Systems</div>
+                            <div><b>Source Paths:</b> P7</div>
+                            <div><b>Source Threats:</b> Threat_40, Threat_98, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Telematic data over HTTP/HTTPS; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The valve should receive valid damping-control signaling from CCM. If unauthorized CAN signaling reaches and is accepted by the control path, the valve may act on altered data, affecting brake-related behavior and command integrity.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The route begins at Telematics Server and enters TCU through telematic data, where Threat_40 represents External Remote Services. CVE-2023-32233 affects local nf_tables batch processing and permits local privilege escalation through a use-after-free under its documented conditions. The TCU’s listed Linux 6.0 is within the stated affected range through 6.3.1. If the remote-service entry supplies an unprivileged local process able to reach the vulnerable path, kernel-memory read and write could lead to root privileges. Gateway service discovery (Threat_98) follows, then the modeled progression to CCM (Threat_109). CVE-2026-72114 could affect Gateway CAN reliability if its specific receive-side response configuration is in use. Separately, CAN origin and authenticity weaknesses could permit altered brake-related signaling to be accepted if upper-layer protection is ineffective.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized valve input could affect brake-related vehicle behavior and increase risk to vehicle control and occupant safety. Recovery, repair, or service interruption could cause financial and operational damage.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter Brake Solenoid Valve damping-control command integrity through P7.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Telematics Server via telematic data and Threat_40. If access provides an unprivileged local process, exploit applicable nf_tables behavior for privilege escalation; use Gateway discovery (Threat_98) and continue to CCM (Threat_109). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] Where brake-related CAN messages lack effective origin, authenticity, and freshness checks, present unauthorized signaling that could compromise command integrity (Threat_211). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If Gateway uses the affected Broadcast Manager response configuration, malformed frame lengths could impair CAN communication reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-019: TCU shall authenticate remote-service requests and separate remote-service privileges from vehicle-network privileges.</li><li style='font-size:11px'>CSR-020: Gateway discovery and diagnostic functions shall be limited to authenticated maintenance access.</li><li style='font-size:11px'>CSR-021: Brake-related CAN communication shall use authenticated messages with freshness checks.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Remediate CVE-2023-32233 and enforce least privilege on TCU remote-service components.</li><li style='font-size:11px'>Verify Gateway use of the CVE-2026-72114-affected Broadcast Manager configuration and patch that path if present.</li><li style='font-size:11px'>Enforce Gateway allow-listed routing and monitor service-discovery activity followed by new C-CAN traffic.</li><li style='font-size:11px'>Use AUTOSAR SecOC or equivalent message authentication and freshness protection.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>TCU Linux 6.0 is within CVE-2023-32233’s stated range; path relevance depends on local unprivileged execution and nf_tables access.</li><li style='font-size:11px;color:#d97706'>The supplied path identifies service discovery but not specific Gateway services or CAN message identifiers.</li><li style='font-size:11px;color:#d97706'>CVE-2026-72114’s effect depends on the affected Gateway receive-side response configuration being used.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>nmap 7.94</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-008</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Brake Solenoid Valve command integrity after Smart Phone remote-service entry and Gateway discovery</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Safety Systems</div>
+                            <div><b>Source Paths:</b> P8</div>
+                            <div><b>Source Threats:</b> Threat_40, Threat_98, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Call/SMS over cellular; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Valid damping-control data from CCM is the valve’s expected input. Unauthorized messages accepted by the relevant receiver could alter that input and affect brake-related operation. Gateway discovery can support subsequent progression but does not itself change the valve command.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The path starts at Smart Phone and reaches TCU over Call/SMS, where Threat_40 represents remote-service initial access. CVE-2023-32233 concerns a local use-after-free in Netfilter nf_tables batch processing. The listed Linux 6.0 kernel falls within its stated affected range through 6.3.1. If entry yields a local unprivileged process that can reach batch processing, arbitrary kernel-memory read and write could provide root privileges and greater influence over TCU services. Gateway service discovery (Threat_98) precedes CCM lateral movement (Threat_109). CVE-2026-72114 could impair Gateway CAN handling if its affected receive-side response configuration is used and malformed lengths reach it. The CAN weaknesses separately describe missing origin authentication and insufficient authenticity checks. If the path reaches the relevant CAN segment and upper-layer safeguards are ineffective, altered brake-related messages could affect valve-command integrity.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>A valve response to altered damping-control signaling could affect brake-related behavior and vehicle control, creating risk to occupants. Repair, recovery, and loss of vehicle use could cause financial and operational damage.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter Brake Solenoid Valve damping-control command integrity through P8.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Smart Phone through Call/SMS and Threat_40. If that gives an unprivileged local process access to nf_tables batch processing, exploit the applicable use-after-free condition for privilege escalation; perform Gateway discovery (Threat_98) and continue to CCM (Threat_109). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] Where upper-layer message authentication and freshness checks are ineffective, present unauthorized brake-related CAN signaling that could compromise command integrity (Threat_211). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If Gateway uses the affected Broadcast Manager response configuration, malformed frame lengths could impair CAN reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-022: TCU shall authenticate and authorize remote-service requests before granting access to vehicle services.</li><li style='font-size:11px'>CSR-023: Gateway shall not treat service discovery as authorization to forward control traffic to C-CAN.</li><li style='font-size:11px'>CSR-024: Safety-related CAN receivers shall validate sender authenticity and freshness before processing brake commands.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Remediate CVE-2023-32233 and isolate TCU remote-service processes from privileged kernel and vehicle-network functions.</li><li style='font-size:11px'>Review Gateway configuration for the CVE-2026-72114-affected response path and apply the correction where applicable.</li><li style='font-size:11px'>Implement authenticated, freshness-protected brake-control messages using AUTOSAR SecOC or an equivalent control.</li><li style='font-size:11px'>Monitor Gateway discovery followed by chassis-network communication and enforce allow-listed routes.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The TCU’s Linux 6.0 kernel is within CVE-2023-32233’s affected range; exploitation along this path requires local process execution and access to the vulnerable nf_tables path.</li><li style='font-size:11px;color:#d97706'>Threat_98 models discovery; command integrity is affected only if progression reaches brake-related communication and the receiver accepts unauthorized data.</li><li style='font-size:11px;color:#d97706'>CVE-2026-72114 is conditional on use of the affected Gateway Broadcast Manager response configuration.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>nmap 7.94</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #16a34a'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-009</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Gateway observation confidentiality for brake-related CAN signals after Telematics Server SMS entry</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Communication</div>
+                            <div><b>Source Paths:</b> P9</div>
+                            <div><b>Source Threats:</b> Threat_24, Threat_88, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Gateway CAN transceiver; Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Telematic data over HTTP/HTTPS; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The confidentiality of brake-related CAN signals observable at Gateway is affected. An observer could learn signal values and timing where the frames are accessible and lack upper-layer confidentiality protection. This exposes operational information and does not, by itself, change valve commands.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The modeled path starts at Telematics Server and reaches TCU through telematic data, where Threat_24 represents initial access. CVE-2023-32233 is a local nf_tables use-after-free in the TCU’s listed Linux 6.0 kernel; Linux through 6.3.1 is identified as affected. If entry yields an unprivileged local process that can reach batch processing, the vulnerability could provide arbitrary kernel-memory read and write and root privileges. This is distinct from the path’s Gateway network-sniffing event (Threat_88), which is the relevant observation stage. CAN itself supplies no encryption, so if Gateway observation covers the relevant C-CAN frames and no upper-layer confidentiality protection is applied, their signal values and timing could be disclosed. CVE-2026-72114 concerns frame-length validation in certain Broadcast Manager receive-side response configurations and could affect reliability if present; it is not the basis for content disclosure.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized observation of brake-related signal values and timing could expose vehicle operational information. If those signals reveal information associated with an individual vehicle’s use, the disclosure could create privacy consequences; exposure of operational data could also require investigation and remediation.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Observe brake-related CAN signaling at Gateway through P9.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Telematics Server through telematic data and Threat_24. If entry provides an unprivileged local process, applicable nf_tables processing could elevate privileges; continue along the modeled route to Gateway and obtain its network-observation function (Threat_88). <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] If the observed brake-related frames have no upper-layer confidentiality protection, read their signal values and timing on the reachable CAN segment. <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If Gateway uses the affected Broadcast Manager response configuration, malformed frame lengths could separately impair CAN reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-025: Gateway shall restrict traffic-observation functions to authenticated maintenance roles and log access to chassis-network monitoring.</li><li style='font-size:11px'>CSR-026: Apply upper-layer cryptographic protection to brake-related CAN payloads where their confidentiality is required.</li><li style='font-size:11px'>CSR-027: Segregate TCU-accessible services from C-CAN monitoring and expose only necessary traffic.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict Gateway sniffing and diagnostic functions through ECU access control and authenticated maintenance authorization.</li><li style='font-size:11px'>Isolate Gateway interfaces that can observe C-CAN traffic from TCU-accessible services.</li><li style='font-size:11px'>Use suitable upper-layer encryption for sensitive brake-related data where required by the communication design.</li><li style='font-size:11px'>Assess the Gateway configuration affected by CVE-2026-72114 and remediate it if the described response path is present.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The Gateway path includes Threat_88, and the CAN properties state that the physical layer provides no encryption; confidentiality impact depends on relevant frames being observable and not protected at a higher layer.</li><li style='font-size:11px;color:#d97706'>The architecture identifies CCM-to-valve damping-control communication, making observation of related traffic functionally relevant.</li><li style='font-size:11px;color:#d97706'>CVE-2023-32233 and CVE-2026-72114 have separate potential effects from the modeled confidentiality loss: local privilege elevation and conditional communication reliability, respectively.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li></ul></div>
+                    </div>
+                    
+                    <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #16a34a'>
+                        <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                            <div>
+                                <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-010</span>
+                                <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Gateway observation confidentiality for brake-related C-CAN signals after Smart Phone SMS entry</span>
+                                
+                            </div>
+                            <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                                <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                                <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (19)</span>
+                                <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                            </div>
+                        </div>
+                        <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                            <div><b>Function Category:</b> Communication</div>
+                            <div><b>Source Paths:</b> P10</div>
+                            <div><b>Source Threats:</b> Threat_24, Threat_88, Threat_109, Threat_211</div>
+                        </div>
+                        <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Hardware:</b> Gateway CAN transceiver; Brake Solenoid Valve CAN transceiver; Chassis Control Module (CCM) MCU with external CAN/LIN interface. &nbsp;|&nbsp; <b>Software:</b> TCU Linux 6.0; Gateway Linux 6.0. &nbsp;|&nbsp; <b>Interfaces:</b> Call/SMS over cellular; CAN (ISO 11898); C-CAN data.</div>
+                        
+                        <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                            <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                        </div>
+                        <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The confidentiality of brake-related messages observable at Gateway is affected. An observer could learn message contents and timing where those frames are accessible and lack upper-layer encryption. This can expose vehicle operational information without changing the valve’s expected command processing.</p>
+                        </div>
+                        <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The path starts at Smart Phone and reaches TCU through Call/SMS; Threat_24 represents Malicious SMS initial access, and the edge maps insufficient authentication for SMS-based control functions. If entry provides a local unprivileged process, CVE-2023-32233 could elevate it through a use-after-free in Linux 6.0 Netfilter nf_tables batch processing; Linux through 6.3.1 is identified as affected. This local privilege effect is distinct from the later Gateway network-sniffing stage (Threat_88). CAN has no physical-layer encryption, so if the relevant brake-related C-CAN traffic is visible to that observation function and lacks upper-layer confidentiality protection, message contents and timing could be disclosed. CVE-2026-72114 separately concerns frame-length validation in certain CAN Broadcast Manager receive-side response configurations; if present, it could impair Gateway communication reliability rather than cause traffic disclosure.</p>
+                        </div>
+                        <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                            <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Disclosure of brake-related signal values and timing could expose operational information about the vehicle. Where the observed data is associated with vehicle use or an individual, unauthorized access could create privacy consequences and require investigation or remediation.</p>
+                        </div>
+                        <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                            <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Observe brake-related C-CAN signaling at Gateway through P10.</p>
+                            <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach TCU from Smart Phone through Call/SMS and Threat_24. If entry yields a local unprivileged process, applicable nf_tables processing could elevate privileges; follow the modeled route to Gateway and obtain the network-observation capability represented by Threat_88. <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[AND] If relevant brake-related CAN frames are accessible at Gateway and lack upper-layer confidentiality protection, observe their signal contents and timing. <span style='color:#6b7280'>→ Low</span></li><li style='font-size:11px'>[OR] If Gateway uses the affected Broadcast Manager response configuration, malformed frame lengths could separately impair CAN reliability. <span style='color:#6b7280'>→ Low</span></li></ul>
+                        </div>
+                        <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                            <div>
+                                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-028: TCU shall authenticate and authorize SMS-triggered requests before granting access to vehicle services.</li><li style='font-size:11px'>CSR-029: Gateway shall require an authenticated maintenance role for C-CAN traffic observation and record access to monitoring functions.</li><li style='font-size:11px'>CSR-030: Apply upper-layer confidentiality protection to brake-related CAN payloads where signal confidentiality is required.</li></ul>
+                            </div>
+                            <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict Gateway traffic-observation and diagnostic functions through ECU access control and authenticated maintenance authorization.</li><li style='font-size:11px'>Isolate TCU-facing services from Gateway C-CAN monitoring interfaces and permit only necessary communication.</li><li style='font-size:11px'>Use upper-layer encryption for sensitive brake-related messages where supported by the communication design.</li><li style='font-size:11px'>Review the CVE-2026-72114-affected Gateway response configuration and apply its correction where applicable.</li></ul></div>
+                        </div>
+                        <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>Threat_88 supports the Gateway traffic-observation scenario, and the supplied CAN properties identify no physical-layer encryption; disclosure depends on access to relevant frames without upper-layer protection.</li><li style='font-size:11px;color:#d97706'>The modeled CCM-to-valve damping-control relationship makes brake-related traffic relevant, while the specific signal fields are not characterized.</li><li style='font-size:11px;color:#d97706'>CVE-2023-32233 and CVE-2026-72114 are separate conditional risks affecting local TCU privilege and Gateway CAN reliability, rather than the mechanism of traffic disclosure.</li></ul></div>
+                        <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Vector CANalyzer 17.0</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>PEAK-System PCAN-USB Pro FD</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>python-can 4.6.1</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2</li></ul></div>
+                    </div>
+                    
+
+                
+
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">5</span> Attack Feasibility Rating – Risk Treatment Decision</h2>
+    <div class="card">
+        <span class="pill">Mode: remote</span>
+        <span class="pill">Derived CAL: CAL4</span>
+        <span class="pill">Impact Basis: Major</span>
+    </div>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:12%"><col style="width:12%"><col style="width:10%"><col style="width:36%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Feasibility</th>
+                <th>Risk Level</th>
+                <th>CAL</th>
+                <th>Risk Treatment Decision</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>Threat_62</td>
+            <td>Abuse Elevation Control Mechanism</td>
+            <td>Low</td>
+            <td>Medium</td>
+            <td>CAL4</td>
+            <td data-default-control="Review privileged roles, minimize standing permissions, and alert on unexpected privilege or credential changes. Verify the control on the interfaces serving Gateway.">Reduce if feasible, otherwise retain with explicit rationale. <span class="report-control">Remediate CVE-2023-32233 on the TCU and restrict unprivileged access to nf_tables functionality.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_40</td>
+            <td>External Remote Services</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving TCU.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remediate CVE-2023-32233 and isolate remote-service processing from privileged TCU functions.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_63</td>
+            <td>Exploit Co-Located Computing Device for Privilege Escalation</td>
+            <td>Low</td>
+            <td>Medium</td>
+            <td>CAL4</td>
+            <td data-default-control="Review privileged roles, minimize standing permissions, and alert on unexpected privilege or credential changes. Verify the control on the interfaces serving Gateway.">Reduce if feasible, otherwise retain with explicit rationale. <span class="report-control">Review privileged roles, minimize standing permissions, and alert on unexpected privilege or credential changes. Verify the control on the interfaces serving Gateway.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_24</td>
+            <td>Malicious SMS</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving TCU.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remediate CVE-2023-32233 on the TCU and restrict unprivileged access to nf_tables functionality.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_116</td>
+            <td>Remote services in In-Vehicle Network</td>
+            <td>Low</td>
+            <td>Medium</td>
+            <td>CAL4</td>
+            <td data-default-control="Review allowed connections at the trust boundary and monitor traffic that falls outside the intended communication pattern. Verify the control on the interfaces serving Gateway.">Reduce if feasible, otherwise retain with explicit rationale. <span class="report-control">Review allowed connections at the trust boundary and monitor traffic that falls outside the intended communication pattern. Verify the control on the interfaces serving Gateway.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_88</td>
+            <td>Network Sniffing</td>
+            <td>Low</td>
+            <td>Medium</td>
+            <td>CAL4</td>
+            <td data-default-control="Limit the information exposed through accessible interfaces and review unusual discovery activity. Verify the control on the interfaces serving Gateway.">Reduce if feasible, otherwise retain with explicit rationale. <span class="report-control">Restrict Gateway sniffing and diagnostic functions through ECU access control and authenticated maintenance authorization.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_108</td>
+            <td>Bridge Vehicle Networks</td>
+            <td>Medium</td>
+            <td>High</td>
+            <td>CAL4</td>
+            <td data-default-control="Review allowed connections at the trust boundary and monitor traffic that falls outside the intended communication pattern. Verify the control on the interfaces serving Gateway.">Reduce and define cybersecurity goals. <span class="report-control">Review allowed connections at the trust boundary and monitor traffic that falls outside the intended communication pattern. Verify the control on the interfaces serving Gateway.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_109</td>
+            <td>Exploit ECU for Lateral Movement</td>
+            <td>Low</td>
+            <td>Medium</td>
+            <td>CAL4</td>
+            <td data-default-control="Review allowed connections at the trust boundary and monitor traffic that falls outside the intended communication pattern. Verify the control on the interfaces serving Chassis Control Module (CCM).">Reduce if feasible, otherwise retain with explicit rationale. <span class="report-control">Remediate CVE-2023-32233 on the TCU and restrict unprivileged access to nf_tables functionality.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_115</td>
+            <td>Exploitation of Remote Services in In-Vehicle Network</td>
+            <td>Low</td>
+            <td>Medium</td>
+            <td>CAL4</td>
+            <td data-default-control="Review allowed connections at the trust boundary and monitor traffic that falls outside the intended communication pattern. Verify the control on the interfaces serving Gateway.">Reduce if feasible, otherwise retain with explicit rationale. <span class="report-control">Review allowed connections at the trust boundary and monitor traffic that falls outside the intended communication pattern. Verify the control on the interfaces serving Gateway.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_98</td>
+            <td>Network Service Scanning</td>
+            <td>Medium</td>
+            <td>High</td>
+            <td>CAL4</td>
+            <td data-default-control="Limit the information exposed through accessible interfaces and review unusual discovery activity. Verify the control on the interfaces serving Gateway.">Reduce and define cybersecurity goals. <span class="report-control">Remediate CVE-2023-32233 and restrict TCU local kernel-interface access for telematics services.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_211</td>
+            <td>Loss of Vehicle Signal Integrity</td>
+            <td>Low</td>
+            <td>Medium</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.">Reduce if feasible, otherwise retain with explicit rationale. <span class="report-control">Remediate CVE-2023-32233 on the TCU and restrict unprivileged access to nf_tables functionality.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_147</td>
+            <td>Denial of Service on Vehicle Function</td>
+            <td>Medium</td>
+            <td>High</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.">Reduce and define cybersecurity goals. <span class="report-control">Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_162</td>
+            <td>Loss of Control</td>
+            <td>Very Low</td>
+            <td>Low</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.">Retain with documented rationale and monitoring assumption. <span class="report-control">Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_168</td>
+            <td>Manipulation of Operational</td>
+            <td>Medium</td>
+            <td>High</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.">Reduce and define cybersecurity goals. <span class="report-control">Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.</span></td>
+        </tr>
+        
+        <tr>
+            <td>Threat_167</td>
+            <td>Loss of Safety</td>
+            <td>Very Low</td>
+            <td>Low</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.">Retain with documented rationale and monitoring assumption. <span class="report-control">Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Brake Solenoid Valve.</span></td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+
+
+
+
+
+  </body>
+</html>
