@@ -393,8 +393,6 @@ The **Analysis results** page provides five tabs: **Asset Mapping**, **Attack Pa
 Inspect the identified assets and data flows, applicable threat identifiers and mapped implementation categories, CWE and CVE entries. Select an item for details. Additional CWE/CVE associations depend on implementation selections and library mappings.
 
   <img src="asset/ThreatCraft2.0_Asset/20261213_151352.png" alt="DFD" width="100%">
-    <img src="asset/ThreatCraft2.0_Asset/20261213_151425.png" alt="DFD" width="100%">
-    <img src="asset/ThreatCraft2.0_Asset/20261213_151439.png" alt="DFD" width="100%">
 
 <!-- Media unavailable: Asset Mapping tab screenshot. Capture from the running ThreatCraft 2.0 web application; do not substitute a synthetic image. -->
 
@@ -405,8 +403,6 @@ Inspect the identified assets and data flows, applicable threat identifiers and 
 Inspect the merged attack graph and enumerated paths. Each path contains ordered assets and threats organized by UKC phases. By selecting a path, users can view its phase, asset name, threat ID, tactic, and threat name.
 
 <img src="asset/ThreatCraft2.0_Asset/20261213_151636.png" alt="Actual merged attack graph from the supplied automotive saved result" width="100%">
-
-<img src="asset/ThreatCraft2.0_Asset/20261213_151653.png" alt="Actual merged attack graph from the supplied automotive saved result" width="100%">
 
 
 ---
@@ -436,8 +432,19 @@ The functional-level analysis uses the mapped asset implementation details and s
 
 <img src="asset/ThreatCraft2.0_Asset/20261213_153410.png" alt="Functional-level scenario excerpt from the supplied automotive report, page 35" width="100%">
 
+<img src="asset/ThreatCraft2.0_Asset/20261213_153411.png" alt="Functional-level scenario excerpt from the supplied automotive report, page 35" width="100%">
+
+---
+
+#### **4) Final Report**
+
+Click the **Final Report** tab to view the comprehensive analysis report, which includes the attack graph, system-level and functional-level attack scenarios, risk assessments, security requirements, and mitigation measures. The report is automatically generated in HTML and PDF formats.
+
+<img src="asset/ThreatCraft2.0_Asset/20261213_153412.png" alt="Final Report interface" width="100%">
 
 > 📌 Note: Export JSON and CSV from the results interface. Click **Open Report** to view the HTML report and **Open PDF** to view the automatically generated PDF report.
+
+---
 
 ##### **Additional Feature – Load Results**
 
