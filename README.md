@@ -461,8 +461,11 @@ The current GitHub repository provides six pre-generated analysis cases across t
 | Enterprise IT | Cloud Object Storage | Remote |
 | Enterprise IT | Multi-Factor Authentication (MFA) Service | Remote |
 <br>
+
 Click **Load Results** and select **Open** for the desired case to view its complete analysis results.
+
 <br>
+
 <img src="asset/ThreatCraft2.0_Asset/20261213_10.png" alt="Supplied automotive TARA report, page 1" width="100%">
 <img src="asset/ThreatCraft2.0_Asset/20261213_153552.png" alt="Supplied automotive TARA report, page 1" width="100%">
   
