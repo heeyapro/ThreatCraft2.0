@@ -229,21 +229,21 @@ ThreatCraft2.0-main/
     https://graphviz.org/download/<br/><br/>
     After installation, make sure to add Graphviz to your system <b>PATH</b> (required for rendering attack graphs).
   </li>
-
+<br>
   <li>
     <b>Install Python dependencies</b><br/>
     Run the following command in your project environment:
     <pre><code>python -m pip install -r requirements-docker.txt</code></pre>
     This includes Graphviz Python bindings, Pillow, OpenAI and Google GenAI clients, and WeasyPrint for PDF export. API clients are required for their respective LLM providers, and PDF export requires the necessary system libraries.
   </li>
-
+<br>
   <li>
     <b>Verify backend prerequisites</b><br/>
     Python <b>3.12+</b> is required. Verify that Python and Graphviz are accessible from the terminal:
     <pre><code>python --version
 dot -V</code></pre>
   </li>
-
+<br>
   <li>
     <b>Run ThreatCraft 2.0</b><br/>
     From the project root, execute:
@@ -251,11 +251,11 @@ dot -V</code></pre>
     The server defaults to <code>http://127.0.0.1:8765/</code> and attempts to open the browser automatically. Use <code>python run_web.py --no-browser</code> to suppress automatic browser launch. Press Ctrl+C to stop the server.
   </li>
 </ol>
-
+<br>
 <p align="justify">
   However, if <b>ThreatCraft 2.0</b> cannot be executed properly due to software dependency or local environment configuration issues, it can also be executed using <b>Docker</b>.
 </p>
-
+<br>
 <ol start="5">
   <li>
     <b>Install WSL2 on Windows</b><br/>
@@ -263,32 +263,32 @@ dot -V</code></pre>
     <pre><code>wsl --install</code></pre>
     After the WSL2 installation is complete, restart the system if required.
   </li>
-
+<br>
   <li>
     <b>Install Docker Desktop</b><br/>
     Download and install Docker Desktop for Windows from the official Docker website:<br/>
     https://docs.docker.com/desktop/setup/install/windows-install/<br/><br/>
     After installation, launch <b>Docker Desktop</b> and keep it running.
   </li>
-
+<br>
   <li>
     <b>Move to the ThreatCraft 2.0 artifact directory</b><br/>
     Open Windows PowerShell and move to the root directory of the extracted ThreatCraft 2.0 artifact (the directory containing <code>compose.yaml</code>).
   </li>
-
+<br>
   <li>
     <b>Build the Docker environment</b><br/>
     Run the following command:
     <pre><code>docker compose build</code></pre>
   </li>
-
+<br>
   <li>
     <b>Run ThreatCraft 2.0 in the Docker environment</b><br/>
     Run the following command:
     <pre><code>docker compose up -d</code></pre>
     To use the optional bundled Ollama service, start with <code>docker compose --profile ollama up -d</code> and obtain a model, for example <code>docker compose exec ollama ollama pull llama3.1:8b</code>. Choose the installed model in the UI; the compose configuration defaults to <code>llama3.1:8b</code>.
   </li>
-
+<br>
   <li>
     <b>Access ThreatCraft 2.0 through a web browser</b><br/>
     After the container starts successfully, open the following URL in a web browser:
@@ -412,7 +412,7 @@ AI analysis is divided into two levels, displayed in the System-Level Review and
 
 ---
 
-##### **System-Level Review**
+#### **System-Level Review**
 
 The system-level review provides a DFD-based attack graph and detailed assessments of each attack path. Each assessment includes the UKC phase sequence, risk level, attack path narrative, critical assets, key threats, dominant tactics, recommendations, and required attack equipment.
 
@@ -424,7 +424,7 @@ The system-level review provides a DFD-based attack graph and detailed assessmen
 
 ---
 
-##### **Functional-Level Review**
+#### **Functional-Level Review**
 
 The functional-level analysis uses the mapped asset implementation details and system-level review to generate detailed threat scenarios for affected functions. Each scenario includes an attack narrative, relevant CWE/CVE references, an attack tree, a damage scenario, attack feasibility, impact and risk assessments, security requirements, and mitigation measures.
 
@@ -446,7 +446,7 @@ Click the **Final Report** tab to view the comprehensive analysis report, which 
 
 ---
 
-##### **Additional Feature – Load Results**
+#### **Additional Feature – Load Results**
 
 The **Load Results** feature allows users to access previously generated attack analysis results without rerunning the analysis. Users can review attack graphs, system-level and functional-level attack scenarios, risk assessments, and reports in the same interface.
 
@@ -460,8 +460,9 @@ The current GitHub repository provides six pre-generated analysis cases across t
 | ICS / OT | Process Quality Analytics Server | Local |
 | Enterprise IT | Cloud Object Storage | Remote |
 | Enterprise IT | Multi-Factor Authentication (MFA) Service | Remote |
-
+<br>
 Click **Load Results** and select **Open** for the desired case to view its complete analysis results.
+<br>
 <img src="asset/ThreatCraft2.0_Asset/20261213_10.png" alt="Supplied automotive TARA report, page 1" width="100%">
 <img src="asset/ThreatCraft2.0_Asset/20261213_153552.png" alt="Supplied automotive TARA report, page 1" width="100%">
   
