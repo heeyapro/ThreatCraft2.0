@@ -374,8 +374,6 @@ Configure the analysis environment as follows:
 
 Next, the **Asset implementation details** page lists the identified assets and data flows. Select implementation categories, types, kinds, and properties where known, using the domain's hierarchy data. These selections determine additional CWE/CVE associations and provide context for the AI analysis. Click **OK · Analyze** to start the analysis.
 
-  <img src="asset/ThreatCraft2.0_Asset/20261213_151036.png" alt="DFD" width="100%">
-
   <img src="asset/ThreatCraft2.0_Asset/20261213_151045.png" alt="DFD" width="100%">
 
 
