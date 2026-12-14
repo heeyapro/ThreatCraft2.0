@@ -321,8 +321,6 @@ On the domain selection screen, choose **Automotive / Vehicle** and click **Star
 
 <!-- Media unavailable: domain selection screenshot. Capture from the running ThreatCraft 2.0 web application; do not substitute a synthetic image. -->
 
-<img src="asset/ThreatCraft2.0_Asset/20261211_132853.png" alt="DFD" width="100%">
-
 <img width="960" height="540" alt="01" src="https://github.com/user-attachments/assets/5c5914af-bef1-4b58-bd7f-e107e9e7f32f" />
 
 ---
@@ -337,11 +335,12 @@ Configure the analysis environment as follows:
   Load `example/Automotive.tm7` using **Browse**. The DFD preview displays the parsed model. 
   
   <img src="asset/ThreatCraft2.0_Asset/20261213_145444.png" alt="DFD" width="100%">
-  
 
   <BR>Alternatively, choose **Generate DFD**, upload the state machine and use case (examples under `example/SMD/`), supply an OpenAI API key, review the DFD and candidate boundaries, and click **Use in ThreatCraft**.
 
   <img src="asset/ThreatCraft2.0_Asset/asdhf934034.png" alt="DFD" width="100%">
+
+  <img width="960" height="540" alt="02" src="https://github.com/user-attachments/assets/2f87398a-85a0-418b-b7a1-0a2a684f7e68" />
 
 <br>
 
@@ -441,7 +440,7 @@ The functional-level analysis uses the mapped asset implementation details and s
 
 Click the **Final Report** tab to view the comprehensive analysis report, which includes the attack graph, system-level and functional-level attack scenarios, risk assessments, security requirements, and mitigation measures. The report is automatically generated in HTML and PDF formats.
 
-<img src="asset/ThreatCraft2.0_Asset/20261213_153412.png" alt="Final Report interface" width="100%">
+<img width="960" height="540" alt="07" src="https://github.com/user-attachments/assets/0c0a2515-ec79-4738-9105-4b36e9fbf3e6" />
 
 > 📌 Note: Export JSON and CSV from the results interface. Click **Open Report** to view the HTML report and **Open PDF** to view the automatically generated PDF report.
 
@@ -466,7 +465,7 @@ The current GitHub repository provides six pre-generated analysis cases across t
 Click **Load Results** and select **Open** for the desired case to view its complete analysis results.
 
 <br>
-
+<img width="960" height="540" alt="08" src="https://github.com/user-attachments/assets/f5629094-0e68-4f41-88b2-a08ebc35119f" />
 <img src="asset/ThreatCraft2.0_Asset/20261213_10.png" alt="Supplied automotive TARA report, page 1" width="100%">
 <img src="asset/ThreatCraft2.0_Asset/20261213_153552.png" alt="Supplied automotive TARA report, page 1" width="100%">
   
