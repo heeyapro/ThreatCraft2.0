@@ -245,21 +245,21 @@
             <td>T0809</td>
             <td>Data Destruction</td>
             <td>Inhibit Response Function</td>
-            <td>Data Destruction is assessed as a direct consequence for Application Server under the local access model. The assessment covers disruption of the affected function and the resulting demands on safe recovery. The impact record for Application Server identifies safety Major, financial Major, operational Severe, privacy Major.</td>
+            <td><span style="color:#000000">Destruction of reporting data maintained by the Application Server could make historical reports and trend information unavailable or incomplete, delaying operational review and requiring data restoration and integrity verification. Recovery activities could increase operational costs.</span></td>
         </tr>
         
         <tr>
             <td>T0826</td>
             <td>Loss of Availability</td>
             <td>Impact</td>
-            <td>Loss of Availability is assessed as a direct consequence for Application Server under the local access model. The assessment covers disruption of the affected function and the resulting demands on safe recovery. The impact record for Application Server identifies safety Major, financial Major, operational Severe, privacy Major.</td>
+            <td><span style="color:#000000">Loss of availability of the Application Server's Report and Trend Service could prevent authorized users from accessing operational reports and trend information, delaying operational decision-making and requiring alternative information-gathering procedures until the service is restored.</span></td>
         </tr>
         
         <tr>
             <td>T0882</td>
             <td>Theft of Operational Information</td>
             <td>Impact</td>
-            <td>Theft of Operational Information is assessed as a direct consequence for Application Server under the local access model. The assessment covers disruption of the affected function and the resulting demands on safe recovery. The impact record for Application Server identifies safety Major, financial Major, operational Severe, privacy Major.</td>
+            <td><span style="color:#000000">Unauthorized disclosure of operational reports and trend information maintained by the Application Server could expose sensitive process-related information, compromising its confidentiality and resulting in investigation and incident response costs.</span></td>
         </tr>
         
         </tbody>
@@ -684,7 +684,7 @@
     <div class='card' style='margin-bottom:14px'>
         <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
             <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Functional-Level Analysis Summary</p>
-            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The ten reviewed paths converge on the Application Server and model Denial of Service (T0814), with distinct operator entry points and intermediate activities. P1 and P2 model OT User Directory Service privilege escalation (T0890); P3 and P4 add HMI Graphical User Interface execution (T0823); P5 and P6 model Remote System Information Discovery (T0888); P7 and P8 combine HMI GUI execution with that discovery; and P9 and P10 model Network Connection Enumeration (T0840). These are different modeled routes to an availability outcome, not separate vulnerabilities in the reporting application. The Application Server is an x64 Windows Server hosting a custom reporting application and a client-server Report and Trend Service. Its mapped CVE inventory includes processor side-channel information-disclosure issues and vulnerabilities affecting named Windows subsystems and products. Those vulnerability classes do not document denial of service in the Report and Trend Service. The mapped directory-service and HTTPS-edge CVEs likewise affect specific authentication, TLS, or HTTP/2 implementations under stated product, version, and configuration conditions; they do not establish a causal exploit chain to server-side reporting-service interruption. Accordingly, the covered functional outcomes are conditional on the path’s account, HMI, directory, and server-access stages, followed by service interference. Requirements and remediation should prioritize least privilege, authenticated access, IEC 62443 zone-and-conduit restrictions, and monitoring and recovery for the reporting service.</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The ten reviewed paths converge on the Application Server and model Denial of Service (T0814), with distinct operator entry points and intermediate activities. P1 and P2 model OT User Directory Service privilege escalation (T0890); P3 and P4 add HMI Graphical User Interface execution (T0823); P5 and P6 model Remote System Information Discovery (T0888); P7 and P8 combine HMI GUI execution with that discovery; and P9 and P10 model Network Connection Enumeration (T0840). The Application Server is an x64 Windows Server hosting a custom reporting application and a client-server Report and Trend Service. <span style="color:#000000">CVE-2023-44487 and CVE-2024-28182 represent resource consumption vulnerabilities affecting HTTP/2 implementations on the modeled monitoring route, while CVE-2023-46289 represents a service availability vulnerability affecting Rockwell Automation FactoryTalk View SE. These vulnerabilities are relevant to the availability of their respective components when the affected products and versions are deployed. CWE-405 represents a potential weakness associated with disproportionate resource consumption in the reporting service, subject to its implementation and request-handling behavior. Disruption of the Report and Trend Service could delay or prevent access to operational reports and trend information, affecting operational review and decision-making. Requirements and remediation should prioritize least privilege, authenticated access, IEC 62443 zone-and-conduit restrictions, applicable vulnerability remediation, service availability monitoring, and recovery procedures.</span></p>
         </div>
 
         <div style='margin-top:8px;margin-bottom:4px'>
@@ -1461,10 +1461,10 @@
         <tr>
             <td>T0826</td>
             <td>Loss of Availability</td>
-            <td>Not_Applicable</td>
-            <td>Not assessed</td>
+            <td><span style="color:#000000">Low</span></td>
+            <td><span style="color:#000000">High</span></td>
             <td>CAL3</td>
-            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Application Server.">Assessment evidence required. <span class="report-control">Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Application Server.</span></td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Application Server."><span style="color:#000000">Reduce and define cybersecurity goals.</span> <span class="report-control">Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Application Server.</span></td>
         </tr>
         
         <tr>
