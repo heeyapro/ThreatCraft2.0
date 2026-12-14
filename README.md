@@ -340,8 +340,6 @@ Configure the analysis environment as follows:
 
   <img src="asset/ThreatCraft2.0_Asset/asdhf934034.png" alt="DFD" width="100%">
 
-  <img width="960" height="540" alt="02" src="https://github.com/user-attachments/assets/2f87398a-85a0-418b-b7a1-0a2a684f7e68" />
-
 <br>
 
 - 🧠 **LLM Configuration**  
@@ -465,10 +463,12 @@ The current GitHub repository provides six pre-generated analysis cases across t
 Click **Load Results** and select **Open** for the desired case to view its complete analysis results.
 
 <br>
-<img width="960" height="540" alt="08" src="https://github.com/user-attachments/assets/f5629094-0e68-4f41-88b2-a08ebc35119f" />
 <img src="asset/ThreatCraft2.0_Asset/20261213_10.png" alt="Supplied automotive TARA report, page 1" width="100%">
 <img src="asset/ThreatCraft2.0_Asset/20261213_153552.png" alt="Supplied automotive TARA report, page 1" width="100%">
-  
+
+
+<img width="960" height="540" alt="08" src="https://github.com/user-attachments/assets/f5629094-0e68-4f41-88b2-a08ebc35119f" />
+
 <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png" width="100%">
 
 
