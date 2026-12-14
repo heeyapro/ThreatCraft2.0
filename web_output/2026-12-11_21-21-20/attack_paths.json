@@ -8,7 +8,7 @@
     "mode": "local",
     "target": "Process Quality Analytics Server",
     "boundary": "OT System Trust Boundary",
-    "raw_path_count": 1120,
+    "raw_path_count": 840,
     "total_paths": 200
   },
   "assets": [
@@ -11202,17 +11202,6 @@
           "name": "Service Stop",
           "tactics": [
             "Inhibit Response Function"
-          ],
-          "cwes": [],
-          "cves": [],
-          "maturity": "",
-          "_src": "asset_map"
-        },
-        {
-          "tid": "T0832",
-          "name": "Manipulation of View",
-          "tactics": [
-            "Impact"
           ],
           "cwes": [],
           "cves": [],
