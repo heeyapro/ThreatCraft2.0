@@ -9,7 +9,7 @@
 
   <p align="center">
     <a href="https://www.python.org/">
-      <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=Python">
+      <img src="https://img.shields.io/badge/Python-3.12%2B-blue?style=for-the-badge&logo=Python">
     </a>
     <a href="https://github.com/heeyapro">
       <img src="https://img.shields.io/badge/Github-35495E?logo=GitHub&style=for-the-badge">
@@ -18,10 +18,8 @@
       <img src="https://img.shields.io/badge/Graphviz-installed-green?style=for-the-badge&logo=diagrams.net&logoColor=white">
     </a>
   </p>
-<br><b>ThreatCraft 2.0</b> is a browser-based attack scenario generation tool that automatically <b>generates Data Flow Diagrams (DFDs) from State Machine Diagrams and Use Case documents</b>, and combines Unified Kill Chain (UKC)-guided <b>rule-based attack path discovery with optional LLM-assisted system-level review and functional-level scenario generation</b> for Automotive / Vehicle, ICS / OT, and Enterprise IT systems.
+<br><b>ThreatCraft 2.0</b> is a browser-based attack scenario generation tool that automatically <b>generates Data Flow Diagrams (DFDs) from State Machine Diagrams and Use Case documents</b>, and combines Unified Kill Chain (UKC)-guided <b>rule-based attack path discovery with LLM-assisted system-level review and functional-level scenario generation</b> for Automotive / Vehicle, ICS / OT, and Enterprise IT systems.
 <br/>
-
-<!-- (변경 사항) State Machince Diagram 과 Use Case 문서를 입력으로 받아 자동으로 DFD를 생성    -->
 
 <br>
 <h3 align="center">##Demo Video</h3>
@@ -48,21 +46,18 @@
   </ol>
 </details>
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png)
+<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png" width="100%">
 
 <!-- OVERVIEW -->
 <h2 id="overview"> :compass: Overview</h2>
 
 <img src="asset/WorkFlow-1.png">
 
-<!-- 
- (도희참고) 아키텍처 이미지 변경
--->
 
 <p align="justify">
 
-ThreatCraft 2.0 combines domain-specific rule-based attack graph generation with optional LLM-assisted analysis. The supplied workflow figure illustrates the automotive reasoning pipeline; the current web implementation also supports ICS and Enterprise IT, DFD generation, and saved-result loading. The analysis starts from a TM7 data flow diagram (DFD) or a DFD produced from a state machine and use case, and derives candidate attack paths under the selected target, trust boundary and attack mode. The resulting scenarios and risk assessments are analytical outputs, not proof that a vulnerability is exploitable in a deployed system.
-
+ThreatCraft 2.0 combines domain-specific rule-based attack graph generation with LLM-assisted analysis. The workflow figure above illustrates the Threat Analysis and Risk Assessment (TARA) process, while the current web implementation supports three domains (Automotive, ICS, and Enterprise IT), automated DFD generation, and saved-result loading.
+The analysis starts with a data flow diagram (DFD) in TM7 format or a DFD automatically generated from a state machine diagram (SMD) and use case description. Candidate attack paths are then derived based on the selected target asset, trust boundary, and attack mode.
 </p>
 
 ---
@@ -94,26 +89,24 @@ The rule-based pipeline processes the selected domain and system model as follow
 - 📌 <b>Risk Assessment Module</b>  
   → Evaluates modelled threats and paths using:
   - Attack feasibility and attack-vector metadata
-  - Domain impact mappings and the shared impact–feasibility risk matrix; automotive impact uses Safety, Financial, Operational and Privacy (SFOP)
-
+  - Domain impact mappings and the shared impact–feasibility risk matrix
 ---
 
 ### 🤖 3. LLM-Guided Threat Refinement Layer
 
 <p align="justify">
 
-The rule-based results and implementation-specific asset mappings provide context for optional LLM analysis. GPT, Gemini etc are selectable providers; the two agents run in the following logical order.
+The rule-based analysis results and asset-specific implementation details are used to guide the LLM analysis.
 
 </p>
-
-- 📌 <b>Generator Agent</b>  
-  → Agent 2 uses the system-level review and mapped implementation details to generate functional-level threat scenarios.  
-  → Incorporates available CWE/CVE references and relevant asset properties; candidate references do not establish actual applicability.
 
 - 📌 <b>Reviewer Agent</b>  
   → Agent 1 reviews enumerated UKC attack paths at the system level and produces path narratives and recommendations.  
   → Its review informs Agent 2. The tool can retain rule-based outputs when AI analysis is skipped or incomplete.
 
+- 📌 <b>Generator Agent</b>  
+  → Agent 2 uses the system-level review and mapped implementation details to generate functional-level threat scenarios.  
+  → Incorporates available CWE/CVE references and relevant asset properties.
 ---
 
 ### 📊 4. Analysis Result
@@ -137,14 +130,14 @@ The web application presents analysis results and saves available artifacts in a
 
 <p align="justify">
 
-ThreatCraft 2.0 is a <b>two-stage constrained generation framework</b> rather than an unconstrained LLM-only system:
+ThreatCraft 2.0 is a <b>two-stage hybrid framework that combines rule-based reasoning with LLM-driven attack scenario generation</b>:
 </p>
 
-- Rule-based reasoning enumerates candidate paths under the selected DFD, attack mode and dependency rules.
-- Optional LLM review and generation add system- and function-level explanations to those results.
-- Domain libraries and implementation details supply contextual evidence; their coverage and the model inputs limit the conclusions.
+- Rule-based reasoning enumerates attack paths based on the selected DFD, attack mode, and dependency rules.
+- LLM-based review and generation produce system-level and functional-level attack scenarios based on the rule-based analysis results.
+- Domain-specific threat libraries and asset-specific implementation details provide contextual information for attack scenario generation.
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png)
+<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png" width="100%">
 
 <!-- OVERVIEW -->
 <h2 id="project-files-description"> :file_folder: Project Files Description</h2>
@@ -220,7 +213,7 @@ ThreatCraft2.0-main/
 └── README.md
 ```
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png)
+<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png" width="100%">
 
 <!-- OVERVIEW -->
 <h2 id="installation"> :gear: Installation</h2>
@@ -241,12 +234,12 @@ ThreatCraft2.0-main/
     <b>Install Python dependencies</b><br/>
     Run the following command in your project environment:
     <pre><code>python -m pip install -r requirements-docker.txt</code></pre>
-    This includes Graphviz Python bindings, Pillow, OpenAI and Google GenAI clients, and WeasyPrint for PDF export. The original README lists <code>pip install graphviz pillow</code> for core operation. API clients are needed for their respective providers; PDF conversion also depends on available system libraries.
+    This includes Graphviz Python bindings, Pillow, OpenAI and Google GenAI clients, and WeasyPrint for PDF export. API clients are required for their respective LLM providers, and PDF export requires the necessary system libraries.
   </li>
 
   <li>
     <b>Verify backend prerequisites</b><br/>
-    The supplied README specifies Python <b>3.10+</b>; the Dockerfile uses Python 3.12. Verify that Python and Graphviz are accessible from the terminal:
+    Python <b>3.12+</b> is required. Verify that Python and Graphviz are accessible from the terminal:
     <pre><code>python --version
 dot -V</code></pre>
   </li>
@@ -308,7 +301,7 @@ dot -V</code></pre>
   Once the server starts and the browser can connect, the web interface displays the domain selection screen. Docker persists run outputs through the <code>./web_output:/app/web_output</code> volume. The default host binding is local; avoid exposing the server to untrusted networks.
 </p>
 
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png)
+<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png" width="100%">
 
 <!-- OVERVIEW -->
 <h2 id="usage-example"> :rocket: Usage Example</h2>
@@ -349,8 +342,7 @@ Configure the analysis environment as follows:
 
   <img src="asset/ThreatCraft2.0_Asset/asdhf934034.png" alt="DFD" width="100%">
 
-
-
+<br>
 
 - 🧠 **LLM Configuration**  
   - Select GPT or Gemini, enter a provider-supported model identifier and a valid API key for AI analysis. Use **Test** to check the connection.
@@ -380,15 +372,13 @@ Configure the analysis environment as follows:
 
 ### **2. Configure Implementation Detail of Assets**
 
-Next, the **Asset implementation details** page lists the identified assets and data flows. Select implementation categories, types, kinds and properties where known, using the domain's hierarchy data. These selections determine additional CWE/CVE associations and provide context for the optional AI analysis. Click **OK · Analyze** to finalize the analysis.
+Next, the **Asset implementation details** page lists the identified assets and data flows. Select implementation categories, types, kinds, and properties where known, using the domain's hierarchy data. These selections determine additional CWE/CVE associations and provide context for the AI analysis. Click **OK · Analyze** to start the analysis.
 
   <img src="asset/ThreatCraft2.0_Asset/20261213_151036.png" alt="DFD" width="100%">
 
   <img src="asset/ThreatCraft2.0_Asset/20261213_151045.png" alt="DFD" width="100%">
 
 
-
-> 📌 Note: Implementation details are optional. Leaving every selection empty is sufficient for the offline rule-based smoke check; it does not establish implementation-specific vulnerabilities.
 
 <!-- Media unavailable: Asset implementation details screenshot. Capture from the running ThreatCraft 2.0 web application; do not substitute a synthetic image. -->
 
@@ -402,8 +392,7 @@ The **Analysis results** page provides five tabs: **Asset Mapping**, **Attack Pa
 
 #### **1) Asset Mapping**
 
-Inspect the identified assets and data flows, applicable threat identifiers and mapped implementation categories, CWE and CVE entries. Select an item for details. Additional CWE/CVE associations depend on implementation selections and library mappings; CVE references are candidates, not verified vulnerabilities.
-
+Inspect the identified assets and data flows, applicable threat identifiers and mapped implementation categories, CWE and CVE entries. Select an item for details. Additional CWE/CVE associations depend on implementation selections and library mappings.
 
   <img src="asset/ThreatCraft2.0_Asset/20261213_151352.png" alt="DFD" width="100%">
     <img src="asset/ThreatCraft2.0_Asset/20261213_151425.png" alt="DFD" width="100%">
@@ -415,7 +404,7 @@ Inspect the identified assets and data flows, applicable threat identifiers and 
 
 #### **2) Attack Paths**
 
-Inspect the merged attack graph and enumerated paths. Each path contains ordered assets and threats organized by UKC phases. Select a path for its phase, asset name, threat ID, tactic and threat name. The supplied automotive saved result contains 56 enumerated paths; the offline smoke check independently produced the same count with empty implementation selections.
+Inspect the merged attack graph and enumerated paths. Each path contains ordered assets and threats organized by UKC phases. By selecting a path, users can view its phase, asset name, threat ID, tactic, and threat name.
 
 <img src="asset/ThreatCraft2.0_Asset/20261213_151636.png" alt="Actual merged attack graph from the supplied automotive saved result" width="100%">
 
@@ -425,13 +414,13 @@ Inspect the merged attack graph and enumerated paths. Each path contains ordered
 ---
 
 #### **3) AI Analysis**
-Optional AI analysis is divided into two levels, displayed in the System-Level Review and Functional-Level Scenarios tabs. 
+AI analysis is divided into two levels, displayed in the System-Level Review and Functional-Level Scenarios tabs. 
 
 ---
 
-##### **Vehicle-Level Review**
+##### **System-Level Review**
 
-For Automotive, the system-level reviewer summarizes the candidate paths, their progression, confidence and recommendations. The supplied automotive snapshot includes a vehicle-level review; the ICS and Enterprise domains use their corresponding system-level review. Review narratives and model-based risks should be assessed against the actual system architecture and evidence.
+The system-level review provides a DFD-based attack graph and detailed assessments of each attack path. Each assessment includes the UKC phase sequence, risk level, attack path narrative, critical assets, key threats, dominant tactics, recommendations, and required attack equipment.
 
 <img src="asset/ThreatCraft2.0_Asset/20261213_153032.png" alt="Vehicle-level review excerpt from the supplied automotive report, page 4" width="100%">
 
@@ -443,34 +432,39 @@ For Automotive, the system-level reviewer summarizes the candidate paths, their 
 
 ##### **Functional-Level Review**
 
-The functional-level generator uses the mapped asset details and system-level review to describe affected functions, candidate threat scenarios, feasibility and impact/risk assessments, and security requirements. In the supplied automotive saved result, ten functional scenarios are recorded. These are previously generated analytical results, not independently confirmed vulnerabilities.
+The functional-level analysis uses the mapped asset implementation details and system-level review to generate detailed threat scenarios for affected functions. Each scenario includes an attack narrative, relevant CWE/CVE references, an attack tree, a damage scenario, attack feasibility, impact and risk assessments, security requirements, and mitigation measures.
 
 <img src="asset/ThreatCraft2.0_Asset/20261213_153237.png" alt="Functional-level scenario excerpt from the supplied automotive report, page 35" width="100%">
 
 <img src="asset/ThreatCraft2.0_Asset/20261213_153410.png" alt="Functional-level scenario excerpt from the supplied automotive report, page 35" width="100%">
 
 
-> 📌 Note: Export JSON and CSV from the results interface and open the **Final Report** tab for the HTML report; PDF is available when generated. To inspect the archived automotive result without a new LLM call, use **Load Results** after starting the web interface.
+> 📌 Note: Export JSON and CSV from the results interface. Click **Open Report** to view the HTML report and **Open PDF** to view the automatically generated PDF report.
 
+##### **Additional Feature – Load Results**
 
+The **Load Results** feature allows users to access previously generated attack analysis results without rerunning the analysis. Users can review attack graphs, system-level and functional-level attack scenarios, risk assessments, and reports in the same interface.
 
+The current GitHub repository provides six pre-generated analysis cases across three domains:
+
+| Domain | Target Asset | Attack Mode |
+| :--- | :--- | :---: |
+| Automotive / Vehicle | Door | Remote |
+| Automotive / Vehicle | Brake Solenoid Valve | Remote |
+| ICS / OT | Application Server | Local |
+| ICS / OT | Process Quality Analytics Server | Local |
+| Enterprise IT | Cloud Object Storage | Remote |
+| Enterprise IT | Multi-Factor Authentication (MFA) Service | Remote |
+
+Click **Load Results** and select **Open** for the desired case to view its complete analysis results.
 
 <img src="asset/ThreatCraft2.0_Asset/20261213_153552.png" alt="Supplied automotive TARA report, page 1" width="100%">
   
-![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png)
+<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/solar.png" width="100%">
 
 
 ## ⚖️ License
 
 This project is licensed under the [MIT License](LICENSE.text). The supplied license identifies Security Automation aNd Engineering Lab, Korea University, as the 2026 copyright holder.
 
----
-
-## ✉️ Contact
-
-- **Corresponding Author** — Individual contact details not confirmed in the supplied 2.0 archive.
-- **First Author** — Individual contact details not confirmed in the supplied 2.0 archive.
-- **Second Author** — Individual contact details not confirmed in the supplied 2.0 archive.
-- **Third Author** — Individual contact details not confirmed in the supplied 2.0 archive.
-- **Our Lab** — [Security Automation aNd Engineering Lab (SANE Lab)](https://sites.google.com/view/seceng/home); the web application also links to [GitHub · heeyapro](https://github.com/heeyapro).
 ---
