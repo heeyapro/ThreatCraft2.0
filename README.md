@@ -323,6 +323,7 @@ On the domain selection screen, choose **Automotive / Vehicle** and click **Star
 
 <img src="asset/ThreatCraft2.0_Asset/20261211_132853.png" alt="DFD" width="100%">
 
+<img width="960" height="540" alt="01" src="https://github.com/user-attachments/assets/5c5914af-bef1-4b58-bd7f-e107e9e7f32f" />
 
 ---
 
