@@ -7,7 +7,13 @@ UNKNOWN = "Not assessed"
 MATRIX_PATH = Path(__file__).parent / "threat_library" / "impact_feasability_map.json"
 RISK_LABEL = {1: "Low", 2: "Medium", 3: "High", 4: "Critical"}
 SEVERITY_LABEL = {"low": "Very Low", "medium": "Low", "high": "Medium", "very high": "High"}
-FEASIBILITY_RANK = {"very low": 1, "low": 2, "medium": 3, "high": 4}
+FEASIBILITY_LEVELS = frozenset({"very low", "low", "medium", "high"})
+SFOP_SCORES = {"negligible": 1, "low": 1, "moderate": 2, "major": 3, "severe": 4}
+ASSET_GRADES = {
+    "Out": "Critical Asset (UKC Out)",
+    "Through": "Non-Critical Asset (UKC Through)",
+    "In": "Any Asset (UKC In)",
+}
 
 
 def norm(value):
@@ -29,7 +35,7 @@ def matrix_severity(impact_score, phases):
     phases = canonical_risk_phases(phases)
     rules = read_json(MATRIX_PATH) or {}
     for rule in rules.get("impact_severity_map_record", []):
-        if set(rule.get("phase", [])) == set(phases or []) and (
+        if set(rule.get("phase", [])) == phases and (
             rule.get("impact") == "*" or rule.get("impact") == impact_score
         ):
             return rule.get("severity")
@@ -41,7 +47,7 @@ def _matrix_risk_scores(severity):
     return {rule["feasability"]: rule["risk"]
             for rule in matrix.get("impact_feasability_map_record", [])
             if rule.get("severity") == severity and rule.get("risk") in RISK_LABEL
-            and rule.get("feasability") in FEASIBILITY_RANK}
+            and rule.get("feasability") in FEASIBILITY_LEVELS}
 
 
 def calculate_level(impact_score, phases, feasibility):
@@ -105,7 +111,7 @@ def _documented_path_ratings(result, feasibility_data):
         sequence = tuple(f"{n.get('phase', '')}({n.get('asset_name', '')})" for n in steps)
         paths.append((sequence, {n.get("threat_id") for n in steps},
                       {n.get("asset_name") for n in steps},
-                      rating if rating in FEASIBILITY_RANK else None))
+                      rating if rating in FEASIBILITY_LEVELS else None))
     return paths
 
 
@@ -140,7 +146,6 @@ def _valid_review_ids(bundle):
 
 
 def _system_reference_ids(scenario, review_ids):
-  
     refs = [scenario.get(key) for key in ("source_vehicle_path_ids",
                                          "source_ics_path_ids",
                                          "source_enterprise_path_ids")
@@ -151,12 +156,7 @@ def _system_reference_ids(scenario, review_ids):
                           for ref in refs[0]) else []
 
 
-def _has_system_reference(scenario, review_ids):
-    return bool(_system_reference_ids(scenario, review_ids))
-
-
 def apply_report_risk(bundle, impact_path, feasibility_path, result, asset_path, threat_path):
-
     impact_data = read_json(impact_path)
     feasibility_data = read_json(feasibility_path)
     target = bundle.get("target_asset")
@@ -184,8 +184,6 @@ def apply_report_risk(bundle, impact_path, feasibility_path, result, asset_path,
         "rule_based_ukc_phases": sorted(phases),
         "rule_based_asset_impact_score": impact_score,
     }
-    review_ids = _valid_review_ids(bundle)
-    path_ratings = defaultdict(set)
     for name, review in bundle.items():
         if not name.endswith("_level_review") or not isinstance(review, dict):
             continue
@@ -204,25 +202,42 @@ def apply_report_risk(bundle, impact_path, feasibility_path, result, asset_path,
                                   else "Path feasibility or asset impact evidence required")
             if score is not None:
                 row.pop("llm_asset_risk_estimate", None)
-            if isinstance(path_id := row.get("path_id"), str):
-                path_ratings[path_id].add(rating if score is not None else None)
     analysis = bundle.get("functional_level_analysis")
     if not isinstance(analysis, dict):
         return
+
+    risk_phases = canonical_risk_phases(phases)
+    asset_grade = next((grade for phase, grade in ASSET_GRADES.items() if phase in risk_phases), None)
     for scenario in analysis.get("functional_scenarios") or []:
         if not isinstance(scenario, dict):
             continue
-        refs = _system_reference_ids(scenario, review_ids)
-        ratings = [next(iter(path_ratings[ref])) for ref in refs if len(path_ratings[ref]) == 1]
-        rating = max((r for r in ratings if r is not None), key=FEASIBILITY_RANK.get, default=None)
-        score = scores.get(rating)
-        scenario.update(evidence)
-        scenario["rule_based_feasibility"] = rating
-        scenario["risk_score"] = score
-        scenario["risk_level"] = RISK_LABEL.get(score, UNKNOWN)
-        scenario["risk_scope"] = "Selected asset and linked system path access modes"
-        scenario["risk_source"] = ("Highest rule-based risk among rated source paths" if score is not None
-                                   else "Rated system path reference required")
+
+        sfop_scores = [
+            SFOP_SCORES.get(norm(scenario.get(f"{dimension}_impact"))) for dimension in DIMENSIONS
+        ]
+        scenario_impact_score = max(sfop_scores) if None not in sfop_scores else None
+        scenario_severity = (
+            matrix_severity(scenario_impact_score, risk_phases) if scenario_impact_score is not None else None
+        )
+        rating = norm(scenario.get("overall_feasibility_rating"))
+        score = _matrix_risk_scores(scenario_severity).get(rating)
+
+        for key in ("rule_based_impact", "rule_based_asset_impact_score", "rule_based_feasibility"):
+            scenario.pop(key, None)
+        scenario.update(
+            asset_grade=asset_grade,
+            scenario_impact_score=scenario_impact_score,
+            rule_based_ukc_phases=sorted(phases),
+            rule_based_impact_rating=SEVERITY_LABEL.get(scenario_severity, UNKNOWN),
+            overall_feasibility_rating=rating.title() if rating in FEASIBILITY_LEVELS else UNKNOWN,
+            risk_score=score,
+            risk_level=RISK_LABEL.get(score, UNKNOWN),
+            risk_scope="Functional scenario and selected asset UKC grade",
+            risk_source=(
+                "Scenario SFOP and overall feasibility with the original risk matrix" if score is not None
+                else "Scenario SFOP, asset UKC grade or overall feasibility required"
+            ),
+        )
         if score is not None:
             scenario.pop("llm_asset_risk_estimate", None)
 
@@ -249,9 +264,8 @@ def build_risk_context(result, impact_path, asset_path, threat_path):
         "known_sfop": {k: record.get(k) for k in DIMENSIONS},
         "rule_asset_impact_available": rating is not None,
         "rule_asset_impact_rating": SEVERITY_LABEL.get(rating, UNKNOWN),
-        # Review IDs do not prove correspondence with original rule-scored paths.
         "assessment_evidence_incomplete": None,
-        "supplemental_asset_estimate_allowed": False,  # ThreatCraft 2.5: validation turn only.
+        "supplemental_asset_estimate_allowed": False,
         "estimate_scope": "Selected asset consequences only; no individual path risk.",
     }
 
@@ -271,7 +285,6 @@ def _validate_inline_estimate(value):
 
 
 def merge_inline_risk_estimates(bundle):
-
     review_ids = _valid_review_ids(bundle)
     system_estimates = {}
     for name, section in bundle.items():
@@ -295,7 +308,7 @@ def merge_inline_risk_estimates(bundle):
         if not isinstance(row, dict):
             continue
         row.pop("llm_asset_risk_estimate", None)
-        if row.get("risk_level") != UNKNOWN or not _has_system_reference(row, review_ids):
+        if row.get("risk_level") != UNKNOWN:
             continue
         values = [system_estimates.get(ref) for ref in _system_reference_ids(row, review_ids)]
         if values and values[0] is not None and all(v == values[0] for v in values):

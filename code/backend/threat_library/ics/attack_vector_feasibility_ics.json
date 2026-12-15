@@ -962,7 +962,7 @@
     "attack_vector": [
       "physical_process_effect"
     ],
-    "feasibility": "not_applicable",
+    "feasibility": "low",
     "note": "Impact consequence technique for C0028 Physical Power Distribution Process; not an attack-entry feasibility item."
   },
   {
@@ -974,7 +974,7 @@
     "attack_vector": [
       "physical_process_effect"
     ],
-    "feasibility": "not_applicable",
+    "feasibility": "low",
     "note": "Impact consequence technique for C0028 Physical Power Distribution Process; not an attack-entry feasibility item."
   },
   {
@@ -986,7 +986,7 @@
     "attack_vector": [
       "physical_process_effect"
     ],
-    "feasibility": "not_applicable",
+    "feasibility": "low",
     "note": "Impact consequence technique for C0028 Physical Power Distribution Process; not an attack-entry feasibility item."
   },
   {
@@ -998,7 +998,7 @@
     "attack_vector": [
       "physical_process_effect"
     ],
-    "feasibility": "not_applicable",
+    "feasibility": "low",
     "note": "Impact consequence technique for C0028 Physical Power Distribution Process; not an attack-entry feasibility item."
   },
   {
@@ -1010,7 +1010,7 @@
     "attack_vector": [
       "physical_process_effect"
     ],
-    "feasibility": "not_applicable",
+    "feasibility": "low",
     "note": "Impact consequence technique for C0028 Physical Power Distribution Process; not an attack-entry feasibility item."
   },
   {

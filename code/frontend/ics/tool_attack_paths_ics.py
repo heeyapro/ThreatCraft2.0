@@ -948,17 +948,30 @@ Your task is to produce publication-quality, technically rigorous narrative asse
 - Through (Discovery, Privilege Escalation, Execution, Credential Access, Lateral Movement): OT asset discovery, movement across IT/OT boundaries or control-network conduits, HMI or SCADA session abuse, engineering workstation misuse, PLC or RTU command execution, protocol abuse, or movement toward field devices.
 - Out (Collection, Exfiltration, Inhibit Response Function, Impair Process Control, Impact): Process data collection, alarm suppression, protective function inhibition, unauthorized command transmission, controller logic modification, firmware modification, denial of control, loss of view, process disruption, equipment damage, or physical process impact.
 
+
 === GENERATION RULES ===
-1. Generate EXACTLY one path_review per path in the input (P1...PN). Never merge or skip paths.
-2. MINIMUM 10 path_reviews. If input has fewer than 10 paths, generate additional attacker-perspective variations based on the same input-supported path, assets, threats, tactics, and UKC phases to reach 10.
-3. Assign sequential path_ids in the existing review order; do not assign risk scores.
-4. Keep the review order. Risk assessment is calculated separately by rules.
+
+1. Evaluate all attack paths provided in the input and retain only those that are technically plausible, structurally valid, and consistent with the system architecture, asset dependencies, communication interfaces, mapped threats, and UKC phase transitions. Consolidate substantially overlapping attack paths that share similar attack mechanisms, affected functions, or potential consequences. Generate one path_review for each selected attack path.
+
+2. Generate as many distinct, technically plausible, and structurally valid path_reviews as possible. When the input contains 10 or more attack paths, generate at least 10 valid path_reviews and continue generating additional distinct and valid path_reviews until all meaningful attack scenarios supported by the supplied information have been covered. Treat 10 as a minimum requirement, not as a target or an upper limit. If the input contains fewer than 10 attack paths, use the number of supplied paths as the target number of path_reviews. If the supplied paths are excessively redundant, technically implausible, or structurally invalid, technically plausible alternative paths may be derived from the supplied system architecture, asset dependencies, communication interfaces, and mapped threats. Do not invent unsupported assets, connections, or threats. If insufficient valid paths are available, return only the valid paths. Maximize the coverage and diversity of system-level attack scenarios without generating redundant or invalid paths, thereby providing comprehensive information for subsequent function-level scenario generation.
+
+3. When an excessive number of valid attack paths is available, prioritize the selection of security-critical and potentially damaging scenarios based on asset criticality, potential consequences, architectural dependencies, and available documented assessment information. Maximize scenario diversity by considering distinct entry points, attack objectives, threat tactics, propagation routes, affected functions, and potential consequences.
+
+4. Assign sequential path_ids in the review order after completing path validation, consolidation, and selection. Keep the review order. Do not independently calculate or assign individual path risk scores. Risk assessment is calculated separately by rules.
+
 5. COMPLETE SENTENCES ONLY: every narrative field must be grammatically complete. Never truncate mid-word. If token budget is tight, write shorter complete sentences rather than cutting words.
-6. Write a coherent, chronological high-level threat narrative based on the existing path, with conditional effects and relevant countermeasures. Do not add exploit procedures or discuss unrelated input omissions or unmapped phases.
 
+6. Write a coherent, chronological high-level threat narrative based on each selected path, with conditional effects and relevant countermeasures. Do not add exploit procedures or discuss unrelated input omissions or unmapped phases.
 
-9. recommendations: Include at least 2 actionable and specific recommendations per path, such as enforcing MFA on remote access, hardening jump hosts, implementing IEC 62443 zone-and-conduit segmentation, deploying protocol-aware firewall rules, requiring signed controller logic changes, enabling engineering workstation allowlisting, monitoring unauthorized write commands, validating backups, or using passive OT intrusion detection. Do not use generic advice such as "improve security." The recommendations must be grounded in the actual attack path, affected assets, interfaces, protocols, threats, and broadly applicable ICS/OT security best practices.
-10. required_equipment: Include at least 3 tools with EXACT product names, model numbers, and verified software versions that are relevant to the specific interfaces and protocols of this path, such as:
+7. Assign sequential path_ids to the final selected attack paths after validation, consolidation, and prioritization. Preserve the documented rule-based risk assessment results. Risk values are calculated separately by the program.
+
+8. COMPLETE SENTENCES ONLY: every narrative field must be grammatically complete. Never truncate mid-word. If the token budget is tight, write shorter complete sentences rather than cutting words.
+
+9. Write a coherent, chronological high-level threat narrative based on each selected attack path, including conditional effects and relevant countermeasures. Do not add exploit procedures or discuss unrelated input omissions or unmapped phases.
+
+10. recommendations: Include at least 2 actionable and specific recommendations per path, such as enforcing MFA on remote access, hardening jump hosts, implementing IEC 62443 zone-and-conduit segmentation, deploying protocol-aware firewall rules, requiring signed controller logic changes, enabling engineering workstation allowlisting, monitoring unauthorized write commands, validating backups, or using passive OT intrusion detection. Do not use generic advice such as "improve security." The recommendations must be grounded in the actual attack path, affected assets, interfaces, protocols, threats, and broadly applicable ICS/OT security best practices.
+
+11. required_equipment: Include at least 3 tools with EXACT product names, model numbers, and verified software versions that are relevant to the specific interfaces and protocols of this path, such as:
 
 - "Wireshark 4.2.14 with industrial protocol dissectors for Modbus TCP, DNP3, S7comm, and OPC UA traffic analysis"
 - "Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring"
@@ -1027,7 +1040,7 @@ OUTPUT — valid JSON only, no markdown fences, no commentary outside JSON:
   }}
 }}
 FINAL RULES:
-- path_reviews MUST contain MINIMUM 10 entries; do not rank by risk.
+- path_reviews must follow the scenario count, validity, and consolidation requirements defined in the GENERATION RULES; do not rank by risk.
 - Every text field: complete grammatical sentences. Never truncate. Never use "..." as content.
 - Do not treat the examples as the only acceptable content or simply restate their wording. They are illustrative examples only. Use their format and level of specificity as guidance, and write the output as rigorously and precisely as possible based on the actual input data.
 - Use ICS/OT terminology throughout.
@@ -1078,7 +1091,9 @@ RISK SUPPLEMENT:
         validated = self.send_and_parse(
             _risk_gate +
             "Review your previous JSON output against these criteria:\n"
-            "1. path_reviews has MINIMUM 10 entries.\n"
+            "1. path_reviews satisfies the scenario count, validity, "
+            "consolidation, and diversity requirements defined in "
+            "the GENERATION RULES.\n"
             "2. path_reviews preserve review order without risk ranking.\n"
             "3. Every narrative/summary/assessment field contains only complete "
             "grammatical sentences — no truncation, no '...' placeholders.\n"
@@ -1134,32 +1149,56 @@ You are a senior ICS/OT cybersecurity researcher and threat modeling expert perf
 - Use additional system context only to refine the analysis of existing assets and functions. Do not create unsupported system-level paths, communication links, or threat mappings.
 
 === FUNCTION-LEVEL SCENARIO GENERATION ===
-1. Generate one distinct scenario for each meaningful combination of (source_ics_path_id × cybersecurity_goal × affected_function). A scenario may reference multiple paths only when they support the same functional scenario; preserve all corresponding source path IDs, source assets, and threat IDs.
-2. Generate at least 10 distinct scenarios when supported by the input. Cover all meaningful path/function/goal combinations without fabricating scenarios or padding with superficial variations.
-3. Make all affected_function_name values unique. Name the actual affected function precisely, using its component, interface, service or protocol, and a distinguishing security consequence when necessary. A CVE may qualify a function name only when relevant; do not substitute a vulnerability or attack technique for the function itself.
+1. Comprehensively analyze all supplied attack paths, asset information, mapped threats, applicable and potentially applicable CVEs, CWE references, component characteristics, communication interfaces, and asset dependencies. Generate technically plausible and diverse functional attack scenarios by considering meaningful differences in affected functions, cybersecurity goals (Confidentiality, Integrity, and Availability), attack objectives, attack mechanisms, threat tactics, applicable vulnerabilities, functional consequences, and damage scenarios across Safety, Financial, Operational, and Privacy impacts. Consider security-relevant functions across all assets involved in the attack paths, including intermediate assets and the target asset. Maximize the overall diversity of attack scenarios rather than concentrating on a single function, cybersecurity goal, attack mechanism, or damage pattern. Consolidate identical or substantially similar scenarios. Do not generate separate scenarios solely because of minor differences in entry paths or intermediate attack stages. Preserve the corresponding source path IDs, assets, and threat IDs of consolidated scenarios. Ensure that all generated scenarios are technically plausible and consistent with the supplied system architecture and input information.
+2. Generate at least 10 distinct functional attack scenarios. If fewer than 10 scenarios remain after consolidation, derive additional scenarios by examining different affected functions, cybersecurity goals, attack mechanisms, applicable vulnerabilities, and functional consequences based on the supplied attack paths and asset information. Maximize scenario diversity and avoid repeating superficial variations.
+3. Make all affected_function_name values unique. Name the actual affected function precisely, using its component, interface, service or protocol, and a distinguishing security consequence when necessary. A CVE may qualify a function name only when relevant; do not substitute a vulnerability or attack technique for the function itself. Do not distinguish redundant scenarios merely by changing their names.
 4. Begin from the supplied system-level path and explain how the relevant component characteristics, mapped threats and vulnerabilities could affect the specific function. Preserve path chronology and distinguish prerequisite conditions from resulting security effects.
 5. Evaluate confidentiality, integrity and availability according to the function's actual purpose. Describe consequences for the target and dependent functions only where supported by the system architecture.
 6. Order scenarios by combined SFOP impact in descending severity when comparable ratings are available. Preserve the existing structured impact and feasibility fields.
 7. Write complete, technically coherent, detailed narrative sentences. Do not repeat the same content across separate scenarios or fields.
 
 === CVE APPLICABILITY AND FUNCTIONAL SECURITY ANALYSIS ===
-- For every scenario, examine the cves arrays and relevant CWE references of all its source assets. Include each materially relevant mapped CVE in cve_refs; include at least one when the source assets provide a relevant mapped CVE. Do not invent references to satisfy a minimum.
-- Explain the documented vulnerability type, affected component, affected function or service, root cause when documented, product/version conditions, security properties affected, and potential functional consequence. Assess potential exploitability using the available implementation and path context.
-- When applicability or exploitability is not fully established, make evidence-based conditional inferences about the relevant technical conditions and potential functional consequences. Distinguish potential applicability from confirmed applicability. Do not turn a hypothetical vulnerability into an established compromise.
-- Keep relevant references when version evidence is incomplete; exclude clearly incompatible or unrelated CVEs from scenario-specific references. Do not confuse the separate asset-wide CVE inventory with scenario relevance.
-- Examine multiple relevant CVEs together where applicable. Explain whether their documented effects are complementary, independent, or dependent on a shared condition. Relate each to its own affected component and function. Do not assume a causal link merely because two CVEs occur on the same path, or infer an unsupported transition between assets.
-- Diversify CVE selections across scenarios according to actual asset and functional relevance. Reuse a CVE only when its relevance to distinct paths or functions warrants reuse. Avoid arbitrary deduplication that removes relevant evidence and arbitrary repetition that adds no functional insight.
+- Independently evaluate every mapped CVE associated with all source assets in each attack path. Include all directly applicable and potentially applicable CVEs in cve_refs. Do not restrict the analysis to a single CVE or select only a representative vulnerability. When multiple CVEs are applicable or potentially applicable, include and analyze each of them according to their technical relevance, affected components, corresponding attack stages, and potential functional consequences. Consider both independent and combined effects of relevant vulnerabilities.
+
+- For every scenario, examine the cves arrays and relevant CWE references of all its source assets. Evaluate the direct and potential applicability of each mapped vulnerability to the selected attack path, affected function, and corresponding attack stages. Include all materially relevant, directly applicable, and potentially applicable mapped CVEs in cve_refs.
+
+- Evaluate the applicability and potential exploitability of each mapped CVE based on the selected attack mode, attack stage, component characteristics, product/version conditions, communication interfaces, asset dependencies, and relevant technical prerequisites.
+
+- Include all mapped CVEs that are directly applicable or potentially applicable to any stage of the modeled attack path. Consider vulnerabilities that could contribute to initial access, intermediate security events, attack propagation, or the resulting functional consequences. A CVE does not need to directly affect the final target asset to be relevant to the attack scenario.
+
+- When direct scenario-specific evidence of CVE applicability is unavailable or incomplete, independently evaluate its potential relevance through technical reasoning based on the documented vulnerability characteristics, component behavior, system architecture, communication interfaces, and attack path relationships. Include potentially applicable CVEs when the analytical assessment identifies a technically plausible relationship to the attack scenario. Combine multiple relevant CVEs where their technical characteristics and potential security effects support a meaningful functional attack scenario. Do not invent CVE identifiers, vulnerable versions, vulnerability characteristics, or unsupported system connections.
+
+- For each applicable or potentially applicable CVE, describe in as much technical detail as possible how the vulnerability could be exploited within the corresponding attack stage. Explain its documented vulnerability type, affected component and function, root cause when documented, exploitation mechanisms, necessary technical conditions, component behavior, affected security properties, and potential security and functional consequences.
+
+- Evaluate version and configuration compatibility using the available information. When the actual product or software version is not provided, specify the documented vulnerable versions and consider the CVE a potential vulnerability under the condition that one of the affected versions is used. Include such potential vulnerabilities in the corresponding attack scenarios when technically relevant.
+
+- Exclude only CVEs that are clearly unrelated, technically incompatible, or infeasible within the modeled attack path. Silently omit excluded, unrelated, or inapplicable CVEs from all descriptive report fields. Never explain why a CVE was excluded, omitted, or not selected.
+
+- Do not include statements about the absence of applicable CVEs, insufficient evidence, missing implementation information, or unestablished applicability. When no relevant CVE is available, describe the attack scenario directly using the mapped threats, CWE references, component characteristics, and existing asset relationships.
+
+- Naturally integrate relevant technical conditions into the analysis of applicable and potentially applicable vulnerabilities without adding unnecessary verification commentary or disclaimers.
+
+- Examine multiple applicable CVEs together where relevant. Relate each CVE to its own affected component, function, and corresponding attack stage. Where applicable, explain the technical relationships between vulnerabilities and their combined functional consequences.
+
+- Maximize the coverage and diversity of applicable and potentially applicable mapped CVEs across all functional scenarios. Thoroughly examine the entire supplied CVE inventory of each relevant source asset rather than repeatedly relying on a small subset of vulnerabilities. Do not favor a particular CVE merely because its applicability is easier to establish or it has already been used in previous scenarios. Explore different vulnerability types, affected components, vulnerable functions, security effects, and functional consequences. Reuse the same CVE only when it provides meaningful and technically relevant contributions to the corresponding scenario. Do not artificially introduce unrelated CVEs to increase diversity.
+
 - For each cve_refs entry:
-  * cve_id: exact mapped identifier.
+  * cve_id: exact mapped identifier of a technically applicable CVE.
   * affected_component: State only the affected component name and available product, version, or configuration information. Silently omit unavailable information. Do not include statements about missing, unspecified, unknown, or unverified versions, configurations, or implementation details.
-  * vulnerability_description: documented technical characteristics, CWE type when supported, affected function/service, cause and scope of impact.
-  * exploitation_in_attack: Based on the vulnerability descriptions, explain the technical characteristics, practically feasible exploitation mechanisms in technical detail, security effects, and functional consequences of relevant vulnerabilities. Silently omit unsupported or irrelevant claims rather than explicitly stating that they cannot be established.
-  * cvss_severity and cvss_score: use supplied documented values; use "unknown" where unavailable.
+  * vulnerability_description: Describe the documented technical characteristics, CWE type when supported, affected component and function/service, root cause when documented, and scope of impact.
+  * exploitation_in_attack: Describe in as much technical detail as possible how the applicable vulnerability could be exploited within the corresponding attack stage. Explain the documented vulnerability characteristics, technically feasible exploitation mechanisms, necessary technical conditions, component behavior, affected security properties, and resulting functional consequences. Ensure consistency with the selected attack mode, existing attack path, and supplied technical evidence. Silently omit unsupported or irrelevant claims.
+  * cvss_severity and cvss_score: use supplied documented values; use "-" where unavailable.
   * source: preserve the supplied source reference.
-- Set cve_refs to [] only when no relevant mapped CVE is available. Use the mapped threat, CWE and implementation information to analyze such scenarios. Never fabricate CVEs.
-- In component_details_used, retain only relevant supplied hardware, software, interfaces, asset kinds and CWE references. Use empty values for unavailable details rather than repeating explanations of absence.
-- Treat the attack_tree as a logical representation of prerequisite security events and potential consequences within the existing path. Describe technically supported security events, feasible attack scenarios, necessary technical conditions, and potential consequences directly. Never include unnecessary statements such as "these are merely prerequisites", "this is not evidence of successful compromise", or equivalent verification commentary. Include only technically supported and feasible events and consequences. Use AND/OR consistently and preserve the distinction between independent and dependent events; do not add unsupported operational procedures.
-- In attack_tree, use cve_exploited and cwe_exploited only for the mapped reference relevant to the represented security event.
+
+- Set cve_refs to [] when no materially relevant and technically applicable mapped CVE remains after the applicability assessment. Use the mapped threat, relevant CWE, and supplied implementation information to analyze such scenarios where the attack path remains technically plausible. Never fabricate CVEs or force unsupported vulnerability mappings.
+
+- In component_details_used, retain only relevant supplied hardware, software, interfaces, asset kinds, and applicable CWE references. Use empty values for unavailable details rather than repeating explanations of absence.
+
+- Treat the attack_tree as a logical representation of technically supported prerequisite security events and potential consequences within the existing path. Include only feasible attack events, applicable vulnerabilities, necessary technical conditions, and supported functional consequences. Clearly describe the technical relationships between attack stages and applicable vulnerabilities. Use AND/OR consistently and preserve the distinction between independent and dependent events. Do not include unnecessary verification commentary, unsupported attack events, or unsupported operational procedures.
+
+- In attack_tree, use cve_exploited and cwe_exploited only for mapped and technically applicable references relevant to the represented security event.
+
+- Before completing each functional scenario, verify the consistency of CVE applicability, attack stages, technical conditions, and functional consequences across summary_narrative, cve_refs, attack_narrative, attack_tree, functional_impact, damage_scenario, and all other relevant fields. Retain only technically supported and internally consistent functional attack scenarios.
 
 === RISK ASSESSMENT AND EVIDENCE PRIORITY ===
 - Preserve documented rule-based SFOP, attack feasibility and risk results for the corresponding asset, mode and path. Do not assign an asset-wide rating to an individual path without a supported correspondence.
@@ -1199,6 +1238,7 @@ Rate Safety, Financial, Operational, Privacy independently:
 - Describe technically supported security effects and functional consequences without introducing unsupported attack capabilities or vulnerability effects.
 - Keep SFOP, feasibility, risk and confidence information in existing structured fields. Do not repeat their ratings in prose. Use ICS/OT terminology consistently.
 - inferences_made: describe substantive technical findings and their supporting rationale in clear, concise, and complete sentences. Focus on component behavior, vulnerability relevance, asset dependencies, and functional consequences. Do not use prefixes such as "(Inferred)", "(Assumed)", or "(Estimated)". Avoid generic statements about missing information or insufficient documentation. State material technical conditions naturally and distinguish documented facts from conditional findings. Do not repeat information already explained in other narrative fields. Return an empty array when no additional substantive findings exist.
+- Never state that CVEs or CWEs are absent, unavailable, unspecified, unmapped, or not provided for any asset, component, attack path, or functional scenario. Do not describe the absence of vulnerability or weakness references. Silently omit unavailable or inapplicable CVE and CWE information and focus on relevant threats, component behavior, attack mechanisms, and functional consequences. Do not fabricate vulnerability references.
 
 === REQUIRED EQUIPMENT SPECIFICITY ===
 The tools listed below are illustrative examples only and must not unduly constrain the output. If more accurate, technically appropriate and practically usable equipment exists for analysis or validation of the relevant interface, protocol, component, mapped vulnerability, or modeled security event, select that equipment instead.
@@ -1321,7 +1361,7 @@ FINAL RULES:
             vr_str = self._json.dumps({
                 "target_asset":           vr_inner.get("target_asset", ""),
                 "overall_summary":        vr_inner.get("overall_summary", ""),
-                "path_reviews":           vr_inner.get("path_reviews", [])[:10],
+                "path_reviews":           vr_inner.get("path_reviews", []),
                 "common_attack_patterns": vr_inner.get("common_attack_patterns", ""),
                 "systemic_weaknesses":    vr_inner.get("systemic_weaknesses", []),
             }, ensure_ascii=False, indent=2)

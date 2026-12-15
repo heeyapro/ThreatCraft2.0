@@ -672,10 +672,10 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
         comp = sc.get("component_details_used") or {}
         comp_html = ""
         if comp:
-            # Keep the report content aligned with the frontend detail panel.
-            # Do not silently drop path_components_used, cwe_refs, cve_refs, or asset_kind.
             comp_parts = []
             for k, v in comp.items():
+                if k.lower() in ("cves", "cve_list", "cve", "cve_refs"):
+                    continue
                 if not v or v == "..." or v == [] or v == "[INFERRED]":
                     continue
                 try:
@@ -732,17 +732,6 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
         mit_html = "".join(f"<li style='font-size:11px'>{escape(str(m))}</li>" for m in mits) if mits else ""
         inf_html = "".join(f"<li style='font-size:11px;color:#d97706'>{escape(str(i))}</li>" for i in inferences) if inferences else ""
         eq_func_html = "".join(f"<li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>{escape(str(e))}</li>" for e in equipment) if equipment else ""
-        cve_refs = sc.get("cve_refs") or []
-        cve_refs_html = ""
-        if cve_refs:
-            _cve_items = []
-            for _cv in cve_refs:
-                try:
-                    _cv_txt = json.dumps(_cv, ensure_ascii=False) if isinstance(_cv, dict) else str(_cv)
-                except Exception:
-                    _cv_txt = str(_cv)
-                _cve_items.append(f"<li style='font-size:11px'>{escape(_cv_txt[:1000])}</li>")
-            cve_refs_html = "".join(_cve_items)
 
         cs_badge_color = cs_color.get(cs_goal, "#6b7280")
         novel_badge = f"<span style='background:#16a34a;color:white;padding:2px 8px;border-radius:4px;font-size:10px;margin-left:6px'>NOVEL FINDING</span>" if is_novel else ""
@@ -795,7 +784,6 @@ def _render_functional_level_html(functional_data: Optional[dict]) -> str:
                 </div>
                 {f"<div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'>{mit_html}</ul></div>" if mit_html else ""}
             </div>
-            {f"<div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#7c3aed;margin:0 0 2px 0'>CVE References</p><ul style='margin:0;padding-left:16px'>{cve_refs_html}</ul></div>" if cve_refs_html else ""}
             {f"<div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'>{inf_html}</ul></div>" if inf_html else ""}
             {f"<div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'>{eq_func_html}</ul></div>" if eq_func_html else ""}
         </div>
