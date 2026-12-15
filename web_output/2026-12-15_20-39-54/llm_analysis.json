@@ -1,0 +1,2263 @@
+{
+  "ics_level_review": {
+    "target_asset": "Application Server",
+    "attack_mode": "local",
+    "overall_confidence": "medium",
+    "overall_summary": "The analyzed paths begin with Valid Accounts (T0859) on either the Operator Workstation or Thin Client Operator Terminal and proceed through the Human-Machine Interface (HMI) and OT User Directory Service to the Application Server. The modeled intermediate activity includes Graphical User Interface (T0823), discovery, execution, and privilege escalation threats at the HMI or directory service. The modeled Application Server outcomes include Denial of Service (T0814), Data Destruction (T0809), Loss of Availability (T0826), and Theft of Operational Information (T0882). These outcomes could affect the availability or integrity of the target and could inhibit a response function or expose operational information. Restricting operator-to-directory and directory-to-server communications, enforcing least privilege, and monitoring for unauthorized changes and availability-impacting activity are central protective measures.",
+    "path_reviews": [
+      {
+        "path_id": "P1",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path starts with Valid Accounts (T0859) on the Operator Workstation and proceeds to the Human-Machine Interface (HMI) through the modeled monitoring-view relationship. The HMI provides the intermediate step toward the OT User Directory Service, where Exploitation for Privilege Escalation (T0890) could extend access beyond the initial account context. The path then reaches the Application Server, where Denial of Service (T0814) could inhibit a response function if the server becomes unavailable.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0814"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Privilege Escalation",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply IEC 62443 zone-and-conduit controls between the Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, and Application Server, allowing only approved services and communication flows.",
+          "Use least-privilege accounts for operator and directory-service functions, and alert on unexpected privilege changes or authentication activity involving the Application Server.",
+          "Use passive OT monitoring to baseline the modeled operator, HMI, and directory-service relationships and detect unexpected availability-impacting activity."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of network flow metadata associated with the modeled OT communications.",
+          "Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring.",
+          "Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P2",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path begins with Valid Accounts (T0859) on the Thin Client Operator Terminal and proceeds through the modeled operator-monitoring relationship to the Human-Machine Interface (HMI). From the HMI, the modeled sequence reaches the OT User Directory Service, where Exploitation for Privilege Escalation (T0890) could increase the attacker’s access. The path terminates at the Application Server with Denial of Service (T0814), which could inhibit a response function if the server’s availability is disrupted.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0814"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Privilege Escalation",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict the Thin Client Operator Terminal to approved Human-Machine Interface (HMI) services and deny unnecessary communication from the operator environment to the OT User Directory Service and Application Server.",
+          "Separate operator roles from directory-service administrative privileges, and alert on privilege changes or authentication activity outside approved operator workflows.",
+          "Monitor Application Server availability and correlate service disruptions with unusual activity from the Thin Client Operator Terminal, HMI, or directory service."
+        ],
+        "required_equipment": [
+          "Suricata 8.0.8 for network intrusion detection on authorized OT monitoring points.",
+          "Dragos Platform for industrial asset visibility and threat detection.",
+          "Tenable OT Security for industrial asset inventory and security assessment."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P3",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "An attacker with the modeled Valid Accounts (T0859) foothold on the Operator Workstation could reach the Human-Machine Interface (HMI). The HMI stage is mapped to Graphical User Interface (T0823), followed by a modeled authentication and role-validation relationship with the OT User Directory Service. Exploitation for Privilege Escalation (T0890) at the directory-service stage could enable the subsequent path to the Application Server, where Denial of Service (T0814) could inhibit a response function.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0890",
+          "T0814"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Privilege Escalation",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Enforce authorization checks on HMI functions that initiate directory-service authentication or role-validation requests, and limit the Operator Workstation to approved HMI operations.",
+          "Use distinct least-privilege roles for operator and directory-service administration, and alert on unexpected privilege elevation or access to the Application Server.",
+          "Baseline HMI-to-directory and directory-to-server traffic with passive OT monitoring and investigate deviations associated with service disruption."
+        ],
+        "required_equipment": [
+          "Zeek 9.0.2 for authorized network communication monitoring and traffic analysis.",
+          "Microsoft Defender for IoT for OT network monitoring and threat detection.",
+          "Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P4",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The modeled Valid Accounts (T0859) activity on the Operator Workstation provides the initial foothold, followed by access to the Human-Machine Interface (HMI). Remote System Information Discovery (T0888) at the OT User Directory Service represents the next modeled Through-stage activity and could support identification of systems relevant to the path. The sequence reaches the Application Server, where Denial of Service (T0814) could inhibit a response function by disrupting server availability.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0888",
+          "T0814"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Discovery",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Limit the Operator Workstation and HMI to explicitly approved directory-service and Application Server communications using IEC 62443 zone-and-conduit controls.",
+          "Monitor directory-service and network telemetry for discovery activity that does not match approved operator functions, and investigate unexpected connections to the Application Server.",
+          "Alert on Application Server availability degradation and preserve relevant authentication and network records for incident response."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized inspection of network flow metadata associated with the modeled OT communications.",
+          "Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment.",
+          "Suricata 8.0.8 for network intrusion detection on authorized OT monitoring points."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P5",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path starts with Valid Accounts (T0859) on the Operator Workstation and advances through the Human-Machine Interface (HMI) to the OT User Directory Service. At the directory service, Network Connection Enumeration (T0840) is the modeled Discovery activity and could reveal communication relationships relevant to reaching the Application Server. The path ends with Denial of Service (T0814) against the Application Server, which could inhibit a response function if the service is disrupted.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0840",
+          "T0814"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Discovery",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Use deny-by-default conduits between the operator environment, OT User Directory Service, and Application Server, allowing only required and documented communication flows.",
+          "Alert on unexpected network-connection enumeration and review whether the associated account and source asset are authorized for the observed activity.",
+          "Use passive OT monitoring to identify changes in communication patterns and detect Application Server availability impacts."
+        ],
+        "required_equipment": [
+          "Dragos Platform for industrial asset visibility and threat detection.",
+          "Zeek 9.0.2 for authorized network communication monitoring and traffic analysis.",
+          "Tenable OT Security for industrial asset inventory and security assessment."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P6",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "With Valid Accounts (T0859) on the Operator Workstation, an attacker could progress to the Human-Machine Interface (HMI) and then the OT User Directory Service along the modeled path. Native API (T0834) is the directory-service execution technique mapped to this scenario. The modeled transition proceeds to the Application Server, where Denial of Service (T0814) could disrupt availability and inhibit a response function.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0834",
+          "T0814"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Execution",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict execution-capable directory-service operations to approved, least-privilege accounts and alert on unexpected Native API (T0834) activity in the modeled environment.",
+          "Constrain communication from the HMI and OT User Directory Service to the Application Server to required services using zone-and-conduit firewall policy.",
+          "Monitor the Application Server for availability loss and correlate events with operator, HMI, and directory-service activity."
+        ],
+        "required_equipment": [
+          "Microsoft Defender for IoT for OT network monitoring and threat detection.",
+          "Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring.",
+          "Wireshark 4.2.14 for authorized inspection of network flow metadata associated with the modeled OT communications."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P7",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "Valid Accounts (T0859) on the Operator Workstation provide the modeled initial foothold, from which the path reaches the Human-Machine Interface (HMI) and OT User Directory Service. Scripting (T0853) is the directory-service execution activity mapped in this scenario. If that activity supports the modeled transition to the Application Server, Denial of Service (T0814) could affect server availability and inhibit a response function.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0853",
+          "T0814"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Execution",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply application allowlisting and least-privilege execution controls to the OT User Directory Service, with specific monitoring for unauthorized scripting activity.",
+          "Restrict the Operator Workstation and HMI to approved directory-service and Application Server communications, and log denied as well as permitted connections.",
+          "Establish passive monitoring and availability alerts for the Application Server so that service disruption can be detected and correlated with directory-service activity."
+        ],
+        "required_equipment": [
+          "Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment.",
+          "Suricata 8.0.8 for network intrusion detection on authorized OT monitoring points.",
+          "Dragos Platform for industrial asset visibility and threat detection."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P8",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path begins with Valid Accounts (T0859) on the Operator Workstation, proceeds through the Human-Machine Interface (HMI), and reaches the OT User Directory Service. Execution through API (T0871) is the mapped execution technique at the directory service. The subsequent modeled outcome is Denial of Service (T0814) on the Application Server, which could inhibit a response function if the server’s availability is affected.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0871",
+          "T0814"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Execution",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Limit API execution and associated directory-service permissions to approved functions and service identities, and alert on activity outside the established baseline.",
+          "Enforce IEC 62443 zone-and-conduit restrictions on the path from the Operator Workstation through the HMI and OT User Directory Service to the Application Server.",
+          "Monitor Application Server service health and correlate availability events with API, authentication, and network activity in the preceding path."
+        ],
+        "required_equipment": [
+          "Tenable OT Security for industrial asset inventory and security assessment.",
+          "Zeek 9.0.2 for authorized network communication monitoring and traffic analysis.",
+          "Microsoft Defender for IoT for OT network monitoring and threat detection."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P9",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "An attacker using Valid Accounts (T0859) on the Operator Workstation could move through the Human-Machine Interface (HMI) to the OT User Directory Service. Exploitation for Privilege Escalation (T0890) is the mapped directory-service threat in this path and could provide greater access to the subsequent target. Data Destruction (T0809) at the Application Server could then inhibit a response function and impair the availability or integrity of information or services hosted there.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0809"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Privilege Escalation",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Use least-privilege access controls and separation of administrative duties for the OT User Directory Service and Application Server, and alert on unauthorized privilege changes.",
+          "Maintain and regularly validate protected Application Server backups and recovery procedures so that required services and information can be restored after destructive activity.",
+          "Restrict operator-to-directory and directory-to-server communication to approved services and monitor for unexpected file or service changes."
+        ],
+        "required_equipment": [
+          "Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring.",
+          "Dragos Platform for industrial asset visibility and threat detection.",
+          "Suricata 8.0.8 for network intrusion detection on authorized OT monitoring points."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P10",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "Valid Accounts (T0859) on the Operator Workstation initiate the modeled sequence through the Human-Machine Interface (HMI) and OT User Directory Service. Exploitation for Privilege Escalation (T0890) is the directory-service threat in this path. The Application Server is then affected by Loss of Availability (T0826), which could interrupt its services and inhibit a response function that depends on the server.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0826"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Privilege Escalation",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply role-based access controls and least privilege across the operator, directory-service, and Application Server boundary, and review access rights for operational accounts.",
+          "Configure monitored availability checks for the Application Server and establish an OT response procedure for loss of its services.",
+          "Use passive network monitoring to detect unexpected authentication or communication activity along the modeled HMI-to-directory-to-server path."
+        ],
+        "required_equipment": [
+          "Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment.",
+          "Wireshark 4.2.14 for authorized inspection of network flow metadata associated with the modeled OT communications.",
+          "Tenable OT Security for industrial asset inventory and security assessment."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P11",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Out(Application Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path begins with Valid Accounts (T0859) on the Operator Workstation and proceeds through the Human-Machine Interface (HMI) to the OT User Directory Service. Exploitation for Privilege Escalation (T0890) is the modeled intermediate threat. At the Application Server, Theft of Operational Information (T0882) represents the Out-stage outcome; if operational information is accessible through this path, its unauthorized collection could expose sensitive operational information and reduce the confidentiality of that information.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0882"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Privilege Escalation",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict access to operational information on the Application Server to authorized roles, and log and review access to sensitive operational data.",
+          "Separate operator and administrative privileges across the HMI, OT User Directory Service, and Application Server, and alert on unexpected privilege escalation.",
+          "Use passive OT monitoring to detect unusual data-access patterns and unexpected communications from the operator environment to the Application Server."
+        ],
+        "required_equipment": [
+          "Zeek 9.0.2 for authorized network communication monitoring and traffic analysis.",
+          "Microsoft Defender for IoT for OT network monitoring and threat detection.",
+          "Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring."
+        ],
+        "rule_based_impact": {
+          "safety": "Major",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      }
+    ],
+    "common_attack_patterns": "The selected paths repeatedly begin with Valid Accounts (T0859) on an operator endpoint, traverse the Human-Machine Interface (HMI), and reach the OT User Directory Service before terminating at the Application Server. The paths vary in their mapped Through-stage activity, including privilege escalation, discovery, and execution, and in their Application Server outcomes, which include denial of service, data destruction, loss of availability, and theft of operational information. The modeled relationships identify the operator-monitoring and authentication or role-validation flows as consequential transitions across the OT System Trust Boundary. These shared dependencies could allow an incident involving an operator endpoint or directory service to affect Application Server availability, information integrity, or confidentiality.",
+    "systemic_weaknesses": [
+      "[INFERRED] The repeated path through the Human-Machine Interface (HMI) and OT User Directory Service creates shared dependencies between operator endpoints and the Application Server. If access and communications along these relationships are not sufficiently constrained, compromise of an operator account could expose multiple assets to subsequent discovery, execution, or privilege escalation activity.",
+      "[INFERRED] The modeled Application Server outcomes span availability disruption, data destruction, and theft of operational information, making the server a common point of potential operational and information impact. This conclusion follows from the distinct Out-stage threats mapped to the same target asset."
+    ]
+  },
+  "functional_level_analysis": {
+    "target_asset": "Application Server",
+    "analysis_methodology": "IEC 62443-3-2-informed function-level ICS/OT security analysis — CVE-based component attack trees with SFOP impact rating",
+    "summary_narrative": "The scenarios cover the reviewed operator-endpoint paths through the Human-Machine Interface (HMI) and OT User Directory Service to the Application Server. The availability scenarios address HTTP request processing on the Application Server, OIDC authentication and role-claim delivery, and operator-facing Perspective sessions. CVE-2026-62901 can disrupt request processing when the Application Server uses an affected .NET WebSocket component. On an affected .NET runtime, CVE-2026-62909 can elevate local privileges. The resulting permissions determine the effect on service resources and hosted data. For the modeled HTTP/HTTPS OIDC and Perspective conduits, HTTP/2 resource-exhaustion vulnerabilities are conditionally relevant when HTTP/2 and the affected implementations are used. CVE-2020-11080 concerns oversized SETTINGS frames processed by nghttp2; CVE-2024-28182 concerns continued decoding of excessive CONTINUATION frames after stream reset; CVE-2023-44487 concerns rapid HTTP/2 stream cancellation. CVE-2022-41717 and CVE-2023-39325 describe, respectively, excessive memory allocation from large header keys and resource exhaustion from rapidly created and reset streams in Go HTTP/2 servers. These distinct mechanisms could interrupt HMI sessions or OIDC exchanges. At the directory-service stage, CVE-2026-96222 describes improper certificate validation in AD FS that could undermine authentication-exchange integrity, and CVE-2026-97788 describes an AD FS information-disclosure condition that could support operational-information collection. Each CVE’s relevance depends on its documented affected component and version conditions. Across these paths, the principal functional consequences are disrupted server services or operator views, possible integrity compromise of authentication or hosted information, and disclosure of operational information. Remediation priorities are to update affected components, constrain permissions and request resources, validate authentication claims and certificates, and enforce IEC 62443 zone-and-conduit restrictions with OT monitoring.",
+    "functional_scenarios": [
+      {
+        "scenario_id": "FS-001",
+        "source_ics_path_ids": [
+          "P57",
+          "P58",
+          "P59",
+          "P60"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0890",
+          "T0826"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "HMI/SCADA",
+        "affected_function_name": "Application Server ASP.NET Core 10.0 HTTP request processing and availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Application Server: Ubuntu 24.04 LTS; ASP.NET Core 10.0.",
+          "interfaces": "Modeled HMI and directory-service HTTP/HTTPS OIDC exchanges; TLS 1.2.",
+          "asset_kind": "Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2026-62901",
+            "affected_component": ".NET 10.0 runtime; documented affected .NET 10.0 runtime versions 10.0.0 to before 10.0.11 and .NET 8.0 runtime versions 8.0.0 to before 8.0.30.",
+            "vulnerability_description": "An unchecked input for a loop condition in .NET allows an unauthorized attacker to deny service over a network by causing disruption of affected services.",
+            "exploitation_in_attack": "CVE-2026-62901 is relevant if the Application Server uses an affected .NET WebSocket component for the modeled requests.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disrupt Application Server HTTP request processing so dependent application services become unavailable.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use the modeled valid-account foothold and traverse the HMI and OT User Directory Service relationships to reach an Application Server request interface.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Cause an affected .NET request handler to process input through the unchecked loop condition until request capacity is impaired.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-62901",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The Application Server is expected to accept and complete application requests for dependent services. Excessive request processing could slow or prevent request completion, making server-backed functions unavailable. Operators and service users could see failed or stalled application functions, and dependent authentication or role-validation exchanges could be delayed.",
+        "attack_narrative": "The modeled path begins with T0859 on an operator endpoint, proceeds through the HMI and OT User Directory Service, and reaches the Application Server under T0890 and T0826. That progression supplies the modeled access context for a reachable server interface. CVE-2026-62901 can disrupt request processing when the Application Server uses an affected .NET WebSocket component.",
+        "damage_scenario": "Loss of Application Server request availability could interrupt dependent application services and delay authentication or role-validation exchanges in the modeled chain. Operators could lose access to expected functions and need service restoration, causing operational delays and recovery expense. If server-backed functions support an operational response, their interruption could delay that response.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Moderate",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Application Server HTTP request processing shall bound request size, execution time, concurrency, and per-client resource consumption.",
+          "CSR-002: Access to Application Server request interfaces shall be limited to approved identities and conduits, with service health monitored independently of application responses."
+        ],
+        "recommended_mitigations": [
+          "If MVC is used, verify the CVE-2026-133298 fix (upstream ASP.NET Core 10.0.16). Enforce request-size and execution limits.",
+          "Use IEC 62443 zone-and-conduit controls to allow only required HMI, directory-service, and Application Server flows; alert on abnormal request rates and resource exhaustion."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "CVE-2026-62901 is relevant if the Application Server uses an affected .NET WebSocket component for the modeled requests.",
+          "The modeled path maps availability outcomes to the Application Server, supporting application-service disruption without implying direct PLC or process manipulation."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Suricata 8.0.8"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-002",
+        "source_ics_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P13",
+          "P14",
+          "P15",
+          "P16"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0840",
+          "T0846",
+          "T0890",
+          "T0814"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "HMI/SCADA",
+        "affected_function_name": "Application Server .NET request-loop termination and service availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Application Server: Ubuntu 24.04 LTS; ASP.NET Core 10.0.",
+          "interfaces": "Modeled HTTP/HTTPS OIDC and application exchanges; TLS 1.2.",
+          "asset_kind": "Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2026-62901",
+            "affected_component": ".NET 10.0 runtime; documented affected .NET 10.0 runtime versions 10.0.0 to before 10.0.11 and .NET 8.0 runtime versions 8.0.0 to before 8.0.30.",
+            "vulnerability_description": "An unchecked input for a loop condition in .NET allows an unauthorized attacker to deny service over a network, disrupting affected services.",
+            "exploitation_in_attack": "Following the modeled endpoint-to-HMI-to-directory sequence, a reachable Application Server handler using an affected .NET runtime could receive input that drives the vulnerable loop condition. If processing remains unbounded, it could consume execution capacity and prevent requests from completing, contributing to T0814 or T0826 at the server.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Make Application Server requests fail or stall through network-driven resource exhaustion.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Progress from the modeled valid account through the HMI and OT User Directory Service relationship to a reachable Application Server request function.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exercise the .NET unchecked loop condition with input that causes excessive request processing.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-62901",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Application Server request handling is expected to complete application operations and remain available. Excessive loop processing could delay or stop requests. Users could experience failed application operations, while dependent authentication or role-validation functions could become delayed if they rely on the affected service.",
+        "attack_narrative": "P1–P8 and P13–P16 begin with T0859 on an operator endpoint or thin client, continue through the HMI, and reach the directory-service and Application Server stages. Discovery activity can identify systems and communication relationships; the path then maps T0814 at the Application Server. CVE-2026-62901 can disrupt request processing when the Application Server uses an affected .NET WebSocket component.",
+        "damage_scenario": "An Application Server request outage could interrupt server-backed application functions and delay operator access to services needed for operational work. Recovery may require service restart or restoration and could increase downtime and incident-response costs. Where an operational response depends on the affected functions, disruption could delay that response.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Moderate",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Application Server request handlers shall enforce bounded execution time, input validation and resource quotas.",
+          "CSR-002: Only approved HMI, directory-service, and operator conduits shall reach server request interfaces, with permitted and denied activity logged."
+        ],
+        "recommended_mitigations": [
+          "Apply the CVE-2026-62901 update to affected .NET runtimes and configure per-request resource limits.",
+          "Apply IEC 62443 zone-and-conduit restrictions and passive OT monitoring to detect anomalous request behavior and service degradation."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The target's ASP.NET Core 10.0 implementation and mapped Application Server availability outcomes make both .NET availability vulnerabilities technically relevant under their affected-version and request-path conditions.",
+          "The paths' discovery stages can support target identification, while the modeled endpoint relationship supplies the route to the server request function."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Nozomi Networks Guardian",
+          "Tenable OT Security"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-003",
+        "source_ics_path_ids": [
+          "P3",
+          "P4",
+          "P7",
+          "P8",
+          "P15",
+          "P16"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0846",
+          "T0890",
+          "T0814"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Human-Machine Interface (HMI) → OT User Directory Service [User authentication and role validation request]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Access Control",
+        "affected_function_name": "HMI-to-OT User Directory Service HTTP/2 OIDC authentication and role-validation availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "HMI: Ubuntu 22.04 LTS; Ignition SCADA 8.1 Perspective Gateway.; OT User Directory Service: Windows Server 2022; Active Directory Federation Services (AD FS).",
+          "interfaces": "HTTP/HTTPS OIDC authentication and role validation; TLS 1.2.; HTTP/2 is a conditional transport prerequisite for the listed HTTP/2 CVEs.",
+          "asset_kind": "HMI: Ubuntu 22.04 LTS ICS / OT Control Application.; Directory service: Windows Server 2022; AD FS."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-11080",
+            "affected_component": "nghttp2 before version 1.41.0.",
+            "vulnerability_description": "Oversized HTTP/2 SETTINGS frame payloads can cause denial of service through high CPU consumption when repeatedly processed.",
+            "exploitation_in_attack": "If the OIDC conduit negotiates HTTP/2 and an endpoint uses affected nghttp2 processing, a reachable client could repeatedly submit SETTINGS frames with excessive entries. CPU demand could delay or prevent authentication and role-validation requests from completing.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-28182",
+            "affected_component": "nghttp2 before version 1.61.0.",
+            "vulnerability_description": "The HTTP/2 implementation can continue decoding unbounded CONTINUATION frames after a stream reset, consuming excessive CPU during HPACK processing.",
+            "exploitation_in_attack": "If affected nghttp2 handles the HMI-to-directory OIDC connection over HTTP/2, repeated excessive CONTINUATION-frame processing after reset could consume CPU needed for authentication and role validation. The resulting delay could interrupt the modeled transition to the Application Server.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-44487",
+            "affected_component": "HTTP/2 protocol implementations.",
+            "vulnerability_description": "Rapid HTTP/2 request cancellation can reset many streams quickly and consume server resources, resulting in denial of service.",
+            "exploitation_in_attack": "If the authentication service negotiates HTTP/2, rapid creation and cancellation of streams could exhaust resources on an affected server endpoint. This stream-reset mechanism is distinct from oversized SETTINGS processing and excessive CONTINUATION decoding, but can produce the same functional effect: stalled OIDC exchanges and unavailable role validation.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Interrupt OIDC authentication and role validation between the HMI and OT User Directory Service.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the modeled HMI-to-directory HTTP/HTTPS conduit after the valid-account and HMI stages.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "When HTTP/2 and affected nghttp2 are in use, repeatedly send oversized SETTINGS payloads to consume CPU and stall OIDC processing.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2020-11080",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "When HTTP/2 and affected nghttp2 are in use, cause excessive CONTINUATION-frame decoding after stream reset and consume CPU needed for OIDC processing.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2024-28182",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "When HTTP/2 is used, rapidly create and cancel streams to exhaust server resources and interrupt authentication exchanges.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-44487",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The expected function is to validate operator identity and role claims between the HMI and OT User Directory Service. HTTP/2 resource exhaustion could delay or prevent authentication responses, leaving the HMI unable to complete role validation and the modeled subsequent Application Server access. Operators could see failed or stalled sessions instead of expected application access.",
+        "attack_narrative": "The modeled paths place valid-account activity at an operator endpoint before HMI activity and the directory-service authentication exchange. The conduit is documented as HTTP/HTTPS with TLS 1.2; the three CVEs require HTTP/2 use, and two specifically require affected nghttp2. CVE-2020-11080 concerns repeated oversized SETTINGS frame payloads that consume CPU. CVE-2024-28182 concerns unbounded CONTINUATION-frame decoding after stream reset, also consuming CPU. CVE-2023-44487 concerns rapid creation and cancellation of streams that exhaust server resources. These mechanisms are distinct, can occur independently, and overlap in their effect on OIDC availability. If the endpoint and transport meet the documented conditions, the resulting resource pressure could stall authentication and role validation and prevent the modeled role result from progressing to the Application Server.",
+        "damage_scenario": "Unavailable authentication or role validation could prevent operators from establishing or maintaining expected HMI-backed access to Application Server functions. This may delay operational response and require service recovery or manual troubleshooting. Repeated interruption could cause significant operational disruption and recovery expense.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Moderate",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: OIDC authentication services shall bound HTTP/2 SETTINGS entries, CONTINUATION frames, stream resets, and concurrent processing.",
+          "CSR-002: The HMI-to-directory conduit shall permit only approved authentication traffic and retain telemetry sufficient to detect service degradation and anomalous resets."
+        ],
+        "recommended_mitigations": [
+          "Update nghttp2 and HTTP/2 server components to address CVE-2020-11080, CVE-2024-28182, and CVE-2023-44487 where applicable.",
+          "Apply IEC 62443 zone-and-conduit controls to the OIDC exchange and monitor authentication latency, frame anomalies, resets, and resource utilization."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The documented OIDC conduit establishes the affected authentication function; HTTP/2-specific applicability depends on negotiation and the implementation used by the endpoint.",
+          "The Application Server is downstream of the role-result exchange in the modeled path, so authentication-service interruption can block that progression."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Suricata 8.0.8",
+          "Claroty Continuous Threat Detection (CTD)"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-004",
+        "source_ics_path_ids": [
+          "P1",
+          "P2",
+          "P5",
+          "P6",
+          "P9",
+          "P10",
+          "P13",
+          "P14"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0888",
+          "T0840",
+          "T0846",
+          "T0890",
+          "T0814"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "OT User Directory Service → Application Server [Report user authentication and role result]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Access Control",
+        "affected_function_name": "OT User Directory Service to Application Server HTTP/2 OIDC role-result delivery availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "OT User Directory Service: Windows Server 2022; AD FS.; Application Server: Ubuntu 24.04 LTS; ASP.NET Core 10.0.",
+          "interfaces": "HTTP/HTTPS OIDC authentication and role claims; TLS 1.2.; HTTP/2 is a conditional transport prerequisite for the listed HTTP/2 CVEs.",
+          "asset_kind": "Directory: Windows Server 2022; AD FS.; Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2022-41717",
+            "affected_component": "Go standard library net/http HTTP/2 server.",
+            "vulnerability_description": "A Go HTTP/2 server can allocate excessive memory when clients send very large header keys, with approximately 64 MiB allocated per open connection under the documented condition.",
+            "exploitation_in_attack": "If a Go HTTP/2 server implements an endpoint on the modeled role-result exchange, a reachable client could open connections with very large header keys. Repeated allocation could exhaust memory and interrupt role-claim delivery or related server requests.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-39325",
+            "affected_component": "Go standard library net/http HTTP/2 server and golang.org/x/net/http2.",
+            "vulnerability_description": "Rapidly creating and resetting HTTP/2 requests can cause excessive server resource consumption because reset in-progress handlers can outlive stream-concurrency accounting.",
+            "exploitation_in_attack": "If an affected Go HTTP/2 server handles the modeled role-result exchange, a reachable client could rapidly create and reset streams while handlers remain active. Accumulated handler work could consume resources and delay or prevent directory-service role claims from reaching the Application Server.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-44487",
+            "affected_component": "HTTP/2 protocol implementations.",
+            "vulnerability_description": "Rapid HTTP/2 request cancellation can reset many streams quickly and consume server resources, resulting in denial of service.",
+            "exploitation_in_attack": "Where the role-result conduit uses HTTP/2, repeated stream creation and cancellation could exhaust resources at the affected endpoint. This protocol-level resource exhaustion is distinct from Go header-key allocation and handler accounting, but can independently interrupt the same role-result function.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Prevent directory-service authentication and role claims from reaching the Application Server.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the modeled directory-service-to-Application Server role-result conduit after the operator endpoint, HMI, and directory-service stages.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "When an affected Go HTTP/2 server handles the exchange, send very large header keys across connections until memory pressure impairs service.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2022-41717",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "When an affected Go HTTP/2 server handles the exchange, rapidly create and reset streams so in-flight handlers accumulate and consume resources.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-39325",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "When HTTP/2 is used, rapidly create and cancel streams to exhaust server resources and interrupt role-result delivery.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-44487",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The expected function is to deliver authentication and role claims from the OT User Directory Service to the Application Server. HTTP/2 resource exhaustion could delay or stop that exchange, causing role-dependent requests to fail and impairing the modeled server access. Users would see authentication failures or unavailable application functions.",
+        "attack_narrative": "The path places operator endpoint access and HMI activity before directory-service discovery and the Application Server outcome. The directory-to-server conduit carries OIDC authentication and role claims over HTTP/HTTPS with TLS 1.2. CVE-2022-41717 describes memory growth from very large HTTP/2 header keys in Go servers. CVE-2023-39325 describes resource exhaustion when rapidly created and reset streams leave in-flight handlers active. CVE-2023-44487 describes HTTP/2 rapid stream cancellation as a protocol-level denial-of-service mechanism. The first two require an affected Go HTTP/2 server; the third requires HTTP/2 service exposure. The mechanisms are independent and can overlap in resource effects, potentially delaying or preventing the modeled role result and disrupting Application Server access.",
+        "damage_scenario": "Failure of role-result delivery could block users from reaching server-backed application functions and extend disruption along the modeled path. Operators may need alternate access procedures or service recovery, delaying operational tasks and increasing incident-response costs. Services could remain unavailable until resource pressure subsides or the affected endpoint is restored.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Moderate",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Role-claim delivery shall remain available under bounded header sizes, connection counts, stream counts, and concurrent handler limits.",
+          "CSR-002: Directory-to-server OIDC traffic shall be constrained to approved services and correlated with authentication and application-service health records."
+        ],
+        "recommended_mitigations": [
+          "Apply Go and HTTP/2 library updates addressing CVE-2022-41717, CVE-2023-39325, and CVE-2023-44487 where the affected implementations are deployed.",
+          "Enforce header-size, connection, stream, and handler limits; use IEC 62443 zone-and-conduit policy and monitor abnormal reset patterns."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The modeled conduit carries OIDC authentication and role claims, so network-level availability loss at this stage can prevent the Application Server from receiving authentication results.",
+          "The Go-specific CVEs apply conditionally where an affected Go HTTP/2 server implements the endpoint; the Application Server's ASP.NET Core runtime does not itself establish that condition."
+        ],
+        "required_equipment": [
+          "Zeek 9.0.2",
+          "Wireshark 4.2.14",
+          "Dragos Platform"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-005",
+        "source_ics_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P13",
+          "P14",
+          "P15",
+          "P16"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0840",
+          "T0846",
+          "T0890",
+          "T0814"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Operator Workstation → Human-Machine Interface (HMI) [Operator monitoring request]",
+          "Thin Client Operator Terminal → Human-Machine Interface (HMI) [Read-only monitoring view request]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "HMI/SCADA",
+        "affected_function_name": "Ignition Perspective HTTP/2 operator and read-only monitoring session availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Operator Workstation: Windows 11 IoT Enterprise LTSC 2024; Ignition Perspective Workstation 8.1.; Thin Client Operator Terminal: Ubuntu 24.04 LTS; Ignition Perspective Read-only Client.; HMI: Ubuntu 22.04 LTS; Ignition SCADA 8.1 Perspective Gateway.",
+          "interfaces": "Operator and read-only monitoring sessions use HTTP/HTTPS; TLS 1.2.; HTTP/2 is a conditional transport prerequisite.",
+          "asset_kind": "Operator endpoint: Windows 11 IoT Enterprise LTSC 2024.; Thin client: Ubuntu 24.04 LTS.; HMI: Ubuntu 22.04 LTS."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2023-44487",
+            "affected_component": "HTTP/2 protocol implementations.",
+            "vulnerability_description": "Rapid HTTP/2 request cancellation can reset many streams quickly, consuming server resources and causing denial of service.",
+            "exploitation_in_attack": "If the Perspective operator or read-only session negotiates HTTP/2 and the server implementation is affected, a reachable client could rapidly create and cancel streams. Resource exhaustion could make Perspective sessions or gateway request handling unavailable, disrupting the HMI stage of the modeled path.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-28182",
+            "affected_component": "nghttp2 before version 1.61.0.",
+            "vulnerability_description": "The HTTP/2 implementation can continue processing an unbounded number of CONTINUATION frames after a stream reset, causing excessive CPU use during HPACK decoding.",
+            "exploitation_in_attack": "If the Perspective gateway or session endpoint uses affected nghttp2 with HTTP/2 enabled, excessive CONTINUATION-frame processing after reset could consume CPU and interrupt operator or read-only sessions. This mechanism is distinct from rapid stream cancellation and could independently deny the HMI view.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2020-11080",
+            "affected_component": "nghttp2 before version 1.41.0.",
+            "vulnerability_description": "Repeated HTTP/2 SETTINGS frames with an overly large payload can drive CPU use to denial-of-service levels.",
+            "exploitation_in_attack": "If an affected nghttp2 implementation handles the Perspective HTTP/2 session, repeated SETTINGS frames containing excessive entries could consume gateway CPU. This differs from CONTINUATION decoding and stream-reset mechanisms but could likewise interrupt session delivery and operator visibility.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disable Perspective operator and read-only monitoring views needed for the modeled Application Server path.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use the modeled operator or thin-client session relationship to reach an HMI HTTP/HTTPS service.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "When HTTP/2 is active, rapidly create and cancel streams to exhaust server resources and disrupt Perspective sessions.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-44487",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "When affected nghttp2 handles HTTP/2 sessions, cause continued CONTINUATION-frame decoding after reset and consume gateway CPU.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2024-28182",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "When affected nghttp2 handles HTTP/2 sessions, repeatedly send oversized SETTINGS payloads and consume gateway CPU.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2020-11080",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The Perspective Gateway is expected to provide operator and read-only monitoring views. HTTP/2 resource exhaustion could make sessions slow or unavailable, depriving users of the HMI view and impeding access to the modeled directory-service and Application Server stages. Operators would see failed or stalled views rather than a direct change to process values.",
+        "attack_narrative": "The operator and thin-client relationships are explicitly modeled as Perspective monitoring sessions that lead to the HMI. The session interfaces are HTTP/HTTPS with TLS 1.2; the listed HTTP/2 CVEs apply when HTTP/2 is negotiated. CVE-2023-44487 concerns rapid creation and cancellation of streams that exhaust server resources. CVE-2024-28182 concerns excessive CONTINUATION-frame decoding after a stream reset in affected nghttp2, and CVE-2020-11080 concerns repeated oversized SETTINGS payloads processed by affected nghttp2. Each is a separate mechanism; their consequences overlap at the Perspective session function, where resource exhaustion could prevent operator and read-only views from loading or updating.",
+        "damage_scenario": "Loss of operator or read-only monitoring views could delay recognition of system status and hinder access to server-backed functions along the reviewed path. Operators may need alternate monitoring or service recovery, causing recoverable process disruption, response delays, and operational recovery costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Moderate",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Perspective session services shall bound concurrent streams, request resets, SETTINGS entries, and CONTINUATION-frame processing.",
+          "CSR-002: Operator and read-only HMI conduits shall be limited to approved session services and monitored for view loss and abnormal HTTP/2 behavior."
+        ],
+        "recommended_mitigations": [
+          "Update the HTTP/2 implementation used by the Perspective service to address CVE-2023-44487, CVE-2024-28182, and CVE-2020-11080 where applicable.",
+          "Apply IEC 62443 zone-and-conduit controls and passive OT monitoring to alert on session resets, gateway resource saturation, and HMI view loss."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The Operator Workstation and Thin Client Operator Terminal edges identify Perspective monitoring sessions, making HMI view availability a supported functional consequence.",
+          "The HTTP/2 vulnerabilities are conditional on HTTP/2 negotiation and use of the relevant affected implementation."
+        ],
+        "required_equipment": [
+          "Nozomi Networks Guardian",
+          "Claroty Continuous Threat Detection (CTD)",
+          "Wireshark 4.2.14"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-006",
+        "source_ics_path_ids": [
+          "P3",
+          "P4",
+          "P7",
+          "P8",
+          "P15",
+          "P16"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0846",
+          "T0890",
+          "T0814"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Human-Machine Interface (HMI) → OT User Directory Service [User authentication and role validation request]",
+          "OT User Directory Service → Application Server [Report user authentication and role result]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Access Control",
+        "affected_function_name": "AD FS certificate validation for OIDC authentication and role claims",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "OT User Directory Service: Windows Server 2022; Active Directory Federation Services (AD FS).",
+          "interfaces": "HTTP/HTTPS OIDC authentication and role claims; TLS 1.2.",
+          "asset_kind": "Windows Server 2022; Active Directory Federation Services (AD FS)."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2026-96222",
+            "affected_component": "Active Directory Federation Services (AD FS); documented affected .NET Framework 3.5 component versions include 3.5.0 before 2.0.50727.9188 and 3.0.30729.9171, and specified .NET Framework 3.5/4.x component versions before the listed fixed builds.",
+            "vulnerability_description": "Improper certificate validation in AD FS permits network spoofing and can disclose protected information or allow unauthorized modification of data or state.",
+            "exploitation_in_attack": "After the modeled operator-to-HMI progression reaches the directory-service authentication and role-validation function, a network-positioned attacker could exploit the AD FS certificate-validation flaw if the service uses a documented affected .NET Framework component. A spoofed or improperly validated peer could influence the authentication exchange and undermine the integrity of identity or role claims delivered to the Application Server.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2026-85844",
+            "affected_component": "Windows Kerberos; documented affected Windows 10 Version 1607 and Version 1809 releases before the listed fixed builds.",
+            "vulnerability_description": "An authentication bypass using an alternate path or channel in Windows Kerberos allows an unauthorized attacker to elevate privileges over a network, with documented confidentiality, integrity, and availability effects.",
+            "exploitation_in_attack": "If the directory-service authentication path uses an affected Kerberos component and the documented alternate authentication path is reachable, an attacker could bypass the expected authentication channel and obtain elevated access over the network. In this scenario, the resulting security effect could undermine the trustworthiness of the identity context used in the modeled role-validation exchange. This is a separate mechanism from certificate-validation spoofing and requires its own affected-component conditions.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Undermine the integrity of authentication or role claims used by the Application Server.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Progress through the modeled valid-account and HMI stages to reach the OT User Directory Service authentication exchange.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Under affected AD FS/.NET Framework conditions, exploit improper certificate validation to spoof or influence the peer used for OIDC authentication or role claims.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-96222",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 10,
+                "equipment": 1,
+                "total": 18,
+                "rating": "Low"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Under affected Windows Kerberos conditions, use the vulnerable alternate authentication path to bypass the expected network authentication context.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-85844",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 10,
+                "equipment": 1,
+                "total": 18,
+                "rating": "Low"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The expected function is to authenticate users and convey trustworthy role claims to the Application Server. Certificate-validation spoofing or a Kerberos authentication bypass could make the resulting identity context unreliable. The Application Server could then apply access decisions to an improperly authenticated exchange, affecting the integrity of access control and potentially exposing functions or information to an unauthorized role.",
+        "attack_narrative": "The paths model valid-account activity at an operator endpoint, HMI activity, and directory-service authentication before the Application Server role-result stage. The OIDC conduit carries authentication and role claims over HTTP/HTTPS with TLS 1.2. CVE-2026-96222 affects certificate validation in AD FS and could allow network spoofing when a documented affected .NET Framework component is present. Separately, CVE-2026-85844 describes a Windows Kerberos authentication bypass using an alternate path or channel on affected Windows releases. If the modeled authentication function relies on the affected mechanism, either vulnerability could undermine identity assurance; they are independent, conditional paths rather than a required exploit chain. Untrustworthy identity or role information could affect downstream Application Server authorization decisions.",
+        "damage_scenario": "Integrity loss in authentication or role claims could cause the Application Server to apply access decisions to an untrusted identity or role. Unauthorized access to application functions or operational information could require account review, credential resets, and service recovery. If a role permits access to sensitive operational information, the incident could also cause confidentiality and operational impacts.",
+        "overall_feasibility_rating": "Low",
+        "overall_feasibility_score": 18,
+        "safety_impact": "Moderate",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: AD FS shall validate certificate chains, names, validity periods, and trust anchors for every OIDC-related network exchange.",
+          "CSR-002: The Application Server shall validate token signature, issuer, audience, expiry, and role claims independently before granting access."
+        ],
+        "recommended_mitigations": [
+          "Apply security updates addressing CVE-2026-96222 and CVE-2026-85844 to affected AD FS/.NET Framework or Windows Kerberos components.",
+          "Use authenticated encrypted zone-and-conduit flows, server-side authorization, and OT monitoring for unexpected certificates, authentication channels, or role-claim changes in alignment with IEC 62443 controls."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The directory-service asset is identified as AD FS, and the modeled conduit carries OIDC authentication and role claims, establishing functional relevance for authentication-integrity vulnerabilities.",
+          "CVE-2026-96222 depends on an affected .NET Framework component; CVE-2026-85844 depends on an affected Windows Kerberos release and reachable alternate authentication path."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Burp Suite Professional",
+          "Zeek 9.0.2"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 2,
+        "risk_level": "Medium",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-007",
+        "source_ics_path_ids": [
+          "P29",
+          "P30",
+          "P31",
+          "P32",
+          "P49",
+          "P50",
+          "P51",
+          "P52",
+          "P53",
+          "P54",
+          "P55",
+          "P56"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0853",
+          "T0871",
+          "T0834",
+          "T0890",
+          "T0809"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "HMI/SCADA",
+        "affected_function_name": "Application Server .NET 10.0 local privilege boundary for hosted operational data integrity",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.",
+          "interfaces": "Modeled operator-to-HMI-to-directory-to-server path; local execution is a prerequisite for the listed local vulnerabilities.",
+          "asset_kind": "Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2026-62909",
+            "affected_component": ".NET 10.0 runtime; documented affected .NET 10.0 runtime versions 10.0.0 to before 10.0.11 and .NET 8.0 runtime versions 8.0.0 to before 8.0.30.",
+            "vulnerability_description": "An uncaught exception in .NET can allow an authorized attacker to elevate privileges locally, with potential confidentiality, integrity, and availability effects.",
+            "exploitation_in_attack": "After the modeled path provides local execution on an affected Application Server, an attacker with the required local authorization could trigger the exception-handling condition. Successful elevation could expand the account's ability to change or remove hosted operational information, contributing to T0809 if the elevated identity can write the relevant data.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Alter or destroy operational information hosted by the Application Server after progressing through the modeled path.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use the modeled valid account and HMI/directory-service sequence, including execution or privilege-escalation activity, to obtain local execution on the Application Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exploit the .NET local privilege-elevation condition to obtain greater access before modifying or deleting hosted operational information.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-62909",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Application Server data and service files are expected to remain intact and available to dependent functions. Local privilege elevation or code execution could permit changes to or deletion of hosted operational information when the resulting identity has the required permissions. Users could encounter missing or altered information and failures in server functions that depend on it.",
+        "attack_narrative": "P29–P32 and P49–P56 begin with T0859, pass through the HMI, and model directory-service privilege escalation or execution before T0809 at the Application Server. The target runs ASP.NET Core 10.0 on Ubuntu 24.04 LTS. CVE-2026-62909 can elevate local privileges on an affected .NET runtime. Any resulting change to hosted data depends on the elevated identity's file and data permissions.",
+        "damage_scenario": "Destruction or alteration of hosted operational information could cause Application Server functions to fail, remove information needed for operational work, and require restoration from protected backups. Incomplete or delayed recovery could interrupt operations and create recovery costs. The modeled data damage could impair response activities, while the supplied architecture does not associate the Application Server directly with a specific PLC control or safety function.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Moderate",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Application Server service identities shall have only the minimum read/write permissions required for assigned functions.",
+          "CSR-002: Operational information and service configuration shall be protected against unauthorized modification and recoverable from validated, access-controlled backups."
+        ],
+        "recommended_mitigations": [
+          "If sudo is installed, verify the CVE-2025-32463 fix (Ubuntu USN-7604-1). Restrict access to runtime, application, and operational-data files.",
+          "Enforce least privilege and separation of duties, protect backup repositories, and alert on bulk deletion or unexpected file changes using IEC 62443 integrity and zone-and-conduit controls."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The graph maps data destruction to the Application Server after directory-service activity, and the target's ASP.NET Core 10.0 runtime makes the local .NET vulnerabilities relevant under their runtime and execution prerequisites.",
+          "Potential file or data destruction depends on the permissions of the process or elevated identity."
+        ],
+        "required_equipment": [
+          "Zeek 9.0.2",
+          "Greenbone/OpenVAS",
+          "Binwalk 2.4"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-008",
+        "source_ics_path_ids": [
+          "P57",
+          "P58",
+          "P59",
+          "P60",
+          "P69",
+          "P70",
+          "P71",
+          "P72",
+          "P73",
+          "P74",
+          "P75",
+          "P76"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0846",
+          "T0890",
+          "T0834",
+          "T0826"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "HMI/SCADA",
+        "affected_function_name": "Application Server .NET local privilege separation for availability-critical service processes",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.",
+          "interfaces": "Modeled local attack path reaches the Application Server after operator, HMI, and directory-service stages.",
+          "asset_kind": "Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2026-62909",
+            "affected_component": ".NET 10.0 runtime; documented affected .NET 10.0 runtime versions 10.0.0 to before 10.0.11 and .NET 8.0 runtime versions 8.0.0 to before 8.0.30.",
+            "vulnerability_description": "An uncaught exception in .NET can allow an authorized attacker to elevate privileges locally, with potential disruption of affected services.",
+            "exploitation_in_attack": "Once the modeled path provides local execution on an affected Application Server, an attacker with the required local authorization could trigger the vulnerable exception-handling condition. If elevation succeeds, the resulting identity may gain control over service processes or their required files, allowing service disruption within those permissions and contributing to T0826.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disrupt Application Server services through local privilege escalation or code execution after the modeled path.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Progress through valid-account access, HMI, and directory-service stages to obtain local execution on the Application Server.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Trigger the .NET uncaught-exception privilege-elevation condition and use the elevated context to disrupt a service process or required files.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-62909",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Application Server processes are expected to remain available and operate with restricted privileges. Local privilege elevation or code execution could expand control over service processes or required files. Service interruption could make the Application Server unavailable to dependent functions and prevent completion of modeled application requests.",
+        "attack_narrative": "P57–P76 model valid-account access through the HMI and directory service, followed by privilege escalation or execution and T0826 at the Application Server. CVE-2026-62909 can elevate local privileges on an affected .NET runtime. Any resulting interruption depends on which service resources the elevated identity can access.",
+        "damage_scenario": "Application Server service disruption could interrupt server-backed functions and prevent users from completing expected application requests. Operators could experience delayed operational work and require service restoration, with associated downtime and recovery costs. If the affected service supports a response activity, interruption could delay that response until availability is restored.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Moderate",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Application Server services shall run under non-administrative identities with narrowly scoped process, file, and service-control permissions.",
+          "CSR-002: Privilege changes and service-state changes shall be logged and monitored, with a tested recovery procedure for critical application services."
+        ],
+        "recommended_mitigations": [
+          "Apply the CVE-2026-62909 update to affected .NET runtimes and restrict local execution paths.",
+          "Use least privilege, application allowlisting, protected service configuration, and IEC 62443 zone-and-conduit controls; alert on privilege elevation and unexpected service stops."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The graph maps T0826 to the Application Server after privilege-escalation or execution activity, and the target's ASP.NET Core 10.0 runtime makes the CVEs relevant under their affected-version and execution prerequisites.",
+          "Service availability impact depends on the identity's ability to control an affected process or its required files."
+        ],
+        "required_equipment": [
+          "Greenbone/OpenVAS",
+          "Zeek 9.0.2",
+          "Nozomi Networks Guardian"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-009",
+        "source_ics_path_ids": [
+          "P85",
+          "P86",
+          "P87",
+          "P88",
+          "P89",
+          "P90",
+          "P91",
+          "P92",
+          "P93",
+          "P94",
+          "P95",
+          "P96",
+          "P97",
+          "P98",
+          "P99",
+          "P100",
+          "P101",
+          "P102",
+          "P103",
+          "P104",
+          "P105",
+          "P106",
+          "P107",
+          "P108",
+          "P109",
+          "P110",
+          "P111",
+          "P112"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0840",
+          "T0846",
+          "T0890",
+          "T0834",
+          "T0853",
+          "T0871",
+          "T0882"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "OT User Directory Service → Application Server [Report user authentication and role result]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Access Control",
+        "affected_function_name": "AD FS authentication-service information disclosure affecting OIDC role-claim confidentiality",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "OT User Directory Service: Windows Server 2022; AD FS.; Application Server: Ubuntu 24.04 LTS; ASP.NET Core 10.0.",
+          "interfaces": "HTTP/HTTPS OIDC authentication and role claims; TLS 1.2.",
+          "asset_kind": "Directory: Windows Server 2022; AD FS.; Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2026-97788",
+            "affected_component": "Active Directory Federation Services (AD FS); documented affected .NET Framework 3.5 component versions include 3.5.0 before 2.0.50727.9188 and 3.0.30729.9171, and specified .NET Framework 3.5/4.x component versions before the listed fixed builds.",
+            "vulnerability_description": "An observable discrepancy in AD FS allows an unauthorized network attacker to disclose information over a network.",
+            "exploitation_in_attack": "After valid-account and HMI activity reaches the directory-service authentication function, a network-reachable attacker could compare AD FS responses if an affected .NET Framework component exposes the documented discrepancy. The response differences could disclose information useful to the modeled T0882 collection objective, including details available from the exposed authentication endpoint. The exact disclosure follows the endpoint's response content and behavior.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2026-96222",
+            "affected_component": "Active Directory Federation Services (AD FS); documented affected .NET Framework 3.5 component versions include 3.5.0 before 2.0.50727.9188 and 3.0.30729.9171, and specified .NET Framework 3.5/4.x component versions before the listed fixed builds.",
+            "vulnerability_description": "Improper certificate validation in AD FS allows network spoofing and can disclose protected information or permit unauthorized modification of data or state.",
+            "exploitation_in_attack": "If an affected AD FS component participates in the modeled OIDC exchange, a network-positioned attacker could exploit improper certificate validation to spoof a peer and observe or influence authentication-related data. This vulnerability provides a separate path from response-discrepancy disclosure and could increase exposure of identity or role-exchange information while also undermining exchange integrity.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disclose authentication-service or role-exchange information during the modeled operational-information collection path.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use the modeled valid-account and HMI sequence to reach an AD FS network-facing authentication function.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Under affected AD FS/.NET Framework conditions, compare network responses and collect information disclosed through the observable discrepancy.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-97788",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Under affected AD FS/.NET Framework conditions, exploit improper certificate validation to spoof a peer and obtain authentication-exchange information.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-96222",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 10,
+                "equipment": 1,
+                "total": 18,
+                "rating": "Low"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The expected function is to provide authentication decisions and role claims only to authorized consumers. An observable response discrepancy could disclose authentication-service information, while certificate-validation spoofing could expose or influence authentication exchanges. These confidentiality effects could support the modeled collection of operational information; the certificate-validation vulnerability also carries an integrity consequence for the exchange.",
+        "attack_narrative": "P85–P112 model theft of operational information at the Application Server after valid-account access through the HMI and directory service. The directory-to-server conduit carries OIDC authentication and role claims over HTTP/HTTPS with TLS 1.2. CVE-2026-97788 affects AD FS and documents information disclosure through observable response differences; if the affected .NET Framework condition is present, comparing endpoint responses could reveal information useful to the T0882 objective. CVE-2026-96222 separately describes improper certificate validation in AD FS, which could permit network spoofing and expose or influence authentication information under its affected component conditions. The CVEs have distinct mechanisms; their effects could complement one another by revealing endpoint behavior and exposing exchange content, without requiring a combined exploit chain.",
+        "damage_scenario": "Disclosure of authentication-service or role-exchange information could reveal operational access relationships and support unauthorized collection of Application Server operational information. Exposure of sensitive operational information could cause business and operational consequences through loss of confidentiality and subsequent misuse. The modeled information is operational information rather than personal data.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: AD FS responses shall not expose sensitive authentication or role information through distinguishable error behavior, and certificates shall be strictly validated.",
+          "CSR-002: Access to Application Server operational information and OIDC claims shall be limited to authorized roles and logged for review."
+        ],
+        "recommended_mitigations": [
+          "Apply security updates addressing CVE-2026-97788 and CVE-2026-96222 to affected AD FS/.NET Framework components; normalize externally observable authentication responses and enforce certificate validation.",
+          "Enforce least-privilege role claims, protect OIDC exchanges with authenticated TLS, and monitor unusual directory and operational-data access using IEC 62443 zone-and-conduit controls."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The graph maps T0882 to the Application Server and the AD FS conduit carries authentication and role claims, making AD FS information disclosure and certificate-validation weaknesses relevant to collection along the modeled path.",
+          "Both CVEs depend on their documented affected .NET Framework conditions; the specific information exposed depends on the AD FS endpoint behavior."
+        ],
+        "required_equipment": [
+          "Zeek 9.0.2",
+          "Wireshark 4.2.14",
+          "Burp Suite Professional"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-010",
+        "source_ics_path_ids": [
+          "P1",
+          "P2",
+          "P5",
+          "P6",
+          "P9",
+          "P10",
+          "P13",
+          "P14",
+          "P17",
+          "P18",
+          "P21",
+          "P22",
+          "P25",
+          "P26"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0888",
+          "T0840",
+          "T0846",
+          "T0834",
+          "T0853",
+          "T0871",
+          "T0890",
+          "T0814"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "OT User Directory Service → Application Server [Report user authentication and role result]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Access Control",
+        "affected_function_name": "Application Server .NET origin validation for network-delivered operational information",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.",
+          "interfaces": "Modeled HTTP/HTTPS application and OIDC exchanges; TLS 1.2.",
+          "asset_kind": "Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2026-58649",
+            "affected_component": ".NET 10.0 runtime; documented affected .NET 10.0 runtime versions 10.0.0 to before 10.0.111 and 10.0.400, and .NET 11.0 runtime versions 11.0.0 to before 11.0 RC1.",
+            "vulnerability_description": "An origin-validation error in .NET allows an unauthorized attacker to disclose information over a network.",
+            "exploitation_in_attack": "After the modeled path reaches a reachable Application Server endpoint, an attacker could exploit the origin-validation error if the endpoint uses an affected .NET runtime and processes requests under the vulnerable condition. An unauthorized origin may be accepted or handled incorrectly, allowing information to be returned to an unauthorized requester and supporting the modeled T0882 collection objective. The exposed information is limited to data accessible through that endpoint's behavior.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2026-62900",
+            "affected_component": ".NET 10.0 runtime; documented affected .NET 10.0 runtime versions 10.0.0 to before 10.0.11 and .NET 8.0 runtime versions 8.0.0 to before 8.0.30.",
+            "vulnerability_description": "Improper removal of sensitive information before storage or transfer in .NET allows an unauthorized attacker to disclose information over a network.",
+            "exploitation_in_attack": "If an affected .NET runtime handles responses containing operational information, sensitive data that should have been removed before storage or transfer could be exposed to an unauthorized network recipient. This is a separate disclosure mechanism from CVE-2026-58649's origin-validation error; both could independently reduce confidentiality of Application Server data under their respective conditions.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Collect operational information through an Application Server endpoint affected by .NET origin validation or sensitive-data handling.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Progress through the modeled operator, HMI, and directory-service path to reach an Application Server network endpoint.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Under affected .NET runtime conditions, exploit incorrect origin validation to obtain information returned to an unauthorized network requester.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-58649",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Under affected .NET runtime conditions, obtain information that was not properly removed before storage or transfer.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-62900",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 3,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The expected function is to serve Application Server information only to properly authorized consumers. Incorrect origin validation could allow an unauthorized requester to obtain endpoint information, while improper removal of sensitive data could expose information during storage or transfer. Both mechanisms reduce confidentiality of operational information, though they operate at different stages of request and response handling.",
+        "attack_narrative": "The paths that model T0882 place Application Server access after valid-account activity, the HMI, and directory-service discovery, execution, or privilege escalation. The Application Server runs ASP.NET Core 10.0 and has modeled HTTP/HTTPS relationships. CVE-2026-58649 documents a .NET network origin-validation error that can disclose information when an affected runtime and endpoint behavior are involved. CVE-2026-62900 documents improper removal of sensitive information before storage or transfer in .NET; a response handled by an affected runtime could therefore disclose data that should have been removed. These are distinct, independently exploitable confidentiality weaknesses. Either could support operational-information collection through an affected server endpoint, and their effects could overlap if both relevant code paths process the same data.",
+        "damage_scenario": "Unauthorized disclosure of operational information could reveal system or process-related details and support further misuse of the reviewed access path. Exposure could cause business and operational consequences through loss of confidentiality and subsequent misuse of the information. The modeled data is operational information; the described consequences do not require personal-data exposure.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 11,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Application Server endpoints shall validate request origin and independently enforce authorization for every protected data response.",
+          "CSR-002: Sensitive operational information shall be removed or minimized before storage and transfer, and access shall be limited to role-authorized identities."
+        ],
+        "recommended_mitigations": [
+          "Apply the security updates addressing CVE-2026-58649 and CVE-2026-62900 to affected .NET runtime deployments and implement explicit server-side origin and authorization checks.",
+          "Restrict Application Server access through IEC 62443 zone-and-conduit policy, monitor unusual data-access patterns, and review OIDC role claims against least-privilege requirements."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The Application Server is documented as ASP.NET Core 10.0 and the two CVEs describe .NET network information-disclosure behaviors, making them relevant when affected runtime releases and corresponding endpoint or data-handling conditions apply.",
+          "The graph's T0882 outcome supports operational-information confidentiality impact; the exact disclosure scope depends on the protected data processed by an affected endpoint."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Nozomi Networks Guardian"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      }
+    ],
+    "priority_threat_ids": [
+      "T0809",
+      "T0826",
+      "T0814",
+      "T0882",
+      "T0890",
+      "T0859",
+      "T0823",
+      "T0853",
+      "T0871",
+      "T0834",
+      "T0888",
+      "T0840",
+      "T0846"
+    ]
+  },
+  "target_asset": "Application Server",
+  "attack_mode": "local",
+  "boundary_name": "OT System Trust Boundary",
+  "additional_info_used": null,
+  "backend_json_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-39-54\\_ag_tmp_web.json",
+  "tm7_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-39-54\\ICS.tm7",
+  "asset_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\asset_to_threats_ics.json",
+  "threat_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\threat_to_tactic_ics.json",
+  "attack_vector_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\attack_vector_feasibility_ics.json",
+  "impact_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\impact_map_ics.json",
+  "dependency_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\dependency_ics.json",
+  "attack_graph_with_risk_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-39-54\\attack_graph_with_risk_temp.json"
+}

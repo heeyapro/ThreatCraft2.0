@@ -1,0 +1,1502 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>TARA Report for Concept Phase</title>
+    <style>
+        @page { size: A4 portrait; margin: 16mm 14mm; }
+        body { font-family: Arial, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.45; font-size: 13px; background: #f5f7fb; }
+        .container { max-width: 1160px; margin: 16px auto; padding: 0 16px 22px; box-sizing: border-box; }
+        h1 { font-size: 28px; border-bottom: 3px solid #1f2937; padding-bottom: 8px; margin: 0 0 8px 0; break-after: avoid-page; page-break-after: avoid; }
+        h2 { font-size: 20px; margin: 0 0 10px 0; border-left: 6px solid #374151; padding-left: 10px; break-after: avoid-page; page-break-after: avoid; }
+        h3 { font-size: 16px; margin-top: 14px; margin-bottom: 8px; break-after: avoid-page; page-break-after: avoid; }
+        p, li { font-size: 13px; }
+        .note { color: #4b5563; margin-bottom: 14px; font-size: 12px; }
+        .card { background: #f8fafc; border: 1px solid #d1d5db; padding: 12px 14px; border-radius: 8px; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; }
+        .section { margin-top: 22px; break-inside: avoid-page; page-break-inside: avoid; }
+        .ai-section { margin-top: 22px; border: 2px solid #8b5cf6; border-radius: 10px; padding: 16px; background: #faf5ff; }
+        .ai-section h2 { border-left-color: #8b5cf6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; font-size: 12px; table-layout: fixed; }
+        th, td { border: 1px solid #d1d5db; padding: 7px 8px; text-align: left; vertical-align: top; }
+        th { background: #eef2f7; font-size: 12px; }
+        img { max-width: 100%; height: auto; border: 1px solid #d1d5db; padding: 6px; background: #fff; border-radius: 8px; }
+        .figure-wrap { display: flex; justify-content: flex-start; align-items: center; overflow: visible; width: 100%; }
+        .graph-image { display: block; width: 100%; height: auto; max-width: 100%; max-height: 135mm; object-fit: contain; margin: 0; }
+        .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+        .small { font-size: 10px; color: #4b5563; }
+        .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; background: #e5e7eb; font-size: 9px; margin-right: 5px; }
+        .path-id-col { white-space: nowrap; width: 72px; }
+        ul { margin-top: 6px; }
+        thead { display: table-header-group; }
+        tr, img, .card, .figure-wrap { break-inside: avoid-page; page-break-inside: avoid; }
+        p, li, td, th { orphans: 3; widows: 3; }
+        .diagram-section { border: 1px solid #d1d5db; border-radius: 10px; padding: 14px; margin-top: 10px; background: #fff; break-inside: avoid-page; page-break-inside: avoid; }
+        .diagram-layout { display: grid; grid-template-columns: 300px 1fr; gap: 12px; height: 640px; }
+        .side-panel { border: 1px solid #ddd; border-radius: 10px; padding: 12px; overflow: auto; background: #fafafa; }
+        .dfd-area { border: 1px solid #ddd; border-radius: 10px; overflow: hidden; background: #fff; position: relative; }
+        #cy { width: 100%; height: 100%; }
+        .detail-pre { margin: 10px 0 0 0; padding: 10px; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+        .screen-only { display: block; }
+        .print-only { display: none; }
+        table { max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }
+        th, td { box-sizing:border-box; min-width:0; overflow-wrap:break-word; word-wrap:break-word; }
+        .graph-image { box-sizing:border-box; padding:0; }
+        @media print {
+            body { font-size: 10.5pt; line-height: 1.35; background: #ffffff; }
+            .container { max-width: none; margin: 0; padding: 0; }
+            .section { break-inside: avoid-page; page-break-inside: avoid; margin-top: 14px; }
+            .ai-section { break-inside: avoid-page; border: 1px solid #8b5cf6; }
+            h1 { font-size: 16pt; }
+            h2 { font-size: 12pt; }
+            h3 { font-size: 10.5pt; }
+            p, li { font-size: 10.5pt; }
+            table, th, td { font-size: 8.5pt; }
+            table { width:100%; max-width:100%; table-layout:fixed; }
+            th,td { padding:4px; overflow-wrap:break-word; }
+            .section,.ai-section { break-inside:auto; page-break-inside:auto; }
+            .card { max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }
+            .figure-wrap { display:block; }
+            .graph-image { max-width:100%; max-height:120mm; }
+            .note, .small { font-size: 9pt; }
+            .diagram-layout { grid-template-columns: 1fr; height: auto; }
+            .screen-only { display: none !important; }
+            .print-only { display: block !important; }
+        }
+    </style>
+<style id="threatcraft-report-overview" data-report-layout="centered-assessment">
+.container > .report-masthead {
+    margin-bottom: 38px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #aeb4bb;
+    text-align: center;
+    break-inside: avoid;
+}
+.report-masthead .report-date {
+    display: block;
+    margin: 0 0 16px;
+    color: #626971;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.report-masthead h1 {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    letter-spacing: -.025em;
+}
+.report-masthead .note { margin: 0; }
+.report-overview { break-inside: avoid; page-break-inside: avoid; }
+.container > .section { margin-top: 34px; }
+.report-overview > h2.report-heading,
+.container > .section > h2.report-heading,
+.container > .section > .report-subheading {
+    border-left: 0;
+    padding-left: 0;
+}
+.report-heading .section-number {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 1.85em;
+    margin-right: .6em;
+    padding: .1em .32em;
+    border: 1px solid #c4c9cf;
+    border-radius: 3px;
+    background: #f0f2f4;
+    color: #252a30;
+    font-size: .68em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: .12em;
+}
+.report-overview > h2 { margin: 0 0 10px; }
+.container > .section > .report-subheading { margin-top: 16px; }
+.container > .section > h2 + .card { margin: 8px 0; }
+
+.report-overview > .assessment-sheet {
+    width: 100%;
+    margin: 0;
+    border: 1px solid #c9cdd2;
+    border-top: 1.5px solid #bfc5cc;
+    border-bottom: 1.5px solid #bfc5cc;
+    border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.assessment-sheet col.assessment-label { width: 14%; }
+.report-overview > .assessment-sheet :is(th, td) {
+    border: 0;
+    padding: 9px 10px;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+.report-overview > .assessment-sheet th {
+    background: #edf0f3;
+    color: #252a30;
+}
+.assessment-sheet > tbody:first-of-type th { border-radius: 5px 0 0; }
+.assessment-sheet > tbody:last-of-type th { border-radius: 0 0 0 5px; }
+.report-overview > .assessment-sheet td { border-left: 1px solid #d9dde1; }
+.report-overview > .assessment-sheet tr + tr td {
+    border-top: 1px solid #d9dde1;
+}
+.report-overview > .assessment-sheet tbody + tbody tr:first-child > * {
+    border-top: 1.5px solid #bfc5cc;
+}
+.container > .section > table {
+    margin-top: 8px;
+    border-top: 3px solid #202428;
+    background: #fff;
+}
+.container > .section > table :is(th, td) {
+    border: 1px solid #d5d9de;
+    padding: 9px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.container > .section > table th { background: #edf0f3; }
+.container > .section > table td { background: #fff; }
+
+@media screen and (max-width: 700px) {
+    .assessment-sheet col.assessment-label { width: 22%; }
+    .report-overview > .assessment-sheet :is(th, td) { padding: 6px 4px; }
+    .container > .section > table :is(th, td) { padding: 7px 6px; font-size: 13px; }
+}
+@media print {
+    .container > .report-masthead { margin-bottom: 22px; padding-bottom: 14px; }
+    .report-masthead .report-date { font-size: 8pt; margin-bottom: 9px; }
+    .container > .section { margin-top: 20px; }
+    .report-masthead h1 { margin-bottom: 5px; }
+    .report-overview > h2 { margin-bottom: 6px; }
+    .report-overview > .assessment-sheet { font-size: 9pt; }
+    .assessment-sheet col.assessment-label { width: 18%; }
+    .report-overview > .assessment-sheet :is(th, td) { padding: 5px 6px; }
+    .container > .section > table :is(th, td) {
+        padding: 5px 6px;
+        font-size: 9pt;
+        line-height: 1.4;
+    }
+    .container > .section > table :is(th, td):first-child { padding-inline: 4px; }
+    .container > .section > h2 + .card {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body>
+    <div class="container">
+    <header class="report-masthead"><time class="report-date" id="report-generated-date" datetime="2026-12-15T20:55:25+09:00" aria-label="Generated on 2026-12-15 20:55:25">2026-12-15 20:55:25</time><h1>Threat Analysis and Risk Assessment Report</h1><p class="note">This report summarizes the identified attack paths, threat scenarios, impact ratings, and risk treatment decisions for the selected system.</p></header>
+
+    
+    <section class="report-overview" aria-labelledby="assessment-overview">
+        <h2 class="report-heading" id="assessment-overview"><span class="section-number">1</span> Assessment Target Information</h2>
+        <table class="assessment-sheet" aria-labelledby="assessment-overview">
+            <colgroup><col class="assessment-label"><col span="4"></colgroup>
+            <tbody>
+                <tr>
+                    <th scope="rowgroup" rowspan="2">Asset and Scope</th>
+                    <td colspan="2"><strong>Target Asset:</strong> Application Server</td><td colspan="2"><strong>Attack Mode:</strong> local</td>
+                </tr>
+                <tr><td colspan="2"><strong>Boundary:</strong> OT System Trust Boundary</td><td colspan="2"><strong>Relevant Threat Count:</strong> 23</td></tr>
+                
+            </tbody>
+            <tbody>
+                <tr>
+                    <th scope="rowgroup" rowspan="2">Impact Rating</th>
+                    <td colspan="2"><strong>Maximum Impact:</strong> Severe</td><td colspan="2"><strong>Impact Score:</strong> 4</td>
+                </tr>
+                <tr><td><strong>Safety:</strong> Major</td><td><strong>Financial:</strong> Major</td><td><strong>Operational:</strong> Severe</td><td><strong>Privacy:</strong> Major</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">2</span> Damage Scenario Identification</h2>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Damage Scenario</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T0814</td>
+            <td>Denial of Service</td>
+            <td>Inhibit Response Function</td>
+            <td>An Application Server request outage could interrupt server-backed application functions and delay operator access to services needed for operational work. Recovery may require service restart or restoration and could increase downtime and incident-response costs. Where an operational response depends on the affected functions, disruption could delay that response.</td>
+        </tr>
+        
+        <tr>
+            <td>T0809</td>
+            <td>Data Destruction</td>
+            <td>Inhibit Response Function</td>
+            <td>Destruction or alteration of hosted operational information could cause Application Server functions to fail, remove information needed for operational work, and require restoration from protected backups. Incomplete or delayed recovery could interrupt operations and create recovery costs. The modeled data damage could impair response activities, while the supplied architecture does not associate the Application Server directly with a specific PLC control or safety function.</td>
+        </tr>
+        
+        <tr>
+            <td>T0826</td>
+            <td>Loss of Availability</td>
+            <td>Impact</td>
+            <td>Loss of Application Server request availability could interrupt dependent application services and delay authentication or role-validation exchanges in the modeled chain. Operators could lose access to expected functions and need service restoration, causing operational delays and recovery expense. If server-backed functions support an operational response, their interruption could delay that response.</td>
+        </tr>
+        
+        <tr>
+            <td>T0882</td>
+            <td>Theft of Operational Information</td>
+            <td>Impact</td>
+            <td>Disclosure of authentication-service or role-exchange information could reveal operational access relationships and support unauthorized collection of Application Server operational information. Exposure of sensitive operational information could cause business and operational consequences through loss of confidentiality and subsequent misuse. The modeled information is operational information rather than personal data.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">3</span> Threat Scenario Identification</h2>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Threat Scenario</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T0888</td>
+            <td>Remote System Information Discovery</td>
+            <td>Discovery</td>
+            <td>The modeled Valid Accounts (T0859) activity on the Operator Workstation provides the initial foothold, followed by access to the Human-Machine Interface (HMI). Remote System Information Discovery (T0888) at the OT User Directory Service represents the next modeled Through-stage activity and could support identification of systems relevant to the path. The sequence reaches the Application Server, where Denial of Service (T0814) could inhibit a response function by disrupting server availability.</td>
+        </tr>
+        
+        <tr>
+            <td>T0871</td>
+            <td>Execution through API</td>
+            <td>Execution</td>
+            <td>The path begins with Valid Accounts (T0859) on the Operator Workstation, proceeds through the Human-Machine Interface (HMI), and reaches the OT User Directory Service. Execution through API (T0871) is the mapped execution technique at the directory service. The subsequent modeled outcome is Denial of Service (T0814) on the Application Server, which could inhibit a response function if the server’s availability is affected.</td>
+        </tr>
+        
+        <tr>
+            <td>T0859</td>
+            <td>Valid Accounts</td>
+            <td>Persistence, Lateral Movement</td>
+            <td>The path starts with Valid Accounts (T0859) on the Operator Workstation and proceeds to the Human-Machine Interface (HMI) through the modeled monitoring-view relationship. The HMI provides the intermediate step toward the OT User Directory Service, where Exploitation for Privilege Escalation (T0890) could extend access beyond the initial account context. The path then reaches the Application Server, where Denial of Service (T0814) could inhibit a response function if the server becomes unavailable.</td>
+        </tr>
+        
+        <tr>
+            <td>T0823</td>
+            <td>Graphical User Interface</td>
+            <td>Execution</td>
+            <td>An attacker with the modeled Valid Accounts (T0859) foothold on the Operator Workstation could reach the Human-Machine Interface (HMI). The HMI stage is mapped to Graphical User Interface (T0823), followed by a modeled authentication and role-validation relationship with the OT User Directory Service. Exploitation for Privilege Escalation (T0890) at the directory-service stage could enable the subsequent path to the Application Server, where Denial of Service (T0814) could inhibit a response function.</td>
+        </tr>
+        
+        <tr>
+            <td>T0853</td>
+            <td>Scripting</td>
+            <td>Execution</td>
+            <td>Valid Accounts (T0859) on the Operator Workstation provide the modeled initial foothold, from which the path reaches the Human-Machine Interface (HMI) and OT User Directory Service. Scripting (T0853) is the directory-service execution activity mapped in this scenario. If that activity supports the modeled transition to the Application Server, Denial of Service (T0814) could affect server availability and inhibit a response function.</td>
+        </tr>
+        
+        <tr>
+            <td>T0890</td>
+            <td>Exploitation for Privilege Escalation</td>
+            <td>Privilege Escalation</td>
+            <td>The path starts with Valid Accounts (T0859) on the Operator Workstation and proceeds to the Human-Machine Interface (HMI) through the modeled monitoring-view relationship. The HMI provides the intermediate step toward the OT User Directory Service, where Exploitation for Privilege Escalation (T0890) could extend access beyond the initial account context. The path then reaches the Application Server, where Denial of Service (T0814) could inhibit a response function if the server becomes unavailable.</td>
+        </tr>
+        
+        <tr>
+            <td>T0846</td>
+            <td>Remote System Discovery</td>
+            <td>Discovery</td>
+            <td>P1–P8 and P13–P16 begin with T0859 on an operator endpoint or thin client, continue through the HMI, and reach the directory-service and Application Server stages. Discovery activity can identify systems and communication relationships; the path then maps T0814 at the Application Server. <span style="color:#000000">CVE-2026-62901 can disrupt request processing when the Application Server uses an affected .NET WebSocket component.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T0834</td>
+            <td>Native API</td>
+            <td>Execution</td>
+            <td>With Valid Accounts (T0859) on the Operator Workstation, an attacker could progress to the Human-Machine Interface (HMI) and then the OT User Directory Service along the modeled path. Native API (T0834) is the directory-service execution technique mapped to this scenario. The modeled transition proceeds to the Application Server, where Denial of Service (T0814) could disrupt availability and inhibit a response function.</td>
+        </tr>
+        
+        <tr>
+            <td>T0840</td>
+            <td>Network Connection Enumeration</td>
+            <td>Discovery</td>
+            <td>The path starts with Valid Accounts (T0859) on the Operator Workstation and advances through the Human-Machine Interface (HMI) to the OT User Directory Service. At the directory service, Network Connection Enumeration (T0840) is the modeled Discovery activity and could reveal communication relationships relevant to reaching the Application Server. The path ends with Denial of Service (T0814) against the Application Server, which could inhibit a response function if the service is disrupted.</td>
+        </tr>
+        
+        <tr>
+            <td>T1701</td>
+            <td>Command and Scripting Interpreter</td>
+            <td>Execution</td>
+            <td>Command and Scripting Interpreter is assessed at Application Server under the local access model. The assessment covers whether the affected function can preserve authorized behavior.</td>
+        </tr>
+        
+        <tr>
+            <td>T0872</td>
+            <td>Indicator Removal on Host</td>
+            <td>Defense Evasion</td>
+            <td>Indicator Removal on Host is assessed at Application Server under the local access model. The assessment covers whether the event would remain visible to the system&#x27;s monitoring controls.</td>
+        </tr>
+        
+        <tr>
+            <td>T0819</td>
+            <td>Exploit Public-Facing Application</td>
+            <td>Initial Access</td>
+            <td>Exploit Public-Facing Application is assessed at Application Server under the local access model. The assessment covers whether access checks and session controls can contain an unauthorized session.</td>
+        </tr>
+        
+        <tr>
+            <td>T0866</td>
+            <td>Exploitation of Remote Services</td>
+            <td>Initial Access</td>
+            <td>Exploitation of Remote Services is assessed at Application Server under the local access model. The assessment covers whether access checks and session controls can contain an unauthorized session.</td>
+        </tr>
+        
+        <tr>
+            <td>T0886</td>
+            <td>Remote Services</td>
+            <td>Initial Access</td>
+            <td>Remote Services is assessed at Application Server under the local access model. The assessment covers whether access checks and session controls can contain an unauthorized session.</td>
+        </tr>
+        
+        <tr>
+            <td>T1694</td>
+            <td>Insecure Credentials</td>
+            <td>Persistence</td>
+            <td>Insecure Credentials is assessed at Application Server under the local access model. The assessment covers whether access checks and session controls can contain an unauthorized session.</td>
+        </tr>
+        
+        <tr>
+            <td>T1694.001</td>
+            <td>Default Credentials</td>
+            <td>Persistence</td>
+            <td>Default Credentials is assessed at Application Server under the local access model. The assessment covers whether access checks and session controls can contain an unauthorized session.</td>
+        </tr>
+        
+        <tr>
+            <td>T1694.002</td>
+            <td>Hardcoded Credentials</td>
+            <td>Persistence</td>
+            <td>Hardcoded Credentials is assessed at Application Server under the local access model. The assessment covers whether access checks and session controls can contain an unauthorized session.</td>
+        </tr>
+        
+        <tr>
+            <td>T0862</td>
+            <td>Supply Chain Compromise</td>
+            <td>Initial Access</td>
+            <td>Supply Chain Compromise is assessed at Application Server under the local access model. The assessment covers whether access checks and session controls can contain an unauthorized session.</td>
+        </tr>
+        
+        <tr>
+            <td>T0807</td>
+            <td>Command-Line Interface</td>
+            <td>Execution</td>
+            <td>Command-Line Interface is assessed at Application Server under the local access model. The assessment covers whether the affected function can preserve authorized behavior.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">4</span> Attack Path Analysis</h2>
+
+    <h3 class="report-subheading">4-A. ICS-Level Attack Paths <span style="font-size:11px;color:#8b5cf6;font-weight:normal">(AI-Generated)</span></h3>
+    <p class="small" style="color:#374151">AI-generated attack path assessments for each UKC path. Each entry includes an attacker-perspective narrative, phase sequence, key assets, tactics, recommendations and required equipment.</p>
+
+    <div class="diagram-section">
+        <h4 style="margin:8px 0">DFD Attack Graph</h4>
+        <div class="figure-wrap avoid-break"><img alt="Attack Graph" class="graph-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDE2IiBoZWlnaHQ9IjM5NCIgdmlld0JveD0iMCAwIDEwMTYgMzk0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImFnQXJyb3ciIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjEwIiByZWZYPSIxMCIgcmVmWT0iNSIgb3JpZW50PSJhdXRvIj48cGF0aCBjbGFzcz0iYWctYXJyb3ciIGQ9Ik0wIDBMMTAgNUwwIDEwWiIgZmlsbD0iIzQ3NTU2OSIvPjwvbWFya2VyPjwvZGVmcz48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTE3Mi4wIDI5OC4wIEwyOTAuNzc5NTM2MzkwOTI4MSAyMDguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhZ0Fycm93KSI+PHRpdGxlPk9wZXJhdG9yIG1vbml0b3JpbmcgcmVxdWVzdDwvdGl0bGU+PC9wYXRoPjxwYXRoIGNsYXNzPSJhZy1lZGdlIiBkPSJNMTcyLjAgOTYuMCBMMjkwLjc3OTUzNjM5MDkyODEgMTg2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5SZWFkLW9ubHkgbW9uaXRvcmluZyB2aWV3IHJlcXVlc3Q8L3RpdGxlPjwvcGF0aD48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTQ0OC4wIDE5Ny4wIEw1NjYuMCAxOTcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhZ0Fycm93KSI+PHRpdGxlPlVzZXIgYXV0aGVudGljYXRpb24gYW5kIHJvbGUgdmFsaWRhdGlvbiByZXF1ZXN0PC90aXRsZT48L3BhdGg+PHBhdGggY2xhc3M9ImFnLWVkZ2UiIGQ9Ik03MjQuMCAxOTcuMCBMODQyLjAgMTk3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5SZXBvcnQgdXNlciBhdXRoZW50aWNhdGlvbiBhbmQgcm9sZSByZXN1bHQ8L3RpdGxlPjwvcGF0aD48dGV4dCBjbGFzcz0iYWctZWRnZS1sYWJlbCIgeD0iMjMxLjM4OTc2ODE5NTQ2NDA2IiB5PSIzMDAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9IjIzMS4zODk3NjgxOTU0NjQwNiIgZHk9IjAiPk9wZXJhdG9yPC90c3Bhbj48dHNwYW4geD0iMjMxLjM4OTc2ODE5NTQ2NDA2IiBkeT0iMTYiPm1vbml0b3Jpbmc8L3RzcGFuPjx0c3BhbiB4PSIyMzEuMzg5NzY4MTk1NDY0MDYiIGR5PSIxNiI+cmVxdWVzdDwvdHNwYW4+PC90ZXh0Pjx0ZXh0IGNsYXNzPSJhZy1lZGdlLWxhYmVsIiB4PSIyNDcuMzg5NzY4MTk1NDY0MDYiIHk9IjcwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMzMzQxNTUiPjx0c3BhbiB4PSIyNDcuMzg5NzY4MTk1NDY0MDYiIGR5PSIwIj5SZWFkLW9ubHk8L3RzcGFuPjx0c3BhbiB4PSIyNDcuMzg5NzY4MTk1NDY0MDYiIGR5PSIxNiI+bW9uaXRvcmluZyB2aWV3PC90c3Bhbj48dHNwYW4geD0iMjQ3LjM4OTc2ODE5NTQ2NDA2IiBkeT0iMTYiPnJlcXVlc3Q8L3RzcGFuPjwvdGV4dD48dGV4dCBjbGFzcz0iYWctZWRnZS1sYWJlbCIgeD0iNTA3LjAiIHk9IjEyMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iNTA3LjAiIGR5PSIwIj5Vc2VyPC90c3Bhbj48dHNwYW4geD0iNTA3LjAiIGR5PSIxNiI+YXV0aGVudGljYXRpb248L3RzcGFuPjx0c3BhbiB4PSI1MDcuMCIgZHk9IjE2Ij5hbmQgcm9sZTwvdHNwYW4+PHRzcGFuIHg9IjUwNy4wIiBkeT0iMTYiPnZhbGlkYXRpb248L3RzcGFuPjx0c3BhbiB4PSI1MDcuMCIgZHk9IjE2Ij5yZXF1ZXN0PC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9Ijc4My4wIiB5PSIxNTQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9Ijc4My4wIiBkeT0iMCI+UmVwb3J0IHVzZXI8L3RzcGFuPjx0c3BhbiB4PSI3ODMuMCIgZHk9IjE2Ij5hdXRoZW50aWNhdGlvbjwvdHNwYW4+PHRzcGFuIHg9Ijc4My4wIiBkeT0iMTYiPmFuZCByb2xlIHJlc3VsdDwvdHNwYW4+PC90ZXh0PjxnIGNsYXNzPSJhZy1ub2RlIiBkYXRhLWFnPSIzYTU1MTU0MS05NTJhLTQ5NjItOGUyNy00ZGYwMDk2N2YxMjMiIGFyaWEtbGFiZWw9IlRoaW4gQ2xpZW50IE9wZXJhdG9yIFRlcm1pbmFsIj48cmVjdCB4PSIxNiIgeT0iMTguMCIgd2lkdGg9IjE1NiIgaGVpZ2h0PSIxNTYiIGNsYXNzPSJhZy1zaGFwZSIgZmlsbD0iI2M5ZjRlNSIgc3Ryb2tlPSIjMTQ2OTUxIiBzdHJva2Utd2lkdGg9IjEuOCIvPjx0ZXh0IHg9Ijk0LjAiIHk9Ijc1LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBzdHlsZT0iZmlsbDojMTYyNzNhIj48dHNwYW4geD0iOTQuMCIgZHk9IjAiPlRoaW4gQ2xpZW50PC90c3Bhbj48dHNwYW4geD0iOTQuMCIgZHk9IjE4Ij5PcGVyYXRvcjwvdHNwYW4+PHRzcGFuIHg9Ijk0LjAiIGR5PSIxOCI+VGVybWluYWw8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSI5NC4wIiB5PSIxMzAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjx0c3BhbiBmaWxsPSIjMTQ2OTUxIj5JbjwvdHNwYW4+PC90ZXh0Pjx0aXRsZT5UaGluIENsaWVudCBPcGVyYXRvciBUZXJtaW5hbDwvdGl0bGU+PC9nPjxnIGNsYXNzPSJhZy1ub2RlIiBkYXRhLWFnPSI2YjM3MDJmNS04ZjRjLTQ0ZWYtYmYzOS02MzY5NzQ4MGJjMGEiIGFyaWEtbGFiZWw9Ikh1bWFuLU1hY2hpbmUgSW50ZXJmYWNlIChITUkpIj48Y2lyY2xlIGN4PSIzNzAuMCIgY3k9IjE5Ny4wIiByPSI3OC4wIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNmZmU0YjgiIHN0cm9rZT0iIzk5NTAwNSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSIzNzAuMCIgeT0iMTc2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBzdHlsZT0iZmlsbDojMTYyNzNhIj48dHNwYW4geD0iMzcwLjAiIGR5PSIwIj5IdW1hbi1NYWNoaW5lPC90c3Bhbj48dHNwYW4geD0iMzcwLjAiIGR5PSIxOCI+SW50ZXJmYWNlPC90c3Bhbj48dHNwYW4geD0iMzcwLjAiIGR5PSIxOCI+KEhNSSk8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSIzNzAuMCIgeT0iMjMxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iIzk5NTAwNSI+VGhyb3VnaDwvdHNwYW4+PC90ZXh0Pjx0aXRsZT5IdW1hbi1NYWNoaW5lIEludGVyZmFjZSAoSE1JKTwvdGl0bGU+PC9nPjxnIGNsYXNzPSJhZy1ub2RlIiBkYXRhLWFnPSJhNjhhYjRjNy1jZWY1LTQ5ZjAtOTVhMi1jMmM1ZTY1YTg3YTQiIGFyaWEtbGFiZWw9Ik9UIFVzZXIgRGlyZWN0b3J5IFNlcnZpY2UiPjxjaXJjbGUgY3g9IjY0Ni4wIiBjeT0iMTk3LjAiIHI9Ijc4LjAiIGNsYXNzPSJhZy1zaGFwZSIgZmlsbD0iI2ZmZTRiOCIgc3Ryb2tlPSIjOTk1MDA1IiBzdHJva2Utd2lkdGg9IjEuOCIvPjx0ZXh0IHg9IjY0Ni4wIiB5PSIxNzYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSI2NDYuMCIgZHk9IjAiPk9UIFVzZXI8L3RzcGFuPjx0c3BhbiB4PSI2NDYuMCIgZHk9IjE4Ij5EaXJlY3Rvcnk8L3RzcGFuPjx0c3BhbiB4PSI2NDYuMCIgZHk9IjE4Ij5TZXJ2aWNlPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iNjQ2LjAiIHk9IjIzMS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+PHRzcGFuIGZpbGw9IiM5OTUwMDUiPlRocm91Z2g8L3RzcGFuPjwvdGV4dD48dGl0bGU+T1QgVXNlciBEaXJlY3RvcnkgU2VydmljZTwvdGl0bGU+PC9nPjxnIGNsYXNzPSJhZy1ub2RlIiBkYXRhLWFnPSJkOGU5YzcyYS0wN2VhLTQ3MzktOWYwMi0xMGM1YjBkMjQ4NWYiIGFyaWEtbGFiZWw9Ik9wZXJhdG9yIFdvcmtzdGF0aW9uIj48cmVjdCB4PSIxNiIgeT0iMjIwLjAiIHdpZHRoPSIxNTYiIGhlaWdodD0iMTU2IiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNjOWY0ZTUiIHN0cm9rZT0iIzE0Njk1MSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSI5NC4wIiB5PSIyODYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSI5NC4wIiBkeT0iMCI+T3BlcmF0b3I8L3RzcGFuPjx0c3BhbiB4PSI5NC4wIiBkeT0iMTgiPldvcmtzdGF0aW9uPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iOTQuMCIgeT0iMzIzLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iIzE0Njk1MSI+SW48L3RzcGFuPjwvdGV4dD48dGl0bGU+T3BlcmF0b3IgV29ya3N0YXRpb248L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iZWQ5NzZiOWItYjQwNS00YjNhLWFiNjAtMTRjOTQ2ZTdlZTMyIiBhcmlhLWxhYmVsPSJBcHBsaWNhdGlvbiBTZXJ2ZXIiPjxjaXJjbGUgY3g9IjkyMi4wIiBjeT0iMTk3LjAiIHI9Ijc4LjAiIGNsYXNzPSJhZy1zaGFwZSIgZmlsbD0iI2ZmZDBkNSIgc3Ryb2tlPSIjYTkxZDJmIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSI5MjIuMCIgeT0iMTg1LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBzdHlsZT0iZmlsbDojMTYyNzNhIj48dHNwYW4geD0iOTIyLjAiIGR5PSIwIj5BcHBsaWNhdGlvbjwvdHNwYW4+PHRzcGFuIHg9IjkyMi4wIiBkeT0iMTgiPlNlcnZlcjwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjkyMi4wIiB5PSIyMjIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjx0c3BhbiBmaWxsPSIjYTkxZDJmIj5PdXQ8L3RzcGFuPjwvdGV4dD48dGl0bGU+QXBwbGljYXRpb24gU2VydmVyPC90aXRsZT48L2c+PC9zdmc+"></div><p id="rule-score-summary" style="font-size:12px;color:#475569;margin:8px 0">Existing rule-based path scores: 16–16 (112 / 112 scored; aggregate only). Not an individual scenario rating.</p>
+    </div>
+
+    
+    <div class='card' style='margin-bottom:14px'>
+
+        <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
+            <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Overall Assessment Summary</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The analyzed paths begin with Valid Accounts (T0859) on either the Operator Workstation or Thin Client Operator Terminal and proceed through the Human-Machine Interface (HMI) and OT User Directory Service to the Application Server. The modeled intermediate activity includes Graphical User Interface (T0823), discovery, execution, and privilege escalation threats at the HMI or directory service. The modeled Application Server outcomes include Denial of Service (T0814), Data Destruction (T0809), Loss of Availability (T0826), and Theft of Operational Information (T0882). These outcomes could affect the availability or integrity of the target and could inhibit a response function or expose operational information. Restricting operator-to-directory and directory-to-server communications, enforcing least privilege, and monitoring for unauthorized changes and availability-impacting activity are central protective measures.</p>
+        </div>
+        <div style='background:#fff7ed;border-radius:6px;padding:10px;margin-bottom:10px'>
+            <p style='font-size:12px;font-weight:bold;color:#9a3412;margin:0 0 4px 0'>Systemic Weaknesses</p>
+            <ul style='margin:0;padding-left:18px'><li style='font-size:12px'>The repeated path through the Human-Machine Interface (HMI) and OT User Directory Service creates shared dependencies between operator endpoints and the Application Server. If access and communications along these relationships are not sufficiently constrained, compromise of an operator account could expose multiple assets to subsequent discovery, execution, or privilege escalation activity.</li><li style='font-size:12px'>The modeled Application Server outcomes span availability disruption, data destruction, and theft of operational information, making the server a common point of potential operational and information impact. This conclusion follows from the distinct Out-stage threats mapped to the same target asset.</li></ul>
+        </div>
+        <div style='background:#faf5ff;border-radius:6px;padding:10px;margin-bottom:10px'>
+            <p style='font-size:12px;font-weight:bold;color:#6d28d9;margin:0 0 4px 0'>Common Attack Patterns</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The selected paths repeatedly begin with Valid Accounts (T0859) on an operator endpoint, traverse the Human-Machine Interface (HMI), and reach the OT User Directory Service before terminating at the Application Server. The paths vary in their mapped Through-stage activity, including privilege escalation, discovery, and execution, and in their Application Server outcomes, which include denial of service, data destruction, loss of availability, and theft of operational information. The modeled relationships identify the operator-monitoring and authentication or role-validation flows as consequential transitions across the OT System Trust Boundary. These shared dependencies could allow an incident involving an operator endpoint or directory service to affect Application Server availability, information integrity, or confidentiality.</p>
+        </div>
+    </div>
+    <h4 style='margin:12px 0 8px 0;color:#1e40af'>Individual Path Reviews (11 paths)</h4>
+    
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P1</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path starts with Valid Accounts (T0859) on the Operator Workstation and proceeds to the Human-Machine Interface (HMI) through the modeled monitoring-view relationship. The HMI provides the intermediate step toward the OT User Directory Service, where Exploitation for Privilege Escalation (T0890) could extend access beyond the initial account context. The path then reaches the Application Server, where Denial of Service (T0814) could inhibit a response function if the server becomes unavailable.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0890, T0814</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Privilege Escalation, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply IEC 62443 zone-and-conduit controls between the Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, and Application Server, allowing only approved services and communication flows.</li><li style='font-size:11px'>Use least-privilege accounts for operator and directory-service functions, and alert on unexpected privilege changes or authentication activity involving the Application Server.</li><li style='font-size:11px'>Use passive OT monitoring to baseline the modeled operator, HMI, and directory-service relationships and detect unexpected availability-impacting activity.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized inspection of network flow metadata associated with the modeled OT communications.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P2</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Thin Client Operator Terminal)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins with Valid Accounts (T0859) on the Thin Client Operator Terminal and proceeds through the modeled operator-monitoring relationship to the Human-Machine Interface (HMI). From the HMI, the modeled sequence reaches the OT User Directory Service, where Exploitation for Privilege Escalation (T0890) could increase the attacker’s access. The path terminates at the Application Server with Denial of Service (T0814), which could inhibit a response function if the server’s availability is disrupted.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Thin Client Operator Terminal, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0890, T0814</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Privilege Escalation, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict the Thin Client Operator Terminal to approved Human-Machine Interface (HMI) services and deny unnecessary communication from the operator environment to the OT User Directory Service and Application Server.</li><li style='font-size:11px'>Separate operator roles from directory-service administrative privileges, and alert on privilege changes or authentication activity outside approved operator workflows.</li><li style='font-size:11px'>Monitor Application Server availability and correlate service disruptions with unusual activity from the Thin Client Operator Terminal, HMI, or directory service.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8 for network intrusion detection on authorized OT monitoring points.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Dragos Platform for industrial asset visibility and threat detection.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Tenable OT Security for industrial asset inventory and security assessment.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P3</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>An attacker with the modeled Valid Accounts (T0859) foothold on the Operator Workstation could reach the Human-Machine Interface (HMI). The HMI stage is mapped to Graphical User Interface (T0823), followed by a modeled authentication and role-validation relationship with the OT User Directory Service. Exploitation for Privilege Escalation (T0890) at the directory-service stage could enable the subsequent path to the Application Server, where Denial of Service (T0814) could inhibit a response function.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0823, T0890, T0814</div>
+                <div><b>Dominant Tactics:</b> Persistence, Execution, Privilege Escalation, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Enforce authorization checks on HMI functions that initiate directory-service authentication or role-validation requests, and limit the Operator Workstation to approved HMI operations.</li><li style='font-size:11px'>Use distinct least-privilege roles for operator and directory-service administration, and alert on unexpected privilege elevation or access to the Application Server.</li><li style='font-size:11px'>Baseline HMI-to-directory and directory-to-server traffic with passive OT monitoring and investigate deviations associated with service disruption.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2 for authorized network communication monitoring and traffic analysis.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for IoT for OT network monitoring and threat detection.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P4</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The modeled Valid Accounts (T0859) activity on the Operator Workstation provides the initial foothold, followed by access to the Human-Machine Interface (HMI). Remote System Information Discovery (T0888) at the OT User Directory Service represents the next modeled Through-stage activity and could support identification of systems relevant to the path. The sequence reaches the Application Server, where Denial of Service (T0814) could inhibit a response function by disrupting server availability.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0888, T0814</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Discovery, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Limit the Operator Workstation and HMI to explicitly approved directory-service and Application Server communications using IEC 62443 zone-and-conduit controls.</li><li style='font-size:11px'>Monitor directory-service and network telemetry for discovery activity that does not match approved operator functions, and investigate unexpected connections to the Application Server.</li><li style='font-size:11px'>Alert on Application Server availability degradation and preserve relevant authentication and network records for incident response.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized inspection of network flow metadata associated with the modeled OT communications.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8 for network intrusion detection on authorized OT monitoring points.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P5</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path starts with Valid Accounts (T0859) on the Operator Workstation and advances through the Human-Machine Interface (HMI) to the OT User Directory Service. At the directory service, Network Connection Enumeration (T0840) is the modeled Discovery activity and could reveal communication relationships relevant to reaching the Application Server. The path ends with Denial of Service (T0814) against the Application Server, which could inhibit a response function if the service is disrupted.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0840, T0814</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Discovery, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Use deny-by-default conduits between the operator environment, OT User Directory Service, and Application Server, allowing only required and documented communication flows.</li><li style='font-size:11px'>Alert on unexpected network-connection enumeration and review whether the associated account and source asset are authorized for the observed activity.</li><li style='font-size:11px'>Use passive OT monitoring to identify changes in communication patterns and detect Application Server availability impacts.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Dragos Platform for industrial asset visibility and threat detection.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2 for authorized network communication monitoring and traffic analysis.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Tenable OT Security for industrial asset inventory and security assessment.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P6</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>With Valid Accounts (T0859) on the Operator Workstation, an attacker could progress to the Human-Machine Interface (HMI) and then the OT User Directory Service along the modeled path. Native API (T0834) is the directory-service execution technique mapped to this scenario. The modeled transition proceeds to the Application Server, where Denial of Service (T0814) could disrupt availability and inhibit a response function.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0834, T0814</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Execution, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict execution-capable directory-service operations to approved, least-privilege accounts and alert on unexpected Native API (T0834) activity in the modeled environment.</li><li style='font-size:11px'>Constrain communication from the HMI and OT User Directory Service to the Application Server to required services using zone-and-conduit firewall policy.</li><li style='font-size:11px'>Monitor the Application Server for availability loss and correlate events with operator, HMI, and directory-service activity.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for IoT for OT network monitoring and threat detection.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized inspection of network flow metadata associated with the modeled OT communications.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P7</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>Valid Accounts (T0859) on the Operator Workstation provide the modeled initial foothold, from which the path reaches the Human-Machine Interface (HMI) and OT User Directory Service. Scripting (T0853) is the directory-service execution activity mapped in this scenario. If that activity supports the modeled transition to the Application Server, Denial of Service (T0814) could affect server availability and inhibit a response function.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0853, T0814</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Execution, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply application allowlisting and least-privilege execution controls to the OT User Directory Service, with specific monitoring for unauthorized scripting activity.</li><li style='font-size:11px'>Restrict the Operator Workstation and HMI to approved directory-service and Application Server communications, and log denied as well as permitted connections.</li><li style='font-size:11px'>Establish passive monitoring and availability alerts for the Application Server so that service disruption can be detected and correlated with directory-service activity.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8 for network intrusion detection on authorized OT monitoring points.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Dragos Platform for industrial asset visibility and threat detection.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P8</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins with Valid Accounts (T0859) on the Operator Workstation, proceeds through the Human-Machine Interface (HMI), and reaches the OT User Directory Service. Execution through API (T0871) is the mapped execution technique at the directory service. The subsequent modeled outcome is Denial of Service (T0814) on the Application Server, which could inhibit a response function if the server’s availability is affected.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0871, T0814</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Execution, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Limit API execution and associated directory-service permissions to approved functions and service identities, and alert on activity outside the established baseline.</li><li style='font-size:11px'>Enforce IEC 62443 zone-and-conduit restrictions on the path from the Operator Workstation through the HMI and OT User Directory Service to the Application Server.</li><li style='font-size:11px'>Monitor Application Server service health and correlate availability events with API, authentication, and network activity in the preceding path.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Tenable OT Security for industrial asset inventory and security assessment.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2 for authorized network communication monitoring and traffic analysis.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for IoT for OT network monitoring and threat detection.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P9</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>An attacker using Valid Accounts (T0859) on the Operator Workstation could move through the Human-Machine Interface (HMI) to the OT User Directory Service. Exploitation for Privilege Escalation (T0890) is the mapped directory-service threat in this path and could provide greater access to the subsequent target. Data Destruction (T0809) at the Application Server could then inhibit a response function and impair the availability or integrity of information or services hosted there.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0890, T0809</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Privilege Escalation, Inhibit Response Function</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Use least-privilege access controls and separation of administrative duties for the OT User Directory Service and Application Server, and alert on unauthorized privilege changes.</li><li style='font-size:11px'>Maintain and regularly validate protected Application Server backups and recovery procedures so that required services and information can be restored after destructive activity.</li><li style='font-size:11px'>Restrict operator-to-directory and directory-to-server communication to approved services and monitor for unexpected file or service changes.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Dragos Platform for industrial asset visibility and threat detection.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8 for network intrusion detection on authorized OT monitoring points.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P10</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>Valid Accounts (T0859) on the Operator Workstation initiate the modeled sequence through the Human-Machine Interface (HMI) and OT User Directory Service. Exploitation for Privilege Escalation (T0890) is the directory-service threat in this path. The Application Server is then affected by Loss of Availability (T0826), which could interrupt its services and inhibit a response function that depends on the server.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0890, T0826</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Privilege Escalation, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply role-based access controls and least privilege across the operator, directory-service, and Application Server boundary, and review access rights for operational accounts.</li><li style='font-size:11px'>Configure monitored availability checks for the Application Server and establish an OT response procedure for loss of its services.</li><li style='font-size:11px'>Use passive network monitoring to detect unexpected authentication or communication activity along the modeled HMI-to-directory-to-server path.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Claroty Continuous Threat Detection (CTD) for OT network visibility and security assessment.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized inspection of network flow metadata associated with the modeled OT communications.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Tenable OT Security for industrial asset inventory and security assessment.</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P11</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> In(Operator Workstation)-&gt;Through(Human-Machine Interface (HMI))-&gt;Through(OT User Directory Service)-&gt;Out(Application Server)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins with Valid Accounts (T0859) on the Operator Workstation and proceeds through the Human-Machine Interface (HMI) to the OT User Directory Service. Exploitation for Privilege Escalation (T0890) is the modeled intermediate threat. At the Application Server, Theft of Operational Information (T0882) represents the Out-stage outcome; if operational information is accessible through this path, its unauthorized collection could expose sensitive operational information and reduce the confidentiality of that information.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Operator Workstation, Human-Machine Interface (HMI), OT User Directory Service, Application Server</div>
+                <div><b>Key Threats:</b> T0859, T0890, T0882</div>
+                <div><b>Dominant Tactics:</b> Persistence, Lateral Movement, Privilege Escalation, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict access to operational information on the Application Server to authorized roles, and log and review access to sensitive operational data.</li><li style='font-size:11px'>Separate operator and administrative privileges across the HMI, OT User Directory Service, and Application Server, and alert on unexpected privilege escalation.</li><li style='font-size:11px'>Use passive OT monitoring to detect unusual data-access patterns and unexpected communications from the operator environment to the Application Server.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2 for authorized network communication monitoring and traffic analysis.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for IoT for OT network monitoring and threat detection.</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian for passive ICS asset discovery and anomaly monitoring.</li></ul></div>
+        </div>
+        
+    
+
+    <h3 class="report-subheading">4-B. Functional-Level Threat Scenarios <span style="font-size:11px;color:#7c3aed;font-weight:normal">(AI-Generated)</span></h3>
+    <p class="small" style="color:#374151">Function-level threat scenarios derived from ICS-level paths. Each scenario maps an attack path to a specific ICS function or control process, with feasibility ratings and SFOP impact assessment.</p>
+    
+    <div class='card' style='margin-bottom:14px'>
+        <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
+            <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Functional-Level Analysis Summary</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The scenarios cover the reviewed operator-endpoint paths through the Human-Machine Interface (HMI) and OT User Directory Service to the Application Server. The availability scenarios address HTTP request processing on the Application Server, OIDC authentication and role-claim delivery, and operator-facing Perspective sessions. <span style="color:#000000">CVE-2026-62901 can disrupt request processing when the Application Server uses an affected .NET WebSocket component.</span> <span style="color:#000000">On an affected .NET runtime, CVE-2026-62909 can elevate local privileges. The resulting permissions determine the effect on service resources and hosted data.</span> For the modeled HTTP/HTTPS OIDC and Perspective conduits, HTTP/2 resource-exhaustion vulnerabilities are conditionally relevant when HTTP/2 and the affected implementations are used. CVE-2020-11080 concerns oversized SETTINGS frames processed by nghttp2; CVE-2024-28182 concerns continued decoding of excessive CONTINUATION frames after stream reset; CVE-2023-44487 concerns rapid HTTP/2 stream cancellation. CVE-2022-41717 and CVE-2023-39325 describe, respectively, excessive memory allocation from large header keys and resource exhaustion from rapidly created and reset streams in Go HTTP/2 servers. These distinct mechanisms could interrupt HMI sessions or OIDC exchanges. At the directory-service stage, CVE-2026-96222 describes improper certificate validation in AD FS that could undermine authentication-exchange integrity, and CVE-2026-97788 describes an AD FS information-disclosure condition that could support operational-information collection. Each CVE’s relevance depends on its documented affected component and version conditions. Across these paths, the principal functional consequences are disrupted server services or operator views, possible integrity compromise of authentication or hosted information, and disclosure of operational information. Remediation priorities are to update affected components, constrain permissions and request resources, validate authentication claims and certificates, and enforce IEC 62443 zone-and-conduit restrictions with OT monitoring.</p>
+        </div>
+
+        <div style='margin-top:8px;margin-bottom:4px'>
+            <b style='font-size:12px'>Priority Threats:</b> <span class='pill' style='background:#dc2626;color:white'>T0809</span><span class='pill' style='background:#dc2626;color:white'>T0826</span><span class='pill' style='background:#dc2626;color:white'>T0814</span><span class='pill' style='background:#dc2626;color:white'>T0882</span><span class='pill' style='background:#dc2626;color:white'>T0890</span><span class='pill' style='background:#dc2626;color:white'>T0859</span><span class='pill' style='background:#dc2626;color:white'>T0823</span><span class='pill' style='background:#dc2626;color:white'>T0853</span><span class='pill' style='background:#dc2626;color:white'>T0871</span><span class='pill' style='background:#dc2626;color:white'>T0834</span><span class='pill' style='background:#dc2626;color:white'>T0888</span><span class='pill' style='background:#dc2626;color:white'>T0840</span><span class='pill' style='background:#dc2626;color:white'>T0846</span>
+        </div>
+    </div>
+    <h4 style='margin:12px 0 8px 0;color:#7c3aed'>Threat Scenarios (10 total)</h4>
+    
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-001</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Application Server ASP.NET Core 10.0 <span style="color:#000000">HTTP request processing and availability</span></span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> HMI/SCADA</div>
+                <div><b>Source Paths:</b> P57, P58, P59, P60</div>
+                <div><b>Source Threats:</b> T0859, T0823, T0890, T0826</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> Application Server: Ubuntu 24.04 LTS; ASP.NET Core 10.0.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> Modeled HMI and directory-service HTTP/HTTPS OIDC exchanges; TLS 1.2.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The Application Server is expected to accept and complete application requests for dependent services. <span style="color:#000000">Excessive request processing could slow or prevent request completion, making server-backed functions unavailable.</span> Operators and service users could see failed or stalled application functions, and dependent authentication or role-validation exchanges could be delayed.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The modeled path begins with T0859 on an operator endpoint, proceeds through the HMI and OT User Directory Service, and reaches the Application Server under T0890 and T0826. That progression supplies the modeled access context for a reachable server interface. <span style="color:#000000">CVE-2026-62901 can disrupt request processing when the Application Server uses an affected .NET WebSocket component.</span></p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Loss of Application Server request availability could interrupt dependent application services and delay authentication or role-validation exchanges in the modeled chain. Operators could lose access to expected functions and need service restoration, causing operational delays and recovery expense. If server-backed functions support an operational response, their interruption could delay that response.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Disrupt Application Server HTTP request processing so dependent application services become unavaila</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Use the modeled valid-account foothold and traverse the HMI and OT User Directory Service relationships to reach an Application Server request interface.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Cause an affected .NET request handler to process input through the unchecked loop condition until request capacity is impaired.<br><span style='color:#6b7280'>CVE: CVE-2026-62901 | Feasibility: Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Application Server HTTP request processing shall <span style="color:#000000">bound request size</span>, execution time, concurrency, and per-client resource consumption.</li><li style='font-size:11px'>CSR-002: Access to Application Server request interfaces shall be limited to approved identities and conduits, with service health monitored independently of application responses.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style="color:#000000">If MVC is used, verify the CVE-2026-133298 fix (upstream ASP.NET Core 10.0.16). Enforce request-size and execution limits.</span></li><li style='font-size:11px'>Use IEC 62443 zone-and-conduit controls to allow only required HMI, directory-service, and Application Server flows; alert on abnormal request rates and resource exhaustion.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'><span style="color:#000000">CVE-2026-62901 is relevant if the Application Server uses an affected .NET WebSocket component for the modeled requests.</span></li><li style='font-size:11px;color:#d97706'>The modeled path maps availability outcomes to the Application Server, supporting application-service disruption without implying direct PLC or process manipulation.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-002</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Application Server .NET request-loop termination and service availability</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> HMI/SCADA</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P4, P5, P6, P7, P8, P13, P14, P15, P16</div>
+                <div><b>Source Threats:</b> T0859, T0823, T0888, T0840, T0846, T0890, T0814</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> Application Server: Ubuntu 24.04 LTS; ASP.NET Core 10.0.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> Modeled HTTP/HTTPS OIDC and application exchanges; TLS 1.2.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Application Server request handling is expected to complete application operations and remain available. <span style="color:#000000">Excessive loop processing could delay or stop requests.</span> Users could experience failed application operations, while dependent authentication or role-validation functions could become delayed if they rely on the affected service.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P1–P8 and P13–P16 begin with T0859 on an operator endpoint or thin client, continue through the HMI, and reach the directory-service and Application Server stages. Discovery activity can identify systems and communication relationships; the path then maps T0814 at the Application Server. <span style="color:#000000">CVE-2026-62901 can disrupt request processing when the Application Server uses an affected .NET WebSocket component.</span></p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>An Application Server request outage could interrupt server-backed application functions and delay operator access to services needed for operational work. Recovery may require service restart or restoration and could increase downtime and incident-response costs. Where an operational response depends on the affected functions, disruption could delay that response.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Make Application Server requests fail or stall through network-driven resource exhaustion.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Progress from the modeled valid account through the HMI and OT User Directory Service relationship to a reachable Application Server request function.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Exercise the .NET unchecked loop condition with input that causes excessive request processing.<br><span style='color:#6b7280'>CVE: CVE-2026-62901 | Feasibility: Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Application Server request handlers shall enforce bounded execution time, <span style="color:#000000">input validation and resource quotas</span>.</li><li style='font-size:11px'>CSR-002: Only approved HMI, directory-service, and operator conduits shall reach server request interfaces, with permitted and denied activity logged.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style="color:#000000">Apply the CVE-2026-62901 update to affected .NET runtimes and configure per-request resource limits.</span></li><li style='font-size:11px'>Apply IEC 62443 zone-and-conduit restrictions and passive OT monitoring to detect anomalous request behavior and service degradation.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The target&#x27;s ASP.NET Core 10.0 implementation and mapped Application Server availability outcomes make both .NET availability vulnerabilities technically relevant under their affected-version and request-path conditions.</li><li style='font-size:11px;color:#d97706'>The paths&#x27; discovery stages can support target identification, while the modeled endpoint relationship supplies the route to the server request function.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Tenable OT Security</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-003</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>HMI-to-OT User Directory Service HTTP/2 OIDC authentication and role-validation availability</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Access Control</div>
+                <div><b>Source Paths:</b> P3, P4, P7, P8, P15, P16</div>
+                <div><b>Source Threats:</b> T0859, T0823, T0888, T0846, T0890, T0814</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> HMI: Ubuntu 22.04 LTS; Ignition SCADA 8.1 Perspective Gateway.; OT User Directory Service: Windows Server 2022; Active Directory Federation Services (AD FS).</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> HTTP/HTTPS OIDC authentication and role validation; TLS 1.2.; HTTP/2 is a conditional transport prerequisite for the listed HTTP/2 CVEs.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> HMI: Ubuntu 22.04 LTS ICS / OT Control Application.; Directory service: Windows Server 2022; AD FS.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The expected function is to validate operator identity and role claims between the HMI and OT User Directory Service. HTTP/2 resource exhaustion could delay or prevent authentication responses, leaving the HMI unable to complete role validation and the modeled subsequent Application Server access. Operators could see failed or stalled sessions instead of expected application access.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The modeled paths place valid-account activity at an operator endpoint before HMI activity and the directory-service authentication exchange. The conduit is documented as HTTP/HTTPS with TLS 1.2; the three CVEs require HTTP/2 use, and two specifically require affected nghttp2. CVE-2020-11080 concerns repeated oversized SETTINGS frame payloads that consume CPU. CVE-2024-28182 concerns unbounded CONTINUATION-frame decoding after stream reset, also consuming CPU. CVE-2023-44487 concerns rapid creation and cancellation of streams that exhaust server resources. These mechanisms are distinct, can occur independently, and overlap in their effect on OIDC availability. If the endpoint and transport meet the documented conditions, the resulting resource pressure could stall authentication and role validation and prevent the modeled role result from progressing to the Application Server.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unavailable authentication or role validation could prevent operators from establishing or maintaining expected HMI-backed access to Application Server functions. This may delay operational response and require service recovery or manual troubleshooting. Repeated interruption could cause significant operational disruption and recovery expense.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Interrupt OIDC authentication and role validation between the HMI and OT User Directory Service.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Reach the modeled HMI-to-directory HTTP/HTTPS conduit after the valid-account and HMI stages.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When HTTP/2 and affected nghttp2 are in use, repeatedly send oversized SETTINGS payloads to consume CPU and stall OIDC processing.<br><span style='color:#6b7280'>CVE: CVE-2020-11080 | Feasibility: Medium</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When HTTP/2 and affected nghttp2 are in use, cause excessive CONTINUATION-frame decoding after stream reset and consume CPU needed for OIDC processing.<br><span style='color:#6b7280'>CVE: CVE-2024-28182 | Feasibility: Medium</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When HTTP/2 is used, rapidly create and cancel streams to exhaust server resources and interrupt authentication exchanges.<br><span style='color:#6b7280'>CVE: CVE-2023-44487 | Feasibility: Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: OIDC authentication services shall bound HTTP/2 SETTINGS entries, CONTINUATION frames, stream resets, and concurrent processing.</li><li style='font-size:11px'>CSR-002: The HMI-to-directory conduit shall permit only approved authentication traffic and retain telemetry sufficient to detect service degradation and anomalous resets.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Update nghttp2 and HTTP/2 server components to address CVE-2020-11080, CVE-2024-28182, and CVE-2023-44487 where applicable.</li><li style='font-size:11px'>Apply IEC 62443 zone-and-conduit controls to the OIDC exchange and monitor authentication latency, frame anomalies, resets, and resource utilization.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The documented OIDC conduit establishes the affected authentication function; HTTP/2-specific applicability depends on negotiation and the implementation used by the endpoint.</li><li style='font-size:11px;color:#d97706'>The Application Server is downstream of the role-result exchange in the modeled path, so authentication-service interruption can block that progression.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Claroty Continuous Threat Detection (CTD)</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-004</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>OT User Directory Service to Application Server HTTP/2 OIDC role-result delivery availability</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Access Control</div>
+                <div><b>Source Paths:</b> P1, P2, P5, P6, P9, P10, P13, P14</div>
+                <div><b>Source Threats:</b> T0859, T0888, T0840, T0846, T0890, T0814</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> OT User Directory Service: Windows Server 2022; AD FS.; Application Server: Ubuntu 24.04 LTS; ASP.NET Core 10.0.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> HTTP/HTTPS OIDC authentication and role claims; TLS 1.2.; HTTP/2 is a conditional transport prerequisite for the listed HTTP/2 CVEs.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Directory: Windows Server 2022; AD FS.; Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The expected function is to deliver authentication and role claims from the OT User Directory Service to the Application Server. HTTP/2 resource exhaustion could delay or stop that exchange, causing role-dependent requests to fail and impairing the modeled server access. Users would see authentication failures or unavailable application functions.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The path places operator endpoint access and HMI activity before directory-service discovery and the Application Server outcome. The directory-to-server conduit carries OIDC authentication and role claims over HTTP/HTTPS with TLS 1.2. CVE-2022-41717 describes memory growth from very large HTTP/2 header keys in Go servers. CVE-2023-39325 describes resource exhaustion when rapidly created and reset streams leave in-flight handlers active. CVE-2023-44487 describes HTTP/2 rapid stream cancellation as a protocol-level denial-of-service mechanism. The first two require an affected Go HTTP/2 server; the third requires HTTP/2 service exposure. The mechanisms are independent and can overlap in resource effects, potentially delaying or preventing the modeled role result and disrupting Application Server access.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Failure of role-result delivery could block users from reaching server-backed application functions and extend disruption along the modeled path. Operators may need alternate access procedures or service recovery, delaying operational tasks and increasing incident-response costs. Services could remain unavailable until resource pressure subsides or the affected endpoint is restored.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Prevent directory-service authentication and role claims from reaching the Application Server.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Reach the modeled directory-service-to-Application Server role-result conduit after the operator endpoint, HMI, and directory-service stages.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When an affected Go HTTP/2 server handles the exchange, send very large header keys across connections until memory pressure impairs service.<br><span style='color:#6b7280'>CVE: CVE-2022-41717 | Feasibility: Medium</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When an affected Go HTTP/2 server handles the exchange, rapidly create and reset streams so in-flight handlers accumulate and consume resources.<br><span style='color:#6b7280'>CVE: CVE-2023-39325 | Feasibility: Medium</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When HTTP/2 is used, rapidly create and cancel streams to exhaust server resources and interrupt role-result delivery.<br><span style='color:#6b7280'>CVE: CVE-2023-44487 | Feasibility: Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Role-claim delivery shall remain available under bounded header sizes, connection counts, stream counts, and concurrent handler limits.</li><li style='font-size:11px'>CSR-002: Directory-to-server OIDC traffic shall be constrained to approved services and correlated with authentication and application-service health records.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply Go and HTTP/2 library updates addressing CVE-2022-41717, CVE-2023-39325, and CVE-2023-44487 where the affected implementations are deployed.</li><li style='font-size:11px'>Enforce header-size, connection, stream, and handler limits; use IEC 62443 zone-and-conduit policy and monitor abnormal reset patterns.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The modeled conduit carries OIDC authentication and role claims, so network-level availability loss at this stage can prevent the Application Server from receiving authentication results.</li><li style='font-size:11px;color:#d97706'>The Go-specific CVEs apply conditionally where an affected Go HTTP/2 server implements the endpoint; the Application Server&#x27;s ASP.NET Core runtime does not itself establish that condition.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Dragos Platform</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-005</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Ignition Perspective HTTP/2 operator and read-only monitoring session availability</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> HMI/SCADA</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P4, P5, P6, P7, P8, P13, P14, P15, P16</div>
+                <div><b>Source Threats:</b> T0859, T0823, T0888, T0840, T0846, T0890, T0814</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> Operator Workstation: Windows 11 IoT Enterprise LTSC 2024; Ignition Perspective Workstation 8.1.; Thin Client Operator Terminal: Ubuntu 24.04 LTS; Ignition Perspective Read-only Client.; HMI: Ubuntu 22.04 LTS; Ignition SCADA 8.1 Perspective Gateway.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> Operator and read-only monitoring sessions use HTTP/HTTPS; TLS 1.2.; HTTP/2 is a conditional transport prerequisite.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Operator endpoint: Windows 11 IoT Enterprise LTSC 2024.; Thin client: Ubuntu 24.04 LTS.; HMI: Ubuntu 22.04 LTS.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The Perspective Gateway is expected to provide operator and read-only monitoring views. HTTP/2 resource exhaustion could make sessions slow or unavailable, depriving users of the HMI view and impeding access to the modeled directory-service and Application Server stages. Operators would see failed or stalled views rather than a direct change to process values.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The operator and thin-client relationships are explicitly modeled as Perspective monitoring sessions that lead to the HMI. The session interfaces are HTTP/HTTPS with TLS 1.2; the listed HTTP/2 CVEs apply when HTTP/2 is negotiated. CVE-2023-44487 concerns rapid creation and cancellation of streams that exhaust server resources. CVE-2024-28182 concerns excessive CONTINUATION-frame decoding after a stream reset in affected nghttp2, and CVE-2020-11080 concerns repeated oversized SETTINGS payloads processed by affected nghttp2. Each is a separate mechanism; their consequences overlap at the Perspective session function, where resource exhaustion could prevent operator and read-only views from loading or updating.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Loss of operator or read-only monitoring views could delay recognition of system status and hinder access to server-backed functions along the reviewed path. Operators may need alternate monitoring or service recovery, causing recoverable process disruption, response delays, and operational recovery costs.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Disable Perspective operator and read-only monitoring views needed for the modeled Application Serve</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Use the modeled operator or thin-client session relationship to reach an HMI HTTP/HTTPS service.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When HTTP/2 is active, rapidly create and cancel streams to exhaust server resources and disrupt Perspective sessions.<br><span style='color:#6b7280'>CVE: CVE-2023-44487 | Feasibility: Medium</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When affected nghttp2 handles HTTP/2 sessions, cause continued CONTINUATION-frame decoding after reset and consume gateway CPU.<br><span style='color:#6b7280'>CVE: CVE-2024-28182 | Feasibility: Medium</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] When affected nghttp2 handles HTTP/2 sessions, repeatedly send oversized SETTINGS payloads and consume gateway CPU.<br><span style='color:#6b7280'>CVE: CVE-2020-11080 | Feasibility: Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Perspective session services shall bound concurrent streams, request resets, SETTINGS entries, and CONTINUATION-frame processing.</li><li style='font-size:11px'>CSR-002: Operator and read-only HMI conduits shall be limited to approved session services and monitored for view loss and abnormal HTTP/2 behavior.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Update the HTTP/2 implementation used by the Perspective service to address CVE-2023-44487, CVE-2024-28182, and CVE-2020-11080 where applicable.</li><li style='font-size:11px'>Apply IEC 62443 zone-and-conduit controls and passive OT monitoring to alert on session resets, gateway resource saturation, and HMI view loss.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The Operator Workstation and Thin Client Operator Terminal edges identify Perspective monitoring sessions, making HMI view availability a supported functional consequence.</li><li style='font-size:11px;color:#d97706'>The HTTP/2 vulnerabilities are conditional on HTTP/2 negotiation and use of the relevant affected implementation.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Claroty Continuous Threat Detection (CTD)</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-006</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>AD FS certificate validation for OIDC authentication and role claims</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Low (18)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Medium</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Access Control</div>
+                <div><b>Source Paths:</b> P3, P4, P7, P8, P15, P16</div>
+                <div><b>Source Threats:</b> T0859, T0823, T0888, T0846, T0890, T0814</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> OT User Directory Service: Windows Server 2022; Active Directory Federation Services (AD FS).</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> HTTP/HTTPS OIDC authentication and role claims; TLS 1.2.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Windows Server 2022; Active Directory Federation Services (AD FS).</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The expected function is to authenticate users and convey trustworthy role claims to the Application Server. Certificate-validation spoofing or a Kerberos authentication bypass could make the resulting identity context unreliable. The Application Server could then apply access decisions to an improperly authenticated exchange, affecting the integrity of access control and potentially exposing functions or information to an unauthorized role.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The paths model valid-account activity at an operator endpoint, HMI activity, and directory-service authentication before the Application Server role-result stage. The OIDC conduit carries authentication and role claims over HTTP/HTTPS with TLS 1.2. CVE-2026-96222 affects certificate validation in AD FS and could allow network spoofing when a documented affected .NET Framework component is present. Separately, CVE-2026-85844 describes a Windows Kerberos authentication bypass using an alternate path or channel on affected Windows releases. If the modeled authentication function relies on the affected mechanism, either vulnerability could undermine identity assurance; they are independent, conditional paths rather than a required exploit chain. Untrustworthy identity or role information could affect downstream Application Server authorization decisions.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Integrity loss in authentication or role claims could cause the Application Server to apply access decisions to an untrusted identity or role. Unauthorized access to application functions or operational information could require account review, credential resets, and service recovery. If a role permits access to sensitive operational information, the incident could also cause confidentiality and operational impacts.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Undermine the integrity of authentication or role claims used by the Application Server.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Progress through the modeled valid-account and HMI stages to reach the OT User Directory Service authentication exchange.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Under affected AD FS/.NET Framework conditions, exploit improper certificate validation to spoof or influence the peer used for OIDC authentication or role claims.<br><span style='color:#6b7280'>CVE: CVE-2026-96222 | Feasibility: Low</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Under affected Windows Kerberos conditions, use the vulnerable alternate authentication path to bypass the expected network authentication context.<br><span style='color:#6b7280'>CVE: CVE-2026-85844 | Feasibility: Low</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: AD FS shall validate certificate chains, names, validity periods, and trust anchors for every OIDC-related network exchange.</li><li style='font-size:11px'>CSR-002: The Application Server shall validate token signature, issuer, audience, expiry, and role claims independently before granting access.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply security updates addressing CVE-2026-96222 and CVE-2026-85844 to affected AD FS/.NET Framework or Windows Kerberos components.</li><li style='font-size:11px'>Use authenticated encrypted zone-and-conduit flows, server-side authorization, and OT monitoring for unexpected certificates, authentication channels, or role-claim changes in alignment with IEC 62443 controls.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The directory-service asset is identified as AD FS, and the modeled conduit carries OIDC authentication and role claims, establishing functional relevance for authentication-integrity vulnerabilities.</li><li style='font-size:11px;color:#d97706'>CVE-2026-96222 depends on an affected .NET Framework component; CVE-2026-85844 depends on an affected Windows Kerberos release and reachable alternate authentication path.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-007</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Application Server .NET 10.0 local privilege boundary for hosted operational data integrity</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> HMI/SCADA</div>
+                <div><b>Source Paths:</b> P29, P30, P31, P32, P49, P50, P51, P52, P53, P54, P55, P56</div>
+                <div><b>Source Threats:</b> T0859, T0823, T0853, T0871, T0834, T0890, T0809</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> Modeled operator-to-HMI-to-directory-to-server path; local execution is a prerequisite for the listed local vulnerabilities.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Application Server data and service files are expected to remain intact and available to dependent functions. Local privilege elevation or code execution could permit changes to or deletion of hosted operational information when the resulting identity has the required permissions. Users could encounter missing or altered information and failures in server functions that depend on it.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P29–P32 and P49–P56 begin with T0859, pass through the HMI, and model directory-service privilege escalation or execution before T0809 at the Application Server. The target runs ASP.NET Core 10.0 on Ubuntu 24.04 LTS. <span style="color:#000000">CVE-2026-62909 can elevate local privileges on an affected .NET runtime. Any resulting change to hosted data depends on the elevated identity&#x27;s file and data permissions.</span></p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Destruction or alteration of hosted operational information could cause Application Server functions to fail, remove information needed for operational work, and require restoration from protected backups. Incomplete or delayed recovery could interrupt operations and create recovery costs. The modeled data damage could impair response activities, while the supplied architecture does not associate the Application Server directly with a specific PLC control or safety function.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Alter or destroy operational information hosted by the Application Server after progressing through </p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Use the modeled valid account and HMI/directory-service sequence, including execution or privilege-escalation activity, to obtain local execution on the Application Server.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Exploit the .NET local privilege-elevation condition to obtain greater access before modifying or deleting hosted operational information.<br><span style='color:#6b7280'>CVE: CVE-2026-62909 | Feasibility: Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Application Server service identities shall have only the minimum read/write permissions required for assigned functions.</li><li style='font-size:11px'>CSR-002: Operational information and service configuration shall be protected against unauthorized modification and recoverable from validated, access-controlled backups.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style="color:#000000">If sudo is installed, verify the CVE-2025-32463 fix (Ubuntu USN-7604-1). Restrict access to runtime, application, and operational-data files.</span></li><li style='font-size:11px'>Enforce least privilege and separation of duties, protect backup repositories, and alert on bulk deletion or unexpected file changes using IEC 62443 integrity and zone-and-conduit controls.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The graph maps data destruction to the Application Server after directory-service activity, and the target&#x27;s ASP.NET Core 10.0 runtime makes the local .NET vulnerabilities relevant under their runtime and execution prerequisites.</li><li style='font-size:11px;color:#d97706'>Potential file or data destruction depends on the permissions of the process or elevated identity.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Greenbone/OpenVAS</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Binwalk 2.4</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-008</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Application Server .NET local privilege separation for availability-critical service processes</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> HMI/SCADA</div>
+                <div><b>Source Paths:</b> P57, P58, P59, P60, P69, P70, P71, P72, P73, P74, P75, P76</div>
+                <div><b>Source Threats:</b> T0859, T0823, T0846, T0890, T0834, T0826</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> Modeled local attack path reaches the Application Server after operator, HMI, and directory-service stages.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Application Server processes are expected to remain available and operate with restricted privileges. Local privilege elevation or code execution could expand control over service processes or required files. Service interruption could make the Application Server unavailable to dependent functions and prevent completion of modeled application requests.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P57–P76 model valid-account access through the HMI and directory service, followed by privilege escalation or execution and T0826 at the Application Server. <span style="color:#000000">CVE-2026-62909 can elevate local privileges on an affected .NET runtime. Any resulting interruption depends on which service resources the elevated identity can access.</span></p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Application Server service disruption could interrupt server-backed functions and prevent users from completing expected application requests. Operators could experience delayed operational work and require service restoration, with associated downtime and recovery costs. If the affected service supports a response activity, interruption could delay that response until availability is restored.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Disrupt Application Server services through local privilege escalation or code execution after the m</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Progress through valid-account access, HMI, and directory-service stages to obtain local execution on the Application Server.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Trigger the .NET uncaught-exception privilege-elevation condition and use the elevated context to disrupt a service process or required files.<br><span style='color:#6b7280'>CVE: CVE-2026-62909 | Feasibility: Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Application Server services shall run under non-administrative identities with narrowly scoped process, file, and service-control permissions.</li><li style='font-size:11px'>CSR-002: Privilege changes and service-state changes shall be logged and monitored, with a tested recovery procedure for critical application services.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style="color:#000000">Apply the CVE-2026-62909 update to affected .NET runtimes and restrict local execution paths.</span></li><li style='font-size:11px'>Use least privilege, application allowlisting, protected service configuration, and IEC 62443 zone-and-conduit controls; alert on privilege elevation and unexpected service stops.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The graph maps T0826 to the Application Server after privilege-escalation or execution activity, and the target&#x27;s ASP.NET Core 10.0 runtime makes the CVEs relevant under their affected-version and execution prerequisites.</li><li style='font-size:11px;color:#d97706'>Service availability impact depends on the identity&#x27;s ability to control an affected process or its required files.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Greenbone/OpenVAS</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-009</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>AD FS authentication-service information disclosure affecting OIDC role-claim confidentiality</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Access Control</div>
+                <div><b>Source Paths:</b> P85, P86, P87, P88, P89, P90, P91, P92, P93, P94, P95, P96, P97, P98, P99, P100, P101, P102, P103, P104, P105, P106, P107, P108, P109, P110, P111, P112</div>
+                <div><b>Source Threats:</b> T0859, T0823, T0888, T0840, T0846, T0890, T0834, T0853, T0871, T0882</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> OT User Directory Service: Windows Server 2022; AD FS.; Application Server: Ubuntu 24.04 LTS; ASP.NET Core 10.0.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> HTTP/HTTPS OIDC authentication and role claims; TLS 1.2.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Directory: Windows Server 2022; AD FS.; Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The expected function is to provide authentication decisions and role claims only to authorized consumers. An observable response discrepancy could disclose authentication-service information, while certificate-validation spoofing could expose or influence authentication exchanges. These confidentiality effects could support the modeled collection of operational information; the certificate-validation vulnerability also carries an integrity consequence for the exchange.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P85–P112 model theft of operational information at the Application Server after valid-account access through the HMI and directory service. The directory-to-server conduit carries OIDC authentication and role claims over HTTP/HTTPS with TLS 1.2. CVE-2026-97788 affects AD FS and documents information disclosure through observable response differences; if the affected .NET Framework condition is present, comparing endpoint responses could reveal information useful to the T0882 objective. CVE-2026-96222 separately describes improper certificate validation in AD FS, which could permit network spoofing and expose or influence authentication information under its affected component conditions. The CVEs have distinct mechanisms; their effects could complement one another by revealing endpoint behavior and exposing exchange content, without requiring a combined exploit chain.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Disclosure of authentication-service or role-exchange information could reveal operational access relationships and support unauthorized collection of Application Server operational information. Exposure of sensitive operational information could cause business and operational consequences through loss of confidentiality and subsequent misuse. The modeled information is operational information rather than personal data.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Disclose authentication-service or role-exchange information during the modeled operational-informat</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Use the modeled valid-account and HMI sequence to reach an AD FS network-facing authentication function.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Under affected AD FS/.NET Framework conditions, compare network responses and collect information disclosed through the observable discrepancy.<br><span style='color:#6b7280'>CVE: CVE-2026-97788 | Feasibility: Medium</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Under affected AD FS/.NET Framework conditions, exploit improper certificate validation to spoof a peer and obtain authentication-exchange information.<br><span style='color:#6b7280'>CVE: CVE-2026-96222 | Feasibility: Low</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: AD FS responses shall not expose sensitive authentication or role information through distinguishable error behavior, and certificates shall be strictly validated.</li><li style='font-size:11px'>CSR-002: Access to Application Server operational information and OIDC claims shall be limited to authorized roles and logged for review.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply security updates addressing CVE-2026-97788 and CVE-2026-96222 to affected AD FS/.NET Framework components; normalize externally observable authentication responses and enforce certificate validation.</li><li style='font-size:11px'>Enforce least-privilege role claims, protect OIDC exchanges with authenticated TLS, and monitor unusual directory and operational-data access using IEC 62443 zone-and-conduit controls.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The graph maps T0882 to the Application Server and the AD FS conduit carries authentication and role claims, making AD FS information disclosure and certificate-validation weaknesses relevant to collection along the modeled path.</li><li style='font-size:11px;color:#d97706'>Both CVEs depend on their documented affected .NET Framework conditions; the specific information exposed depends on the AD FS endpoint behavior.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-010</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Application Server .NET origin validation for network-delivered operational information</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (11)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Access Control</div>
+                <div><b>Source Paths:</b> P1, P2, P5, P6, P9, P10, P13, P14, P17, P18, P21, P22, P25, P26</div>
+                <div><b>Source Threats:</b> T0859, T0888, T0840, T0846, T0834, T0853, T0871, T0890, T0814</div>
+            </div>
+            <div style='background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;padding:8px;margin-bottom:8px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Component Details</p><div style='font-size:11px;color:#374151;margin:2px 0'><b>Software:</b> Application Server: Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Interfaces:</b> Modeled HTTP/HTTPS application and OIDC exchanges; TLS 1.2.</div><div style='font-size:11px;color:#374151;margin:2px 0'><b>Asset_Kind:</b> Ubuntu 24.04 LTS; C# / .NET ASP.NET Core 10.0.</div></div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The expected function is to serve Application Server information only to properly authorized consumers. Incorrect origin validation could allow an unauthorized requester to obtain endpoint information, while improper removal of sensitive data could expose information during storage or transfer. Both mechanisms reduce confidentiality of operational information, though they operate at different stages of request and response handling.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The paths that model T0882 place Application Server access after valid-account activity, the HMI, and directory-service discovery, execution, or privilege escalation. The Application Server runs ASP.NET Core 10.0 and has modeled HTTP/HTTPS relationships. CVE-2026-58649 documents a .NET network origin-validation error that can disclose information when an affected runtime and endpoint behavior are involved. CVE-2026-62900 documents improper removal of sensitive information before storage or transfer in .NET; a response handled by an affected runtime could therefore disclose data that should have been removed. These are distinct, independently exploitable confidentiality weaknesses. Either could support operational-information collection through an affected server endpoint, and their effects could overlap if both relevant code paths process the same data.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized disclosure of operational information could reveal system or process-related details and support further misuse of the reviewed access path. Exposure could cause business and operational consequences through loss of confidentiality and subsequent misuse of the information. The modeled data is operational information; the described consequences do not require personal-data exposure.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Collect operational information through an Application Server endpoint affected by .NET origin valid</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px;margin-bottom:4px'>[AND] Progress through the modeled operator, HMI, and directory-service path to reach an Application Server network endpoint.<br><span style='color:#6b7280'>Feasibility: High</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Under affected .NET runtime conditions, exploit incorrect origin validation to obtain information returned to an unauthorized network requester.<br><span style='color:#6b7280'>CVE: CVE-2026-58649 | Feasibility: Medium</span></li><li style='font-size:11px;margin-bottom:4px'>[OR] Under affected .NET runtime conditions, obtain information that was not properly removed before storage or transfer.<br><span style='color:#6b7280'>CVE: CVE-2026-62900 | Feasibility: Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Application Server endpoints shall validate request origin and independently enforce authorization for every protected data response.</li><li style='font-size:11px'>CSR-002: Sensitive operational information shall be removed or minimized before storage and transfer, and access shall be limited to role-authorized identities.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply the security updates addressing CVE-2026-58649 and CVE-2026-62900 to affected .NET runtime deployments and implement explicit server-side origin and authorization checks.</li><li style='font-size:11px'>Restrict Application Server access through IEC 62443 zone-and-conduit policy, monitor unusual data-access patterns, and review OIDC role claims against least-privilege requirements.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The Application Server is documented as ASP.NET Core 10.0 and the two CVEs describe .NET network information-disclosure behaviors, making them relevant when affected runtime releases and corresponding endpoint or data-handling conditions apply.</li><li style='font-size:11px;color:#d97706'>The graph&#x27;s T0882 outcome supports operational-information confidentiality impact; the exact disclosure scope depends on the protected data processed by an affected endpoint.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nozomi Networks Guardian</li></ul></div>
+        </div>
+        
+
+    
+
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">5</span> Attack Feasibility Rating – Risk Treatment Decision</h2>
+    <div class="card">
+        <span class="pill">Mode: local</span>
+        <span class="pill">Derived CAL: CAL3</span>
+        <span class="pill">Impact Basis: Severe</span>
+    </div>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:12%"><col style="width:12%"><col style="width:10%"><col style="width:36%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Feasibility</th>
+                <th>Risk Level</th>
+                <th>CAL</th>
+                <th>Risk Treatment Decision</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T0888</td>
+            <td>Remote System Information Discovery</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Limit the information exposed through accessible interfaces and review unusual discovery activity. Verify the control on the interfaces serving OT User Directory Service.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Limit access to system inventories and monitor unexpected system-information queries.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0871</td>
+            <td>Execution through API</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Restrict changes to approved roles and alert on unexpected deviations from the approved configuration. Verify the control on the interfaces serving OT User Directory Service.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Apply the CVE-2026-62909 update to affected .NET runtimes and restrict access to runtime, application, and operational-data files.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0859</td>
+            <td>Valid Accounts</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Review allowed connections at the trust boundary and monitor traffic that falls outside the intended communication pattern. Verify the control on the interfaces serving Human-Machine Interface (HMI), Operator Workstation, Thin Client Operator Terminal.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control"><span style="color:#000000">Enforce least privilege for operator accounts and monitor unexpected sign-ins or privilege changes.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0823</td>
+            <td>Graphical User Interface</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Restrict changes to approved roles and alert on unexpected deviations from the approved configuration. Verify the control on the interfaces serving Human-Machine Interface (HMI).">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Restrict HMI sessions to authorized operators and audit unexpected GUI activity.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0853</td>
+            <td>Scripting</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Restrict changes to approved roles and alert on unexpected deviations from the approved configuration. Verify the control on the interfaces serving OT User Directory Service.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Apply the CVE-2026-62909 update to affected .NET runtimes and restrict access to runtime, application, and operational-data files.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0890</td>
+            <td>Exploitation for Privilege Escalation</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Review privileged roles, minimize standing permissions, and alert on unexpected privilege or credential changes. Verify the control on the interfaces serving OT User Directory Service.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Restrict elevated roles and alert on unexpected privilege changes.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0846</td>
+            <td>Remote System Discovery</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Limit the information exposed through accessible interfaces and review unusual discovery activity. Verify the control on the interfaces serving OT User Directory Service.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Restrict system discovery across OT zones and monitor unusual enumeration.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0834</td>
+            <td>Native API</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Restrict changes to approved roles and alert on unexpected deviations from the approved configuration. Verify the control on the interfaces serving OT User Directory Service.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Apply the CVE-2026-62909 update to affected .NET runtimes and restrict access to runtime, application, and operational-data files.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0840</td>
+            <td>Network Connection Enumeration</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Limit the information exposed through accessible interfaces and review unusual discovery activity. Verify the control on the interfaces serving OT User Directory Service.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Restrict access to connection inventories and monitor unusual enumeration.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T1701</td>
+            <td>Command and Scripting Interpreter</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Restrict changes to approved roles and alert on unexpected deviations from the approved configuration. Verify the control on the interfaces serving Application Server.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Restrict changes to approved roles and alert on unexpected deviations from the approved configuration. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T0872</td>
+            <td>Indicator Removal on Host</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Protect audit records and alert on changes to logging or monitoring configuration. Verify the control on the interfaces serving Application Server.">Reduce and define cybersecurity goals. <span class="report-control">Protect audit records and alert on changes to logging or monitoring configuration. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T0819</td>
+            <td>Exploit Public-Facing Application</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T0866</td>
+            <td>Exploitation of Remote Services</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T0886</td>
+            <td>Remote Services</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1694</td>
+            <td>Insecure Credentials</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1694.001</td>
+            <td>Default Credentials</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1694.002</td>
+            <td>Hardcoded Credentials</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T0862</td>
+            <td>Supply Chain Compromise</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL3</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T0807</td>
+            <td>Command-Line Interface</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Restrict changes to approved roles and alert on unexpected deviations from the approved configuration. Verify the control on the interfaces serving Application Server.">Reduce and define cybersecurity goals. <span class="report-control">Restrict changes to approved roles and alert on unexpected deviations from the approved configuration. Verify the control on the interfaces serving Application Server.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T0814</td>
+            <td>Denial of Service</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Application Server.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Apply the CVE-2026-62901 update to affected .NET runtimes and configure per-request resource limits.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0809</td>
+            <td>Data Destruction</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Application Server.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Apply the CVE-2026-62909 update to affected .NET runtimes and restrict access to runtime, application, and operational-data files.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0826</td>
+            <td>Loss of Availability</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Application Server.">Reduce and define cybersecurity goals. <span class="report-control"><span style="color:#000000">Apply the CVE-2026-62901 update to affected .NET runtimes and enforce request-size and execution limits.</span></span></td>
+        </tr>
+        
+        <tr>
+            <td>T0882</td>
+            <td>Theft of Operational Information</td>
+            <td>Low</td>
+            <td>High</td>
+            <td>CAL3</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Application Server.">Reduce and define cybersecurity goals. <span class="report-control">Apply security updates addressing CVE-2026-97788 and CVE-2026-96222 to affected AD FS/.NET Framework components; normalize externally observable authentication responses and enforce certificate validation.</span></td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+
+
+
+
+
+  </body>
+</html>

@@ -1,0 +1,1293 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>TARA Report for Concept Phase</title>
+    <style>
+        @page { size: A4 portrait; margin: 16mm 14mm; }
+        body { font-family: Arial, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.45; font-size: 13px; background: #f5f7fb; }
+        .container { max-width: 1160px; margin: 16px auto; padding: 0 16px 22px; box-sizing: border-box; }
+        h1 { font-size: 28px; border-bottom: 3px solid #1f2937; padding-bottom: 8px; margin: 0 0 8px 0; break-after: avoid-page; page-break-after: avoid; }
+        h2 { font-size: 20px; margin: 0 0 10px 0; border-left: 6px solid #374151; padding-left: 10px; break-after: avoid-page; page-break-after: avoid; }
+        h3 { font-size: 16px; margin-top: 14px; margin-bottom: 8px; break-after: avoid-page; page-break-after: avoid; }
+        p, li { font-size: 13px; }
+        .note { color: #4b5563; margin-bottom: 14px; font-size: 12px; }
+        .card { background: #f8fafc; border: 1px solid #d1d5db; padding: 12px 14px; border-radius: 8px; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; }
+        .section { margin-top: 22px; break-inside: avoid-page; page-break-inside: avoid; }
+        .ai-section { margin-top: 22px; border: 2px solid #8b5cf6; border-radius: 10px; padding: 16px; background: #faf5ff; }
+        .ai-section h2 { border-left-color: #8b5cf6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; font-size: 12px; table-layout: fixed; }
+        th, td { border: 1px solid #d1d5db; padding: 7px 8px; text-align: left; vertical-align: top; }
+        th { background: #eef2f7; font-size: 12px; }
+        img { max-width: 100%; height: auto; border: 1px solid #d1d5db; padding: 6px; background: #fff; border-radius: 8px; }
+        .figure-wrap { display: flex; justify-content: flex-start; align-items: center; overflow: visible; width: 100%; }
+        .graph-image { display: block; width: 100%; height: auto; max-width: 100%; max-height: 135mm; object-fit: contain; margin: 0; }
+        .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+        .small { font-size: 10px; color: #4b5563; }
+        .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; background: #e5e7eb; font-size: 9px; margin-right: 5px; }
+        .path-id-col { white-space: nowrap; width: 72px; }
+        ul { margin-top: 6px; }
+        thead { display: table-header-group; }
+        tr, img, .card, .figure-wrap { break-inside: avoid-page; page-break-inside: avoid; }
+        p, li, td, th { orphans: 3; widows: 3; }
+        .diagram-section { border: 1px solid #d1d5db; border-radius: 10px; padding: 14px; margin-top: 10px; background: #fff; break-inside: avoid-page; page-break-inside: avoid; }
+        .diagram-layout { display: grid; grid-template-columns: 300px 1fr; gap: 12px; height: 640px; }
+        .side-panel { border: 1px solid #ddd; border-radius: 10px; padding: 12px; overflow: auto; background: #fafafa; }
+        .dfd-area { border: 1px solid #ddd; border-radius: 10px; overflow: hidden; background: #fff; position: relative; min-height: 620px; }
+        #cy { width: 100%; height: 100%; }
+        .detail-pre { margin: 10px 0 0 0; padding: 10px; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+        .screen-only { display: block; }
+        .print-only { display: none; }
+        table { max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }
+        th, td { box-sizing:border-box; min-width:0; overflow-wrap:break-word; word-wrap:break-word; }
+        .graph-image { box-sizing:border-box; padding:0; }
+        @media print {
+            body { font-size: 10.5pt; line-height: 1.35; background: #ffffff; }
+            .container { max-width: none; margin: 0; padding: 0; }
+            .section { break-inside: avoid-page; page-break-inside: avoid; margin-top: 14px; }
+            .ai-section { break-inside: avoid-page; border: 1px solid #8b5cf6; }
+            h1 { font-size: 16pt; }
+            h2 { font-size: 12pt; }
+            h3 { font-size: 10.5pt; }
+            p, li { font-size: 10.5pt; }
+            table, th, td { font-size: 8.5pt; }
+            table { width:100%; max-width:100%; table-layout:fixed; }
+            th,td { padding:4px; overflow-wrap:break-word; }
+            .section,.ai-section { break-inside:auto; page-break-inside:auto; }
+            .card { max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }
+            .figure-wrap { display:block; }
+            .graph-image { max-width:100%; max-height:120mm; }
+            .note, .small { font-size: 9pt; }
+            .diagram-layout { grid-template-columns: 1fr; height: auto; }
+            .screen-only { display: none !important; }
+            .print-only { display: block !important; }
+        }
+    </style>
+<style id="threatcraft-report-overview" data-report-layout="centered-assessment">
+.container > .report-masthead {
+    margin-bottom: 38px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #aeb4bb;
+    text-align: center;
+    break-inside: avoid;
+}
+.report-masthead .report-date {
+    display: block;
+    margin: 0 0 16px;
+    color: #626971;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.report-masthead h1 {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    letter-spacing: -.025em;
+}
+.report-masthead .note { margin: 0; }
+.report-overview { break-inside: avoid; page-break-inside: avoid; }
+.container > .section { margin-top: 34px; }
+.report-overview > h2.report-heading,
+.container > .section > h2.report-heading,
+.container > .section > .report-subheading {
+    border-left: 0;
+    padding-left: 0;
+}
+.report-heading .section-number {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 1.85em;
+    margin-right: .6em;
+    padding: .1em .32em;
+    border: 1px solid #c4c9cf;
+    border-radius: 3px;
+    background: #f0f2f4;
+    color: #252a30;
+    font-size: .68em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: .12em;
+}
+.report-overview > h2 { margin: 0 0 10px; }
+.container > .section > .report-subheading { margin-top: 16px; }
+.container > .section > h2 + .card { margin: 8px 0; }
+
+.report-overview > .assessment-sheet {
+    width: 100%;
+    margin: 0;
+    border: 1px solid #c9cdd2;
+    border-top: 1.5px solid #bfc5cc;
+    border-bottom: 1.5px solid #bfc5cc;
+    border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.assessment-sheet col.assessment-label { width: 14%; }
+.report-overview > .assessment-sheet :is(th, td) {
+    border: 0;
+    padding: 9px 10px;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+.report-overview > .assessment-sheet th {
+    background: #edf0f3;
+    color: #252a30;
+}
+.assessment-sheet > tbody:first-of-type th { border-radius: 5px 0 0; }
+.assessment-sheet > tbody:last-of-type th { border-radius: 0 0 0 5px; }
+.report-overview > .assessment-sheet td { border-left: 1px solid #d9dde1; }
+.report-overview > .assessment-sheet tr + tr td {
+    border-top: 1px solid #d9dde1;
+}
+.report-overview > .assessment-sheet tbody + tbody tr:first-child > * {
+    border-top: 1.5px solid #bfc5cc;
+}
+.container > .section > table {
+    margin-top: 8px;
+    border-top: 3px solid #202428;
+    background: #fff;
+}
+.container > .section > table :is(th, td) {
+    border: 1px solid #d5d9de;
+    padding: 9px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.container > .section > table th { background: #edf0f3; }
+.container > .section > table td { background: #fff; }
+
+@media screen and (max-width: 700px) {
+    .assessment-sheet col.assessment-label { width: 22%; }
+    .report-overview > .assessment-sheet :is(th, td) { padding: 6px 4px; }
+    .container > .section > table :is(th, td) { padding: 7px 6px; font-size: 13px; }
+}
+@media print {
+    .container > .report-masthead { margin-bottom: 22px; padding-bottom: 14px; }
+    .report-masthead .report-date { font-size: 8pt; margin-bottom: 9px; }
+    .container > .section { margin-top: 20px; }
+    .report-masthead h1 { margin-bottom: 5px; }
+    .report-overview > h2 { margin-bottom: 6px; }
+    .report-overview > .assessment-sheet { font-size: 9pt; }
+    .assessment-sheet col.assessment-label { width: 18%; }
+    .report-overview > .assessment-sheet :is(th, td) { padding: 5px 6px; }
+    .container > .section > table :is(th, td) {
+        padding: 5px 6px;
+        font-size: 9pt;
+        line-height: 1.4;
+    }
+    .container > .section > table :is(th, td):first-child { padding-inline: 4px; }
+    .container > .section > h2 + .card {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body>
+    <div class="container">
+    <header class="report-masthead"><time class="report-date" id="report-generated-date" datetime="2026-12-15T20:24:40+09:00" aria-label="Generated on 2026-12-15 20:24:40">2026-12-15 20:24:40</time><h1>Threat Analysis and Risk Assessment Report</h1><p class="note">This report presents the identified attack paths, generated threat scenarios, and risk analysis results for the selected system.</p></header>
+
+    
+    <section class="report-overview" aria-labelledby="assessment-overview">
+        <h2 class="report-heading" id="assessment-overview"><span class="section-number">1</span> Assessment Target Information</h2>
+        <table class="assessment-sheet" aria-labelledby="assessment-overview">
+            <colgroup><col class="assessment-label"><col span="4"></colgroup>
+            <tbody>
+                <tr>
+                    <th scope="rowgroup" rowspan="2">Asset and Scope</th>
+                    <td colspan="2"><strong>Target Asset:</strong> Cloud Object Storage</td><td colspan="2"><strong>Attack Mode:</strong> remote</td>
+                </tr>
+                <tr><td colspan="2"><strong>Boundary:</strong> Enterprise Cloud Trust Boundary</td><td colspan="2"><strong>Relevant Threat Count:</strong> 11</td></tr>
+                
+            </tbody>
+            <tbody>
+                <tr>
+                    <th scope="rowgroup" rowspan="2">Impact Rating</th>
+                    <td colspan="2"><strong>Maximum Impact:</strong> Severe</td><td colspan="2"><strong>Impact Score:</strong> 4</td>
+                </tr>
+                <tr><td><strong>Safety:</strong> Negligible</td><td><strong>Financial:</strong> Major</td><td><strong>Operational:</strong> Severe</td><td><strong>Privacy:</strong> Severe</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">2</span> Damage Scenario Identification</h2>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Damage Scenario</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T1530</td>
+            <td>Data from Cloud Storage Object</td>
+            <td>Collection</td>
+            <td>Unauthorized object reads can expose sensitive business records or personal information. Disclosure may require incident response, affected-party assessment, access-key rotation, and regulatory or contractual remediation. Exposed information may also be used for fraud or further targeted attacks, increasing financial and operational losses.</td>
+        </tr>
+        
+        <tr>
+            <td>T1485</td>
+            <td>Data Destruction</td>
+            <td>Impact</td>
+            <td>Unauthorized deletion of stored objects can make business records unavailable and disrupt applications or workflows that depend on them. Recovery may require restoring object versions or backups and verifying the integrity of the restored data. If recoverable copies are unavailable, the affected data may be permanently lost.</td>
+        </tr>
+        
+        <tr>
+            <td>T1565.001</td>
+            <td>Stored Data Manipulation</td>
+            <td>Impact</td>
+            <td>A changed or stale authorization context can allow unauthorized alteration of stored records or access beyond a client&#x27;s intended data boundary. Inaccurate or manipulated records can impair business decisions and dependent functions, while access to unrelated objects can expose sensitive information and require account- or tenant-level incident response.</td>
+        </tr>
+        
+        <tr>
+            <td>T1499</td>
+            <td>Endpoint Denial of Service</td>
+            <td>Impact</td>
+            <td>Disruption of the API endpoints that support access to Cloud Object Storage can delay or prevent legitimate requests. Users and dependent applications may be unable to retrieve stored objects or complete time-sensitive workflows. A sustained outage can interrupt business operations and increase service recovery costs.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">3</span> Threat Scenario Identification</h2>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Threat Scenario</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T1078</td>
+            <td>Valid Accounts</td>
+            <td>Persistence</td>
+            <td>A threat could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at both the Single Sign-On (SSO) Service and Cloud Identity Provider (IdP). The modeled Valid Accounts (T1078) persistence stage at the Enterprise Token Introspection Service could maintain access if the account remains usable. The path then continues through the Cloud Application API Gateway to the SaaS Application Integration Gateway, whose authorized dataset query relationship leads toward Cloud Object Storage. If the accepted identity and token have sufficient scope, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could expose stored information and extend the incident from authentication infrastructure into enterprise information resources.</td>
+        </tr>
+        
+        <tr>
+            <td>T1528</td>
+            <td>Steal Application Access Token</td>
+            <td>Credential Access</td>
+            <td>The scenario begins at Client / End-User Host, where a remote threat could use Cloud Accounts (T1078.004) to gain access through the Single Sign-On (SSO) Service. The resulting identity access could reach the Cloud Identity Provider (IdP) and Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is modeled, and continue to the Cloud Application API Gateway. The gateway&#x27;s authorized dataset query relationship with the SaaS Application Integration Gateway provides a route toward storage. If the resulting access is authorized for a scope-checked object query, Cloud Service Discovery (T1526) could precede Data from Cloud Storage Object (T1530), exposing information held in Cloud Object Storage and potentially affecting enterprise confidentiality.</td>
+        </tr>
+        
+        <tr>
+            <td>T1550.001</td>
+            <td>Application Access Token</td>
+            <td>Stealth</td>
+            <td>This route begins at Client / End-User Host and reaches the Cloud Application API Gateway directly, where Application Access Token (T1550.001) is modeled as the In-stage threat. The data-flow graph labels the entry-to-gateway request as a scoped HTTPS API request. If the gateway accepts the token and permits the subsequent authorized dataset query to the SaaS Application Integration Gateway, the integration gateway could reach a scope-checked object query at Cloud Object Storage. Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could then result in unauthorized collection of stored information.</td>
+        </tr>
+        
+        <tr>
+            <td>T1526</td>
+            <td>Cloud Service Discovery</td>
+            <td>Discovery</td>
+            <td>The scenario begins at Client / End-User Host, where a remote threat could use Cloud Accounts (T1078.004) to gain access through the Single Sign-On (SSO) Service. The resulting identity access could reach the Cloud Identity Provider (IdP) and Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is modeled, and continue to the Cloud Application API Gateway. The gateway&#x27;s authorized dataset query relationship with the SaaS Application Integration Gateway provides a route toward storage. If the resulting access is authorized for a scope-checked object query, Cloud Service Discovery (T1526) could precede Data from Cloud Storage Object (T1530), exposing information held in Cloud Object Storage and potentially affecting enterprise confidentiality.</td>
+        </tr>
+        
+        <tr>
+            <td>T1069</td>
+            <td>Permission Groups Discovery</td>
+            <td>Discovery</td>
+            <td>The path starts at Client / End-User Host, followed by Cloud Accounts (T1078.004) at the Single Sign-On (SSO) Service. At the Cloud Identity Provider (IdP), Permission Groups Discovery (T1069) could reveal the identity&#x27;s access relationships. The path then proceeds through the Enterprise Token Introspection Service and Cloud Application API Gateway, where Steal Application Access Token (T1528) is modeled, and onward to the SaaS Application Integration Gateway. The gateway&#x27;s authorized dataset query relationship could carry access to a scope-checked object query; if the discovered access relationships permit it, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could expose information in Cloud Object Storage.</td>
+        </tr>
+        
+        <tr>
+            <td>T1550.004</td>
+            <td>Web Session Cookie</td>
+            <td>Stealth</td>
+            <td>A remote threat could enter through Client / End-User Host and use a Web Session Cookie (T1550.004) at the Single Sign-On (SSO) Service. From there, the modeled route continues through the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway, where token-related activity could support access to the SaaS Application Integration Gateway. The gateway&#x27;s authorized dataset query relationship creates a path to a scope-checked object query. If the session and subsequent token use are accepted for that query, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could lead to unauthorized collection from Cloud Object Storage, compromising the confidentiality of stored information.</td>
+        </tr>
+        
+        <tr>
+            <td>T1078.004</td>
+            <td>Cloud Accounts</td>
+            <td>Initial Access</td>
+            <td>The scenario begins at Client / End-User Host, where a remote threat could use Cloud Accounts (T1078.004) to gain access through the Single Sign-On (SSO) Service. The resulting identity access could reach the Cloud Identity Provider (IdP) and Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is modeled, and continue to the Cloud Application API Gateway. The gateway&#x27;s authorized dataset query relationship with the SaaS Application Integration Gateway provides a route toward storage. If the resulting access is authorized for a scope-checked object query, Cloud Service Discovery (T1526) could precede Data from Cloud Storage Object (T1530), exposing information held in Cloud Object Storage and potentially affecting enterprise confidentiality.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">4</span> Attack Path Analysis</h2>
+
+    <h3 class="report-subheading">4-A. Enterprise-Level Attack Paths <span style="font-size:11px;color:#8b5cf6;font-weight:normal">(AI-Generated)</span></h3>
+    <p class="small" style="color:#374151">AI-generated attack path assessments for each UKC path. Each entry includes an attacker-perspective narrative, phase sequence, key assets, tactics, recommendations and required equipment.</p>
+
+    <div class="diagram-section">
+        <h4 style="margin:8px 0">DFD Attack Graph</h4>
+        <div class="figure-wrap avoid-break"><img alt="Attack Graph" class="graph-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjM5NCIgdmlld0JveD0iMCAwIDE2MDAgMzk0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImFnQXJyb3ciIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjEwIiByZWZYPSIxMCIgcmVmWT0iNSIgb3JpZW50PSJhdXRvIj48cGF0aCBjbGFzcz0iYWctYXJyb3ciIGQ9Ik0wIDBMMTAgNUwwIDEwWiIgZmlsbD0iIzQ3NTU2OSIvPjwvbWFya2VyPjxsaW5lYXJHcmFkaWVudCBpZD0iYWctZmlsbC0xIiB4MT0iMCUiIHgyPSIxMDAlIiB5MT0iMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwLjAwMDAiIHN0b3AtY29sb3I9IiNjOWY0ZTUiLz48c3RvcCBvZmZzZXQ9IjEuMDAwMCIgc3RvcC1jb2xvcj0iI2ZmZTRiOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJhZy1zdHJva2UtMSIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjAlIiB5Mj0iMCUiPjxzdG9wIG9mZnNldD0iMC4wMDAwIiBzdG9wLWNvbG9yPSIjMTQ2OTUxIi8+PHN0b3Agb2Zmc2V0PSIxLjAwMDAiIHN0b3AtY29sb3I9IiM5OTUwMDUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYWctZmlsbC01IiB4MT0iMCUiIHgyPSIxMDAlIiB5MT0iMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwLjAwMDAiIHN0b3AtY29sb3I9IiNjOWY0ZTUiLz48c3RvcCBvZmZzZXQ9IjEuMDAwMCIgc3RvcC1jb2xvcj0iI2ZmZTRiOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJhZy1zdHJva2UtNSIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjAlIiB5Mj0iMCUiPjxzdG9wIG9mZnNldD0iMC4wMDAwIiBzdG9wLWNvbG9yPSIjMTQ2OTUxIi8+PHN0b3Agb2Zmc2V0PSIxLjAwMDAiIHN0b3AtY29sb3I9IiM5OTUwMDUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYWctZmlsbC02IiB4MT0iMCUiIHgyPSIxMDAlIiB5MT0iMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwLjAwMDAiIHN0b3AtY29sb3I9IiNjOWY0ZTUiLz48c3RvcCBvZmZzZXQ9IjEuMDAwMCIgc3RvcC1jb2xvcj0iI2ZmZTRiOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJhZy1zdHJva2UtNiIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjAlIiB5Mj0iMCUiPjxzdG9wIG9mZnNldD0iMC4wMDAwIiBzdG9wLWNvbG9yPSIjMTQ2OTUxIi8+PHN0b3Agb2Zmc2V0PSIxLjAwMDAiIHN0b3AtY29sb3I9IiM5OTUwMDUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTE3Mi4wIDE4Ni4wIEwzMDYuMCA5Ni4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FnQXJyb3cpIj48dGl0bGU+RW50ZXJwcmlzZSBzaWduLWluIHJlcXVlc3Q8L3RpdGxlPjwvcGF0aD48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTQ2NC4wIDk2LjAgTDU4Mi4wIDk2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5PSURDIGF1dGhlbnRpY2F0aW9uIHJlcXVlc3Q8L3RpdGxlPjwvcGF0aD48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTc0MC4wIDk2LjAgTDg3NC4wIDk2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5Ub2tlbiBhY3Rpdml0eSBhbmQgZXhwaXJ5PC90aXRsZT48L3BhdGg+PHBhdGggY2xhc3M9ImFnLWVkZ2UiIGQ9Ik0xMDMyLjAgMjk4LjAgTDExNTAuMCAxOTcuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhZ0Fycm93KSI+PHRpdGxlPkF1dGhvcml6ZWQgZGF0YXNldCBxdWVyeTwvdGl0bGU+PC9wYXRoPjxwYXRoIGNsYXNzPSJhZy1lZGdlIiBkPSJNMTMwOC4wIDE5Ny4wIEwxNDI2LjAgMTk3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5TY29wZS1jaGVja2VkIG9iamVjdCBxdWVyeTwvdGl0bGU+PC9wYXRoPjxwYXRoIGNsYXNzPSJhZy1lZGdlIiBkPSJNMTcyLjAgMjA4LjAgTDg3NC4wIDI5OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FnQXJyb3cpIj48dGl0bGU+U2NvcGVkIEhUVFBTIEFQSSByZXF1ZXN0PC90aXRsZT48L3BhdGg+PHBhdGggY2xhc3M9ImFnLWVkZ2UiIGQ9Ik05NTQuMCAxNzQuMCBMOTU0LjAgMjE4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5TY29wZWQgdG9rZW4gc3RhdHVzPC90aXRsZT48L3BhdGg+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9IjIyMy4wIiB5PSI4Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iMjIzLjAiIGR5PSIwIj5FbnRlcnByaXNlIHNpZ24taW48L3RzcGFuPjx0c3BhbiB4PSIyMjMuMCIgZHk9IjE2Ij5yZXF1ZXN0PC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9IjUyMy4wIiB5PSI1My4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iNTIzLjAiIGR5PSIwIj5PSURDPC90c3Bhbj48dHNwYW4geD0iNTIzLjAiIGR5PSIxNiI+YXV0aGVudGljYXRpb248L3RzcGFuPjx0c3BhbiB4PSI1MjMuMCIgZHk9IjE2Ij5yZXF1ZXN0PC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9IjgwNy4wIiB5PSI2OS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iODA3LjAiIGR5PSIwIj5Ub2tlbiBhY3Rpdml0eTwvdHNwYW4+PHRzcGFuIHg9IjgwNy4wIiBkeT0iMTYiPmFuZCBleHBpcnk8L3RzcGFuPjwvdGV4dD48dGV4dCBjbGFzcz0iYWctZWRnZS1sYWJlbCIgeD0iMTA3NS4wIiB5PSIxOTIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9IjEwNzUuMCIgZHk9IjAiPkF1dGhvcml6ZWQ8L3RzcGFuPjx0c3BhbiB4PSIxMDc1LjAiIGR5PSIxNiI+ZGF0YXNldCBxdWVyeTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IGNsYXNzPSJhZy1lZGdlLWxhYmVsIiB4PSIxMzY3LjAiIHk9IjE3MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iMTM2Ny4wIiBkeT0iMCI+U2NvcGUtY2hlY2tlZDwvdHNwYW4+PHRzcGFuIHg9IjEzNjcuMCIgZHk9IjE2Ij5vYmplY3QgcXVlcnk8L3RzcGFuPjwvdGV4dD48dGV4dCBjbGFzcz0iYWctZWRnZS1sYWJlbCIgeD0iNTIzLjAiIHk9IjIxOC4wNTEyODIwNTEyODIwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9IjUyMy4wIiBkeT0iMCI+U2NvcGVkIEhUVFBTIEFQSTwvdHNwYW4+PHRzcGFuIHg9IjUyMy4wIiBkeT0iMTYiPnJlcXVlc3Q8L3RzcGFuPjwvdGV4dD48dGV4dCBjbGFzcz0iYWctZWRnZS1sYWJlbCIgeD0iODk1LjAiIHk9IjE5Mi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iODk1LjAiIGR5PSIwIj5TY29wZWQgdG9rZW48L3RzcGFuPjx0c3BhbiB4PSI4OTUuMCIgZHk9IjE2Ij5zdGF0dXM8L3RzcGFuPjwvdGV4dD48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iMDAwZmNlMjItOTRjYi01NWEyLWE0NjgtMGY5YzQzMzE5YmRiIiBhcmlhLWxhYmVsPSJDbG91ZCBJZGVudGl0eSBQcm92aWRlciAoSWRQKSI+PGNpcmNsZSBjeD0iNjYyLjAiIGN5PSI5Ni4wIiByPSI3OC4wIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9InVybCgjYWctZmlsbC0xKSIgc3Ryb2tlPSJ1cmwoI2FnLXN0cm9rZS0xKSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSI2NjIuMCIgeT0iODQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSI2NjIuMCIgZHk9IjAiPkNsb3VkIElkZW50aXR5PC90c3Bhbj48dHNwYW4geD0iNjYyLjAiIGR5PSIxOCI+UHJvdmlkZXIgKElkUCk8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSI2NjIuMCIgeT0iMTIxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iIzE0Njk1MSI+SW48L3RzcGFuPiA8dHNwYW4gZmlsbD0iIzQ3NTU2OSI+wrc8L3RzcGFuPiA8dHNwYW4gZmlsbD0iIzk5NTAwNSI+VGhyb3VnaDwvdHNwYW4+PC90ZXh0Pjx0aXRsZT5DbG91ZCBJZGVudGl0eSBQcm92aWRlciAoSWRQKTwvdGl0bGU+PC9nPjxnIGNsYXNzPSJhZy1ub2RlIiBkYXRhLWFnPSIwYzU4MDM2My1lOWU5LTViZDUtYjNjNC1lYmI2MDZiOWE1NmMiIGFyaWEtbGFiZWw9IkNsaWVudCAvIEVuZC1Vc2VyIEhvc3QiPjxyZWN0IHg9IjE2IiB5PSIxMTkuMCIgd2lkdGg9IjE1NiIgaGVpZ2h0PSIxNTYiIGNsYXNzPSJhZy1zaGFwZSIgZmlsbD0iI2U1ZWZmZiIgc3Ryb2tlPSIjMjg1OThmIiBzdHJva2Utd2lkdGg9IjEuOCIvPjx0ZXh0IHg9Ijk0LjAiIHk9IjE4NS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgc3R5bGU9ImZpbGw6IzE2MjczYSI+PHRzcGFuIHg9Ijk0LjAiIGR5PSIwIj5DbGllbnQgLzwvdHNwYW4+PHRzcGFuIHg9Ijk0LjAiIGR5PSIxOCI+RW5kLVVzZXIgSG9zdDwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9Ijk0LjAiIHk9IjIyMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+PHRzcGFuIGZpbGw9IiMyODU5OGYiPkVudHJ5PC90c3Bhbj48L3RleHQ+PHRpdGxlPkNsaWVudCAvIEVuZC1Vc2VyIEhvc3Q8L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iNDRjNWJhNGItZjg2OC01MzFiLTg4OWEtNTc3YzRiZTFlZDdlIiBhcmlhLWxhYmVsPSJDbG91ZCBPYmplY3QgU3RvcmFnZSI+PHBhdGggZD0iTTE0MjggMTI5LjAgQTc4LjAgMTAgMCAwIDEgMTU4NCAxMjkuMCBWMjY1LjAgQTc4LjAgMTAgMCAwIDEgMTQyOCAyNjUuMCBaIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNmZmQwZDUiIHN0cm9rZT0iI2E5MWQyZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PGVsbGlwc2UgY3g9IjE1MDYuMCIgY3k9IjEyOS4wIiByeD0iNzguMCIgcnk9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhOTFkMmYiLz48dGV4dCB4PSIxNTA2LjAiIHk9IjE4NS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgc3R5bGU9ImZpbGw6IzE2MjczYSI+PHRzcGFuIHg9IjE1MDYuMCIgZHk9IjAiPkNsb3VkIE9iamVjdDwvdHNwYW4+PHRzcGFuIHg9IjE1MDYuMCIgZHk9IjE4Ij5TdG9yYWdlPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iMTUwNi4wIiB5PSIyMjIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjx0c3BhbiBmaWxsPSIjYTkxZDJmIj5PdXQ8L3RzcGFuPjwvdGV4dD48dGl0bGU+Q2xvdWQgT2JqZWN0IFN0b3JhZ2U8L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iNzZhMjQzYTAtY2ExYS01ZmNiLWJlYzMtMDBlMTFiYTYwYTk5IiBhcmlhLWxhYmVsPSJTYWFTIEFwcGxpY2F0aW9uIEludGVncmF0aW9uIEdhdGV3YXkiPjxjaXJjbGUgY3g9IjEyMzAuMCIgY3k9IjE5Ny4wIiByPSI3OC4wIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNmZmU0YjgiIHN0cm9rZT0iIzk5NTAwNSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSIxMjMwLjAiIHk9IjE2Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgc3R5bGU9ImZpbGw6IzE2MjczYSI+PHRzcGFuIHg9IjEyMzAuMCIgZHk9IjAiPlNhYVM8L3RzcGFuPjx0c3BhbiB4PSIxMjMwLjAiIGR5PSIxOCI+QXBwbGljYXRpb248L3RzcGFuPjx0c3BhbiB4PSIxMjMwLjAiIGR5PSIxOCI+SW50ZWdyYXRpb248L3RzcGFuPjx0c3BhbiB4PSIxMjMwLjAiIGR5PSIxOCI+R2F0ZXdheTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjEyMzAuMCIgeT0iMjQwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iIzk5NTAwNSI+VGhyb3VnaDwvdHNwYW4+PC90ZXh0Pjx0aXRsZT5TYWFTIEFwcGxpY2F0aW9uIEludGVncmF0aW9uIEdhdGV3YXk8L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iN2YwNGEwZTYtYzVlMS01YzUzLTgwODUtNmRkYTNmNTE5YjVjIiBhcmlhLWxhYmVsPSJFbnRlcnByaXNlIFRva2VuIEludHJvc3BlY3Rpb24gU2VydmljZSI+PGNpcmNsZSBjeD0iOTU0LjAiIGN5PSI5Ni4wIiByPSI3OC4wIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9InVybCgjYWctZmlsbC01KSIgc3Ryb2tlPSJ1cmwoI2FnLXN0cm9rZS01KSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSI5NTQuMCIgeT0iNjYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSI5NTQuMCIgZHk9IjAiPkVudGVycHJpc2U8L3RzcGFuPjx0c3BhbiB4PSI5NTQuMCIgZHk9IjE4Ij5Ub2tlbjwvdHNwYW4+PHRzcGFuIHg9Ijk1NC4wIiBkeT0iMTgiPkludHJvc3BlY3Rpb248L3RzcGFuPjx0c3BhbiB4PSI5NTQuMCIgZHk9IjE4Ij5TZXJ2aWNlPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iOTU0LjAiIHk9IjEzOS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+PHRzcGFuIGZpbGw9IiMxNDY5NTEiPkluPC90c3Bhbj4gPHRzcGFuIGZpbGw9IiM0NzU1NjkiPsK3PC90c3Bhbj4gPHRzcGFuIGZpbGw9IiM5OTUwMDUiPlRocm91Z2g8L3RzcGFuPjwvdGV4dD48dGl0bGU+RW50ZXJwcmlzZSBUb2tlbiBJbnRyb3NwZWN0aW9uIFNlcnZpY2U8L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iYjA0MDlhYzgtY2I4OC01N2I1LTk4MWQtNTU3Y2M3OTIxNWMyIiBhcmlhLWxhYmVsPSJDbG91ZCBBcHBsaWNhdGlvbiBBUEkgR2F0ZXdheSI+PGNpcmNsZSBjeD0iOTU0LjAiIGN5PSIyOTguMCIgcj0iNzguMCIgY2xhc3M9ImFnLXNoYXBlIiBmaWxsPSJ1cmwoI2FnLWZpbGwtNikiIHN0cm9rZT0idXJsKCNhZy1zdHJva2UtNikiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHRleHQgeD0iOTU0LjAiIHk9IjI3Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgc3R5bGU9ImZpbGw6IzE2MjczYSI+PHRzcGFuIHg9Ijk1NC4wIiBkeT0iMCI+Q2xvdWQ8L3RzcGFuPjx0c3BhbiB4PSI5NTQuMCIgZHk9IjE4Ij5BcHBsaWNhdGlvbjwvdHNwYW4+PHRzcGFuIHg9Ijk1NC4wIiBkeT0iMTgiPkFQSSBHYXRld2F5PC90c3Bhbj48L3RleHQ+PHRleHQgeD0iOTU0LjAiIHk9IjMzMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+PHRzcGFuIGZpbGw9IiMxNDY5NTEiPkluPC90c3Bhbj4gPHRzcGFuIGZpbGw9IiM0NzU1NjkiPsK3PC90c3Bhbj4gPHRzcGFuIGZpbGw9IiM5OTUwMDUiPlRocm91Z2g8L3RzcGFuPjwvdGV4dD48dGl0bGU+Q2xvdWQgQXBwbGljYXRpb24gQVBJIEdhdGV3YXk8L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iYjE4Mjg1ZWEtNTNlNC01N2M2LTljMDEtMzJjOGY0NDg5ODQ0IiBhcmlhLWxhYmVsPSJTaW5nbGUgU2lnbi1PbiAoU1NPKSBTZXJ2aWNlIj48Y2lyY2xlIGN4PSIzODYuMCIgY3k9Ijk2LjAiIHI9Ijc4LjAiIGNsYXNzPSJhZy1zaGFwZSIgZmlsbD0iI2M5ZjRlNSIgc3Ryb2tlPSIjMTQ2OTUxIiBzdHJva2Utd2lkdGg9IjEuOCIvPjx0ZXh0IHg9IjM4Ni4wIiB5PSI4NC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgc3R5bGU9ImZpbGw6IzE2MjczYSI+PHRzcGFuIHg9IjM4Ni4wIiBkeT0iMCI+U2luZ2xlIFNpZ24tT248L3RzcGFuPjx0c3BhbiB4PSIzODYuMCIgZHk9IjE4Ij4oU1NPKSBTZXJ2aWNlPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iMzg2LjAiIHk9IjEyMS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+PHRzcGFuIGZpbGw9IiMxNDY5NTEiPkluPC90c3Bhbj48L3RleHQ+PHRpdGxlPlNpbmdsZSBTaWduLU9uIChTU08pIFNlcnZpY2U8L3RpdGxlPjwvZz48L3N2Zz4="></div><p id="rule-score-summary" style="font-size:12px;color:#475569;margin:8px 0">Existing rule-based path scores: 12–24 (60 / 60 scored; aggregate only). Not an individual scenario rating.</p>
+    </div>
+
+    
+    <div class='card' style='margin-bottom:14px'>
+
+        <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
+            <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Overall Assessment Summary</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The modeled remote attack paths begin at Client / End-User Host and cross the Enterprise Cloud Trust Boundary through the Single Sign-On (SSO) Service or, in direct-entry routes, the Cloud Application API Gateway. They then converge on the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, and SaaS Application Integration Gateway before reaching Cloud Object Storage. The recurring identity threats are Cloud Accounts (T1078.004), Web Session Cookie (T1550.004), Application Access Token (T1550.001), Steal Application Access Token (T1528), Valid Accounts (T1078), and Permission Groups Discovery (T1069); Cloud Service Discovery (T1526) is modeled at the SaaS Application Integration Gateway. The storage outcomes include Data from Cloud Storage Object (T1530), Data Destruction (T1485), Stored Data Manipulation (T1565.001), and Endpoint Denial of Service (T1499). The graph&#x27;s scoped HTTPS API request, configured-issuer lookup, authorized dataset query, and scope-checked object query relationships connect identity and application access to storage operations. If an attacker obtains access that is accepted across these dependencies, impacts could extend from authentication and token use to disclosure, alteration, destruction, or unavailability of stored information and related enterprise services. Strong authentication and session controls, narrowly scoped authorization, monitoring across identity and storage events, and tested recovery controls are the most relevant protections.</p>
+        </div>
+        <div style='background:#fff7ed;border-radius:6px;padding:10px;margin-bottom:10px'>
+            <p style='font-size:12px;font-weight:bold;color:#9a3412;margin:0 0 4px 0'>Systemic Weaknesses</p>
+            <ul style='margin:0;padding-left:18px'><li style='font-size:12px'>The modeled routes concentrate access through shared identity and token-processing assets, including the Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), and Enterprise Token Introspection Service. If access obtained at one of these components is accepted by downstream gateways, the impact could extend across multiple services toward Cloud Object Storage.</li><li style='font-size:12px'>The Cloud Application API Gateway and SaaS Application Integration Gateway form shared dependencies between identity access and storage operations. The modeled authorized dataset query and scope-checked object query relationships mean that excessive permissions at either gateway could extend an identity incident into storage collection, modification, destruction, or service disruption.</li><li style='font-size:12px'>The graph includes both SSO-mediated access and a direct scoped HTTPS API request to the Cloud Application API Gateway. If token validation and authorization are not consistently enforced across these routes, the direct route could bypass controls applied only at the SSO entry point.</li><li style='font-size:12px'>Cloud Object Storage is modeled as the target for collection, destruction, manipulation, and denial-of-service outcomes. If read, write, and delete authority is not separated and monitored, a compromise affecting a shared identity or application component could affect information confidentiality, integrity, and availability.</li></ul>
+        </div>
+        <div style='background:#faf5ff;border-radius:6px;padding:10px;margin-bottom:10px'>
+            <p style='font-size:12px;font-weight:bold;color:#6d28d9;margin:0 0 4px 0'>Common Attack Patterns</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The recurring pattern begins at Client / End-User Host and crosses the Enterprise Cloud Trust Boundary through the Single Sign-On (SSO) Service or the direct scoped HTTPS API request to the Cloud Application API Gateway. Most routes then traverse the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway before reaching the SaaS Application Integration Gateway. The configured-issuer lookup, authorized dataset query, and scope-checked object query relationships connect identity and token activity to storage access. The paths vary in the initial identity threat, including Cloud Accounts (T1078.004), Web Session Cookie (T1550.004), Application Access Token (T1550.001), Valid Accounts (T1078), and Permission Groups Discovery (T1069), but converge on Cloud Object Storage through shared application dependencies. At the target, the modeled outcomes span information collection, data destruction, data manipulation, and denial of service. Consequently, a threat affecting shared identity or gateway components could extend beyond authentication into the confidentiality, integrity, and availability of stored information and dependent enterprise services.</p>
+        </div>
+    </div>
+    <h4 style='margin:12px 0 8px 0;color:#1e40af'>Individual Path Reviews (10 paths)</h4>
+    
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P1</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The scenario begins at Client / End-User Host, where a remote threat could use Cloud Accounts (T1078.004) to gain access through the Single Sign-On (SSO) Service. The resulting identity access could reach the Cloud Identity Provider (IdP) and Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is modeled, and continue to the Cloud Application API Gateway. The gateway&#x27;s authorized dataset query relationship with the SaaS Application Integration Gateway provides a route toward storage. If the resulting access is authorized for a scope-checked object query, Cloud Service Discovery (T1526) could precede Data from Cloud Storage Object (T1530), exposing information held in Cloud Object Storage and potentially affecting enterprise confidentiality.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1078.004, T1528, T1526, T1530</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Credential Access, Discovery, Collection</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Require phishing-resistant multifactor authentication and risk-based conditional access for sign-ins to the Single Sign-On (SSO) Service, and alert on unusual account or session activity.</li><li style='font-size:11px'>Restrict storage permissions to the minimum object and action scope required by the SaaS Application Integration Gateway, and log and alert on unusual object reads and query volumes.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized HTTPS traffic and API request analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nmap 7.94 for authorized service and network exposure assessment</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API authorization and session-control testing</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P2</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A remote threat could enter through Client / End-User Host and use a Web Session Cookie (T1550.004) at the Single Sign-On (SSO) Service. From there, the modeled route continues through the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway, where token-related activity could support access to the SaaS Application Integration Gateway. The gateway&#x27;s authorized dataset query relationship creates a path to a scope-checked object query. If the session and subsequent token use are accepted for that query, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could lead to unauthorized collection from Cloud Object Storage, compromising the confidentiality of stored information.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1550.004, T1528, T1526, T1530</div>
+                <div><b>Dominant Tactics:</b> Stealth, Credential Access, Discovery, Collection</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Use short-lived sessions, secure cookie settings, and session revocation controls for the Single Sign-On (SSO) Service, and require reauthentication for sensitive access.</li><li style='font-size:11px'>Correlate sign-in, token-introspection, API-gateway, and object-access events so that session reuse followed by unusual storage queries generates an actionable alert.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized HTTPS traffic and session-flow analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for correlation of identity, gateway, and storage security events</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P3</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path starts at Client / End-User Host, followed by Cloud Accounts (T1078.004) at the Single Sign-On (SSO) Service. At the Cloud Identity Provider (IdP), Permission Groups Discovery (T1069) could reveal the identity&#x27;s access relationships. The path then proceeds through the Enterprise Token Introspection Service and Cloud Application API Gateway, where Steal Application Access Token (T1528) is modeled, and onward to the SaaS Application Integration Gateway. The gateway&#x27;s authorized dataset query relationship could carry access to a scope-checked object query; if the discovered access relationships permit it, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could expose information in Cloud Object Storage.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1078.004, T1069, T1528, T1526, T1530</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Discovery, Credential Access, Collection</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Review Cloud Identity Provider (IdP) group memberships and application assignments regularly, remove unnecessary privileges, and alert on unusual permission-group enumeration.</li><li style='font-size:11px'>Enforce object-level authorization at the storage access boundary and verify that the SaaS Application Integration Gateway cannot query objects outside its approved scope.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>BloodHound CE for authorized identity relationship and privilege-path analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for identity and storage event correlation</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API authorization testing</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P4</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>This route begins at Client / End-User Host and reaches the Cloud Application API Gateway directly, where Application Access Token (T1550.001) is modeled as the In-stage threat. The data-flow graph labels the entry-to-gateway request as a scoped HTTPS API request. If the gateway accepts the token and permits the subsequent authorized dataset query to the SaaS Application Integration Gateway, the integration gateway could reach a scope-checked object query at Cloud Object Storage. Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could then result in unauthorized collection of stored information.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1550.001, T1526, T1530</div>
+                <div><b>Dominant Tactics:</b> Stealth, Discovery, Collection</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Require the Cloud Application API Gateway to validate token audience, scope, expiry, and revocation status for every sensitive request, and reject tokens that exceed the required access.</li><li style='font-size:11px'>Restrict and monitor the authorized HTTPS API route from the gateway to the SaaS Application Integration Gateway, and alert on abnormal object-query patterns.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API token and authorization testing</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized HTTPS API traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nmap 7.94 for authorized gateway service exposure assessment</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P5</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;In(Cloud Identity Provider (IdP))-&gt;In(Enterprise Token Introspection Service)-&gt;Through(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A threat could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at both the Single Sign-On (SSO) Service and Cloud Identity Provider (IdP). The modeled Valid Accounts (T1078) persistence stage at the Enterprise Token Introspection Service could maintain access if the account remains usable. The path then continues through the Cloud Application API Gateway to the SaaS Application Integration Gateway, whose authorized dataset query relationship leads toward Cloud Object Storage. If the accepted identity and token have sufficient scope, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could expose stored information and extend the incident from authentication infrastructure into enterprise information resources.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1078.004, T1078, T1528, T1526, T1530</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Persistence, Credential Access, Discovery, Collection</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Set periodic access reviews and prompt account disablement for the Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), and Enterprise Token Introspection Service, including revocation of active sessions and tokens.</li><li style='font-size:11px'>Apply least privilege and time-bounded access to storage-related identities, and alert on continued token or account activity after a user or service access change.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for identity, token, and storage event correlation</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Identity for identity-security monitoring</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API authorization testing</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P6</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The scenario begins at Client / End-User Host, where Cloud Accounts (T1078.004) could provide access to the Single Sign-On (SSO) Service. Steal Application Access Token (T1528) is then modeled across the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway. The resulting route continues through the SaaS Application Integration Gateway to Cloud Object Storage. If the identity and token have destructive permissions, the modeled Data Destruction (T1485) outcome could remove stored objects, impair data availability, and disrupt enterprise functions that depend on the storage service.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1078.004, T1528, T1526, T1485</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Credential Access, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Separate read, write, and delete permissions for Cloud Object Storage, and prevent the SaaS Application Integration Gateway from receiving delete privileges unless they are essential.</li><li style='font-size:11px'>Maintain protected, independently recoverable backups and regularly test restoration of Cloud Object Storage data and access controls.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for detection of destructive identity and storage activity</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized HTTPS request-flow analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized testing of API privilege boundaries</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P7</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A threat could enter through Client / End-User Host and use a Web Session Cookie (T1550.004) at the Single Sign-On (SSO) Service. Permission Groups Discovery (T1069) at the Cloud Identity Provider (IdP) could expose access relationships before the route continues through the Enterprise Token Introspection Service and Cloud Application API Gateway, where Steal Application Access Token (T1528) is modeled. The SaaS Application Integration Gateway then provides the modeled route toward Cloud Object Storage. If the discovered access relationships and resulting token permit destructive operations, Data Destruction (T1485) could remove stored objects and affect the availability of information used by dependent enterprise services.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1550.004, T1069, T1528, T1526, T1485</div>
+                <div><b>Dominant Tactics:</b> Stealth, Discovery, Credential Access, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Revoke suspicious SSO sessions promptly and require reauthentication for sensitive storage actions, with alerts for session reuse followed by privilege or group discovery.</li><li style='font-size:11px'>Use separate identities and approval controls for destructive storage operations, and preserve recovery copies outside the routine write and delete path.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for correlation of SSO, identity, and storage events</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized testing of destructive API authorization</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P8</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A threat could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at the Single Sign-On (SSO) Service. Steal Application Access Token (T1528) is modeled across the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway, which together provide a route toward the SaaS Application Integration Gateway. If that access permits storage writes, Cloud Service Discovery (T1526) could precede Stored Data Manipulation (T1565.001) at Cloud Object Storage. Altered objects could undermine data integrity and affect enterprise functions that rely on those stored records.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1078.004, T1528, T1526, T1565.001</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Credential Access, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict storage write permissions by identity and object scope, and alert on unexpected changes to stored objects or unusual write patterns.</li><li style='font-size:11px'>Enable integrity validation and maintain versioned recovery copies for Cloud Object Storage so that authorized operators can identify and restore altered data.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for detection of anomalous API and object-write activity</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized HTTPS request-flow analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API write-authorization testing</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P9</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The graph models a direct route from Client / End-User Host to the Cloud Application API Gateway, where Application Access Token (T1550.001) is the In-stage threat. The data-flow relationship labels the request as a scoped HTTPS API request. If the gateway accepts the token and the SaaS Application Integration Gateway accepts the subsequent request, the route could reach Cloud Object Storage. Stored Data Manipulation (T1565.001) could then alter objects if the accepted access includes write authority, compromising information integrity and potentially disrupting enterprise functions that depend on those objects.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1550.001, T1526, T1565.001</div>
+                <div><b>Dominant Tactics:</b> Stealth, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Validate that API tokens are limited to the required audience, scope, and duration, and that the gateway enforces separate authorization for object reads and writes.</li><li style='font-size:11px'>Monitor object modification events and retain versioned recovery data so that unauthorized changes can be detected and reversed.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API token-scope and write-access testing</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized HTTPS API traffic analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for object-change and gateway-event correlation</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P10</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Application API Gateway)-&gt;Through(SaaS Application Integration Gateway)-&gt;Out(Cloud Object Storage)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A threat could begin at Client / End-User Host and use Cloud Accounts (T1078.004) at the Single Sign-On (SSO) Service. The modeled route then passes through the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway, where Steal Application Access Token (T1528) is present, before reaching the SaaS Application Integration Gateway. If the resulting access permits resource-intensive activity against Cloud Object Storage, Endpoint Denial of Service (T1499) could impair service availability. Reduced or unavailable access to stored objects could in turn disrupt enterprise services that depend on the storage service.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, SaaS Application Integration Gateway, Cloud Object Storage</div>
+                <div><b>Key Threats:</b> T1078.004, T1528, T1526, T1499</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Credential Access, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply request and workload rate limits at the Cloud Application API Gateway and SaaS Application Integration Gateway, and alert on sustained abnormal request volume or error rates.</li><li style='font-size:11px'>Exercise availability and recovery procedures for Cloud Object Storage, including verification that response actions can limit abusive access without disrupting authorized workloads.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nmap 7.94 for authorized service exposure assessment</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized traffic-volume and protocol analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for gateway and storage availability-event monitoring</li></ul></div>
+        </div>
+        
+    
+
+    <h3 class="report-subheading">4-B. Functional-Level Threat Scenarios <span style="font-size:11px;color:#7c3aed;font-weight:normal">(AI-Generated)</span></h3>
+    <p class="small" style="color:#374151">Function-level threat scenarios derived from enterprise-level paths. Each scenario maps an attack path to a specific enterprise function or asset, with feasibility ratings and SFOP-style impact assessment.</p>
+    
+    <div class='card' style='margin-bottom:14px'>
+        <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
+            <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Functional-Level Analysis Summary</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The scenarios cover paths P1–P10 and consolidate repeated routes by affected function and outcome. For P1–P3 and P5, SSO- and IdP-mediated token access could lead to unauthorized object reads. Keycloak CVE-2022-1245 concerns missing authorization during token exchange, CVE-2023-0091 concerns failure to check client-token revocation, and CVE-2023-6291 concerns redirect validation that can expose authorization codes or tokens when wildcard redirect URIs are used. These identity defects can undermine the token context consumed by the downstream API and integration gateways. P2 and session-related variants also implicate CVE-2023-6787, which can preserve a session identifier during a particular reauthentication sequence, and CVE-2022-3916, which concerns session fixation in the offline_access flow.
+
+P4 and P9 model direct scoped HTTPS access to the Cloud Application API Gateway. If HAProxy handles the relevant HTTP/1.x route, CVE-2021-40346 and CVE-2023-25725 describe request-parsing defects that can bypass proxy ACLs or cause proxy/backend request discrepancies. P6–P8 and P10 cover object destruction, object manipulation, and availability impacts. CVE-2025-66467 can preserve former-owner MinIO access after a CloudStack-managed bucket is deleted and recreated, while CVE-2020-10753 concerns response-header injection in affected Ceph RadosGW CORS handling. These are conditional storage-side concerns rather than identity flaws.
+
+Availability scenarios include HTTP/2 resource-consumption weaknesses: CVE-2023-44487 describes rapid stream resets, CVE-2023-39325 concerns Go net/http handlers that continue consuming resources after resets, CVE-2024-28182 concerns excessive HPACK decoding, CVE-2024-27316 concerns memory exhaustion from continued oversized-header transmission, CVE-2022-41717 concerns high per-connection memory growth from large header keys, CVE-2022-41723 concerns HPACK CPU consumption, and CVE-2023-45802 concerns delayed reclamation of reset-stream resources in affected Apache HTTP Server versions. CVE-2026-73196, CVE-2026-73197, and CVE-2026-73198 describe FreeIPA resource exhaustion in OTP-key handling or specific HTTP endpoints if those functions are part of the identity deployment. Separate TLS risks on the object-query route include CVE-2014-0160 memory disclosure, CVE-2014-3566 SSL 3.0 CBC padding-oracle exposure, and CVE-2016-2183 exposure associated with DES or Triple DES CBC sessions.
+
+Together, the mapped vulnerabilities concern identity authorization and session integrity, HTTP request interpretation, resource management, storage write authority, and protected-channel confidentiality. Their potential functional consequences include disclosure or alteration of stored information, object unavailability, and interruption of authentication or API services required for storage access. Priority requirements are strict identity and object authorization, prompt token and session revocation, consistent HTTP parsing, bounded request resources, modern TLS configuration, object versioning, and centralized monitoring.</p>
+        </div>
+
+        <div style='margin-top:8px;margin-bottom:4px'>
+            <b style='font-size:12px'>Priority Threats:</b> <span class='pill' style='background:#dc2626;color:white'>T1530</span><span class='pill' style='background:#dc2626;color:white'>T1485</span><span class='pill' style='background:#dc2626;color:white'>T1565.001</span><span class='pill' style='background:#dc2626;color:white'>T1499</span><span class='pill' style='background:#dc2626;color:white'>T1528</span><span class='pill' style='background:#dc2626;color:white'>T1550.001</span><span class='pill' style='background:#dc2626;color:white'>T1550.004</span><span class='pill' style='background:#dc2626;color:white'>T1078.004</span><span class='pill' style='background:#dc2626;color:white'>T1078</span><span class='pill' style='background:#dc2626;color:white'>T1069</span>
+        </div>
+    </div>
+    <h4 style='margin:12px 0 8px 0;color:#7c3aed'>Threat Scenarios (10 total)</h4>
+    
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-001</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Object Storage S3-compatible object reads through the authorized dataset query</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (6)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Data Store</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P5</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1069, T1078, T1528, T1526, T1530</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Cloud Platform Service; S3-Compatible Object Storage. &nbsp;|&nbsp; <b>Interfaces:</b> TLS 1.2; authorized REST API query; scope-checked object query.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The object-read function should return only objects within the requesting identity&#x27;s authorized scope. A stolen or improperly issued token, or a revoked client token that remains accepted, could cause the gateway chain to return data to an unauthorized requester. The user-visible consequence is access to stored business or personal information beyond the intended principal&#x27;s permissions.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The P1–P3 and P5 paths begin with cloud-account, web-session-cookie, or valid-account access at the SSO and IdP stages, then proceed through token processing, the API Gateway, and the SaaS Application Integration Gateway to storage. Permission Groups Discovery in P3 can inform selection of a useful access relationship, but the storage read still depends on downstream authorization. CVE-2023-6291 can contribute at the identity authorization response stage when a Keycloak client uses a wildcard redirect URI: a redirect-validation bypass can expose an authorization code or token, which can then be replayed at the modeled gateway. CVE-2022-1245 can independently permit an existing client token to be exchanged for a token targeting another client when the affected Keycloak function is used. CVE-2023-0091 can extend access after revocation if the relevant client-credential flow fails to check revocation. Each vulnerability has a distinct identity-stage role; any resulting token must still be accepted by downstream gateways and carry effective scope for the queried objects.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized object reads can expose sensitive business records or personal information. Disclosure may require incident response, affected-party assessment, access-key rotation, and regulatory or contractual remediation. Exposed information may also be used for fraud or further targeted attacks, increasing financial and operational losses.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Read Cloud Object Storage objects outside the attacker&#x27;s intended authorization scope.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Obtain an accepted identity or client token through the modeled cloud-account, session-cookie, or valid-account stages. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Use an applicable Keycloak token-exchange authorization defect or an unrecognized revoked client token to obtain downstr <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Issue the modeled authorized dataset query and scope-checked object query, then retrieve the returned objects. <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Every token presented to the gateway shall be bound to its issuer, audience, scope, expiry, and revocation state, consistent with NIST SP 800-53 AC-3, IA-5, and SC-23.</li><li style='font-size:11px'>CSR-002: Redirect URIs and token-exchange target clients shall be explicitly allowlisted and independently authorized.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.</li><li style='font-size:11px'>Require explicit authorization for every token-exchange target and check revocation state for client-credential tokens before sensitive dataset queries.</li><li style='font-size:11px'>Constrain the SaaS Application Integration Gateway to the minimum object-read scope and correlate identity, token-introspection, gateway, and object-read logs under NIST SP 800-53 AU-2, AU-6, and AC-6.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The mapped Keycloak defects apply conditionally to their respective token-exchange, client-credential, or wildcard-redirect behaviors; the modeled storage read requires downstream gateways to accept the resulting token.</li><li style='font-size:11px;color:#d97706'>The Cloud Identity Provider is documented as an OIDC Identity Provider, and the path places identity and token processing before the storage query.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>BloodHound CE</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-002</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Single Sign-On (SSO) OIDC browser-session continuity and token issuance</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (10)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P2, P4, P7, P8, P13, P15, P17, P19, P21, P23, P25, P28</div>
+                <div><b>Source Threats:</b> T1550.004, T1078.004, T1069, T1528, T1550.001, T1526, T1485</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Windows Server 2022; OIDC-based SSO. &nbsp;|&nbsp; <b>Interfaces:</b> HTTPS enterprise sign-in request; TLS 1.2.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The SSO function should bind each browser session and issued token to the identity that completed authentication and should invalidate or rotate session state during reauthentication and logout. Session fixation or identifier reuse can cause the browser to continue as a previously authenticated user, enabling downstream token use and access to storage objects within that user&#x27;s permissions.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P2 and related cookie-mediated paths begin at Client / End-User Host and use the Web Session Cookie threat at the SSO entry stage. They then proceed through the IdP and token-introspection service before the API and integration gateways reach the storage query. CVE-2023-6787 applies if the OIDC SSO uses the affected Keycloak reauthentication mechanism: the specified Restart login interaction can leave a new subject associated with the prior session identifier, enabling session hijacking. CVE-2022-3916 is a separate session-fixation weakness in the offline_access flow; when its session conditions apply, reuse of identifiers can link a refresh token to a previously authenticated user. Either condition could supply an accepted identity token for downstream requests, with storage access bounded by that identity&#x27;s effective permissions.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Session reuse can disclose stored information accessible to the affected user&#x27;s identity, including personal or business records. Investigation and remediation may require session revocation, token rotation, access review, and notification or compliance response where sensitive information was accessed.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Reuse an SSO browser session to obtain an accepted user token and access storage data.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach the SSO sign-in function through the modeled client sign-in route and trigger a session or reauthentication state  <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[OR] Reuse a preserved session identifier or refresh-token association under the applicable Keycloak flow conditions. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] Present the resulting accepted token to the modeled API and integration gateways and read objects within its effective s <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-003: SSO shall rotate session identifiers after authentication and reauthentication and shall revoke browser sessions and refresh tokens on logout, consistent with NIST SP 800-53 IA-2 and AC-12.</li><li style='font-size:11px'>CSR-004: Sensitive storage operations shall require a fresh authentication context and an authorization decision tied to the current session subject.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Upgrade affected Keycloak deployments and test reauthentication, Restart login, offline_access, refresh-token, and logout flows for session identifier rotation and revocation.</li><li style='font-size:11px'>Use short-lived browser sessions, secure cookie attributes, refresh-token rotation, and revocation propagation to the Enterprise Token Introspection Service.</li><li style='font-size:11px'>Alert on a session identifier appearing with inconsistent subject identifiers or on storage reads following unusual reauthentication, consistent with NIST SP 800-53 AU-6 and SI-4.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The SSO asset is documented as OIDC-based SSO; the Keycloak session weaknesses are relevant when their particular reauthentication or offline_access functions are used.</li><li style='font-size:11px;color:#d97706'>A storage disclosure requires the reused session to produce a token accepted by downstream gateways and to retain object-read scope.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Endpoint</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-003</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Identity Provider OIDC group-to-client authorization mapping</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (6)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P3, P18, P19, P33, P34</div>
+                <div><b>Source Threats:</b> T1078.004, T1069, T1528, T1526, T1530, T1485, T1565.001, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Ubuntu 22.04 LTS; OIDC Identity Provider. &nbsp;|&nbsp; <b>Interfaces:</b> Configured-issuer lookup over HTTPS and TLS 1.2; OIDC identity and token-processing dependency.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The IdP authorization function should map the authenticated subject and client to the correct groups, scopes, and token audience. An unauthorized token exchange or continued acceptance of a revoked client token can change the identity and authorization context consumed by downstream gateways. This may permit object reads, writes, or deletes outside the intended client boundary, depending on the token&#x27;s effective permissions.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P3 places Permission Groups Discovery at the Cloud Identity Provider after SSO access, then proceeds through token introspection and the API Gateway to the integration gateway and storage. Group discovery can inform selection of a relevant client but does not itself grant storage permissions. CVE-2022-1245 can affect token exchange if the IdP uses the vulnerable Keycloak feature: a valid token holder can request a token for a different target client where target authorization is missing. CVE-2023-0091 can separately preserve use of a client token after revocation in the affected client-credential flow. If downstream gateways trust either token&#x27;s resulting claims, the authorized dataset query may carry an unintended client identity to storage, allowing operations within that token&#x27;s scope. These vulnerabilities are independent identity-stage weaknesses with a shared potential consequence at the downstream authorization boundary.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>A changed or stale authorization context can allow unauthorized alteration of stored records or access beyond a client&#x27;s intended data boundary. Inaccurate or manipulated records can impair business decisions and dependent functions, while access to unrelated objects can expose sensitive information and require account- or tenant-level incident response.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Alter the effective client authorization used by Cloud Object Storage requests through identity-toke</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Authenticate through the modeled SSO route and enumerate permission-group relationships to identify a client or access r <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Exchange a valid token for a token addressed to a different client through the conditional Keycloak authorization defect <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Continue using a client token after revocation if the relevant Keycloak client-credential flow fails to enforce revocati <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Use the resulting token at the API and integration gateways to perform an object operation inconsistent with the intende <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-005: The IdP shall authorize token exchange against an explicit subject-client-target policy and produce auditable audience and scope claims, consistent with NIST SP 800-53 AC-3 and AC-6.</li><li style='font-size:11px'>CSR-006: Revocation and group or role changes shall invalidate downstream client tokens before subsequent storage queries.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Upgrade affected Keycloak versions and require an explicit allowlist for token-exchange target clients; deny exchanges that are not permitted for the requesting client and subject.</li><li style='font-size:11px'>Enforce token revocation, audience, scope, and issuer checks at both the Enterprise Token Introspection Service and Cloud Application API Gateway.</li><li style='font-size:11px'>Review group membership and application assignments, alert on unusual group enumeration and token-exchange activity, and correlate these events with object writes and deletes under NIST SP 800-53 AC-2, AU-6, and SI-4.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The path documents an OIDC IdP and permission-group discovery; the mapped Keycloak vulnerabilities apply conditionally to the relevant token-exchange and client-credential functions.</li><li style='font-size:11px;color:#d97706'>An authorization change at the identity layer affects storage only if downstream gateway validation trusts the resulting token claims.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>BloodHound CE</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-004</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Object Storage S3-compatible object replacement through the scope-checked write query</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (10)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Data Store</div>
+                <div><b>Source Paths:</b> P8, P9, P31, P32, P33, P34, P35, P36, P37, P38, P39, P40, P41, P42, P43, P44, P45</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1069, T1528, T1550.001, T1526, T1565.001</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Cloud Platform Service; S3-Compatible Object Storage. &nbsp;|&nbsp; <b>Interfaces:</b> TLS 1.2; S3-Compatible Object API Request; authorized REST API query.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The object-write function should preserve the authenticity and correctness of stored objects by accepting updates only from authorized principals and returning unambiguous API responses. Retained write access after bucket reuse can permit replacement of objects under the new owner&#x27;s namespace. In affected Ceph RadosGW CORS handling, injected response headers can affect how a browser or API client interprets a response and may contribute to an unsafe update workflow.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P8 and P9 model token-mediated access through the API Gateway and SaaS Application Integration Gateway before stored-data manipulation at Cloud Object Storage. CVE-2025-66467 can provide write authority where CloudStack manages MinIO buckets and a deleted bucket is recreated under the same name while former credentials remain effective. CVE-2020-10753 is a separate response-handling condition for affected Ceph RadosGW CORS configurations: a newline in ExposeHeader can inject response headers for CORS requests, potentially changing client interpretation in an object update workflow. These mechanisms are not an assumed exploitation chain; each can independently affect object integrity when its documented implementation and configuration conditions apply.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Object replacement or manipulation can cause business applications to consume incorrect records, impairing operational decisions and data-dependent services. Altered content may require investigation, restoration from trusted versions, and validation of downstream records. If affected objects contain personal or regulated information, integrity loss can also trigger privacy and compliance response.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Modify Cloud Object Storage objects through a token or response-handling weakness affecting the auth</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Obtain accepted application or identity credentials through the modeled SSO or direct API route and reach the integratio <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Use retained former-owner write access to a recreated MinIO bucket where the CloudStack policy-cleanup conditions apply. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[OR] Where affected Ceph RadosGW CORS handling is in use, manipulate response-header interpretation through the mapped CORS h <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] Submit or induce an object write that changes stored content or its client-mediated interpretation. <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-007: Object writes shall be limited to approved identities, actions, and object scopes, and changes shall be versioned or integrity-verifiable, consistent with NIST SP 800-53 AC-3, AC-6, and SI-7.</li><li style='font-size:11px'>CSR-008: CORS response headers and storage API responses shall be generated from validated configuration and handled consistently by clients.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Where CloudStack and MinIO are used, upgrade to a fixed release, remove stale bucket policies, rotate retained credentials, and test policy cleanup before bucket-name reuse.</li><li style='font-size:11px'>For Ceph RadosGW, validate and constrain CORS ExposeHeader values, reject CR/LF characters, and upgrade affected Ceph releases.</li><li style='font-size:11px'>Enable object versioning, integrity checks, and alerts for unexpected object replacement or CORS-policy changes under NIST SP 800-53 AU-6, SI-7, and CP-9.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The modeled target is S3-compatible object storage and the paths include stored-data manipulation; CVE-2025-66467 applies where CloudStack manages MinIO bucket lifecycle.</li><li style='font-size:11px;color:#d97706'>CVE-2020-10753 affects Ceph RadosGW response handling and is relevant where the affected implementation and CORS conditions are present.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-005</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Application API Gateway direct HTTPS token validation and object-read routing</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (7)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Network Service</div>
+                <div><b>Source Paths:</b> P4, P11, P26</div>
+                <div><b>Source Threats:</b> T1550.001, T1526, T1530, T1485</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Ubuntu 22.04 LTS; REST API Gateway. &nbsp;|&nbsp; <b>Interfaces:</b> OAuth 2.0 Scoped HTTPS API Request; TLS 1.2; authorized REST API query.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The API Gateway should validate token audience, scope, expiry, and request authorization before routing a request to the integration gateway. HTTP request smuggling can make the proxy and backend disagree about request boundaries or headers, causing the backend to process a request that the gateway did not authorize as intended. A successful mismatch could expose objects returned by the downstream scope-checked query.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P4 and P11 model direct entry at the Cloud Application API Gateway using an Application Access Token over the scoped HTTPS request, followed by service discovery and a storage read. CVE-2021-40346 is relevant if an affected HAProxy parser sits on this route: its integer-overflow defect in header handling can enable request smuggling that bypasses configured ACLs. CVE-2023-25725 is a separate HTTP/1.x parser defect in which empty header names can truncate headers and produce a proxy/backend parsing discrepancy. Each requires the applicable proxy implementation and protocol path. A successful discrepancy could cause a request to be forwarded with authorization or routing semantics different from those enforced at the gateway; the integration gateway and object store must still accept and execute it for disclosure to occur.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized reads may expose sensitive business or personal objects beyond the API caller&#x27;s intended scope. The organization may incur response, investigation, access-key rotation, and compliance costs, while cross-scope disclosure can undermine tenant and data-separation commitments.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Read storage objects by bypassing direct API gateway request authorization.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Present an application access token to the direct scoped HTTPS API request route, as modeled in P4 and P11. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Cause proxy and backend request framing or header parsing to diverge through an applicable HTTP/1.x HAProxy request-smug <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Have the downstream gateway accept and route the smuggled request to the SaaS Application Integration Gateway and storag <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-009: API gateways and backends shall use consistent, strict HTTP parsing and independently enforce token and object authorization, consistent with NIST SP 800-53 AC-3 and SC-8.</li><li style='font-size:11px'>CSR-010: Direct API routes shall require token issuer, audience, expiry, scope, and revocation validation for every sensitive request.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch affected HAProxy releases and reject malformed or ambiguous HTTP/1.x headers at the trusted ingress; normalize framing before forwarding.</li><li style='font-size:11px'>Apply authorization at both the Cloud Application API Gateway and SaaS Application Integration Gateway so a proxy parsing discrepancy cannot bypass object-level checks.</li><li style='font-size:11px'>Log request identifiers, token claims, route decisions, and object identifiers together and alert on anomalous read patterns under NIST SP 800-53 AU-2, AU-6, and SI-4.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The graph identifies a scoped HTTPS API request and an authorized REST API query; HAProxy request-smuggling CVEs are relevant if an affected HAProxy implementation processes the route.</li><li style='font-size:11px;color:#d97706'>The potential bypass requires a proxy/backend parsing discrepancy and a downstream route that honors the smuggled request.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nmap</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-006</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Object Storage S3-compatible object deletion through the scope-checked object query</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (6)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Data Store</div>
+                <div><b>Source Paths:</b> P6, P7, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, P26, P27, P28, P29, P30</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1069, T1528, T1526, T1485</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Cloud Platform Service; S3-Compatible Object Storage. &nbsp;|&nbsp; <b>Interfaces:</b> TLS 1.2; HTTPS S3-Compatible Object API Request; scope-checked object query.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The storage function is expected to preserve and return objects according to the authenticated principal&#x27;s object and action scope. If a token or integration identity has delete authority beyond its required scope, or stale access keys remain valid after bucket deletion and name reuse, object deletion or replacement can make stored information unavailable to authorized consumers. Restoration and access-control correction may delay dependent enterprise functions.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The selected paths begin with the modeled SSO cookie or cloud-account access, continue through the IdP, Enterprise Token Introspection Service, Cloud Application API Gateway, and SaaS Application Integration Gateway, and terminate at the storage object-query function. The threat IDs identify account or session access, token theft, discovery, and the destructive storage outcome; the resulting identity must be accepted and authorized for destructive object operations. CVE-2025-66467 is relevant if CloudStack manages storage through MinIO and a bucket is deleted and then recreated under the same name. In that condition, retained former-owner keys can provide read/write access to the recreated bucket, enabling object removal or replacement. Independently, excessive permissions on the integration identity could permit destructive storage operations without that vulnerability-specific lifecycle condition.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized deletion or replacement of stored objects can disrupt business processes that retrieve those objects and delay dependent services. Restoration, investigation, and access-control remediation can create significant operational workload and financial loss. If objects are not recoverable from protected copies, disruption can persist until data is reconstructed or restored.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Make Cloud Object Storage objects unavailable by using accepted access to destructive object operati</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Obtain or reuse an identity or application token accepted by the SSO, IdP, token-introspection, and API-gateway stages,  <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Reach the SaaS Application Integration Gateway and a scope-checked object query with delete authority, or retain stale a <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Delete or replace objects within the accepted storage scope, making the affected information unavailable to authorized u <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-011: Storage authorization shall grant delete and write actions only to explicitly approved identities and object scopes, consistent with NIST SP 800-53 AC-3 and AC-6.</li><li style='font-size:11px'>CSR-012: Bucket deletion and recreation workflows shall remove prior policies and credentials and retain auditable evidence of resulting access state.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Separate object read, write, and delete permissions, and prevent routine SaaS Application Integration Gateway identities from deleting objects unless the business function requires it.</li><li style='font-size:11px'>Where CloudStack manages MinIO, upgrade to a fixed release and revoke or rotate former-owner keys during bucket deletion and recreation; validate policy cleanup before reusing bucket names.</li><li style='font-size:11px'>Enable object versioning and protected recovery copies, and alert on unusual delete volumes and policy changes under NIST SP 800-53 AU-2, AU-6, and CP-9.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The storage destruction outcome depends on accepted identity or integration credentials having destructive object permissions.</li><li style='font-size:11px;color:#d97706'>CVE-2025-66467 contributes to the modeled outcome when the CloudStack/MinIO integration and bucket deletion-and-reuse conditions apply.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-007</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>HTTPS API gateway HTTP/2 request admission and stream resource management</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (5)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Network Service</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P4, P5, P8, P9, P10</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1069, T1078, T1550.001, T1528, T1526, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Ubuntu 22.04 LTS; REST API Gateway. &nbsp;|&nbsp; <b>Interfaces:</b> OAuth 2.0 Scoped HTTPS API Request; TLS 1.2; HTTP/2 vulnerabilities mapped to the API communication route.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The gateway should admit, validate, and route scoped HTTPS requests while maintaining service for legitimate callers. HTTP/2 resource-exhaustion conditions can consume CPU, memory, handler capacity, or connections, causing elevated latency, failed authorization checks, and unsuccessful API requests. Because the gateway is a modeled dependency for the integration query and storage access, its unavailability can interrupt authorized object operations.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed paths traverse the API Gateway and SaaS Application Integration Gateway before reaching storage; direct routes also identify a scoped HTTPS API request. CVE-2023-44487 describes rapid HTTP/2 stream cancellation and reset as a resource-consumption mechanism. CVE-2023-39325 concerns a Go net/http implementation in which reset requests can release the stream limit while handlers remain active. CVE-2024-28182 affects nghttp2 header decoding when CONTINUATION frames continue after a reset, and CVE-2024-27316 can exhaust memory when an HTTP/2 client continues sending oversized headers. These CVEs describe distinct resource paths—stream/handler work, HPACK CPU, and header-buffer memory—and can independently impair request handling. Their relevance depends on HTTP/2 negotiation and the corresponding affected implementation being present on the route.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Gateway unavailability can prevent users and dependent services from authenticating API requests or retrieving stored objects. Sustained interruption can create significant operational disruption, delayed business processing, and financial loss. If the gateway is a shared dependency, a resource-exhaustion event can affect multiple storage requests and dependent functions at once.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Make the API gateway unavailable so that authorized identity and storage requests cannot be processe</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach the remotely exposed HTTPS gateway request interface over the modeled route. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Exhaust HTTP/2 stream and handler resources through rapid stream resets when an affected HTTP/2 server implementation is <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Consume CPU through unbounded continuation-frame processing or memory through oversized-header buffering in an affected  <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Prevent legitimate token-introspection, authorized dataset queries, and storage object requests from completing. <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-013: HTTP/2 endpoints shall bound concurrent streams, header sizes, continuation processing, request duration, and per-client resource use, consistent with NIST SP 800-53 SC-5.</li><li style='font-size:11px'>CSR-014: Gateway capacity and error conditions shall be monitored and correlated with identity and storage availability events.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch the HTTP/2 server and protocol libraries represented by the applicable CVEs, including Go net/http, nghttp2, or Apache HTTP Server where deployed.</li><li style='font-size:11px'>Apply connection, stream, header-size, and request-rate limits at the API Gateway and SaaS Application Integration Gateway.</li><li style='font-size:11px'>Alert on stream-reset rates, header-processing CPU or memory growth, connection saturation, and failed downstream queries under NIST SP 800-53 SC-5, AU-6, and SI-4.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The communication inventory identifies HTTPS and TLS 1.2, while the mapped protocol vulnerabilities concern HTTP/2; applicability depends on HTTP/2 negotiation and affected software on the gateway route.</li><li style='font-size:11px;color:#d97706'>The path graph makes the API Gateway an upstream dependency for the authorized dataset query, so its unavailability can prevent the modeled storage operation.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-008</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Identity Provider OIDC authentication and session-token continuity</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (5)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P5, P10</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1078, T1528, T1526, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Ubuntu 22.04 LTS; OIDC Identity Provider. &nbsp;|&nbsp; <b>Interfaces:</b> OIDC issuer metadata request over HTTPS and TLS 1.2; identity and token-processing dependency.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The IdP should authenticate users and provide identity and token services required by downstream gateways. Resource exhaustion in an identity component can delay or deny sign-in and token processing, causing otherwise authorized API requests to fail before reaching the integration gateway and storage. This can make identity-mediated storage access unavailable while the identity service recovers.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The SSO-mediated paths place the Cloud Identity Provider and Enterprise Token Introspection Service before the API and integration gateways. CVE-2026-73197 affects the FreeIPA migration endpoint and describes unauthenticated oversized POST bodies being read into memory. CVE-2026-73198 describes resource exhaustion through oversized request bodies to /ipa/i18n_messages. CVE-2026-73196 applies to oversized OTP keys submitted by a low-privilege authenticated user and consumes CPU and memory during decoding and re-encoding. If these FreeIPA functions are present in the identity deployment, the respective requests can degrade identity service and block authentication or token processing required by the downstream storage path. The three CVEs are independent request-processing mechanisms with a shared potential availability consequence.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Identity-service degradation can prevent users and applications from obtaining or validating tokens, interrupting access to stored objects and dependent API functions. Recovery may require service restoration, authentication queue management, and coordination with storage-dependent business functions, causing substantial operational disruption and associated financial loss.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Disrupt Cloud Identity Provider authentication and prevent downstream storage requests from obtainin</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[OR] Reach an applicable FreeIPA HTTP endpoint on the identity-service asset, or authenticate as a low-privilege user for OTP <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Cause memory exhaustion through an oversized unauthenticated migration or i18n request, or through oversized authenticat <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Prevent identity authentication or token-related service requests from completing, interrupting the modeled API-to-stora <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-015: Identity HTTP endpoints shall enforce request-body limits, bounded parsing, and per-identity resource controls, consistent with NIST SP 800-53 SC-5.</li><li style='font-size:11px'>CSR-016: The identity service shall expose only required endpoints and maintain monitored availability and token-issuance health.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Where FreeIPA endpoints are deployed with the IdP, patch affected FreeIPA releases, cap request-body size, and restrict migration and OTP functions to intended callers.</li><li style='font-size:11px'>Apply web-tier request limits and resource isolation so malformed or oversized requests cannot consume the identity service&#x27;s full memory or CPU budget.</li><li style='font-size:11px'>Monitor authentication latency, token issuance failures, memory pressure, and request sizes; correlate identity outages with gateway and storage access under NIST SP 800-53 SC-5, AU-6, and SI-4.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The asset is an OIDC Identity Provider on Ubuntu 22.04 LTS; the mapped denial-of-service CVEs describe FreeIPA handlers and OTP processing and apply when those functions are present in the identity deployment.</li><li style='font-size:11px;color:#d97706'>The reviewed paths place the IdP upstream of token processing and storage access, so IdP service disruption can interrupt downstream requests.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nmap</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-009</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>S3-compatible object API TLS confidentiality and peer authentication</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (10)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Network Service</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P4, P5, P8, P9</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1069, T1078, T1550.001, T1528, T1526, T1565.001, T1530</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Cloud Platform Service; S3-Compatible Object Storage. &nbsp;|&nbsp; <b>Interfaces:</b> TLS 1.2; HTTPS S3-Compatible Object API Request; scope-checked object query.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The TLS function should authenticate the peer and protect object requests and responses from interception. A vulnerable TLS implementation can disclose process memory, while weak cipher negotiation can expose encrypted traffic to cryptanalysis. Either effect could expose object contents or credentials used by the integration gateway.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The object-query relationship is modeled as HTTPS over TLS 1.2, carrying S3-compatible API requests from the SaaS Application Integration Gateway to Cloud Object Storage. CVE-2014-0160 is relevant if an endpoint on that route uses affected OpenSSL 1.0.1 with vulnerable Heartbeat handling; crafted heartbeat requests can disclose process memory. CVE-2014-3566 is relevant if SSL 3.0 fallback and vulnerable CBC negotiation are permitted, enabling padding-oracle recovery from an on-path position. CVE-2016-2183 can contribute when DES or Triple DES CBC is negotiated and a sufficiently long session provides the required ciphertext volume. These are distinct, conditional confidentiality mechanisms; each could expose object data or credentials carried by the protected channel.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Interception or recovery of object contents can expose sensitive business and personal information. If credentials or session material are disclosed, the incident can extend to additional storage requests until access is revoked and secrets are rotated, increasing investigation, remediation, and compliance costs.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Disclose sensitive object-query data by weakening confidentiality or authentication of the TLS conne</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Observe or influence traffic to the modeled TLS-protected S3-compatible object API route. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[OR] Exploit an affected TLS implementation&#x27;s Heartbeat over-read to disclose process memory or exploit a permitted weak ciph <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] Recover object-query contents or security material that exposes the confidentiality of storage requests. <span style='color:#6b7280'>→ Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-017: Object API TLS shall use current protocol versions, strong cipher suites, and certificate validation, consistent with NIST SP 800-53 SC-8, SC-12, and SC-13.</li><li style='font-size:11px'>CSR-018: TLS termination points and service-to-service clients shall be inventoried and monitored for protocol or cipher downgrade.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Remove vulnerable OpenSSL builds, disable SSL 3.0 and DES/Triple DES cipher suites, and deploy supported TLS libraries on every endpoint terminating the object API connection.</li><li style='font-size:11px'>Require certificate-chain and hostname validation for storage service connections and use approved TLS configurations for the integration gateway.</li><li style='font-size:11px'>Monitor TLS negotiation, certificate changes, and unusual object API traffic; rotate exposed credentials and invalidate sessions if memory disclosure is suspected, consistent with NIST SP 800-53 SC-8, SC-12, SC-13, and AU-6.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>TLS 1.2 and S3-compatible HTTPS object API are documented for the storage route; the mapped TLS CVEs apply only when the endpoint uses the affected implementation or negotiates the affected protocol or cipher condition.</li><li style='font-size:11px;color:#d97706'>An attacker network position capable of observing or influencing the relevant TLS session is required for the CBC-based recovery mechanisms.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>testssl.sh</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nmap</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-010</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Client-to-SSO and client-to-API HTTPS request transport availability</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (5)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Remote Access</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P4, P5, P6, P7, P8, P9, P10</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1069, T1078, T1550.001, T1528, T1526, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Windows 11 client host; OIDC-based SSO; Ubuntu 22.04 LTS REST API Gateway. &nbsp;|&nbsp; <b>Interfaces:</b> HTTPS enterprise sign-in request; OAuth 2.0 Scoped HTTPS API Request; TLS 1.2; HTTP/2 protocol vulnerabilities mapped to these request paths.</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The client-facing HTTPS functions should complete SSO sign-in and scoped API requests while preserving availability for legitimate users. HTTP/2 stream, header, or cleanup resource exhaustion can consume server memory or CPU, preventing authentication, token submission, or API processing. The interruption affects downstream identity, gateway, and storage operations through the documented request dependencies.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed paths begin with either the enterprise sign-in request to the SSO Service or a direct scoped HTTPS API request to the Cloud Application API Gateway. CVE-2023-44487 describes rapid HTTP/2 stream resets that can exhaust server resources. CVE-2022-41717 applies when an affected Go net/http HTTP/2 server handles the route and large header keys cause high per-connection memory allocation; CVE-2022-41723 can consume CPU during HPACK decoding; CVE-2023-45802 can retain resources associated with reset streams until connection close on affected Apache HTTP Server versions. These are distinct mechanisms affecting stream work, memory allocation, header decoding, and resource cleanup; each can independently impair client-facing request service. Applicability depends on HTTP/2 negotiation and the corresponding affected implementation, and the resulting disruption can stop token processing or direct API requests before the storage query.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Loss of client-facing sign-in or API availability can prevent authorized users and applications from accessing stored objects. Sustained disruption can delay business processing and require incident response and service recovery. Because both SSO-mediated and direct API paths rely on client-facing request services, interruption of a shared endpoint can affect multiple storage-access routes.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Deny client access to SSO and scoped API functions required to reach Cloud Object Storage.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach either modeled client-facing HTTPS request route over the Enterprise Cloud Trust Boundary. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Exhaust HTTP/2 stream-processing capacity through rapid resets or resource-retaining stream cleanup on an affected endpo <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Amplify memory or CPU use through large HTTP/2 header keys or HPACK processing in an affected Go server implementation. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Cause sign-in or API request failure, preventing downstream token processing, dataset queries, and object access. <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-019: Client-facing HTTP/2 services shall bound connection, stream, header, and handler resources and terminate abusive connections, consistent with NIST SP 800-53 SC-5.</li><li style='font-size:11px'>CSR-020: SSO and direct API entry routes shall maintain capacity monitoring and tested recovery procedures for identity and gateway service interruptions.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch affected Go net/http and Apache HTTP Server implementations and apply supported HTTP/2 stream, header, and request resource limits.</li><li style='font-size:11px'>Use edge rate limits, connection timeouts, bounded concurrent streams, and memory/CPU safeguards for both enterprise sign-in and direct API request routes.</li><li style='font-size:11px'>Correlate authentication failures, API latency, stream resets, and resource saturation in centralized monitoring under NIST SP 800-53 SC-5, AU-6, and SI-4.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The graph explicitly models HTTPS sign-in and scoped API entry routes; the HTTP/2 CVEs are relevant when these routes negotiate HTTP/2 and use the affected implementations.</li><li style='font-size:11px;color:#d97706'>Interruption at either client-facing route can stop later stages because identity and API dependencies are sequential in the reviewed paths.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li></ul></div>
+        </div>
+        
+
+    
+
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">5</span> Attack Feasibility Rating – Risk Treatment Decision</h2>
+    <div class="card">
+        <span class="pill">Mode: remote</span>
+        <span class="pill">Derived CAL: CAL4</span>
+        <span class="pill">Impact Basis: Severe</span>
+    </div>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:12%"><col style="width:12%"><col style="width:10%"><col style="width:36%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Feasibility</th>
+                <th>Risk Level</th>
+                <th>CAL</th>
+                <th>Risk Treatment Decision</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T1078</td>
+            <td>Valid Accounts</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Enterprise Token Introspection Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1528</td>
+            <td>Steal Application Access Token</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Review privileged roles, minimize standing permissions, and alert on unexpected privilege or credential changes. Verify the control on the interfaces serving Cloud Application API Gateway, Cloud Identity Provider (IdP), Enterprise Token Introspection Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1550.001</td>
+            <td>Application Access Token</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Protect audit records and alert on changes to logging or monitoring configuration. Verify the control on the interfaces serving Cloud Application API Gateway, Enterprise Token Introspection Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Upgrade affected Keycloak deployments and test reauthentication, Restart login, offline_access, refresh-token, and logout flows for session identifier rotation and revocation.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1526</td>
+            <td>Cloud Service Discovery</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Limit the information exposed through accessible interfaces and review unusual discovery activity. Verify the control on the interfaces serving SaaS Application Integration Gateway.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1069</td>
+            <td>Permission Groups Discovery</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Limit the information exposed through accessible interfaces and review unusual discovery activity. Verify the control on the interfaces serving Cloud Identity Provider (IdP).">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1550.004</td>
+            <td>Web Session Cookie</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Protect audit records and alert on changes to logging or monitoring configuration. Verify the control on the interfaces serving Single Sign-On (SSO) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1078.004</td>
+            <td>Cloud Accounts</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Cloud Identity Provider (IdP), Single Sign-On (SSO) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1530</td>
+            <td>Data from Cloud Storage Object</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Restrict access to sensitive data, audit access, and review permitted outbound transfers. Verify the control on the interfaces serving Cloud Object Storage.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1485</td>
+            <td>Data Destruction</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Cloud Object Storage.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Upgrade affected Keycloak deployments and test reauthentication, Restart login, offline_access, refresh-token, and logout flows for session identifier rotation and revocation.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1565.001</td>
+            <td>Stored Data Manipulation</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Cloud Object Storage.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Upgrade affected Keycloak versions and require an explicit allowlist for token-exchange target clients; deny exchanges that are not permitted for the requesting client and subject.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1499</td>
+            <td>Endpoint Denial of Service</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Cloud Object Storage.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Upgrade affected Keycloak versions and require an explicit allowlist for token-exchange target clients; deny exchanges that are not permitted for the requesting client and subject.</span></td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+
+
+
+
+
+  </body>
+</html>

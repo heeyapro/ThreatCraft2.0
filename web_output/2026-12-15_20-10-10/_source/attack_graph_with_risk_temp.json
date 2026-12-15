@@ -1,0 +1,1599 @@
+{
+  "ok": true,
+  "mode": "remote",
+  "target_asset_name": "Cloud Object Storage",
+  "boundary_name": "Enterprise Cloud Trust Boundary",
+  "tm7_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-10-10\\Enterprise.tm7",
+  "nodes": [
+    {
+      "node_id": "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+      "asset_guid": "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c",
+      "asset_name": "Client / End-User Host",
+      "stencil_type": "StencilRectangle",
+      "phase": "Entry",
+      "threat_id": null,
+      "threat_name": null,
+      "tactic": null
+    },
+    {
+      "node_id": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+      "asset_guid": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c",
+      "asset_name": "Enterprise Token Introspection Service",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1078",
+      "threat_name": "Valid Accounts",
+      "phase": "In",
+      "tactic": "Persistence"
+    },
+    {
+      "node_id": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+      "asset_guid": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c",
+      "asset_name": "Enterprise Token Introspection Service",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1528",
+      "threat_name": "Steal Application Access Token",
+      "phase": "Through",
+      "tactic": "Credential Access"
+    },
+    {
+      "node_id": "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+      "asset_guid": "b0409ac8-cb88-57b5-981d-557cc79215c2",
+      "asset_name": "Cloud Application API Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1550.001",
+      "threat_name": "Application Access Token",
+      "phase": "In",
+      "tactic": "Stealth"
+    },
+    {
+      "node_id": "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+      "asset_guid": "76a243a0-ca1a-5fcb-bec3-00e11ba60a99",
+      "asset_name": "SaaS Application Integration Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1526",
+      "threat_name": "Cloud Service Discovery",
+      "phase": "Through",
+      "tactic": "Discovery"
+    },
+    {
+      "node_id": "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+      "asset_guid": "b0409ac8-cb88-57b5-981d-557cc79215c2",
+      "asset_name": "Cloud Application API Gateway",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1528",
+      "threat_name": "Steal Application Access Token",
+      "phase": "Through",
+      "tactic": "Credential Access"
+    },
+    {
+      "node_id": "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+      "asset_guid": "000fce22-94cb-55a2-a468-0f9c43319bdb",
+      "asset_name": "Cloud Identity Provider (IdP)",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1069",
+      "threat_name": "Permission Groups Discovery",
+      "phase": "Through",
+      "tactic": "Discovery"
+    },
+    {
+      "node_id": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+      "asset_guid": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c",
+      "asset_name": "Enterprise Token Introspection Service",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1550.001",
+      "threat_name": "Application Access Token",
+      "phase": "In",
+      "tactic": "Stealth"
+    },
+    {
+      "node_id": "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+      "asset_guid": "000fce22-94cb-55a2-a468-0f9c43319bdb",
+      "asset_name": "Cloud Identity Provider (IdP)",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1528",
+      "threat_name": "Steal Application Access Token",
+      "phase": "Through",
+      "tactic": "Credential Access"
+    },
+    {
+      "node_id": "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact",
+      "asset_guid": "44c5ba4b-f868-531b-889a-577c4be1ed7e",
+      "asset_name": "Cloud Object Storage",
+      "stencil_type": "StencilParallelLines",
+      "threat_id": "T1485",
+      "threat_name": "Data Destruction",
+      "phase": "Out",
+      "tactic": "Impact"
+    },
+    {
+      "node_id": "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact",
+      "asset_guid": "44c5ba4b-f868-531b-889a-577c4be1ed7e",
+      "asset_name": "Cloud Object Storage",
+      "stencil_type": "StencilParallelLines",
+      "threat_id": "T1565.001",
+      "threat_name": "Stored Data Manipulation",
+      "phase": "Out",
+      "tactic": "Impact"
+    },
+    {
+      "node_id": "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection",
+      "asset_guid": "44c5ba4b-f868-531b-889a-577c4be1ed7e",
+      "asset_name": "Cloud Object Storage",
+      "stencil_type": "StencilParallelLines",
+      "threat_id": "T1530",
+      "threat_name": "Data from Cloud Storage Object",
+      "phase": "Out",
+      "tactic": "Collection"
+    },
+    {
+      "node_id": "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+      "asset_guid": "b18285ea-53e4-57c6-9c01-32c8f4489844",
+      "asset_name": "Single Sign-On (SSO) Service",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1550.004",
+      "threat_name": "Web Session Cookie",
+      "phase": "In",
+      "tactic": "Stealth"
+    },
+    {
+      "node_id": "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact",
+      "asset_guid": "44c5ba4b-f868-531b-889a-577c4be1ed7e",
+      "asset_name": "Cloud Object Storage",
+      "stencil_type": "StencilParallelLines",
+      "threat_id": "T1499",
+      "threat_name": "Endpoint Denial of Service",
+      "phase": "Out",
+      "tactic": "Impact"
+    },
+    {
+      "node_id": "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+      "asset_guid": "000fce22-94cb-55a2-a468-0f9c43319bdb",
+      "asset_name": "Cloud Identity Provider (IdP)",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1078.004",
+      "threat_name": "Cloud Accounts",
+      "phase": "In",
+      "tactic": "Initial Access"
+    },
+    {
+      "node_id": "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+      "asset_guid": "b18285ea-53e4-57c6-9c01-32c8f4489844",
+      "asset_name": "Single Sign-On (SSO) Service",
+      "stencil_type": "StencilEllipse",
+      "threat_id": "T1078.004",
+      "threat_name": "Cloud Accounts",
+      "phase": "In",
+      "tactic": "Initial Access"
+    }
+  ],
+  "edges": [
+    {
+      "from": "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+      "to": "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+      "dfd_flow_guid": "284deb74-521c-584d-a306-09635fc2d1ec",
+      "dfd_flow_label": "Scoped HTTPS API request"
+    },
+    {
+      "from": "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+      "to": "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+      "dfd_flow_guid": "a0d2fd77-9e22-54c6-b0f4-542a8bc991df",
+      "dfd_flow_label": "Enterprise sign-in request"
+    },
+    {
+      "from": "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+      "to": "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+      "dfd_flow_guid": "a0d2fd77-9e22-54c6-b0f4-542a8bc991df",
+      "dfd_flow_label": "Enterprise sign-in request"
+    },
+    {
+      "from": "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+      "to": "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection",
+      "dfd_flow_guid": "427f502a-43b6-5e38-92c5-f005c73db8a5",
+      "dfd_flow_label": "Scope-checked object query"
+    },
+    {
+      "from": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+      "to": "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+      "dfd_flow_guid": "f7339763-9777-5203-932b-f5baba1ffa8d",
+      "dfd_flow_label": "Configured-issuer lookup"
+    },
+    {
+      "from": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+      "to": "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+      "dfd_flow_guid": "f7339763-9777-5203-932b-f5baba1ffa8d",
+      "dfd_flow_label": "Configured-issuer lookup"
+    },
+    {
+      "from": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+      "to": "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+      "dfd_flow_guid": "f7339763-9777-5203-932b-f5baba1ffa8d",
+      "dfd_flow_label": "Configured-issuer lookup"
+    },
+    {
+      "from": "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+      "to": "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+      "dfd_flow_guid": "bad2f36e-3ee1-5246-a410-20e960e8cc24",
+      "dfd_flow_label": "Authorized dataset query"
+    },
+    {
+      "from": "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+      "to": "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+      "dfd_flow_guid": "bad2f36e-3ee1-5246-a410-20e960e8cc24",
+      "dfd_flow_label": "Authorized dataset query"
+    }
+  ],
+  "paths": [
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 12,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1530::Out::Collection"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 12,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1485::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 12,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1565.001::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1528::Through::Credential Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1069::Through::Discovery",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1528::Through::Credential Access",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1528::Through::Credential Access",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 12,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1550.001::In::Stealth",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1078.004::In::Initial Access",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "path": [
+        "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c::ENTRY",
+        "b18285ea-53e4-57c6-9c01-32c8f4489844::T1550.004::In::Stealth",
+        "000fce22-94cb-55a2-a468-0f9c43319bdb::T1078.004::In::Initial Access",
+        "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c::T1078::In::Persistence",
+        "b0409ac8-cb88-57b5-981d-557cc79215c2::T1550.001::In::Stealth",
+        "76a243a0-ca1a-5fcb-bec3-00e11ba60a99::T1526::Through::Discovery",
+        "44c5ba4b-f868-531b-889a-577c4be1ed7e::T1499::Out::Impact"
+      ],
+      "risk": 24,
+      "risk_per_asset": [
+        "-",
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "merged_dfd_subgraph": {
+    "dfd_nodes": [
+      {
+        "guid": "000fce22-94cb-55a2-a468-0f9c43319bdb",
+        "name": "Cloud Identity Provider (IdP)",
+        "stencil_type": "StencilEllipse",
+        "left": 892.0,
+        "top": 83.0,
+        "width": 101.0,
+        "height": 100.0
+      },
+      {
+        "guid": "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c",
+        "name": "Client / End-User Host",
+        "stencil_type": "StencilRectangle",
+        "left": 50.0,
+        "top": 298.0,
+        "width": 100.0,
+        "height": 100.0
+      },
+      {
+        "guid": "44c5ba4b-f868-531b-889a-577c4be1ed7e",
+        "name": "Cloud Object Storage",
+        "stencil_type": "StencilParallelLines",
+        "left": 1050.0,
+        "top": 534.0,
+        "width": 102.0,
+        "height": 100.0
+      },
+      {
+        "guid": "76a243a0-ca1a-5fcb-bec3-00e11ba60a99",
+        "name": "SaaS Application Integration Gateway",
+        "stencil_type": "StencilEllipse",
+        "left": 734.0,
+        "top": 542.0,
+        "width": 104.0,
+        "height": 100.0
+      },
+      {
+        "guid": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c",
+        "name": "Enterprise Token Introspection Service",
+        "stencil_type": "StencilEllipse",
+        "left": 599.0,
+        "top": 221.0,
+        "width": 104.0,
+        "height": 100.0
+      },
+      {
+        "guid": "b0409ac8-cb88-57b5-981d-557cc79215c2",
+        "name": "Cloud Application API Gateway",
+        "stencil_type": "StencilEllipse",
+        "left": 241.0,
+        "top": 433.0,
+        "width": 106.0,
+        "height": 100.0
+      },
+      {
+        "guid": "b18285ea-53e4-57c6-9c01-32c8f4489844",
+        "name": "Single Sign-On (SSO) Service",
+        "stencil_type": "StencilEllipse",
+        "left": 280.0,
+        "top": 68.0,
+        "width": 100.0,
+        "height": 100.0
+      }
+    ],
+    "dfd_edges": [
+      {
+        "guid": "284deb74-521c-584d-a306-09635fc2d1ec",
+        "source_guid": "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c",
+        "target_guid": "b0409ac8-cb88-57b5-981d-557cc79215c2",
+        "label": "Scoped HTTPS API request"
+      },
+      {
+        "guid": "427f502a-43b6-5e38-92c5-f005c73db8a5",
+        "source_guid": "76a243a0-ca1a-5fcb-bec3-00e11ba60a99",
+        "target_guid": "44c5ba4b-f868-531b-889a-577c4be1ed7e",
+        "label": "Scope-checked object query"
+      },
+      {
+        "guid": "a0d2fd77-9e22-54c6-b0f4-542a8bc991df",
+        "source_guid": "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c",
+        "target_guid": "b18285ea-53e4-57c6-9c01-32c8f4489844",
+        "label": "Enterprise sign-in request"
+      },
+      {
+        "guid": "bad2f36e-3ee1-5246-a410-20e960e8cc24",
+        "source_guid": "b0409ac8-cb88-57b5-981d-557cc79215c2",
+        "target_guid": "76a243a0-ca1a-5fcb-bec3-00e11ba60a99",
+        "label": "Authorized dataset query"
+      },
+      {
+        "guid": "f7339763-9777-5203-932b-f5baba1ffa8d",
+        "source_guid": "7f04a0e6-c5e1-5c53-8085-6dda3f519b5c",
+        "target_guid": "000fce22-94cb-55a2-a468-0f9c43319bdb",
+        "label": "Configured-issuer lookup"
+      }
+    ],
+    "start_asset_guids": [
+      "0c580363-e9e9-5bd5-b3c4-ebb606b9a56c"
+    ],
+    "end_asset_guids": [
+      "44c5ba4b-f868-531b-889a-577c4be1ed7e"
+    ],
+    "node_count": 7,
+    "edge_count": 5
+  },
+  "phase_order": [
+    "Entry",
+    "In",
+    "Through",
+    "Out"
+  ],
+  "path_constraint": "Entry==1 & In==1 & Through>=1 & Out==1",
+  "in_phase_policy": {
+    "attack_vector_mode": "remote",
+    "attack_vector_map": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\attack_vector_feasibility_enterprise.json",
+    "note": "Only threats with matching attack_vector are allowed as In."
+  },
+  "dependency_policy": {
+    "dependency_map": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\dependency_enterprise.json",
+    "note": "Enterprise dependency rules are enforced: asset-class compatibility, ordered THREAT_CHAIN rules, and legacy dependency rules when present."
+  },
+  "out_phase_policy": "Out phase is allowed only on the target asset in this search.",
+  "boundary_policy": {
+    "boundary_rect": {
+      "left": 185.0,
+      "top": 24.0,
+      "width": 1417.0,
+      "height": 1035.0
+    },
+    "threat_side": "inside",
+    "entry_side": "outside",
+    "note": "Entry node is chosen from the opposite side of the boundary relative to threat-applicable nodes."
+  },
+  "total_risk": 18.0
+}

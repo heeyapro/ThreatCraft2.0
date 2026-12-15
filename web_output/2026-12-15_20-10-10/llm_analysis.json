@@ -1,0 +1,2395 @@
+{
+  "enterprise_level_review": {
+    "target_asset": "Cloud Object Storage",
+    "attack_mode": "remote",
+    "overall_confidence": "medium",
+    "overall_summary": "The modeled remote attack paths begin at Client / End-User Host and cross the Enterprise Cloud Trust Boundary through the Single Sign-On (SSO) Service or, in direct-entry routes, the Cloud Application API Gateway. They then converge on the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, Cloud Application API Gateway, and SaaS Application Integration Gateway before reaching Cloud Object Storage. The recurring identity threats are Cloud Accounts (T1078.004), Web Session Cookie (T1550.004), Application Access Token (T1550.001), Steal Application Access Token (T1528), Valid Accounts (T1078), and Permission Groups Discovery (T1069); Cloud Service Discovery (T1526) is modeled at the SaaS Application Integration Gateway. The storage outcomes include Data from Cloud Storage Object (T1530), Data Destruction (T1485), Stored Data Manipulation (T1565.001), and Endpoint Denial of Service (T1499). The graph's scoped HTTPS API request, configured-issuer lookup, authorized dataset query, and scope-checked object query relationships connect identity and application access to storage operations. If an attacker obtains access that is accepted across these dependencies, impacts could extend from authentication and token use to disclosure, alteration, destruction, or unavailability of stored information and related enterprise services. Strong authentication and session controls, narrowly scoped authorization, monitoring across identity and storage events, and tested recovery controls are the most relevant protections.",
+    "path_reviews": [
+      {
+        "path_id": "P1",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Through(Enterprise Token Introspection Service)->Through(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The scenario begins at Client / End-User Host, where a remote threat could use Cloud Accounts (T1078.004) to gain access through the Single Sign-On (SSO) Service. The resulting identity access could reach the Cloud Identity Provider (IdP) and Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is modeled, and continue to the Cloud Application API Gateway. The gateway's authorized dataset query relationship with the SaaS Application Integration Gateway provides a route toward storage. If the resulting access is authorized for a scope-checked object query, Cloud Service Discovery (T1526) could precede Data from Cloud Storage Object (T1530), exposing information held in Cloud Object Storage and potentially affecting enterprise confidentiality.",
+        "critical_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1528",
+          "T1526",
+          "T1530"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Credential Access",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Require phishing-resistant multifactor authentication and risk-based conditional access for sign-ins to the Single Sign-On (SSO) Service, and alert on unusual account or session activity.",
+          "Restrict storage permissions to the minimum object and action scope required by the SaaS Application Integration Gateway, and log and alert on unusual object reads and query volumes."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized HTTPS traffic and API request analysis",
+          "Nmap 7.94 for authorized service and network exposure assessment",
+          "Burp Suite Professional for authorized API authorization and session-control testing"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P2",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Through(Enterprise Token Introspection Service)->Through(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A remote threat could enter through Client / End-User Host and use a Web Session Cookie (T1550.004) at the Single Sign-On (SSO) Service. From there, the modeled route continues through the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway, where token-related activity could support access to the SaaS Application Integration Gateway. The gateway's authorized dataset query relationship creates a path to a scope-checked object query. If the session and subsequent token use are accepted for that query, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could lead to unauthorized collection from Cloud Object Storage, compromising the confidentiality of stored information.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1550.004",
+          "T1528",
+          "T1526",
+          "T1530"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Credential Access",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Use short-lived sessions, secure cookie settings, and session revocation controls for the Single Sign-On (SSO) Service, and require reauthentication for sensitive access.",
+          "Correlate sign-in, token-introspection, API-gateway, and object-access events so that session reuse followed by unusual storage queries generates an actionable alert."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized HTTPS traffic and session-flow analysis",
+          "Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host",
+          "Microsoft Sentinel for correlation of identity, gateway, and storage security events"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P3",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Through(Enterprise Token Introspection Service)->Through(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path starts at Client / End-User Host, followed by Cloud Accounts (T1078.004) at the Single Sign-On (SSO) Service. At the Cloud Identity Provider (IdP), Permission Groups Discovery (T1069) could reveal the identity's access relationships. The path then proceeds through the Enterprise Token Introspection Service and Cloud Application API Gateway, where Steal Application Access Token (T1528) is modeled, and onward to the SaaS Application Integration Gateway. The gateway's authorized dataset query relationship could carry access to a scope-checked object query; if the discovered access relationships permit it, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could expose information in Cloud Object Storage.",
+        "critical_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1069",
+          "T1528",
+          "T1526",
+          "T1530"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Discovery",
+          "Credential Access",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Review Cloud Identity Provider (IdP) group memberships and application assignments regularly, remove unnecessary privileges, and alert on unusual permission-group enumeration.",
+          "Enforce object-level authorization at the storage access boundary and verify that the SaaS Application Integration Gateway cannot query objects outside its approved scope."
+        ],
+        "required_equipment": [
+          "BloodHound CE for authorized identity relationship and privilege-path analysis",
+          "Microsoft Sentinel for identity and storage event correlation",
+          "Burp Suite Professional for authorized API authorization testing"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P4",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "This route begins at Client / End-User Host and reaches the Cloud Application API Gateway directly, where Application Access Token (T1550.001) is modeled as the In-stage threat. The data-flow graph labels the entry-to-gateway request as a scoped HTTPS API request. If the gateway accepts the token and permits the subsequent authorized dataset query to the SaaS Application Integration Gateway, the integration gateway could reach a scope-checked object query at Cloud Object Storage. Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could then result in unauthorized collection of stored information.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1550.001",
+          "T1526",
+          "T1530"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Require the Cloud Application API Gateway to validate token audience, scope, expiry, and revocation status for every sensitive request, and reject tokens that exceed the required access.",
+          "Restrict and monitor the authorized HTTPS API route from the gateway to the SaaS Application Integration Gateway, and alert on abnormal object-query patterns."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional for authorized API token and authorization testing",
+          "Wireshark 4.2.14 for authorized HTTPS API traffic analysis",
+          "Nmap 7.94 for authorized gateway service exposure assessment"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P5",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->In(Cloud Identity Provider (IdP))->In(Enterprise Token Introspection Service)->Through(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A threat could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at both the Single Sign-On (SSO) Service and Cloud Identity Provider (IdP). The modeled Valid Accounts (T1078) persistence stage at the Enterprise Token Introspection Service could maintain access if the account remains usable. The path then continues through the Cloud Application API Gateway to the SaaS Application Integration Gateway, whose authorized dataset query relationship leads toward Cloud Object Storage. If the accepted identity and token have sufficient scope, Cloud Service Discovery (T1526) and Data from Cloud Storage Object (T1530) could expose stored information and extend the incident from authentication infrastructure into enterprise information resources.",
+        "critical_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1078",
+          "T1528",
+          "T1526",
+          "T1530"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Persistence",
+          "Credential Access",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Set periodic access reviews and prompt account disablement for the Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), and Enterprise Token Introspection Service, including revocation of active sessions and tokens.",
+          "Apply least privilege and time-bounded access to storage-related identities, and alert on continued token or account activity after a user or service access change."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for identity, token, and storage event correlation",
+          "Microsoft Defender for Identity for identity-security monitoring",
+          "Burp Suite Professional for authorized API authorization testing"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P6",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Through(Enterprise Token Introspection Service)->Through(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The scenario begins at Client / End-User Host, where Cloud Accounts (T1078.004) could provide access to the Single Sign-On (SSO) Service. Steal Application Access Token (T1528) is then modeled across the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway. The resulting route continues through the SaaS Application Integration Gateway to Cloud Object Storage. If the identity and token have destructive permissions, the modeled Data Destruction (T1485) outcome could remove stored objects, impair data availability, and disrupt enterprise functions that depend on the storage service.",
+        "critical_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1528",
+          "T1526",
+          "T1485"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Credential Access",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Separate read, write, and delete permissions for Cloud Object Storage, and prevent the SaaS Application Integration Gateway from receiving delete privileges unless they are essential.",
+          "Maintain protected, independently recoverable backups and regularly test restoration of Cloud Object Storage data and access controls."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for detection of destructive identity and storage activity",
+          "Wireshark 4.2.14 for authorized HTTPS request-flow analysis",
+          "Burp Suite Professional for authorized testing of API privilege boundaries"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P7",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Through(Enterprise Token Introspection Service)->Through(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A threat could enter through Client / End-User Host and use a Web Session Cookie (T1550.004) at the Single Sign-On (SSO) Service. Permission Groups Discovery (T1069) at the Cloud Identity Provider (IdP) could expose access relationships before the route continues through the Enterprise Token Introspection Service and Cloud Application API Gateway, where Steal Application Access Token (T1528) is modeled. The SaaS Application Integration Gateway then provides the modeled route toward Cloud Object Storage. If the discovered access relationships and resulting token permit destructive operations, Data Destruction (T1485) could remove stored objects and affect the availability of information used by dependent enterprise services.",
+        "critical_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1550.004",
+          "T1069",
+          "T1528",
+          "T1526",
+          "T1485"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Discovery",
+          "Credential Access",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Revoke suspicious SSO sessions promptly and require reauthentication for sensitive storage actions, with alerts for session reuse followed by privilege or group discovery.",
+          "Use separate identities and approval controls for destructive storage operations, and preserve recovery copies outside the routine write and delete path."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for correlation of SSO, identity, and storage events",
+          "Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host",
+          "Burp Suite Professional for authorized testing of destructive API authorization"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P8",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Through(Enterprise Token Introspection Service)->Through(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A threat could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at the Single Sign-On (SSO) Service. Steal Application Access Token (T1528) is modeled across the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway, which together provide a route toward the SaaS Application Integration Gateway. If that access permits storage writes, Cloud Service Discovery (T1526) could precede Stored Data Manipulation (T1565.001) at Cloud Object Storage. Altered objects could undermine data integrity and affect enterprise functions that rely on those stored records.",
+        "critical_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1528",
+          "T1526",
+          "T1565.001"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Credential Access",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict storage write permissions by identity and object scope, and alert on unexpected changes to stored objects or unusual write patterns.",
+          "Enable integrity validation and maintain versioned recovery copies for Cloud Object Storage so that authorized operators can identify and restore altered data."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for detection of anomalous API and object-write activity",
+          "Wireshark 4.2.14 for authorized HTTPS request-flow analysis",
+          "Burp Suite Professional for authorized API write-authorization testing"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P9",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The graph models a direct route from Client / End-User Host to the Cloud Application API Gateway, where Application Access Token (T1550.001) is the In-stage threat. The data-flow relationship labels the request as a scoped HTTPS API request. If the gateway accepts the token and the SaaS Application Integration Gateway accepts the subsequent request, the route could reach Cloud Object Storage. Stored Data Manipulation (T1565.001) could then alter objects if the accepted access includes write authority, compromising information integrity and potentially disrupting enterprise functions that depend on those objects.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1550.001",
+          "T1526",
+          "T1565.001"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Validate that API tokens are limited to the required audience, scope, and duration, and that the gateway enforces separate authorization for object reads and writes.",
+          "Monitor object modification events and retain versioned recovery data so that unauthorized changes can be detected and reversed."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional for authorized API token-scope and write-access testing",
+          "Wireshark 4.2.14 for authorized HTTPS API traffic analysis",
+          "Microsoft Sentinel for object-change and gateway-event correlation"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P10",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Through(Enterprise Token Introspection Service)->Through(Cloud Application API Gateway)->Through(SaaS Application Integration Gateway)->Out(Cloud Object Storage)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A threat could begin at Client / End-User Host and use Cloud Accounts (T1078.004) at the Single Sign-On (SSO) Service. The modeled route then passes through the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway, where Steal Application Access Token (T1528) is present, before reaching the SaaS Application Integration Gateway. If the resulting access permits resource-intensive activity against Cloud Object Storage, Endpoint Denial of Service (T1499) could impair service availability. Reduced or unavailable access to stored objects could in turn disrupt enterprise services that depend on the storage service.",
+        "critical_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1528",
+          "T1526",
+          "T1499"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Credential Access",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "high",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply request and workload rate limits at the Cloud Application API Gateway and SaaS Application Integration Gateway, and alert on sustained abnormal request volume or error rates.",
+          "Exercise availability and recovery procedures for Cloud Object Storage, including verification that response actions can limit abusive access without disrupting authorized workloads."
+        ],
+        "required_equipment": [
+          "Nmap 7.94 for authorized service exposure assessment",
+          "Wireshark 4.2.14 for authorized traffic-volume and protocol analysis",
+          "Microsoft Sentinel for gateway and storage availability-event monitoring"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Severe"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      }
+    ],
+    "common_attack_patterns": "The recurring pattern begins at Client / End-User Host and crosses the Enterprise Cloud Trust Boundary through the Single Sign-On (SSO) Service or the direct scoped HTTPS API request to the Cloud Application API Gateway. Most routes then traverse the Cloud Identity Provider (IdP), Enterprise Token Introspection Service, and Cloud Application API Gateway before reaching the SaaS Application Integration Gateway. The configured-issuer lookup, authorized dataset query, and scope-checked object query relationships connect identity and token activity to storage access. The paths vary in the initial identity threat, including Cloud Accounts (T1078.004), Web Session Cookie (T1550.004), Application Access Token (T1550.001), Valid Accounts (T1078), and Permission Groups Discovery (T1069), but converge on Cloud Object Storage through shared application dependencies. At the target, the modeled outcomes span information collection, data destruction, data manipulation, and denial of service. Consequently, a threat affecting shared identity or gateway components could extend beyond authentication into the confidentiality, integrity, and availability of stored information and dependent enterprise services.",
+    "systemic_weaknesses": [
+      "The modeled routes concentrate access through shared identity and token-processing assets, including the Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), and Enterprise Token Introspection Service. If access obtained at one of these components is accepted by downstream gateways, the impact could extend across multiple services toward Cloud Object Storage.",
+      "The Cloud Application API Gateway and SaaS Application Integration Gateway form shared dependencies between identity access and storage operations. The modeled authorized dataset query and scope-checked object query relationships mean that excessive permissions at either gateway could extend an identity incident into storage collection, modification, destruction, or service disruption.",
+      "The graph includes both SSO-mediated access and a direct scoped HTTPS API request to the Cloud Application API Gateway. If token validation and authorization are not consistently enforced across these routes, the direct route could bypass controls applied only at the SSO entry point.",
+      "Cloud Object Storage is modeled as the target for collection, destruction, manipulation, and denial-of-service outcomes. If read, write, and delete authority is not separated and monitored, a compromise affecting a shared identity or application component could affect information confidentiality, integrity, and availability."
+    ]
+  },
+  "functional_level_analysis": {
+    "target_asset": "Cloud Object Storage",
+    "analysis_methodology": "NIST SP 800-53-informed function-level enterprise IT security analysis — CVE-based component attack trees with SFOP impact rating",
+    "summary_narrative": "The scenarios cover paths P1–P10 and consolidate repeated routes by affected function and outcome. For P1–P3 and P5, SSO- and IdP-mediated token access could lead to unauthorized object reads. Keycloak CVE-2022-1245 concerns missing authorization during token exchange, CVE-2023-0091 concerns failure to check client-token revocation, and CVE-2023-6291 concerns redirect validation that can expose authorization codes or tokens when wildcard redirect URIs are used. These identity defects can undermine the token context consumed by the downstream API and integration gateways. P2 and session-related variants also implicate CVE-2023-6787, which can preserve a session identifier during a particular reauthentication sequence, and CVE-2022-3916, which concerns session fixation in the offline_access flow.\n\nP4 and P9 model direct scoped HTTPS access to the Cloud Application API Gateway. If HAProxy handles the relevant HTTP/1.x route, CVE-2021-40346 and CVE-2023-25725 describe request-parsing defects that can bypass proxy ACLs or cause proxy/backend request discrepancies. P6–P8 and P10 cover object destruction, object manipulation, and availability impacts. CVE-2025-66467 can preserve former-owner MinIO access after a CloudStack-managed bucket is deleted and recreated, while CVE-2020-10753 concerns response-header injection in affected Ceph RadosGW CORS handling. These are conditional storage-side concerns rather than identity flaws.\n\nAvailability scenarios include HTTP/2 resource-consumption weaknesses: CVE-2023-44487 describes rapid stream resets, CVE-2023-39325 concerns Go net/http handlers that continue consuming resources after resets, CVE-2024-28182 concerns excessive HPACK decoding, CVE-2024-27316 concerns memory exhaustion from continued oversized-header transmission, CVE-2022-41717 concerns high per-connection memory growth from large header keys, CVE-2022-41723 concerns HPACK CPU consumption, and CVE-2023-45802 concerns delayed reclamation of reset-stream resources in affected Apache HTTP Server versions. CVE-2026-73196, CVE-2026-73197, and CVE-2026-73198 describe FreeIPA resource exhaustion in OTP-key handling or specific HTTP endpoints if those functions are part of the identity deployment. Separate TLS risks on the object-query route include CVE-2014-0160 memory disclosure, CVE-2014-3566 SSL 3.0 CBC padding-oracle exposure, and CVE-2016-2183 exposure associated with DES or Triple DES CBC sessions.\n\nTogether, the mapped vulnerabilities concern identity authorization and session integrity, HTTP request interpretation, resource management, storage write authority, and protected-channel confidentiality. Their potential functional consequences include disclosure or alteration of stored information, object unavailability, and interruption of authentication or API services required for storage access. Priority requirements are strict identity and object authorization, prompt token and session revocation, consistent HTTP parsing, bounded request resources, modern TLS configuration, object versioning, and centralized monitoring.",
+    "functional_scenarios": [
+      {
+        "scenario_id": "FS-001",
+        "source_enterprise_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P5"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1069",
+          "T1078",
+          "T1528",
+          "T1526",
+          "T1530"
+        ],
+        "source_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Data Store",
+        "affected_function_name": "Cloud Object Storage S3-compatible object reads through the authorized dataset query",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Cloud Platform Service; S3-Compatible Object Storage.",
+          "interfaces": "TLS 1.2; authorized REST API query; scope-checked object query.",
+          "asset_kind": "Cloud Platform Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "A missing or stale authorization check can permit an authenticated identity to query objects outside its intended scope."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2022-1245",
+            "affected_component": "Keycloak token exchange feature.",
+            "vulnerability_description": "Missing authorization in Keycloak token exchange can allow a client holding a valid access token to request a token for another target client by supplying its client_id, potentially granting access to additional services.",
+            "exploitation_in_attack": "If the identity function uses an affected Keycloak token-exchange implementation, an attacker with a valid client access token could specify a different target client identifier. If the returned token is accepted by the modeled API and integration gateways, the downstream authorized dataset query and scope-checked object query could return objects available to that target client.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-0091",
+            "affected_component": "Keycloak client credential flow.",
+            "vulnerability_description": "Keycloak may fail to check whether client tokens have been revoked in its client-credential flow, allowing access to or modification of potentially sensitive information.",
+            "exploitation_in_attack": "If an affected client-credential flow supplies a storage-related token, a token revoked after an access change may continue to be accepted. An attacker using that token could continue through token processing and the gateway chain to read objects until the token is rejected or the credentials are rotated.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-6291",
+            "affected_component": "Keycloak redirect_uri validation logic; clients using wildcard redirect URIs.",
+            "vulnerability_description": "A redirect validation bypass can allow a redirect to a host outside the explicitly permitted set. A successful attack can expose authorization codes or access tokens and enable user impersonation.",
+            "exploitation_in_attack": "If a Keycloak client uses a wildcard in its valid redirect URIs, a crafted authorization request could direct a returned authorization code or token to an attacker-controlled destination. Reuse of an accepted token at the modeled gateway could enable the authorized dataset query and subsequent storage read.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read Cloud Object Storage objects outside the attacker's intended authorization scope.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Obtain an accepted identity or client token through the modeled cloud-account, session-cookie, or valid-account stages.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2023-6291",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 1,
+                "total": 6,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Use an applicable Keycloak token-exchange authorization defect or an unrecognized revoked client token to obtain downstream gateway acceptance.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2022-1245",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 1,
+                "total": 6,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Issue the modeled authorized dataset query and scope-checked object query, then retrieve the returned objects.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2023-0091",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The object-read function should return only objects within the requesting identity's authorized scope. A stolen or improperly issued token, or a revoked client token that remains accepted, could cause the gateway chain to return data to an unauthorized requester. The user-visible consequence is access to stored business or personal information beyond the intended principal's permissions.",
+        "attack_narrative": "The P1–P3 and P5 paths begin with cloud-account, web-session-cookie, or valid-account access at the SSO and IdP stages, then proceed through token processing, the API Gateway, and the SaaS Application Integration Gateway to storage. Permission Groups Discovery in P3 can inform selection of a useful access relationship, but the storage read still depends on downstream authorization. CVE-2023-6291 can contribute at the identity authorization response stage when a Keycloak client uses a wildcard redirect URI: a redirect-validation bypass can expose an authorization code or token, which can then be replayed at the modeled gateway. CVE-2022-1245 can independently permit an existing client token to be exchanged for a token targeting another client when the affected Keycloak function is used. CVE-2023-0091 can extend access after revocation if the relevant client-credential flow fails to check revocation. Each vulnerability has a distinct identity-stage role; any resulting token must still be accepted by downstream gateways and carry effective scope for the queried objects.",
+        "damage_scenario": "Unauthorized object reads can expose sensitive business records or personal information. Disclosure may require incident response, affected-party assessment, access-key rotation, and regulatory or contractual remediation. Exposed information may also be used for fraud or further targeted attacks, increasing financial and operational losses.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 6,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-001: Every token presented to the gateway shall be bound to its issuer, audience, scope, expiry, and revocation state, consistent with NIST SP 800-53 AC-3, IA-5, and SC-23.",
+          "CSR-002: Redirect URIs and token-exchange target clients shall be explicitly allowlisted and independently authorized."
+        ],
+        "recommended_mitigations": [
+          "Remove wildcard redirect URIs and enforce strict redirect host and path matching for Keycloak clients; bind authorization codes to the initiating client and redirect URI.",
+          "Require explicit authorization for every token-exchange target and check revocation state for client-credential tokens before sensitive dataset queries.",
+          "Constrain the SaaS Application Integration Gateway to the minimum object-read scope and correlate identity, token-introspection, gateway, and object-read logs under NIST SP 800-53 AU-2, AU-6, and AC-6."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The mapped Keycloak defects apply conditionally to their respective token-exchange, client-credential, or wildcard-redirect behaviors; the modeled storage read requires downstream gateways to accept the resulting token.",
+          "The Cloud Identity Provider is documented as an OIDC Identity Provider, and the path places identity and token processing before the storage query."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Microsoft Sentinel",
+          "BloodHound CE"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-002",
+        "source_enterprise_path_ids": [
+          "P2",
+          "P4",
+          "P7",
+          "P8",
+          "P13",
+          "P15",
+          "P17",
+          "P19",
+          "P21",
+          "P23",
+          "P25",
+          "P28"
+        ],
+        "source_threat_ids": [
+          "T1550.004",
+          "T1078.004",
+          "T1069",
+          "T1528",
+          "T1550.001",
+          "T1526",
+          "T1485"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Single Sign-On (SSO) OIDC browser-session continuity and token issuance",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Windows Server 2022; OIDC-based SSO.",
+          "interfaces": "HTTPS enterprise sign-in request; TLS 1.2.",
+          "asset_kind": "Authentication / IAM Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "A session-state or reauthentication defect can associate a browser session with an unintended authenticated identity."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2023-6787",
+            "affected_component": "Keycloak re-authentication mechanism.",
+            "vulnerability_description": "An error in Keycloak re-authentication can preserve a session identifier across a restarted login. Under the documented interaction sequence, a new session with a different subject may share the earlier session identifier, enabling account takeover.",
+            "exploitation_in_attack": "If the SSO function uses an affected Keycloak reauthentication flow, a user prompted to log in can cancel by selecting Restart login, leaving a new subject associated with the earlier session identifier. Reuse of the accepted session can progress through token processing to the downstream storage query, exposing objects authorized to that identity.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2022-3916",
+            "affected_component": "Keycloak offline_access scope and session validation.",
+            "vulnerability_description": "A session-fixation condition involving offline_access can reuse session identifiers across root and user authentication sessions when root-session validation is absent, potentially issuing a refresh token for the previously authenticated user.",
+            "exploitation_in_attack": "If Keycloak uses the affected offline_access flow and the documented session conditions apply, an attacker who can retain or resolve the prior session identifier may use the associated refresh-token flow to obtain a token for the previously authenticated user. Downstream acceptance could expose that user's storage-authorized objects.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Reuse an SSO browser session to obtain an accepted user token and access storage data.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the SSO sign-in function through the modeled client sign-in route and trigger a session or reauthentication state transition.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2023-6787",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Reuse a preserved session identifier or refresh-token association under the applicable Keycloak flow conditions.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2022-3916",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Present the resulting accepted token to the modeled API and integration gateways and read objects within its effective scope.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The SSO function should bind each browser session and issued token to the identity that completed authentication and should invalidate or rotate session state during reauthentication and logout. Session fixation or identifier reuse can cause the browser to continue as a previously authenticated user, enabling downstream token use and access to storage objects within that user's permissions.",
+        "attack_narrative": "P2 and related cookie-mediated paths begin at Client / End-User Host and use the Web Session Cookie threat at the SSO entry stage. They then proceed through the IdP and token-introspection service before the API and integration gateways reach the storage query. CVE-2023-6787 applies if the OIDC SSO uses the affected Keycloak reauthentication mechanism: the specified Restart login interaction can leave a new subject associated with the prior session identifier, enabling session hijacking. CVE-2022-3916 is a separate session-fixation weakness in the offline_access flow; when its session conditions apply, reuse of identifiers can link a refresh token to a previously authenticated user. Either condition could supply an accepted identity token for downstream requests, with storage access bounded by that identity's effective permissions.",
+        "damage_scenario": "Session reuse can disclose stored information accessible to the affected user's identity, including personal or business records. Investigation and remediation may require session revocation, token rotation, access review, and notification or compliance response where sensitive information was accessed.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-003: SSO shall rotate session identifiers after authentication and reauthentication and shall revoke browser sessions and refresh tokens on logout, consistent with NIST SP 800-53 IA-2 and AC-12.",
+          "CSR-004: Sensitive storage operations shall require a fresh authentication context and an authorization decision tied to the current session subject."
+        ],
+        "recommended_mitigations": [
+          "Upgrade affected Keycloak deployments and test reauthentication, Restart login, offline_access, refresh-token, and logout flows for session identifier rotation and revocation.",
+          "Use short-lived browser sessions, secure cookie attributes, refresh-token rotation, and revocation propagation to the Enterprise Token Introspection Service.",
+          "Alert on a session identifier appearing with inconsistent subject identifiers or on storage reads following unusual reauthentication, consistent with NIST SP 800-53 AU-6 and SI-4."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The SSO asset is documented as OIDC-based SSO; the Keycloak session weaknesses are relevant when their particular reauthentication or offline_access functions are used.",
+          "A storage disclosure requires the reused session to produce a token accepted by downstream gateways and to retain object-read scope."
+        ],
+        "required_equipment": [
+          "Microsoft Defender for Endpoint",
+          "Microsoft Sentinel",
+          "Burp Suite Professional"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-003",
+        "source_enterprise_path_ids": [
+          "P3",
+          "P18",
+          "P19",
+          "P33",
+          "P34"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1069",
+          "T1528",
+          "T1526",
+          "T1530",
+          "T1485",
+          "T1565.001",
+          "T1499"
+        ],
+        "source_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Cloud Identity Provider OIDC group-to-client authorization mapping",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Ubuntu 22.04 LTS; OIDC Identity Provider.",
+          "interfaces": "Configured-issuer lookup over HTTPS and TLS 1.2; OIDC identity and token-processing dependency.",
+          "asset_kind": "Directory Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "A token-exchange authorization defect can issue access to a target client beyond the intended identity relationship."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2022-1245",
+            "affected_component": "Keycloak token exchange feature.",
+            "vulnerability_description": "Missing authorization in Keycloak token exchange can allow a client holding a valid access token to request a token for any target client by supplying its client_id, granting access to additional services.",
+            "exploitation_in_attack": "After the modeled Permission Groups Discovery stage, an authenticated attacker could use a valid client token and select a target client identifier in the token-exchange request if the affected Keycloak function is deployed. The resulting token could be accepted by downstream gateways, changing the effective client authorization used for object access or destructive actions.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-0091",
+            "affected_component": "Keycloak client credential flow.",
+            "vulnerability_description": "Keycloak may fail to check client-token revocation in its client-credential flow, permitting access to or modification of potentially sensitive information using a token that should no longer be accepted.",
+            "exploitation_in_attack": "If a storage-related client token is revoked but the affected client-credential flow continues to accept it, the attacker can retain the token after a permission or client-access change. The token can then traverse the gateway and integration-query relationships and preserve an unintended authorization state at the storage boundary.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Alter the effective client authorization used by Cloud Object Storage requests through identity-token processing.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Authenticate through the modeled SSO route and enumerate permission-group relationships to identify a client or access relationship relevant to storage.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exchange a valid token for a token addressed to a different client through the conditional Keycloak authorization defect.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2022-1245",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 1,
+                "total": 6,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Continue using a client token after revocation if the relevant Keycloak client-credential flow fails to enforce revocation.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-0091",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 1,
+                "total": 6,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "Use the resulting token at the API and integration gateways to perform an object operation inconsistent with the intended client authorization.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The IdP authorization function should map the authenticated subject and client to the correct groups, scopes, and token audience. An unauthorized token exchange or continued acceptance of a revoked client token can change the identity and authorization context consumed by downstream gateways. This may permit object reads, writes, or deletes outside the intended client boundary, depending on the token's effective permissions.",
+        "attack_narrative": "P3 places Permission Groups Discovery at the Cloud Identity Provider after SSO access, then proceeds through token introspection and the API Gateway to the integration gateway and storage. Group discovery can inform selection of a relevant client but does not itself grant storage permissions. CVE-2022-1245 can affect token exchange if the IdP uses the vulnerable Keycloak feature: a valid token holder can request a token for a different target client where target authorization is missing. CVE-2023-0091 can separately preserve use of a client token after revocation in the affected client-credential flow. If downstream gateways trust either token's resulting claims, the authorized dataset query may carry an unintended client identity to storage, allowing operations within that token's scope. These vulnerabilities are independent identity-stage weaknesses with a shared potential consequence at the downstream authorization boundary.",
+        "damage_scenario": "A changed or stale authorization context can allow unauthorized alteration of stored records or access beyond a client's intended data boundary. Inaccurate or manipulated records can impair business decisions and dependent functions, while access to unrelated objects can expose sensitive information and require account- or tenant-level incident response.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 6,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-005: The IdP shall authorize token exchange against an explicit subject-client-target policy and produce auditable audience and scope claims, consistent with NIST SP 800-53 AC-3 and AC-6.",
+          "CSR-006: Revocation and group or role changes shall invalidate downstream client tokens before subsequent storage queries."
+        ],
+        "recommended_mitigations": [
+          "Upgrade affected Keycloak versions and require an explicit allowlist for token-exchange target clients; deny exchanges that are not permitted for the requesting client and subject.",
+          "Enforce token revocation, audience, scope, and issuer checks at both the Enterprise Token Introspection Service and Cloud Application API Gateway.",
+          "Review group membership and application assignments, alert on unusual group enumeration and token-exchange activity, and correlate these events with object writes and deletes under NIST SP 800-53 AC-2, AU-6, and SI-4."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The path documents an OIDC IdP and permission-group discovery; the mapped Keycloak vulnerabilities apply conditionally to the relevant token-exchange and client-credential functions.",
+          "An authorization change at the identity layer affects storage only if downstream gateway validation trusts the resulting token claims."
+        ],
+        "required_equipment": [
+          "BloodHound CE",
+          "Microsoft Sentinel",
+          "Burp Suite Professional"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-004",
+        "source_enterprise_path_ids": [
+          "P8",
+          "P9",
+          "P31",
+          "P32",
+          "P33",
+          "P34",
+          "P35",
+          "P36",
+          "P37",
+          "P38",
+          "P39",
+          "P40",
+          "P41",
+          "P42",
+          "P43",
+          "P44",
+          "P45"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1069",
+          "T1528",
+          "T1550.001",
+          "T1526",
+          "T1565.001"
+        ],
+        "source_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Data Store",
+        "affected_function_name": "Cloud Object Storage S3-compatible object replacement through the scope-checked write query",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Cloud Platform Service; S3-Compatible Object Storage.",
+          "interfaces": "TLS 1.2; S3-Compatible Object API Request; authorized REST API query.",
+          "asset_kind": "Cloud Platform Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "An identity or gateway authorization defect can allow writes outside the intended object scope."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2025-66467",
+            "affected_component": "Apache CloudStack MinIO bucket policy lifecycle integration.",
+            "vulnerability_description": "A missing MinIO policy cleanup on bucket deletion can let a former bucket owner retain read/write access if a new bucket with the same name is created.",
+            "exploitation_in_attack": "If CloudStack manages MinIO buckets and a deleted bucket is recreated under the same name while the former owner's keys remain valid, the retained policy can authorize writes to the recreated bucket. An attacker can replace or manipulate objects through the S3-compatible API, compromising stored-record integrity.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2020-10753",
+            "affected_component": "Red Hat Ceph Storage RadosGW (Ceph Object Gateway), Ceph versions 3.x and 4.x.",
+            "vulnerability_description": "A newline in the CORS ExposeHeader configuration can inject HTTP response headers when a CORS request is made, allowing response-header manipulation in affected RadosGW handling.",
+            "exploitation_in_attack": "If Cloud Object Storage uses an affected Ceph RadosGW deployment and the CORS ExposeHeader condition is present, a cross-origin request can cause injected response headers. A client that relies on the manipulated response when selecting or submitting an object update can process an unintended response and contribute to an integrity-impacting workflow.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Modify Cloud Object Storage objects through a token or response-handling weakness affecting the authorized write function.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Obtain accepted application or identity credentials through the modeled SSO or direct API route and reach the integration gateway.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Use retained former-owner write access to a recreated MinIO bucket where the CloudStack policy-cleanup conditions apply.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2025-66467",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Where affected Ceph RadosGW CORS handling is in use, manipulate response-header interpretation through the mapped CORS header-injection condition.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2020-10753",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "Submit or induce an object write that changes stored content or its client-mediated interpretation.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The object-write function should preserve the authenticity and correctness of stored objects by accepting updates only from authorized principals and returning unambiguous API responses. Retained write access after bucket reuse can permit replacement of objects under the new owner's namespace. In affected Ceph RadosGW CORS handling, injected response headers can affect how a browser or API client interprets a response and may contribute to an unsafe update workflow.",
+        "attack_narrative": "P8 and P9 model token-mediated access through the API Gateway and SaaS Application Integration Gateway before stored-data manipulation at Cloud Object Storage. CVE-2025-66467 can provide write authority where CloudStack manages MinIO buckets and a deleted bucket is recreated under the same name while former credentials remain effective. CVE-2020-10753 is a separate response-handling condition for affected Ceph RadosGW CORS configurations: a newline in ExposeHeader can inject response headers for CORS requests, potentially changing client interpretation in an object update workflow. These mechanisms are not an assumed exploitation chain; each can independently affect object integrity when its documented implementation and configuration conditions apply.",
+        "damage_scenario": "Object replacement or manipulation can cause business applications to consume incorrect records, impairing operational decisions and data-dependent services. Altered content may require investigation, restoration from trusted versions, and validation of downstream records. If affected objects contain personal or regulated information, integrity loss can also trigger privacy and compliance response.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-007: Object writes shall be limited to approved identities, actions, and object scopes, and changes shall be versioned or integrity-verifiable, consistent with NIST SP 800-53 AC-3, AC-6, and SI-7.",
+          "CSR-008: CORS response headers and storage API responses shall be generated from validated configuration and handled consistently by clients."
+        ],
+        "recommended_mitigations": [
+          "Where CloudStack and MinIO are used, upgrade to a fixed release, remove stale bucket policies, rotate retained credentials, and test policy cleanup before bucket-name reuse.",
+          "For Ceph RadosGW, validate and constrain CORS ExposeHeader values, reject CR/LF characters, and upgrade affected Ceph releases.",
+          "Enable object versioning, integrity checks, and alerts for unexpected object replacement or CORS-policy changes under NIST SP 800-53 AU-6, SI-7, and CP-9."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The modeled target is S3-compatible object storage and the paths include stored-data manipulation; CVE-2025-66467 applies where CloudStack manages MinIO bucket lifecycle.",
+          "CVE-2020-10753 affects Ceph RadosGW response handling and is relevant where the affected implementation and CORS conditions are present."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Wireshark",
+          "Microsoft Sentinel"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-005",
+        "source_enterprise_path_ids": [
+          "P4",
+          "P11",
+          "P26"
+        ],
+        "source_threat_ids": [
+          "T1550.001",
+          "T1526",
+          "T1530",
+          "T1485"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Network Service",
+        "affected_function_name": "Cloud Application API Gateway direct HTTPS token validation and object-read routing",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Ubuntu 22.04 LTS; REST API Gateway.",
+          "interfaces": "OAuth 2.0 Scoped HTTPS API Request; TLS 1.2; authorized REST API query.",
+          "asset_kind": "Proxy / Gateway Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "The gateway's request authorization can be bypassed if proxy and backend HTTP parsers interpret a request differently."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2021-40346",
+            "affected_component": "HAProxy HTTP request header processing, versions 2.0 through 2.5 as described in the mapped record.",
+            "vulnerability_description": "An integer overflow in HAProxy htx_add_header can enable HTTP request smuggling, bypassing configured http-request access-control lists and potentially other ACLs.",
+            "exploitation_in_attack": "If an affected HAProxy instance handles the HTTPS API route, a crafted request that triggers the header-length overflow can be framed differently by the proxy and backend. The smuggled request could reach a protected API route without the proxy's intended ACL decision and be forwarded toward the integration gateway.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-25725",
+            "affected_component": "HAProxy HTTP/1.0 and HTTP/1.1 header parser, before the mapped fixed releases.",
+            "vulnerability_description": "HAProxy may accept empty HTTP header names and inadvertently drop subsequent headers, enabling request smuggling and access-control bypass in HTTP/1.x processing.",
+            "exploitation_in_attack": "If the direct API route uses affected HAProxy HTTP/1.x processing, an attacker can supply an empty header field that causes headers to disappear at the proxy while the backend interprets the request differently. If the resulting request reaches the dataset-query function with changed authorization or routing semantics, it can return storage data beyond the intended gateway policy.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read storage objects by bypassing direct API gateway request authorization.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Present an application access token to the direct scoped HTTPS API request route, as modeled in P4 and P11.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Cause proxy and backend request framing or header parsing to diverge through an applicable HTTP/1.x HAProxy request-smuggling defect.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-25725",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 1,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Have the downstream gateway accept and route the smuggled request to the SaaS Application Integration Gateway and storage-read function.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2021-40346",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 1,
+                "total": 6,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The API Gateway should validate token audience, scope, expiry, and request authorization before routing a request to the integration gateway. HTTP request smuggling can make the proxy and backend disagree about request boundaries or headers, causing the backend to process a request that the gateway did not authorize as intended. A successful mismatch could expose objects returned by the downstream scope-checked query.",
+        "attack_narrative": "P4 and P11 model direct entry at the Cloud Application API Gateway using an Application Access Token over the scoped HTTPS request, followed by service discovery and a storage read. CVE-2021-40346 is relevant if an affected HAProxy parser sits on this route: its integer-overflow defect in header handling can enable request smuggling that bypasses configured ACLs. CVE-2023-25725 is a separate HTTP/1.x parser defect in which empty header names can truncate headers and produce a proxy/backend parsing discrepancy. Each requires the applicable proxy implementation and protocol path. A successful discrepancy could cause a request to be forwarded with authorization or routing semantics different from those enforced at the gateway; the integration gateway and object store must still accept and execute it for disclosure to occur.",
+        "damage_scenario": "Unauthorized reads may expose sensitive business or personal objects beyond the API caller's intended scope. The organization may incur response, investigation, access-key rotation, and compliance costs, while cross-scope disclosure can undermine tenant and data-separation commitments.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 7,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-009: API gateways and backends shall use consistent, strict HTTP parsing and independently enforce token and object authorization, consistent with NIST SP 800-53 AC-3 and SC-8.",
+          "CSR-010: Direct API routes shall require token issuer, audience, expiry, scope, and revocation validation for every sensitive request."
+        ],
+        "recommended_mitigations": [
+          "Patch affected HAProxy releases and reject malformed or ambiguous HTTP/1.x headers at the trusted ingress; normalize framing before forwarding.",
+          "Apply authorization at both the Cloud Application API Gateway and SaaS Application Integration Gateway so a proxy parsing discrepancy cannot bypass object-level checks.",
+          "Log request identifiers, token claims, route decisions, and object identifiers together and alert on anomalous read patterns under NIST SP 800-53 AU-2, AU-6, and SI-4."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The graph identifies a scoped HTTPS API request and an authorized REST API query; HAProxy request-smuggling CVEs are relevant if an affected HAProxy implementation processes the route.",
+          "The potential bypass requires a proxy/backend parsing discrepancy and a downstream route that honors the smuggled request."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Wireshark",
+          "Nmap"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-006",
+        "source_enterprise_path_ids": [
+          "P6",
+          "P7",
+          "P16",
+          "P17",
+          "P18",
+          "P19",
+          "P20",
+          "P21",
+          "P22",
+          "P23",
+          "P24",
+          "P25",
+          "P26",
+          "P27",
+          "P28",
+          "P29",
+          "P30"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1069",
+          "T1528",
+          "T1526",
+          "T1485"
+        ],
+        "source_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Data Store",
+        "affected_function_name": "Cloud Object Storage S3-compatible object deletion through the scope-checked object query",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Cloud Platform Service; S3-Compatible Object Storage.",
+          "interfaces": "TLS 1.2; HTTPS S3-Compatible Object API Request; scope-checked object query.",
+          "asset_kind": "Cloud Platform Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "A token or gateway identity with broader delete authority than required could pass through the modeled scope-checked query."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2025-66467",
+            "affected_component": "Apache CloudStack MinIO policy cleanup on bucket deletion.",
+            "vulnerability_description": "CloudStack may fail to remove a MinIO bucket policy when a bucket is deleted. A former owner can retain access keys and regain read and write access if another user creates a bucket with the same name, compromising confidentiality and integrity.",
+            "exploitation_in_attack": "If the storage access is mediated by an affected CloudStack-to-MinIO integration and bucket deletion and name reuse occur, an attacker holding the former owner's retained keys could access the recreated bucket through the modeled storage API. Write authority could be used to remove or replace objects, impairing availability of the stored information.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Make Cloud Object Storage objects unavailable by using accepted access to destructive object operations.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Obtain or reuse an identity or application token accepted by the SSO, IdP, token-introspection, and API-gateway stages, as modeled in the selected paths.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 1,
+                "total": 6,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Reach the SaaS Application Integration Gateway and a scope-checked object query with delete authority, or retain stale access to a recreated bucket through the conditional CloudStack/MinIO behavior in CVE-2025-66467.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2025-66467",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 1,
+                "total": 6,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Delete or replace objects within the accepted storage scope, making the affected information unavailable to authorized users and dependent services.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2025-66467",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The storage function is expected to preserve and return objects according to the authenticated principal's object and action scope. If a token or integration identity has delete authority beyond its required scope, or stale access keys remain valid after bucket deletion and name reuse, object deletion or replacement can make stored information unavailable to authorized consumers. Restoration and access-control correction may delay dependent enterprise functions.",
+        "attack_narrative": "The selected paths begin with the modeled SSO cookie or cloud-account access, continue through the IdP, Enterprise Token Introspection Service, Cloud Application API Gateway, and SaaS Application Integration Gateway, and terminate at the storage object-query function. The threat IDs identify account or session access, token theft, discovery, and the destructive storage outcome; the resulting identity must be accepted and authorized for destructive object operations. CVE-2025-66467 is relevant if CloudStack manages storage through MinIO and a bucket is deleted and then recreated under the same name. In that condition, retained former-owner keys can provide read/write access to the recreated bucket, enabling object removal or replacement. Independently, excessive permissions on the integration identity could permit destructive storage operations without that vulnerability-specific lifecycle condition.",
+        "damage_scenario": "Unauthorized deletion or replacement of stored objects can disrupt business processes that retrieve those objects and delay dependent services. Restoration, investigation, and access-control remediation can create significant operational workload and financial loss. If objects are not recoverable from protected copies, disruption can persist until data is reconstructed or restored.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 6,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-011: Storage authorization shall grant delete and write actions only to explicitly approved identities and object scopes, consistent with NIST SP 800-53 AC-3 and AC-6.",
+          "CSR-012: Bucket deletion and recreation workflows shall remove prior policies and credentials and retain auditable evidence of resulting access state."
+        ],
+        "recommended_mitigations": [
+          "Separate object read, write, and delete permissions, and prevent routine SaaS Application Integration Gateway identities from deleting objects unless the business function requires it.",
+          "Where CloudStack manages MinIO, upgrade to a fixed release and revoke or rotate former-owner keys during bucket deletion and recreation; validate policy cleanup before reusing bucket names.",
+          "Enable object versioning and protected recovery copies, and alert on unusual delete volumes and policy changes under NIST SP 800-53 AU-2, AU-6, and CP-9."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The storage destruction outcome depends on accepted identity or integration credentials having destructive object permissions.",
+          "CVE-2025-66467 contributes to the modeled outcome when the CloudStack/MinIO integration and bucket deletion-and-reuse conditions apply."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Wireshark",
+          "Microsoft Sentinel"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-007",
+        "source_enterprise_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P8",
+          "P9",
+          "P10"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1069",
+          "T1078",
+          "T1550.001",
+          "T1528",
+          "T1526",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage",
+          "Client / End-User Host → Cloud Application API Gateway [Scoped HTTPS API request]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Network Service",
+        "affected_function_name": "HTTPS API gateway HTTP/2 request admission and stream resource management",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Ubuntu 22.04 LTS; REST API Gateway.",
+          "interfaces": "OAuth 2.0 Scoped HTTPS API Request; TLS 1.2; HTTP/2 vulnerabilities mapped to the API communication route.",
+          "asset_kind": "Proxy / Gateway Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-405",
+              "name": "Asymmetric Resource Consumption (Amplification)",
+              "exploited_in_step": "Small or repeated HTTP/2 control frames can consume disproportionate gateway CPU or memory."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2023-44487",
+            "affected_component": "HTTP/2 request handling on the mapped HTTPS communication route.",
+            "vulnerability_description": "HTTP/2 stream cancellation and rapid reset can cause server resource consumption and denial of service.",
+            "exploitation_in_attack": "If the gateway endpoint negotiates HTTP/2 and its implementation is susceptible, a remote client can rapidly create and reset streams, causing disproportionate request-processing and cleanup work. Resource exhaustion at the gateway can interrupt token validation and authorized dataset queries, preventing access to storage.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-39325",
+            "affected_component": "Go standard library net/http HTTP/2 server implementation, before the documented fixed releases.",
+            "vulnerability_description": "Rapidly creating and resetting HTTP/2 requests can leave handlers executing after stream resets and consume server resources beyond the configured concurrent-stream limit.",
+            "exploitation_in_attack": "If an affected Go net/http server implements the gateway or an HTTP/2 endpoint on the modeled request route, repeated stream creation and reset can exhaust handler and connection resources. The gateway may become unresponsive to legitimate token and object requests.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-28182",
+            "affected_component": "nghttp2 HTTP/2 library before version 1.61.0.",
+            "vulnerability_description": "The library can continue processing unbounded HTTP/2 CONTINUATION frames after a stream reset to maintain HPACK state, consuming excessive CPU during header decoding.",
+            "exploitation_in_attack": "If the gateway's HTTP/2 handling uses a vulnerable nghttp2 library, a client can send a reset stream followed by continued header frames. Repeated processing can consume CPU and delay or prevent legitimate API requests from reaching the integration gateway and storage.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-27316",
+            "affected_component": "Apache HTTP Server with HTTP/2 and nghttp2, versions 2.4.17 through 2.4.58.",
+            "vulnerability_description": "Oversized HTTP/2 headers are buffered to generate an error response; continued header transmission can exhaust memory.",
+            "exploitation_in_attack": "If an affected Apache HTTP Server with HTTP/2 is used on the gateway route, a client can continue sending oversized headers after exceeding the configured limit. Temporary buffering can exhaust process memory and impair gateway service for legitimate API and storage traffic.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Make the API gateway unavailable so that authorized identity and storage requests cannot be processed.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the remotely exposed HTTPS gateway request interface over the modeled route.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 0,
+                "equipment": 0,
+                "total": 2,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exhaust HTTP/2 stream and handler resources through rapid stream resets when an affected HTTP/2 server implementation is in use.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-39325",
+              "cwe_exploited": "CWE-405",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 0,
+                "equipment": 1,
+                "total": 5,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Consume CPU through unbounded continuation-frame processing or memory through oversized-header buffering in an affected HTTP/2 implementation.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2024-28182",
+              "cwe_exploited": "CWE-405",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 0,
+                "equipment": 1,
+                "total": 5,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "Prevent legitimate token-introspection, authorized dataset queries, and storage object requests from completing.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The gateway should admit, validate, and route scoped HTTPS requests while maintaining service for legitimate callers. HTTP/2 resource-exhaustion conditions can consume CPU, memory, handler capacity, or connections, causing elevated latency, failed authorization checks, and unsuccessful API requests. Because the gateway is a modeled dependency for the integration query and storage access, its unavailability can interrupt authorized object operations.",
+        "attack_narrative": "The reviewed paths traverse the API Gateway and SaaS Application Integration Gateway before reaching storage; direct routes also identify a scoped HTTPS API request. CVE-2023-44487 describes rapid HTTP/2 stream cancellation and reset as a resource-consumption mechanism. CVE-2023-39325 concerns a Go net/http implementation in which reset requests can release the stream limit while handlers remain active. CVE-2024-28182 affects nghttp2 header decoding when CONTINUATION frames continue after a reset, and CVE-2024-27316 can exhaust memory when an HTTP/2 client continues sending oversized headers. These CVEs describe distinct resource paths—stream/handler work, HPACK CPU, and header-buffer memory—and can independently impair request handling. Their relevance depends on HTTP/2 negotiation and the corresponding affected implementation being present on the route.",
+        "damage_scenario": "Gateway unavailability can prevent users and dependent services from authenticating API requests or retrieving stored objects. Sustained interruption can create significant operational disruption, delayed business processing, and financial loss. If the gateway is a shared dependency, a resource-exhaustion event can affect multiple storage requests and dependent functions at once.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 5,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-013: HTTP/2 endpoints shall bound concurrent streams, header sizes, continuation processing, request duration, and per-client resource use, consistent with NIST SP 800-53 SC-5.",
+          "CSR-014: Gateway capacity and error conditions shall be monitored and correlated with identity and storage availability events."
+        ],
+        "recommended_mitigations": [
+          "Patch the HTTP/2 server and protocol libraries represented by the applicable CVEs, including Go net/http, nghttp2, or Apache HTTP Server where deployed.",
+          "Apply connection, stream, header-size, and request-rate limits at the API Gateway and SaaS Application Integration Gateway.",
+          "Alert on stream-reset rates, header-processing CPU or memory growth, connection saturation, and failed downstream queries under NIST SP 800-53 SC-5, AU-6, and SI-4."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The communication inventory identifies HTTPS and TLS 1.2, while the mapped protocol vulnerabilities concern HTTP/2; applicability depends on HTTP/2 negotiation and affected software on the gateway route.",
+          "The path graph makes the API Gateway an upstream dependency for the authorized dataset query, so its unavailability can prevent the modeled storage operation."
+        ],
+        "required_equipment": [
+          "Wireshark",
+          "Zeek",
+          "Microsoft Sentinel"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-008",
+        "source_enterprise_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P5",
+          "P10"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1078",
+          "T1528",
+          "T1526",
+          "T1499"
+        ],
+        "source_assets": [
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Cloud Identity Provider OIDC authentication and session-token continuity",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Ubuntu 22.04 LTS; OIDC Identity Provider.",
+          "interfaces": "OIDC issuer metadata request over HTTPS and TLS 1.2; identity and token-processing dependency.",
+          "asset_kind": "Directory Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-405",
+              "name": "Asymmetric Resource Consumption (Amplification)",
+              "exploited_in_step": "Oversized or repeated remote requests can consume disproportionate identity-service memory or CPU."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2026-73197",
+            "affected_component": "FreeIPA migration handler at /ipa/migration/migration.py.",
+            "vulnerability_description": "The migration handler can read an oversized unauthenticated form POST body fully into memory, causing increased memory use, slower handling, and potential service disruption.",
+            "exploitation_in_attack": "If the identity deployment exposes the affected FreeIPA migration handler, a remote unauthenticated attacker can submit oversized POST bodies that are buffered by the handler. Memory pressure can degrade identity service and interrupt sign-ins and token issuance needed by the modeled downstream storage paths.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2026-73198",
+            "affected_component": "FreeIPA /ipa/i18n_messages endpoint.",
+            "vulnerability_description": "An oversized request body to the i18n_messages endpoint can cause excessive memory consumption and denial of service.",
+            "exploitation_in_attack": "If the endpoint is present on the identity host, a remote attacker can send an arbitrarily large request body, exhausting memory and reducing service responsiveness. Failed identity requests can prevent authentication or issuer-related processing required before the downstream token and gateway stages.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2026-73196",
+            "affected_component": "FreeIPA OTP-key processing.",
+            "vulnerability_description": "A low-privilege authenticated user can submit an oversized OTP key that is decoded and re-encoded without adequate size limits, consuming CPU and memory and degrading FreeIPA availability.",
+            "exploitation_in_attack": "If FreeIPA OTP processing is part of the identity service and the attacker has the required low-privilege account, an oversized OTP key can consume resources during decode and re-encode. Resource exhaustion can impede authentication and token-related requests across the reviewed paths.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disrupt Cloud Identity Provider authentication and prevent downstream storage requests from obtaining valid identity tokens.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach an applicable FreeIPA HTTP endpoint on the identity-service asset, or authenticate as a low-privilege user for OTP processing.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-73196",
+              "cwe_exploited": "CWE-405",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 0,
+                "equipment": 0,
+                "total": 2,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Cause memory exhaustion through an oversized unauthenticated migration or i18n request, or through oversized authenticated OTP processing.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2026-73198",
+              "cwe_exploited": "CWE-405",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 0,
+                "equipment": 1,
+                "total": 5,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Prevent identity authentication or token-related service requests from completing, interrupting the modeled API-to-storage chain.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The IdP should authenticate users and provide identity and token services required by downstream gateways. Resource exhaustion in an identity component can delay or deny sign-in and token processing, causing otherwise authorized API requests to fail before reaching the integration gateway and storage. This can make identity-mediated storage access unavailable while the identity service recovers.",
+        "attack_narrative": "The SSO-mediated paths place the Cloud Identity Provider and Enterprise Token Introspection Service before the API and integration gateways. CVE-2026-73197 affects the FreeIPA migration endpoint and describes unauthenticated oversized POST bodies being read into memory. CVE-2026-73198 describes resource exhaustion through oversized request bodies to /ipa/i18n_messages. CVE-2026-73196 applies to oversized OTP keys submitted by a low-privilege authenticated user and consumes CPU and memory during decoding and re-encoding. If these FreeIPA functions are present in the identity deployment, the respective requests can degrade identity service and block authentication or token processing required by the downstream storage path. The three CVEs are independent request-processing mechanisms with a shared potential availability consequence.",
+        "damage_scenario": "Identity-service degradation can prevent users and applications from obtaining or validating tokens, interrupting access to stored objects and dependent API functions. Recovery may require service restoration, authentication queue management, and coordination with storage-dependent business functions, causing substantial operational disruption and associated financial loss.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 5,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-015: Identity HTTP endpoints shall enforce request-body limits, bounded parsing, and per-identity resource controls, consistent with NIST SP 800-53 SC-5.",
+          "CSR-016: The identity service shall expose only required endpoints and maintain monitored availability and token-issuance health."
+        ],
+        "recommended_mitigations": [
+          "Where FreeIPA endpoints are deployed with the IdP, patch affected FreeIPA releases, cap request-body size, and restrict migration and OTP functions to intended callers.",
+          "Apply web-tier request limits and resource isolation so malformed or oversized requests cannot consume the identity service's full memory or CPU budget.",
+          "Monitor authentication latency, token issuance failures, memory pressure, and request sizes; correlate identity outages with gateway and storage access under NIST SP 800-53 SC-5, AU-6, and SI-4."
+        ],
+        "confidence": "low",
+        "inferences_made": [
+          "The asset is an OIDC Identity Provider on Ubuntu 22.04 LTS; the mapped denial-of-service CVEs describe FreeIPA handlers and OTP processing and apply when those functions are present in the identity deployment.",
+          "The reviewed paths place the IdP upstream of token processing and storage access, so IdP service disruption can interrupt downstream requests."
+        ],
+        "required_equipment": [
+          "Nmap",
+          "Wireshark",
+          "Microsoft Sentinel"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-009",
+        "source_enterprise_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P8",
+          "P9"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1069",
+          "T1078",
+          "T1550.001",
+          "T1528",
+          "T1526",
+          "T1565.001",
+          "T1530"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage",
+          "SaaS Application Integration Gateway → Cloud Object Storage [Scope-checked object query]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Network Service",
+        "affected_function_name": "S3-compatible object API TLS confidentiality and peer authentication",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Cloud Platform Service; S3-Compatible Object Storage.",
+          "interfaces": "TLS 1.2; HTTPS S3-Compatible Object API Request; scope-checked object query.",
+          "asset_kind": "TLS / SSL communication protocol",
+          "cwe_refs": [
+            {
+              "id": "CWE-295",
+              "name": "Improper Certificate Validation",
+              "exploited_in_step": "A peer-validation weakness can undermine confidence in the TLS endpoint used for the object API."
+            },
+            {
+              "id": "CWE-327",
+              "name": "Use of a Broken or Risky Cryptographic Algorithm",
+              "exploited_in_step": "A vulnerable or weak TLS cipher configuration can expose object-query traffic."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2014-0160",
+            "affected_component": "OpenSSL TLS/DTLS 1.0.1 before 1.0.1g.",
+            "vulnerability_description": "OpenSSL Heartbeat handling can read beyond the intended buffer and disclose process memory, potentially including private keys and other sensitive data.",
+            "exploitation_in_attack": "If an endpoint on the modeled TLS 1.2 object-query route uses affected OpenSSL 1.0.1 with vulnerable Heartbeat functionality, a remote attacker can send crafted heartbeat packets and obtain adjacent process memory. Exposed session secrets or other sensitive memory could compromise confidentiality of object API traffic or credentials used for storage access.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2014-3566",
+            "affected_component": "SSL 3.0 CBC cipher handling in the mapped TLS/SSL communication inventory.",
+            "vulnerability_description": "The POODLE vulnerability in SSL 3.0 CBC processing can permit a man-in-the-middle attacker to recover cleartext through a padding-oracle attack against an encrypted session.",
+            "exploitation_in_attack": "If the object API endpoint allows SSL 3.0 fallback and vulnerable CBC cipher negotiation, an on-path attacker can induce encrypted requests and observe padding outcomes to recover portions of object API traffic. This can expose sensitive request or response data carried by the scope-checked query.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2016-2183",
+            "affected_component": "TLS sessions negotiated with DES or Triple DES CBC ciphers.",
+            "vulnerability_description": "The Sweet32 birthday-bound issue in DES and Triple DES can enable recovery of cleartext from long-duration encrypted sessions after sufficient ciphertext is observed.",
+            "exploitation_in_attack": "If the TLS endpoint permits Triple DES CBC and an attacker can observe a sufficiently long, high-volume session, ciphertext accumulation can support recovery of portions of the storage API traffic. Exposed object data or authentication material could compromise confidentiality of the modeled storage query.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disclose sensitive object-query data by weakening confidentiality or authentication of the TLS connection to Cloud Object Storage.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Observe or influence traffic to the modeled TLS-protected S3-compatible object API route.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exploit an affected TLS implementation's Heartbeat over-read to disclose process memory or exploit a permitted weak cipher suite to recover encrypted traffic.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2014-0160",
+              "cwe_exploited": "CWE-125",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Recover object-query contents or security material that exposes the confidentiality of storage requests.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2016-2183",
+              "cwe_exploited": "CWE-327",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The TLS function should authenticate the peer and protect object requests and responses from interception. A vulnerable TLS implementation can disclose process memory, while weak cipher negotiation can expose encrypted traffic to cryptanalysis. Either effect could expose object contents or credentials used by the integration gateway.",
+        "attack_narrative": "The object-query relationship is modeled as HTTPS over TLS 1.2, carrying S3-compatible API requests from the SaaS Application Integration Gateway to Cloud Object Storage. CVE-2014-0160 is relevant if an endpoint on that route uses affected OpenSSL 1.0.1 with vulnerable Heartbeat handling; crafted heartbeat requests can disclose process memory. CVE-2014-3566 is relevant if SSL 3.0 fallback and vulnerable CBC negotiation are permitted, enabling padding-oracle recovery from an on-path position. CVE-2016-2183 can contribute when DES or Triple DES CBC is negotiated and a sufficiently long session provides the required ciphertext volume. These are distinct, conditional confidentiality mechanisms; each could expose object data or credentials carried by the protected channel.",
+        "damage_scenario": "Interception or recovery of object contents can expose sensitive business and personal information. If credentials or session material are disclosed, the incident can extend to additional storage requests until access is revoked and secrets are rotated, increasing investigation, remediation, and compliance costs.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-017: Object API TLS shall use current protocol versions, strong cipher suites, and certificate validation, consistent with NIST SP 800-53 SC-8, SC-12, and SC-13.",
+          "CSR-018: TLS termination points and service-to-service clients shall be inventoried and monitored for protocol or cipher downgrade."
+        ],
+        "recommended_mitigations": [
+          "Remove vulnerable OpenSSL builds, disable SSL 3.0 and DES/Triple DES cipher suites, and deploy supported TLS libraries on every endpoint terminating the object API connection.",
+          "Require certificate-chain and hostname validation for storage service connections and use approved TLS configurations for the integration gateway.",
+          "Monitor TLS negotiation, certificate changes, and unusual object API traffic; rotate exposed credentials and invalidate sessions if memory disclosure is suspected, consistent with NIST SP 800-53 SC-8, SC-12, SC-13, and AU-6."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "TLS 1.2 and S3-compatible HTTPS object API are documented for the storage route; the mapped TLS CVEs apply only when the endpoint uses the affected implementation or negotiates the affected protocol or cipher condition.",
+          "An attacker network position capable of observing or influencing the relevant TLS session is required for the CBC-based recovery mechanisms."
+        ],
+        "required_equipment": [
+          "Wireshark",
+          "testssl.sh",
+          "Nmap"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-010",
+        "source_enterprise_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "P7",
+          "P8",
+          "P9",
+          "P10"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1069",
+          "T1078",
+          "T1550.001",
+          "T1528",
+          "T1526",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Enterprise Token Introspection Service",
+          "Cloud Application API Gateway",
+          "SaaS Application Integration Gateway",
+          "Cloud Object Storage",
+          "Client / End-User Host → Cloud Application API Gateway [Scoped HTTPS API request]",
+          "Client / End-User Host → Single Sign-On (SSO) Service [Enterprise sign-in request]"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Remote Access",
+        "affected_function_name": "Client-to-SSO and client-to-API HTTPS request transport availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Windows 11 client host; OIDC-based SSO; Ubuntu 22.04 LTS REST API Gateway.",
+          "interfaces": "HTTPS enterprise sign-in request; OAuth 2.0 Scoped HTTPS API Request; TLS 1.2; HTTP/2 protocol vulnerabilities mapped to these request paths.",
+          "asset_kind": "HTTP / HTTPS communication protocol",
+          "cwe_refs": [
+            {
+              "id": "CWE-405",
+              "name": "Asymmetric Resource Consumption (Amplification)",
+              "exploited_in_step": "HTTP/2 frame or stream processing can consume disproportionate endpoint or gateway resources."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2023-44487",
+            "affected_component": "HTTP/2 request handling on the mapped HTTPS communication routes.",
+            "vulnerability_description": "HTTP/2 rapid stream cancellation can cause server resource consumption and denial of service.",
+            "exploitation_in_attack": "If the SSO or API route negotiates HTTP/2 and the serving implementation is vulnerable, a remote client can rapidly create and reset streams, consuming server resources and preventing legitimate sign-in or scoped API requests from completing.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2022-41717",
+            "affected_component": "Go standard library net/http HTTP/2 server implementation.",
+            "vulnerability_description": "Very large client-supplied HTTP/2 header keys can cause excessive memory growth, approximately 64 MiB per open connection under the documented condition.",
+            "exploitation_in_attack": "If an affected Go net/http server implements the sign-in or API endpoint, repeated connections with large header keys can amplify memory usage. Resource exhaustion can deny access to the SSO or API entry function and interrupt the downstream token and storage path.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2022-41723",
+            "affected_component": "Go standard library net/http HTTP/2 HPACK decoder; affected releases listed in the mapped record.",
+            "vulnerability_description": "A crafted HTTP/2 stream can cause excessive CPU consumption in the HPACK decoder, allowing denial of service with a small number of requests.",
+            "exploitation_in_attack": "If the affected Go HTTP/2 implementation handles either client-facing HTTPS route, a remote attacker can submit crafted streams that consume CPU during HPACK decoding. The resulting service degradation can block sign-in or direct API requests before they reach storage integration.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-45802",
+            "affected_component": "Apache HTTP Server HTTP/2 stream resource cleanup, versions before 2.4.58.",
+            "vulnerability_description": "Resources for reset HTTP/2 streams may remain allocated until the connection closes, allowing repeated request resets to grow memory use and potentially exhaust the server.",
+            "exploitation_in_attack": "If an affected Apache HTTP Server processes the SSO or API HTTP/2 connection, an attacker can keep a connection open while repeatedly creating and resetting streams. Deferred cleanup can grow memory use until legitimate sign-in or API requests fail.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Deny client access to SSO and scoped API functions required to reach Cloud Object Storage.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach either modeled client-facing HTTPS request route over the Enterprise Cloud Trust Boundary.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 0,
+                "equipment": 0,
+                "total": 2,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exhaust HTTP/2 stream-processing capacity through rapid resets or resource-retaining stream cleanup on an affected endpoint.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-44487",
+              "cwe_exploited": "CWE-405",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 0,
+                "equipment": 1,
+                "total": 5,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Amplify memory or CPU use through large HTTP/2 header keys or HPACK processing in an affected Go server implementation.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2022-41717",
+              "cwe_exploited": "CWE-405",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 0,
+                "equipment": 1,
+                "total": 5,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "Cause sign-in or API request failure, preventing downstream token processing, dataset queries, and object access.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 0,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 1,
+                "equipment": 0,
+                "total": 3,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The client-facing HTTPS functions should complete SSO sign-in and scoped API requests while preserving availability for legitimate users. HTTP/2 stream, header, or cleanup resource exhaustion can consume server memory or CPU, preventing authentication, token submission, or API processing. The interruption affects downstream identity, gateway, and storage operations through the documented request dependencies.",
+        "attack_narrative": "The reviewed paths begin with either the enterprise sign-in request to the SSO Service or a direct scoped HTTPS API request to the Cloud Application API Gateway. CVE-2023-44487 describes rapid HTTP/2 stream resets that can exhaust server resources. CVE-2022-41717 applies when an affected Go net/http HTTP/2 server handles the route and large header keys cause high per-connection memory allocation; CVE-2022-41723 can consume CPU during HPACK decoding; CVE-2023-45802 can retain resources associated with reset streams until connection close on affected Apache HTTP Server versions. These are distinct mechanisms affecting stream work, memory allocation, header decoding, and resource cleanup; each can independently impair client-facing request service. Applicability depends on HTTP/2 negotiation and the corresponding affected implementation, and the resulting disruption can stop token processing or direct API requests before the storage query.",
+        "damage_scenario": "Loss of client-facing sign-in or API availability can prevent authorized users and applications from accessing stored objects. Sustained disruption can delay business processing and require incident response and service recovery. Because both SSO-mediated and direct API paths rely on client-facing request services, interruption of a shared endpoint can affect multiple storage-access routes.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 5,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-019: Client-facing HTTP/2 services shall bound connection, stream, header, and handler resources and terminate abusive connections, consistent with NIST SP 800-53 SC-5.",
+          "CSR-020: SSO and direct API entry routes shall maintain capacity monitoring and tested recovery procedures for identity and gateway service interruptions."
+        ],
+        "recommended_mitigations": [
+          "Patch affected Go net/http and Apache HTTP Server implementations and apply supported HTTP/2 stream, header, and request resource limits.",
+          "Use edge rate limits, connection timeouts, bounded concurrent streams, and memory/CPU safeguards for both enterprise sign-in and direct API request routes.",
+          "Correlate authentication failures, API latency, stream resets, and resource saturation in centralized monitoring under NIST SP 800-53 SC-5, AU-6, and SI-4."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The graph explicitly models HTTPS sign-in and scoped API entry routes; the HTTP/2 CVEs are relevant when these routes negotiate HTTP/2 and use the affected implementations.",
+          "Interruption at either client-facing route can stop later stages because identity and API dependencies are sequential in the reviewed paths."
+        ],
+        "required_equipment": [
+          "Wireshark",
+          "Zeek",
+          "Microsoft Sentinel"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      }
+    ],
+    "priority_threat_ids": [
+      "T1530",
+      "T1485",
+      "T1565.001",
+      "T1499",
+      "T1528",
+      "T1550.001",
+      "T1550.004",
+      "T1078.004",
+      "T1078",
+      "T1069"
+    ]
+  },
+  "target_asset": "Cloud Object Storage",
+  "attack_mode": "remote",
+  "boundary_name": "Enterprise Cloud Trust Boundary",
+  "additional_info_used": null,
+  "backend_json_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-10-10\\_ag_tmp_web.json",
+  "tm7_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-10-10\\Enterprise.tm7",
+  "asset_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\asset_to_threats_enterprise.json",
+  "threat_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\threat_to_tactic_enterprise.json",
+  "attack_vector_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\attack_vector_feasibility_enterprise.json",
+  "impact_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\impact_map_enterprise.json",
+  "dependency_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\dependency_enterprise.json"
+}

@@ -1,0 +1,2228 @@
+{
+  "ics_level_review": {
+    "target_asset": "Process Quality Analytics Server",
+    "attack_mode": "local",
+    "overall_confidence": "medium",
+    "overall_summary": "The modeled scenarios begin with account-associated access on Operator Workstation or Thin Client Operator Terminal and proceed through Human-Machine Interface (HMI), OT User Directory Service, and Application Server to Process Quality Analytics Server. Threats along these routes include Valid Accounts (T0859), Graphical User Interface (T0823), discovery and privilege-escalation activity, and execution through APIs, scripts, or command-line interfaces. The modeled outcomes include Data from Information Repositories (T0811) and Automated Collection (T0802), as well as Service Stop (T0881) and Manipulation of View (T0832) on the target asset. If collection succeeds, information on the analytics server could be disclosed; if a service is stopped or a view is manipulated, availability or integrity of its analytics could be affected. These scenarios could affect operational use of analytics if personnel rely on them, but the modeled paths do not establish impacts on controllers, field devices, or the physical process. The most relevant protections are least-privilege identity controls, restricted conduits between the modeled assets, monitoring of service and view changes, and independent checks of analytics availability and output.",
+    "path_reviews": [
+      {
+        "path_id": "P1",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The modeled route begins with Valid Accounts (T0859) on Operator Workstation and continues through Human-Machine Interface (HMI), where Valid Accounts (T0859) is also mapped. It then traverses OT User Directory Service, where Exploitation for Privilege Escalation (T0890) is modeled, before reaching Application Server through Valid Accounts (T0859). At the target, Data from Information Repositories (T0811) represents the collection outcome. If that access succeeds, information held by Process Quality Analytics Server could be collected without authorization.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Privilege Escalation",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply least-privilege role assignments to accounts used on Operator Workstation and Human-Machine Interface (HMI), and review privileged-group membership and changes on OT User Directory Service.",
+          "Enforce IEC 62443 zone-and-conduit controls across the modeled workstation, HMI, directory, application, and analytics-server paths, allowing only documented business-required flows.",
+          "Audit and alert on unusual repository access to Process Quality Analytics Server, correlating the access with account activity and the preceding Application Server session."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P2",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route begins with Valid Accounts (T0859) on Thin Client Operator Terminal and continues through Human-Machine Interface (HMI), where Graphical User Interface (T0823) is modeled. Remote System Information Discovery (T0888) on OT User Directory Service and Command and Scripting Interpreter (T1701) execution on Application Server precede Automated Collection (T0802) on Process Quality Analytics Server. If collection succeeds, information held by the analytics server could be exposed to an unauthorized party.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T1701",
+          "T0802"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict Thin Client Operator Terminal access to approved Human-Machine Interface (HMI) functions, and require separate authorized privileges for access to Application Server and Process Quality Analytics Server.",
+          "Use protocol-aware firewall rules for only the services confirmed as required between the modeled assets, and log unexpected or denied connections along those conduits.",
+          "Use passive OT network monitoring to establish normal access to Process Quality Analytics Server and investigate collection activity inconsistent with approved user and service roles."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P3",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The modeled route begins with Valid Accounts (T0859) on Operator Workstation and proceeds through Human-Machine Interface (HMI). Network Connection Enumeration (T0840) on OT User Directory Service precedes Command and Scripting Interpreter (T1701) execution on Application Server. The route ends with Service Stop (T0881) on Process Quality Analytics Server. If the service stop succeeds, the target asset's analytics service could become unavailable; if personnel rely on that service, access to its analytics could be interrupted.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0840",
+          "T1701",
+          "T0881"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Lateral Movement",
+          "Discovery",
+          "Execution",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Monitor Process Quality Analytics Server service state and alert on unexpected stops, retaining relevant event records outside the affected host.",
+          "Limit Application Server execution privileges and review authorized command-line and interpreter activity associated with sessions originating from operator-facing assets.",
+          "Restrict the conduit to Process Quality Analytics Server to documented application and management flows, and validate a controlled recovery procedure for service interruption."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P4",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route begins with Valid Accounts (T0859) on Thin Client Operator Terminal and continues through Human-Machine Interface (HMI), where Graphical User Interface (T0823) is modeled. Exploitation for Privilege Escalation (T0890) on OT User Directory Service precedes Native API (T0834) activity on Application Server. Service Stop (T0881) is then modeled on Process Quality Analytics Server. If that action succeeds, the analytics service could be unavailable to authorized users.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0890",
+          "T0834",
+          "T0881"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Privilege Escalation",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Require attributable, approved administrative access for privilege changes on OT User Directory Service and API-driven actions on Application Server.",
+          "Monitor Process Quality Analytics Server service health independently and alert on unexpected service-state changes.",
+          "Separate operator access from server administration and restrict conduits from Thin Client Operator Terminal and Human-Machine Interface (HMI) to directory and analytics-server management functions."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P5",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route starts with Valid Accounts (T0859) on Operator Workstation and proceeds through Human-Machine Interface (HMI), where Graphical User Interface (T0823) is modeled. Remote System Discovery (T0846) on OT User Directory Service and Command-Line Interface (T0807) execution on Application Server precede Manipulation of View (T0832) on Process Quality Analytics Server. If the view is altered, users could receive misleading analytics, potentially affecting decisions that rely on the displayed information.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0846",
+          "T0807",
+          "T0832"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Require approval and attributable logging for changes to analytics views on Process Quality Analytics Server, and compare critical views with an independently controlled baseline.",
+          "Restrict command-line access on Application Server to approved administrative roles and alert on unexpected execution associated with sessions from Operator Workstation or Human-Machine Interface (HMI).",
+          "Limit Application Server access to Process Quality Analytics Server to authorized application flows and monitor for unexplained changes to analytics output."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P6",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route begins with Valid Accounts (T0859) on Thin Client Operator Terminal and proceeds through Human-Machine Interface (HMI), where Graphical User Interface (T0823) is modeled. Scripting (T0853) on OT User Directory Service and Command and Scripting Interpreter (T1701) activity on Application Server precede Manipulation of View (T0832) on Process Quality Analytics Server. If the target view is manipulated, users could be presented with inaccurate analytics, potentially undermining decisions based on that information.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0853",
+          "T1701",
+          "T0832"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Use application allowlisting on managed operator-facing and application assets where operationally validated, and alert on unapproved scripting or interpreter activity.",
+          "Protect analytics-view configuration with least-privilege permissions, change approval, and audit trails retained outside Process Quality Analytics Server.",
+          "Separate operator access from server administration and restrict the associated conduits to explicitly authorized services under IEC 62443 zone-and-conduit principles."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P7",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route begins with Valid Accounts (T0859) on Operator Workstation and continues through Human-Machine Interface (HMI), where Graphical User Interface (T0823) is modeled. Execution through API (T0871) on OT User Directory Service and Valid Accounts (T0859) on Application Server precede Automated Collection (T0802) on Process Quality Analytics Server. If the collection succeeds, information held by the analytics server could be accessed beyond its intended operational use.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0871",
+          "T0802"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Lateral Movement",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply least-privilege access to analytics repositories and review permissions for accounts usable from Operator Workstation, Human-Machine Interface (HMI), and Application Server.",
+          "Monitor collection from Process Quality Analytics Server for unusual source assets, account context, or activity volume, using passive OT visibility where feasible.",
+          "Filter the Application Server-to-analytics-server conduit to documented application functions and deny unrelated access."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P8",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route starts with Valid Accounts (T0859) on Thin Client Operator Terminal and proceeds through Human-Machine Interface (HMI), where Graphical User Interface (T0823) is modeled. Network Connection Enumeration (T0840) on OT User Directory Service and Remote System Discovery (T0846) on Application Server precede Data from Information Repositories (T0811) on Process Quality Analytics Server. If collection succeeds, repository information on the target could be disclosed to an unauthorized actor.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0840",
+          "T0846",
+          "T0811"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Discovery",
+          "Collection"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict discovery visibility on OT User Directory Service and Application Server to approved administrative roles, and audit discovery activity originating from operator-facing assets.",
+          "Enforce conduit allowlists between the modeled endpoints and Process Quality Analytics Server, permitting only documented application and management flows.",
+          "Establish a passive monitoring baseline for analytics-repository access and investigate deviations in source asset, account, or activity pattern."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P9",
+        "phase_sequence": "In(Operator Workstation)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route begins with Valid Accounts (T0859) on Operator Workstation and proceeds through Human-Machine Interface (HMI), where Graphical User Interface (T0823) is modeled. Native API (T0834) activity on OT User Directory Service and Exploitation for Privilege Escalation (T0890) on Application Server precede Service Stop (T0881) on Process Quality Analytics Server. If the service is stopped, the target's analytics service could become unavailable to authorized users.",
+        "critical_assets": [
+          "Operator Workstation",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0834",
+          "T0890",
+          "T0881"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Privilege Escalation",
+          "Inhibit Response Function"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Alert on unexpected privilege elevation on Application Server and service-state changes on Process Quality Analytics Server, retaining event records outside the affected host.",
+          "Separate operator and server-administration roles so one account cannot use the entire modeled route to administer directory, application, and analytics services.",
+          "Validate protected backups and a controlled recovery procedure for Process Quality Analytics Server so restoration does not depend on the potentially compromised access path."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P10",
+        "phase_sequence": "In(Thin Client Operator Terminal)->Through(Human-Machine Interface (HMI))->Through(OT User Directory Service)->Through(Application Server)->Out(Process Quality Analytics Server)",
+        "phase_validity": {
+          "has_entry": false,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route begins with Valid Accounts (T0859) on Thin Client Operator Terminal and continues through Human-Machine Interface (HMI), where Graphical User Interface (T0823) is modeled. Remote System Discovery (T0846) on OT User Directory Service and Command-Line Interface (T0807) execution on Application Server precede Manipulation of View (T0832) on Process Quality Analytics Server. If the view is manipulated, users could receive misleading analytic information, potentially affecting decisions that rely on that view.",
+        "critical_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "key_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0846",
+          "T0807",
+          "T0832"
+        ],
+        "dominant_tactics": [
+          "Persistence",
+          "Execution",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Require approval and attributable logging for analytics-view changes on Process Quality Analytics Server, and compare critical views against an independently controlled baseline.",
+          "Restrict command-line access on Application Server to approved roles and alert on unexpected execution associated with sessions from Thin Client Operator Terminal or Human-Machine Interface (HMI).",
+          "Segment Process Quality Analytics Server behind a restricted conduit and monitor changes to its analytics output independently of the server."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14 for authorized OT network traffic inspection",
+          "Zeek 9.0.2 for OT network communication monitoring and traffic analysis",
+          "Nmap 7.94 for authorized asset discovery in an isolated OT test environment"
+        ],
+        "rule_based_impact": {
+          "safety": "Moderate",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Moderate"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "high",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      }
+    ],
+    "common_attack_patterns": "The selected scenarios share a progression from account-associated access on Operator Workstation or Thin Client Operator Terminal through Human-Machine Interface (HMI), OT User Directory Service, and Application Server to Process Quality Analytics Server. The modeled data flows describe monitoring or operator requests, authentication and role validation, returned authentication or role results, and quality-analysis requests. The scenarios vary in their intermediate discovery, privilege-escalation, API, scripting, and command-line threats, and in whether the target outcome is collection, service interruption, or view manipulation. These shared dependencies create potential paths for an incident affecting an operator-facing asset to reach the analytics server. Collection could expose target information, while service interruption or view manipulation could affect availability or integrity of analytics used by personnel.",
+    "systemic_weaknesses": [
+      "[INFERRED] The repeated modeled route from operator-facing assets through directory and application services to Process Quality Analytics Server creates a potential over-broad trust path if access is not constrained by role and conduit.",
+      "[INFERRED] OT User Directory Service and Application Server recur as intermediate assets across scenarios with different target outcomes, creating shared dependencies through which unauthorized access could propagate to the analytics server.",
+      "[INFERRED] Collection, service interruption, and view manipulation are all modeled at Process Quality Analytics Server, creating a concentration of potential confidentiality, availability, and integrity impacts on a single analytics asset."
+    ]
+  },
+  "functional_level_analysis": {
+    "target_asset": "Process Quality Analytics Server",
+    "analysis_methodology": "IEC 62443-3-2-informed function-level ICS/OT security analysis — CVE-based component attack trees with SFOP impact rating",
+    "summary_narrative": "The reviewed paths P1–P10 share an operator-facing route through Human-Machine Interface (HMI), OT User Directory Service, and Application Server to Process Quality Analytics Server. Their functional outcomes include repository reads and automated collection, analytics-service interruption, and manipulation of displayed analytics. P1, P2, P7, and P8 support confidentiality scenarios involving target repository access; P3, P4, and P9 support availability scenarios involving a target service stop; and P5, P6, and P10 support integrity scenarios involving altered analytics views. FS-007 references CVE-2020-0601 as a conditional certificate-validation issue on the Windows Server 2019 Application Server. Its relevance depends on the host’s patch status and use of Windows CryptoAPI for code-signing validation. The modeled TLS 1.2 conduits carry the HMI authentication and role-validation API and the Application Server-to-target Process Quality Analytics REST API. CVE-2014-0160 could disclose endpoint process memory if an affected OpenSSL 1.0.1 implementation processes vulnerable heartbeat requests; CVE-2016-2183 could expose cleartext if DES or Triple DES is negotiated for sufficiently long-lived sessions. Both are conditional transport confidentiality risks. CVE-2023-44487 concerns HTTP/2 stream-reset resource exhaustion and could interrupt authentication or analytics API requests where HTTP/2 is negotiated and the affected implementation is used. The Process Quality Analytics Server runs Ubuntu 22.04 LTS with Python 3.10 and provides a client-server analytics service; its mapped CWE-862 supports a separate, conditional concern that repository reads or view changes could proceed without object-level authorization. Across the reviewed scenarios, the security effects are distinct: certificate spoofing can support execution, TLS weaknesses can expose data in transit, HTTP/2 resource exhaustion can impair service availability, and missing authorization can expose or alter target functions. Priorities are least-privilege identity and service permissions, authenticated and attributable analytics changes, supported software and cryptographic updates, restricted IEC 62443 zone-and-conduit flows, and independent monitoring of repository access and service state.",
+    "functional_scenarios": [
+      {
+        "scenario_id": "FS-001",
+        "source_ics_path_ids": [
+          "P5",
+          "P6",
+          "P10"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0846",
+          "T0807",
+          "T0853",
+          "T1701",
+          "T0832"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "HMI/SCADA",
+        "affected_function_name": "Process Quality Analytics Server web analytics-view rendering and stored view integrity",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Process Quality Analytics Server runs Ubuntu 22.04 LTS and Python 3.10; Application Server runs Windows Server 2019; HMI is an operator monitoring application.",
+          "interfaces": "Process Quality Analytics REST API over HTTP/HTTPS and TLS 1.2; operator-facing HMI monitoring request; directory authentication and role-validation API.",
+          "asset_kind": "Client-server analytics service, Python application, and web-based industrial HMI/SCADA monitoring software.",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "Insufficient authorization on analytics-view changes could allow a path-reachable identity to alter a stored view or its displayed results."
+            },
+            {
+              "id": "CWE-269",
+              "name": "Improper Privilege Management",
+              "exploited_in_step": "Privilege escalation on the directory or application stage could provide permissions used to alter analytics-view configuration."
+            }
+          ]
+        },
+        "cve_refs": [],
+        "attack_tree": {
+          "root_goal": "Alter a Process Quality Analytics Server view so authorized users receive misleading analytics.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use account-associated access from Operator Workstation or Thin Client Operator Terminal through Human-Machine Interface (HMI), OT User Directory Service, and Application Server in P5, P6, or P10.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use an execution context with sufficient API permissions to change the target analytics view; missing object-level authorization under CWE-862 can permit the change.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The analytics-view function is expected to render authorized, accurate quality-analysis results. An unauthorized view change compromises the integrity of displayed information and can cause operators to make decisions based on misleading analytics. The modeled architecture supports effects on HMI consumption of the target’s analytics; it does not model a target view as a control or safety function.",
+        "attack_narrative": "P5, P6, and P10 begin with account-associated access on an operator-facing asset and continue through HMI and directory discovery to command-line or scripting activity on Application Server. The paths then reach Process Quality Analytics Server, where T0832 represents view manipulation. A view change depends on the target API accepting a request from the Application Server context. CWE-862 is relevant when the API fails to verify the requesting identity’s permission to modify the selected view.",
+        "damage_scenario": "A manipulated view could mislead personnel using the analytics and require independent verification and restoration of trusted views. Operational consequences may include delayed investigation, incorrect decisions based on the affected display, and interruption while users validate the output. Safety impact remains negligible because the modeled view is not linked to a safety system. Financial consequences may include incident investigation and recovery effort; the scenario does not identify personal data in the view.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Enforce per-view authorization on Process Quality Analytics Server so operator identities cannot modify stored views or analytics definitions without an approved role.",
+          "CSR-002: Require attributable approval and tamper-evident audit records for changes to analytics-view configuration and output."
+        ],
+        "recommended_mitigations": [
+          "Monitor changes to analytics-view definitions and correlate them with the requesting identity and Application Server session.",
+          "Apply least-privilege permissions to analytics views and separate view administration from operator monitoring roles, addressing CWE-862 and CWE-269.",
+          "Restrict Application Server-to-analytics-server conduits to documented application functions under IEC 62443-3-3 SR 5.1 and SR 5.2; retain view-change audit records outside the target and compare critical views with an independent baseline."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The HMI is characterized as an operator monitoring application and the target as a Process Quality Analytics Service, so a target view change can affect analytics consumed by HMI users."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Burp Suite Professional"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-002",
+        "source_ics_path_ids": [
+          "P3",
+          "P4",
+          "P9"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0890",
+          "T0834",
+          "T1701",
+          "T0881"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Availability",
+        "affected_function_name": "Process Quality Analytics Server analytics-service lifecycle and operator availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Process Quality Analytics Server runs Ubuntu 22.04 LTS; Application Server and OT User Directory Service run Windows Server 2019; the target runs a Python 3.10 analytics service.",
+          "interfaces": "Process Quality Analytics REST API over HTTP/HTTPS and TLS 1.2; modeled quality-analysis request from Application Server; directory authentication and role-validation API.",
+          "asset_kind": "Ubuntu client-server analytics service with a Python application."
+        },
+        "cve_refs": [],
+        "attack_tree": {
+          "root_goal": "Stop the Process Quality Analytics Server service and interrupt authorized access to analytics.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use the account-associated route through HMI, OT User Directory Service, and Application Server represented by P3, P4, or P9.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Service stop depends on access to a documented target management interface and an identity with service-administration authority.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {},
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The target service is expected to answer authorized analytics requests. A successful service stop prevents those requests from being fulfilled and makes analytics unavailable to users, including HMI monitoring functions that consume target output. The architecture supports effects on analytics access, not on controller logic or physical process control.",
+        "attack_narrative": "P3, P4, and P9 reach the Process Quality Analytics Server through the modeled quality-analysis REST API. T0881 is a conditional service-stop scenario. It requires access to a documented service-management interface and an identity authorized to stop or manage the analytics service. The service-stop event then interrupts analytics requests until the service is restored.",
+        "damage_scenario": "Loss of availability interrupts access to quality analytics and can delay decisions that depend on the service. Personnel may need alternate checks and a recovery process before normal analytics access resumes. Operational impact is a significant interruption to analytics use. Financial impact may include investigation and recovery effort. No safety-system dependency or personal-data exposure is modeled.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-003: Restrict service stop, start, and configuration operations on Process Quality Analytics Server to attributable server-administration identities.",
+          "CSR-004: Maintain independent service-health monitoring and an approved recovery procedure for the analytics service."
+        ],
+        "recommended_mitigations": [
+          "Review service-management permissions and alert on service-stop requests from identities outside approved administration roles.",
+          "Separate operator and application access from analytics-server administration and enforce least privilege consistent with IEC 62443-3-3 SR 2.1 and SR 2.6.",
+          "Alert on unexpected analytics-service state changes, forward records outside the target host, and restrict the Application Server-to-target conduit to documented flows under IEC 62443-3-3 SR 5.1 and SR 5.2."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The target is identified as a client-server Process Quality Analytics Service, so stopping it interrupts service responses rather than directly changing controller operation.",
+          "The system review describes personnel relying on analytics; the modeled consequence is therefore loss of analytics access and associated operational delay."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Nmap 7.94"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-003",
+        "source_ics_path_ids": [
+          "P1",
+          "P2",
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0823",
+          "T0888",
+          "T0840",
+          "T0846",
+          "T0811"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server information-repository authorization and read access",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Process Quality Analytics Server runs Ubuntu 22.04 LTS and Python 3.10; its application is a client-server Process Quality Analytics Service.",
+          "interfaces": "Application Server-to-Process Quality Analytics Server Process Quality Analytics REST API over HTTP/HTTPS and TLS 1.2; directory authentication and role-validation flow.",
+          "asset_kind": "Ubuntu client-server analytics service with a Python application.",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "A repository-read request could expose information if the target does not authorize the requesting identity for the requested repository."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2014-0160",
+            "affected_component": "OpenSSL TLS/DTLS implementation, versions 1.0.1 through before 1.0.1g, on the Application Server-to-target TLS conduit.",
+            "vulnerability_description": "OpenSSL TLS and DTLS implementations before 1.0.1g mishandle heartbeat extension packets, enabling a remote buffer over-read that can disclose process memory. The documented impact is information disclosure.",
+            "exploitation_in_attack": "If an endpoint on the Application Server-to-target conduit uses affected OpenSSL with vulnerable heartbeat processing, a reachable actor can send a crafted heartbeat and obtain portions of process memory. Data returned by or handled for repository requests could be exposed, complementing the direct repository-read route by compromising transport or endpoint memory confidentiality.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Read Process Quality Analytics Server repository information outside the intended authorization scope.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use account-associated access through HMI and OT User Directory Service to reach Application Server in P1, P2, or P8.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Reach the target REST API and obtain repository data through a read request that is not authorized for the requesting identity under CWE-862.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "If the conduit endpoint also uses affected OpenSSL and vulnerable heartbeat processing, exploit CVE-2014-0160 to disclose process memory containing data handled by repository requests.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2014-0160",
+              "cwe_exploited": "CWE-125",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The repository function is expected to return analytics information only to identities authorized for the requested content. A missing authorization check can expose repository data to a path-reachable actor. Separately, the OpenSSL heartbeat flaw can disclose endpoint memory under its version and configuration conditions. Both effects compromise confidentiality, but one is an application authorization failure and the other is a transport or endpoint memory disclosure.",
+        "attack_narrative": "P1 models account-associated access and directory privilege-escalation activity before repository collection; P2 and P8 include HMI access and discovery before the target collection stage. The Process Quality Analytics Server exposes a REST API over the modeled Application Server conduit. CWE-862 is relevant if the target API does not check the requesting identity against the requested repository object. CVE-2014-0160 provides a distinct potential transport path: an affected OpenSSL 1.0.1 endpoint with vulnerable heartbeat processing can disclose process memory. The direct repository-read and memory-disclosure mechanisms are independent and can expose the same function’s data through different stages.",
+        "damage_scenario": "Unauthorized repository access or exposure of process memory could disclose quality-analysis information beyond its intended operational use. This can require investigation, access review, and validation of affected information. Operational impact is moderate due to data exposure and the resulting need to verify access and service integrity. Safety and financial impacts are negligible for the modeled disclosure alone; personal-data exposure is not part of this scenario.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Negligible",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-011: Authorize each Process Quality Analytics REST API repository read against the authenticated user, role, and requested repository object.",
+          "CSR-012: Record repository access with identity, source application, requested resource, and outcome for independent review."
+        ],
+        "recommended_mitigations": [
+          "Enforce object-level authorization on the analytics REST API to address CWE-862 and apply least privilege to repository permissions.",
+          "Review repository-read audit records for requests outside the approved scope of the originating identity.",
+          "Maintain supported OpenSSL versions and disable vulnerable heartbeat processing to address CVE-2014-0160 and CWE-125; restrict the Application Server-to-target conduit under IEC 62443-3-3 SR 5.2."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "P1 and P8 provide repository-collection outcomes and the modeled data flow identifies an Application Server-to-target quality-analysis request, supporting the REST API repository-read function.",
+          "CVE-2014-0160 applies conditionally to an affected OpenSSL endpoint and heartbeat behavior."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 2,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Low",
+        "risk_score": 2,
+        "risk_level": "Medium",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-004",
+        "source_ics_path_ids": [
+          "P2",
+          "P7"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0871",
+          "T0802"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Historian",
+        "affected_function_name": "Process Quality Analytics Server automated repository collection and export",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Process Quality Analytics Server runs Ubuntu 22.04 LTS and Python 3.10; its application is a client-server analytics service.",
+          "interfaces": "Application Server-to-Process Quality Analytics Server Process Quality Analytics REST API over HTTP/HTTPS and TLS 1.2; modeled automated collection request.",
+          "asset_kind": "Ubuntu client-server analytics service with a Python application.",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "Automated collection could exceed the approved role if the target does not authorize each collection job and repository scope."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2014-0160",
+            "affected_component": "OpenSSL TLS/DTLS implementation, versions 1.0.1 through before 1.0.1g, on the Application Server-to-target TLS conduit.",
+            "vulnerability_description": "OpenSSL TLS and DTLS implementations before 1.0.1g mishandle heartbeat extension packets, enabling a remote buffer over-read that can disclose process memory. The documented impact is information disclosure.",
+            "exploitation_in_attack": "If an endpoint on the target REST API conduit uses affected OpenSSL and vulnerable heartbeat processing, a reachable actor can send a crafted heartbeat to disclose portions of endpoint memory. This can complement automated collection by exposing data in memory handled during API requests, provided the vulnerable endpoint and configuration are present.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Automate collection of Process Quality Analytics Server repository information beyond its approved scope.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use account-associated access through HMI and OT User Directory Service in P2 or P7 to reach the Application Server stage.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Use the Application Server session or API execution stage to invoke an analytics collection request.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Collect repository information when the API does not authorize the requesting service identity and collection scope under CWE-862.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "Independently exploit CVE-2014-0160 against an affected OpenSSL endpoint with vulnerable heartbeat processing to disclose process memory handled during collection.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2014-0160",
+              "cwe_exploited": "CWE-125",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The automated collection function is expected to gather only information required by authorized analytics workflows. Unauthorized collection compromises repository confidentiality; a separate OpenSSL heartbeat over-read could expose process memory containing information handled by the API. Both affect information exposure, while the collection path and the memory-disclosure path remain distinct mechanisms.",
+        "attack_narrative": "P2 and P7 model an operator-facing route through HMI and OT User Directory Service to Application Server, followed by T0802 automated collection at the target. The Application Server stage then reaches the target API. CWE-862 is relevant if the target does not authorize the collection job and repository scope. CVE-2014-0160 is a separate, conditional conduit exposure: on an affected OpenSSL 1.0.1 endpoint with vulnerable heartbeat processing, a crafted heartbeat can disclose process memory and could expose data handled during collection. These weaknesses have complementary confidentiality effects but do not constitute a single automatic exploit chain.",
+        "damage_scenario": "Automated collection can disclose a broad or repeated set of quality-analysis information, while heartbeat exploitation could expose endpoint memory containing information handled by the API. The resulting exposure requires investigation and access review and may interrupt normal data-use processes while affected information is validated. Safety and financial impacts are negligible for the modeled disclosure, and the scenario does not identify personal data.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Negligible",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-013: Enforce authorization and rate limits for automated collection jobs, including repository scope and requesting service identity.",
+          "CSR-014: Generate audit events for collection volume, source, identity, and job purpose, and retain them outside the analytics server."
+        ],
+        "recommended_mitigations": [
+          "Apply object-level authorization to collection jobs and use least-privilege service identities, addressing CWE-862.",
+          "Limit collection frequency and volume by service identity and repository scope.",
+          "Maintain supported OpenSSL versions and disable vulnerable heartbeat processing to address CVE-2014-0160 and CWE-125; baseline and alert on unusual collection volume."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "P2 and P7 specify automated collection at the target after Application Server access, and the target is documented as a REST-API-based analytics service.",
+          "The target’s Ubuntu 22.04 LTS and Python 3.10 details identify an application runtime, but the mapped CVEs included here concern the Windows intermediate execution stage and the TLS conduit, whose applicability is conditional."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Zeek 9.0.2",
+          "Wireshark 4.2.14"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 2,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Low",
+        "risk_score": 2,
+        "risk_level": "Medium",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-005",
+        "source_ics_path_ids": [
+          "P1",
+          "P2",
+          "P4"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0823",
+          "T0888"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Access Control",
+        "affected_function_name": "OT User Directory Service authentication and role-validation decision for HMI sessions",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "OT User Directory Service runs Windows Server 2019 and provides OT user authentication and directory services; HMI is a Windows-based monitoring application.",
+          "interfaces": "HMI-to-directory user authentication and role-validation API over HTTP/HTTPS and TLS 1.2; directory-to-Application Server authentication and role result.",
+          "asset_kind": "Windows client-server authentication and directory service.",
+          "cwe_refs": [
+            {
+              "id": "CWE-269",
+              "name": "Improper Privilege Management",
+              "exploited_in_step": "The mapped privilege-escalation stage could increase the access context used for subsequent authentication and role-dependent requests."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2014-0160",
+            "affected_component": "OpenSSL TLS/DTLS implementation, versions 1.0.1 through before 1.0.1g, on the HMI-to-directory TLS conduit.",
+            "vulnerability_description": "OpenSSL TLS and DTLS implementations before 1.0.1g mishandle heartbeat extension packets, enabling a remote buffer over-read that can disclose process memory. The documented impact is information disclosure.",
+            "exploitation_in_attack": "If an endpoint on the HMI-to-directory conduit uses affected OpenSSL with vulnerable heartbeat processing, a reachable actor can send a crafted heartbeat to disclose endpoint memory. This could expose authentication or session material handled by the service, supporting follow-on use of the modeled authentication path. It is a confidentiality contributor, distinct from a change to the directory’s authorization logic.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Influence OT User Directory Service authentication or role-validation results used by HMI and Application Server.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the directory authentication flow through the account-associated HMI route in P1, P2, or P4.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Alter the role-validation result only if the directory permissions in P1 or P4 allow changes to the relevant policy or decision, consistent with CWE-269.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-269",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "As a separate confidentiality route, exploit CVE-2014-0160 against an affected TLS endpoint with vulnerable heartbeat processing to disclose authentication exchange data from process memory.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2014-0160",
+              "cwe_exploited": "CWE-125",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The directory service is expected to return accurate authentication and role-validation results to the HMI and Application Server. If its execution context or role handling is compromised, downstream access decisions may be made using unauthorized privileges, compromising access-control integrity. A separate TLS memory disclosure can expose authentication material without changing the decision itself.",
+        "attack_narrative": "P1, P2, and P4 include account-associated HMI access followed by OT User Directory Service activity; P1 and P4 model directory privilege escalation. P2 models remote system information discovery at the directory stage. The service runs Windows Server 2019 and provides authentication and role validation. An altered authentication or role-validation result depends on directory permissions that can modify the relevant policy or decision. Such a change can affect downstream application access. CVE-2014-0160 is a separate conditional exposure on the TLS conduit: an affected OpenSSL 1.0.1 endpoint with vulnerable heartbeat processing can disclose process memory, potentially exposing data handled by authentication sessions.",
+        "damage_scenario": "An altered role-validation result can grant downstream access beyond the intended identity scope and weaken the integrity of access decisions. Disclosure of authentication material can require identity and session review. Operational consequences may include interruption while directory policy and affected sessions are validated. Safety impact is negligible because no safety-system dependency is modeled; financial and privacy impacts are negligible for the described access-control event.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-005: Require server-side authorization for each HMI and application request and keep directory administration separate from operator identities.",
+          "CSR-006: Restrict changes to directory role-validation policy to approved administrative identities and retain an attributable audit record."
+        ],
+        "recommended_mitigations": [
+          "Require independent approval for privileged directory policy changes and review out-of-policy changes.",
+          "Maintain supported OpenSSL versions and disable vulnerable heartbeat processing to address CVE-2014-0160 and CWE-125.",
+          "Review privileged-group membership, log directory role and policy changes externally, and constrain HMI-to-directory conduits under IEC 62443-3-3 SR 2.1 and SR 5.2."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The directory service’s documented function is authentication and role validation, so compromise of its execution context could affect downstream access decisions."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-006",
+        "source_ics_path_ids": [
+          "P2",
+          "P4",
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0840",
+          "T0846",
+          "T1701",
+          "T0811"
+        ],
+        "source_assets": [
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Availability",
+        "affected_function_name": "OT User Directory Service authentication API request handling under HTTP/2 load",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "OT User Directory Service runs Windows Server 2019 and provides OT user authentication and directory services.",
+          "interfaces": "HMI-to-directory user authentication and role-validation API over HTTP/HTTPS and TLS 1.2; HTTP/2 availability is conditional.",
+          "asset_kind": "Windows client-server authentication and directory service."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2023-44487",
+            "affected_component": "HTTP/2 implementation on the TLS 1.2 HTTP/HTTPS authentication API conduit.",
+            "vulnerability_description": "HTTP/2 request cancellation can reset many streams rapidly, allowing server-resource consumption and denial of service. The documented effect is disruption of affected services.",
+            "exploitation_in_attack": "If the authentication API negotiates HTTP/2 and its server-side implementation is susceptible to rapid stream-reset resource exhaustion, a conduit-reachable actor can create and quickly cancel numerous streams. Processing resources may be consumed, delaying or preventing authentication and role-validation responses. This is a conditional protocol-level availability event in the modeled HMI-to-directory stage.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Exhaust OT User Directory Service authentication API resources so HMI authentication and role-validation requests cannot be serviced.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the HMI-to-directory authentication conduit represented by P2, P4, or P8.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "The conduit negotiates HTTP/2 and the directory-side implementation processes rapid stream cancellations in the manner described by CVE-2023-44487.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2023-44487",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Resource exhaustion delays or denies authentication and role-validation results, disrupting dependent HMI and Application Server requests.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2023-44487",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The directory authentication API is expected to return timely identity and role results. Resource exhaustion can make those responses delayed or unavailable, disrupting HMI session validation and the modeled downstream Application Server authentication-result flow. The affected property is identity-service availability.",
+        "attack_narrative": "P2, P4, and P8 traverse the HMI and OT User Directory Service before reaching the Application Server or target repository. CVE-2023-44487 is relevant to this authentication function if HTTP/2 is negotiated and the directory-side implementation is susceptible. Rapid stream creation and cancellation can consume request-processing resources. The resulting delay or outage interrupts authentication and role validation, which are prerequisites for the subsequent application requests in the modeled route.",
+        "damage_scenario": "Users may be unable to authenticate or obtain role-validation results, interrupting access to monitoring and analytics requests that depend on directory responses. Service recovery may require investigation and restoration of normal request handling. Operational impact is a recoverable disruption to identity-dependent access. The modeled route does not connect this directory function to safety systems or physical process control.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-007: Bound concurrent HTTP/2 streams and request-processing resources on the OT User Directory Service authentication API.",
+          "CSR-008: Preserve authentication availability through independent service-health monitoring and a tested recovery procedure."
+        ],
+        "recommended_mitigations": [
+          "Patch the HTTP/2 implementation for CVE-2023-44487 and configure stream-concurrency and connection-rate limits appropriate to the directory API.",
+          "Use IEC 62443-3-3 SR 5.1 and SR 5.2 conduit allowlists to limit authentication API access to authorized HMI and application endpoints.",
+          "Monitor authentication latency, resets, and resource consumption from an independent OT monitoring point."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The supplied edge inventory identifies HTTP/HTTPS and TLS 1.2 for the authentication API, while CVE-2023-44487 concerns HTTP/2; applicability depends on HTTP/2 being negotiated.",
+          "Authentication and role results are documented as a dependency between HMI, directory, and Application Server, so a directory-service outage can affect downstream requests."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Nmap 7.94"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 2,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Low",
+        "risk_score": 2,
+        "risk_level": "Medium",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-007",
+        "source_ics_path_ids": [
+          "P5",
+          "P6",
+          "P10"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0846",
+          "T0807",
+          "T0853",
+          "T1701",
+          "T0832"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Execution",
+        "affected_function_name": "Application Server command and scripting execution context for analytics-view requests",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Application Server runs Windows Server 2019; Process Quality Analytics Server runs Ubuntu 22.04 LTS and Python 3.10.",
+          "interfaces": "Modeled Application Server command-line, scripting, and quality-analysis request stages; target Process Quality Analytics REST API over HTTP/HTTPS and TLS 1.2.",
+          "asset_kind": "Windows industrial application service communicating with an Ubuntu analytics service.",
+          "cwe_refs": [
+            {
+              "id": "CWE-269",
+              "name": "Improper Privilege Management",
+              "exploited_in_step": "A privileged execution context on Application Server could permit an attacker to issue downstream analytics-view requests with expanded permissions."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-0601",
+            "affected_component": "Application Server, Windows Server 2019; Windows CryptoAPI (Crypt32.dll).",
+            "vulnerability_description": "Windows CryptoAPI can incorrectly validate ECC certificates, allowing a spoofed code-signing certificate to make a malicious executable appear trusted. Windows Server 2019 is listed among affected releases. The documented impact includes disclosure of protected information and unauthorized modification of data or state.",
+            "exploitation_in_attack": "If an affected Windows Server 2019 build is used and an actor who has reached the modeled Application Server stage can introduce and launch a malicious executable signed with a spoofed ECC certificate, CryptoAPI may treat it as trusted. The executable can then operate in the launch account’s context and may use that context to issue the modeled downstream analytics API request. Sufficient target permissions and a separately authorized view-change operation are required for the integrity consequence.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-6232",
+            "affected_component": "Python tarfile header parsing in CPython 3.9.0 to before 3.9.20, 3.10.0 to before 3.10.15, and 3.11.0 to before 3.11.10; Process Quality Analytics Server runs Python 3.10.",
+            "vulnerability_description": "Regular expressions used during tarfile header parsing can perform excessive backtracking when parsing a specifically crafted tar archive, causing regular-expression denial of service. The target’s Python 3.10 runtime falls within the documented affected branch when its minor release is before 3.10.15 and the vulnerable tarfile parsing function processes the crafted archive.",
+            "exploitation_in_attack": "If the target service processes attacker-influenced tar archives through the vulnerable Python 3.10 tarfile parser, the crafted archive can consume excessive CPU and delay analytics processing. This is a conditional availability effect on the target runtime, not a view-integrity primitive. It may provide disruption during the same analytics workflow, while CVE-2020-0601 concerns a separate intermediate execution route.",
+            "cvss_severity": "Medium",
+            "cvss_score": "5.3",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Use Application Server execution to issue an unauthorized analytics-view change request, with conditional target-runtime disruption during analytics processing.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Follow the account-associated route through HMI, directory discovery, and Application Server command or scripting activity in P5, P6, or P10.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "On an affected Windows Server 2019 build, introduce and launch a malicious executable accepted as trusted because of CVE-2020-0601.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2020-0601",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the Application Server execution context to reach the target view function; CWE-269 is relevant if that context has excessive privileges.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-269",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "If the analytics workflow processes attacker-influenced tar archives with an affected Python 3.10 tarfile parser, CVE-2024-6232 can consume CPU and impair target analytics processing.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2024-6232",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Application Server command or scripting execution can influence requests to the target analytics service when the executing identity has appropriate permissions. CVE-2020-0601 could conditionally support executable launch on the Windows Server 2019 intermediate host, compromising the integrity of downstream requests. CVE-2024-6232 is a separate conditional availability weakness in the target’s Python 3.10 tarfile parsing path: processing a crafted archive can consume CPU and delay analytics work, but does not itself alter a view.",
+        "attack_narrative": "P5, P6, and P10 model account-associated access through HMI and directory discovery, followed by command-line or scripting activity on Application Server and target view manipulation. CVE-2020-0601 applies conditionally to the Windows Server 2019 Application Server: a spoofed ECC code-signing certificate can make an executable appear trusted, provided the actor can introduce and launch it. If the executable runs in an account context that can issue target API requests, it can contribute to an unauthorized view-change attempt; the target must still accept the operation under its authorization rules. Separately, CVE-2024-6232 affects CPython tarfile header parsing in versions 3.10.0 through before 3.10.15. If the target’s Python 3.10 runtime is in that range and the analytics workflow parses attacker-influenced tar archives, crafted archive headers can trigger excessive regular-expression backtracking and consume CPU. The first CVE conditionally supports intermediate execution and integrity risk; the second conditionally disrupts target availability. They are independent weaknesses rather than a presumed exploit chain.",
+        "damage_scenario": "A successful view change could mislead personnel relying on the analytics, requiring validation and restoration of trusted output. Separately, CPU exhaustion from vulnerable tarfile parsing could delay analytics processing and reduce service responsiveness. Operational impact can include interruption to reliable analytics use and investigation of affected outputs. Safety impact is negligible because no safety or physical-process dependency is modeled. Financial impact may include recovery and investigation effort; the scenario does not identify personal data.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-021: Restrict Application Server execution and downstream analytics API permissions to explicitly approved roles and service identities.",
+          "CSR-022: Permit only approved, integrity-checked executable content on Application Server and require attributable authorization for view-change operations.",
+          "CSR-023: Validate archive inputs and maintain a supported Python runtime for target analytics processing."
+        ],
+        "recommended_mitigations": [
+          "Apply the security update for CVE-2020-0601 to affected Windows Server 2019 systems and constrain executable launch through application allowlisting.",
+          "Update CPython to a fixed release for CVE-2024-6232 and prevent untrusted archive content from reaching analytics parsing workflows.",
+          "Separate operator-facing Application Server sessions from administrative execution privileges, address CWE-269, and enforce target view authorization with external audit records."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "Windows Server 2019 is listed among affected releases for CVE-2020-0601, and the reviewed paths include Application Server execution before target view manipulation.",
+          "The target runs Python 3.10, which is within the affected major-minor branch of CVE-2024-6232 only before version 3.10.15; archive parsing and attacker-influenced archive input are conditional functional prerequisites."
+        ],
+        "required_equipment": [
+          "Microsoft Sysinternals Sigcheck",
+          "Wireshark 4.2.14",
+          "Burp Suite Professional"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-008",
+        "source_ics_path_ids": [
+          "P1",
+          "P2",
+          "P7",
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0890",
+          "T0823",
+          "T0888",
+          "T0840",
+          "T0846",
+          "T0871",
+          "T0811",
+          "T0802"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Communication",
+        "affected_function_name": "Application Server-to-analytics REST API TLS confidentiality for repository responses",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Process Quality Analytics Server runs Ubuntu 22.04 LTS and Python 3.10; Application Server runs Windows Server 2019.",
+          "interfaces": "Process Quality Analytics REST API over HTTP/HTTPS and TLS 1.2 between Application Server and target.",
+          "asset_kind": "HTTP/HTTPS TLS conduit to an Ubuntu client-server analytics service.",
+          "cwe_refs": [
+            {
+              "id": "CWE-125",
+              "name": "Out-of-bounds Read",
+              "exploited_in_step": "A vulnerable TLS heartbeat implementation can disclose process memory through a crafted heartbeat request."
+            },
+            {
+              "id": "CWE-327",
+              "name": "Use of a Broken or Risky Cryptographic Algorithm",
+              "exploited_in_step": "A weak DES or Triple DES cipher configuration can expose cleartext from sufficiently long-lived encrypted sessions."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2014-0160",
+            "affected_component": "OpenSSL TLS/DTLS implementation, versions 1.0.1 through before 1.0.1g, on an endpoint of the Application Server-to-target conduit.",
+            "vulnerability_description": "OpenSSL TLS and DTLS implementations before 1.0.1g mishandle heartbeat extension packets, enabling a remote buffer over-read that can disclose process memory, including sensitive session material. The documented impact is information disclosure.",
+            "exploitation_in_attack": "If an endpoint on the target REST API conduit uses affected OpenSSL with vulnerable heartbeat processing, a reachable actor can send a crafted heartbeat and obtain portions of process memory. Memory handled during repository requests or TLS session material may be exposed, compromising confidentiality of the API function. The affected library and heartbeat condition are prerequisites.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2016-2183",
+            "affected_component": "TLS/SSL implementation using DES or Triple DES cipher suites; the source lists Red Hat JBoss Enterprise Application Platform and Web Server releases.",
+            "vulnerability_description": "DES and Triple DES have a birthday-bound weakness in long-duration encrypted sessions, enabling a remote attacker to recover cleartext data when sufficient traffic is collected under an affected cipher. The documented impact is disclosure of protected information.",
+            "exploitation_in_attack": "If the Application Server-to-target TLS 1.2 connection negotiates DES or Triple DES and carries sufficiently long-lived traffic, a conduit-positioned actor can collect ciphertext until the birthday-bound condition permits cleartext recovery. Repository responses could then be exposed. This requires an affected cipher to be enabled and negotiated; the TLS 1.2 protocol alone does not establish that condition.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disclose Process Quality Analytics Server repository responses by exploiting a weakness in the Application Server-to-target TLS conduit.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the modeled Application Server-to-Process Quality Analytics Server REST API conduit after the account-associated route represented by P1, P2, P7, or P8.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exploit CVE-2014-0160 on an endpoint using affected OpenSSL 1.0.1 and vulnerable heartbeat processing to read process memory.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2014-0160",
+              "cwe_exploited": "CWE-125",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Recover cleartext from a sufficiently long-lived session if DES or Triple DES is negotiated, using CVE-2016-2183.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2016-2183",
+              "cwe_exploited": "CWE-327",
+              "feasibility_scores": {
+                "elapsed_time": 4,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 13,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The conduit is expected to protect confidentiality and authenticate peers for analytics API traffic. CVE-2014-0160 could expose endpoint process memory under its affected OpenSSL and heartbeat conditions. CVE-2016-2183 could expose cleartext if a weak cipher is negotiated for a sufficiently long-lived session. Either effect could reveal repository responses while leaving stored analytics unchanged.",
+        "attack_narrative": "P1, P2, P7, and P8 reach repository collection through the Application Server-to-target Process Quality Analytics REST API, documented as HTTP/HTTPS over TLS 1.2. CVE-2014-0160 is conditionally relevant if an endpoint uses OpenSSL 1.0.1 before 1.0.1g with vulnerable heartbeat processing; a crafted heartbeat can disclose portions of process memory. CVE-2016-2183 is conditionally relevant if DES or Triple DES is negotiated; sufficient long-duration traffic can permit cleartext recovery. These CVEs affect confidentiality through separate mechanisms—endpoint memory disclosure and weak-cipher ciphertext analysis—and could expose data returned by the target API without changing repository contents.",
+        "damage_scenario": "Disclosure of repository responses or endpoint memory could expose quality-analysis information beyond its intended operational use and prompt investigation, access review, and validation of affected data. Operational impact may arise from the effort needed to verify information handling and restore confidence in the communication path. No personal-data content or safety-system dependency is part of this scenario.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Negligible",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-015: Protect the analytics REST API with supported TLS implementations, validated peer certificates, and cipher suites that exclude DES and Triple DES.",
+          "CSR-016: Maintain supported cryptographic libraries and prevent vulnerable heartbeat processing on TLS endpoints."
+        ],
+        "recommended_mitigations": [
+          "Maintain supported OpenSSL versions and disable vulnerable heartbeat processing to address CVE-2014-0160 and CWE-125.",
+          "Disable DES and Triple DES cipher suites and enforce approved TLS configuration to address CVE-2016-2183 and CWE-327.",
+          "Apply IEC 62443-3-3 SR 4.1 and SR 4.3 principles to confidentiality and cryptographic integrity on the conduit, and monitor TLS configuration changes."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The conduit is explicitly documented as TLS 1.2 and carries the target REST API, making transport confidentiality relevant to repository responses.",
+          "The OpenSSL and cipher vulnerabilities require their documented implementation and configuration conditions; the conduit protocol label does not by itself establish those conditions."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Nmap 7.94"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 2,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Low",
+        "risk_score": 2,
+        "risk_level": "Medium",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-009",
+        "source_ics_path_ids": [
+          "P2",
+          "P7"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0871",
+          "T0802"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Communication",
+        "affected_function_name": "Process Quality Analytics REST API HTTP/2 request processing and response availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Process Quality Analytics Server runs Ubuntu 22.04 LTS and Python 3.10; the API conduit is documented as HTTP/HTTPS over TLS 1.2.",
+          "interfaces": "Application Server-to-Process Quality Analytics Server Process Quality Analytics REST API; HTTP/2 applicability is conditional.",
+          "asset_kind": "HTTP/HTTPS TLS conduit to a client-server analytics service."
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2023-44487",
+            "affected_component": "HTTP/2 implementation serving the Process Quality Analytics REST API conduit.",
+            "vulnerability_description": "HTTP/2 request cancellation can reset many streams rapidly and consume server resources, causing denial of service. The documented effect is disruption of affected services.",
+            "exploitation_in_attack": "If HTTP/2 is enabled on the REST API conduit and the server-side implementation is susceptible, a reachable actor can rapidly create and cancel streams. Resource exhaustion can starve ordinary analytics requests and make responses unavailable. This affects API request processing, not the integrity of stored analytics.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-7592",
+            "affected_component": "CPython http.cookies standard-library module, versions 3.9.0 to before 3.9.20, 3.10.0 to before 3.10.15, and 3.11.0 to before 3.11.10; Process Quality Analytics Server runs Python 3.10.",
+            "vulnerability_description": "Parsing cookie values containing backslashes for quoted characters can have quadratic complexity and consume excessive CPU. The target’s Python 3.10 runtime is conditionally affected when its minor release is before 3.10.15 and the API processes attacker-controlled cookie values through http.cookies.",
+            "exploitation_in_attack": "If an affected Python 3.10 release and the http.cookies parser are used by the target API, a path-reachable client can submit a crafted cookie value containing repeated backslashes to drive excessive parsing work. CPU consumption can delay or deny analytics API responses. This input-processing weakness is independent of HTTP/2 stream-reset exhaustion; either can impair request availability under its respective conditions.",
+            "cvss_severity": "Low",
+            "cvss_score": "3.7",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Make Process Quality Analytics REST API responses unavailable through resource-exhaustion conditions.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the Application Server-to-analytics-server API conduit represented by the quality-analysis request in P2 or P7.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "If HTTP/2 is negotiated, exploit rapid stream resets under CVE-2023-44487 to consume server resources and starve API requests.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-44487",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "If the target uses affected Python 3.10 and parses attacker-controlled cookies with http.cookies, exploit CVE-2024-7592 to consume CPU during request processing.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2024-7592",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 11,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The REST API is expected to process analytics requests and return responses to Application Server. CVE-2023-44487 could consume resources through rapid HTTP/2 stream cancellation if HTTP/2 is enabled. CVE-2024-7592 could consume CPU while parsing attacker-controlled cookie values if the target uses an affected Python 3.10 release and the vulnerable parser. Either condition can delay or deny analytics responses; the mechanisms are independent.",
+        "attack_narrative": "P2 and P7 model account-associated access through HMI, OT User Directory Service, and Application Server before automated collection at the target. CVE-2023-44487 is potentially relevant to the target API if it negotiates HTTP/2 and its implementation is susceptible; rapid stream creation and cancellation can exhaust request-processing resources. CVE-2024-7592 applies to CPython 3.10.0 through before 3.10.15 when the http.cookies parser processes cookie values containing backslashes. If the target API uses that parser for client-supplied cookies, crafted values can cause quadratic processing and consume CPU. The two CVEs have separate prerequisites and mechanisms but can independently impair the same API response function.",
+        "damage_scenario": "Analytics API requests may time out or fail, disrupting automated collection and delivery of results to Application Server. The outage is recoverable through service restoration and traffic controls, but can require investigation of resource consumption and validation of affected analytics workflows. Operational impact is a recoverable interruption to analytics access. No safety-system or physical-process dependency is modeled.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-017: Configure HTTP/2 stream limits, request concurrency, and connection-rate controls on the Process Quality Analytics REST API.",
+          "CSR-018: Validate and bound cookie values processed by the API and maintain a supported CPython release."
+        ],
+        "recommended_mitigations": [
+          "Patch the HTTP/2 stack for CVE-2023-44487 and configure stream-concurrency and request-cancellation limits.",
+          "Update CPython to a fixed release for CVE-2024-7592 and reject oversized or malformed cookie values before parsing.",
+          "Restrict the Application Server-to-target conduit under IEC 62443-3-3 SR 5.1 and SR 5.2; monitor API latency, CPU, and resets independently of the target host."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The target runs Python 3.10 and exposes a REST API; CVE-2024-7592 is relevant if the target’s minor release is below 3.10.15 and the API uses http.cookies on attacker-controlled input.",
+          "CVE-2023-44487 is relevant only where HTTP/2 is negotiated on the modeled API conduit."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Burp Suite Professional"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 2,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Low",
+        "risk_score": 2,
+        "risk_level": "Medium",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-010",
+        "source_ics_path_ids": [
+          "P2",
+          "P7"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0888",
+          "T0871",
+          "T0802"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Communication",
+        "affected_function_name": "HMI-to-directory TLS confidentiality for authentication and role-validation requests",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "HMI is a Windows-based monitoring application; OT User Directory Service runs Windows Server 2019.",
+          "interfaces": "HMI-to-OT User Directory Service authentication and role-validation API over HTTP/HTTPS and TLS 1.2.",
+          "asset_kind": "HTTP/HTTPS TLS conduit for OT user authentication and role validation.",
+          "cwe_refs": [
+            {
+              "id": "CWE-125",
+              "name": "Out-of-bounds Read",
+              "exploited_in_step": "A vulnerable TLS heartbeat implementation can disclose endpoint memory through a crafted heartbeat request."
+            },
+            {
+              "id": "CWE-327",
+              "name": "Use of a Broken or Risky Cryptographic Algorithm",
+              "exploited_in_step": "Negotiation of a weak DES or Triple DES cipher can expose cleartext from long-lived encrypted traffic."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2014-0160",
+            "affected_component": "OpenSSL TLS/DTLS implementation, versions 1.0.1 through before 1.0.1g, on an endpoint of the HMI-to-directory conduit.",
+            "vulnerability_description": "OpenSSL TLS and DTLS implementations before 1.0.1g mishandle heartbeat extension packets, enabling a remote buffer over-read that can disclose process memory. The documented scope includes sensitive process data.",
+            "exploitation_in_attack": "If an endpoint on the HMI-to-directory conduit uses affected OpenSSL with vulnerable heartbeat processing, a reachable actor can send a crafted heartbeat and read portions of endpoint memory. That memory could contain authentication or session data handled by the service, compromising confidentiality of identity-related exchanges. The affected library and heartbeat condition are required.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2016-2183",
+            "affected_component": "TLS/SSL implementation using DES or Triple DES cipher suites; the source lists Red Hat JBoss Enterprise Application Platform and Web Server releases.",
+            "vulnerability_description": "DES and Triple DES have a birthday-bound weakness in long-duration encrypted sessions, permitting recovery of cleartext when sufficient traffic is collected under an affected cipher. The documented impact is disclosure of protected information.",
+            "exploitation_in_attack": "If the HMI-to-directory connection negotiates DES or Triple DES and carries sufficiently long-lived traffic, an actor able to collect conduit traffic can use the birthday-bound condition to recover cleartext portions of authentication or role-validation exchanges. This depends on a weak cipher being enabled and negotiated; TLS 1.2 alone does not satisfy that condition.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disclose authentication or role-validation information exchanged between HMI and OT User Directory Service.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach or observe the HMI-to-directory TLS 1.2 conduit used by the authentication request and role-validation result in P2 or P7.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exploit CVE-2014-0160 on an endpoint using affected OpenSSL and vulnerable heartbeat processing to disclose process memory.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2014-0160",
+              "cwe_exploited": "CWE-125",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Recover cleartext from a sufficiently long-lived session if DES or Triple DES is negotiated, using CVE-2016-2183.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2016-2183",
+              "cwe_exploited": "CWE-327",
+              "feasibility_scores": {
+                "elapsed_time": 4,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 1,
+                "total": 13,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The conduit is intended to protect authentication requests and role-validation results between HMI and directory service. CVE-2014-0160 can expose endpoint memory under its library and heartbeat conditions. CVE-2016-2183 can expose cleartext if a weak cipher is negotiated for sufficiently long-lived traffic. These effects compromise confidentiality of the exchange; they do not themselves alter the directory’s decision.",
+        "attack_narrative": "P2 starts at the Thin Client Operator Terminal and P7 starts at the Operator Workstation. Both paths continue through HMI to the OT User Directory Service for authentication and role validation. The conduit is documented as HTTP/HTTPS over TLS 1.2. CVE-2014-0160 applies conditionally if an endpoint uses OpenSSL 1.0.1 before 1.0.1g with vulnerable heartbeat processing; a crafted heartbeat can disclose endpoint process memory. CVE-2016-2183 applies conditionally if DES or Triple DES is negotiated; sufficient long-lived traffic may permit recovery of cleartext. The CVEs affect the same authentication function through distinct mechanisms: memory disclosure and weak-cipher ciphertext analysis.",
+        "damage_scenario": "Disclosure of authentication or role-validation information can require identity and session review and reduce confidence in the affected communication path. Operational impact may include investigation and validation of affected sessions. The scenario does not identify personal data or a safety-system dependency.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Negligible",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-019: Use supported TLS implementations with peer-certificate validation and disable vulnerable heartbeat behavior on HMI-to-directory connections.",
+          "CSR-020: Prohibit DES and Triple DES cipher suites and protect authentication exchanges with approved cryptographic settings."
+        ],
+        "recommended_mitigations": [
+          "Maintain supported OpenSSL versions and disable vulnerable heartbeat processing to address CVE-2014-0160 and CWE-125.",
+          "Disable DES and Triple DES and enforce approved TLS configuration to address CVE-2016-2183 and CWE-327.",
+          "Apply IEC 62443-3-3 SR 4.1 and SR 4.3 principles to the authentication conduit and monitor certificate and cipher configuration changes."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The HMI-to-directory conduit is identified as a TLS 1.2 authentication and role-validation API, making confidentiality of identity-related exchanges functionally relevant.",
+          "The cited TLS vulnerabilities require their affected implementations and configurations; their inclusion is conditional on those conditions."
+        ],
+        "required_equipment": [
+          "Wireshark 4.2.14",
+          "Zeek 9.0.2",
+          "Nmap 7.94"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 2,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Low",
+        "risk_score": 2,
+        "risk_level": "Medium",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-011",
+        "source_ics_path_ids": [
+          "P5",
+          "P6",
+          "P10"
+        ],
+        "source_threat_ids": [
+          "T0859",
+          "T0823",
+          "T0846",
+          "T0807",
+          "T0853",
+          "T1701",
+          "T0832"
+        ],
+        "source_assets": [
+          "Operator Workstation",
+          "Thin Client Operator Terminal",
+          "Human-Machine Interface (HMI)",
+          "OT User Directory Service",
+          "Application Server",
+          "Process Quality Analytics Server"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Diagnostics",
+        "affected_function_name": "Application Server remote-system and network-connection discovery for analytics access",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Application Server runs Windows Server 2019; OT User Directory Service runs Windows Server 2019; target runs Ubuntu 22.04 LTS and Python 3.10.",
+          "interfaces": "Modeled HMI-to-directory authentication and role-validation requests; directory-to-Application Server authentication result; Application Server-to-target REST API over HTTP/HTTPS and TLS 1.2.",
+          "asset_kind": "Windows client-server industrial application service and Ubuntu analytics service."
+        },
+        "cve_refs": [],
+        "attack_tree": {
+          "root_goal": "Discover Application Server and network-connection information to refine access to Process Quality Analytics Server repositories.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Use account-associated access through Operator Workstation or Thin Client Operator Terminal, HMI, and OT User Directory Service in P5, P6, or P10.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Enumerate remote systems or network connections from Application Server as represented by T0846 or T0840, then use the resulting context to target the modeled analytics API route.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 2,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 7,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Application Server discovery can disclose remote-system and network-connection context used to reach the analytics service. This information can reveal which internal services support the modeled analytics request. The immediate effect is confidentiality loss of OT service and connectivity information rather than a change to target analytics or service availability.",
+        "attack_narrative": "P5, P6, and P10 model discovery on OT User Directory Service or Application Server before view manipulation at the target. Account-associated access through the HMI and directory establishes the existing route; T0846 and T0840 represent remote-system and network-connection enumeration. Discovery then informs use of the already modeled Application Server-to-target request.",
+        "damage_scenario": "Disclosure of remote-system and connection context can make the modeled analytics access route easier to target and can require network and identity review. The immediate operational effect is increased exposure of OT service topology. No safety, production, financial, or personal-data consequence is supported for discovery alone.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Negligible",
+        "operational_impact": "Moderate",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-024: Restrict remote-system and network-connection discovery on OT User Directory Service and Application Server to approved administrative identities.",
+          "CSR-025: Log discovery activity and correlate it with subsequent Application Server-to-analytics API requests."
+        ],
+        "recommended_mitigations": [
+          "Restrict discovery privileges using least privilege and monitor directory and Application Server discovery activity.",
+          "Use IEC 62443-3-3 SR 5.1 and SR 5.2 conduit allowlists and passive OT monitoring to establish and detect deviations from documented connectivity."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The path reviews place remote-system or network-connection discovery before analytics access, supporting a reconnaissance function scenario."
+        ],
+        "required_equipment": [
+          "Zeek 9.0.2",
+          "Wireshark 4.2.14",
+          "Nmap 7.94"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 2,
+        "rule_based_ukc_phases": [
+          "Out"
+        ],
+        "rule_based_impact_rating": "Low",
+        "risk_score": 2,
+        "risk_level": "Medium",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      }
+    ],
+    "priority_threat_ids": [
+      "T0832",
+      "T0881",
+      "T0890",
+      "T0811",
+      "T0802",
+      "T0859",
+      "T0823",
+      "T0846",
+      "T0840",
+      "T0888",
+      "T0871",
+      "T1701",
+      "T0807",
+      "T0853"
+    ]
+  },
+  "target_asset": "Process Quality Analytics Server",
+  "attack_mode": "local",
+  "boundary_name": "OT System Trust Boundary",
+  "additional_info_used": null,
+  "backend_json_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-11-13\\_ag_tmp_web.json",
+  "tm7_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-11-13\\ICS.tm7",
+  "asset_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\asset_to_threats_ics.json",
+  "threat_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\threat_to_tactic_ics.json",
+  "attack_vector_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\attack_vector_feasibility_ics.json",
+  "impact_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\impact_map_ics.json",
+  "dependency_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\ics\\dependency_ics.json",
+  "attack_graph_with_risk_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_20-11-13\\attack_graph_with_risk_temp.json"
+}
