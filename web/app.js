@@ -440,7 +440,7 @@ function pathCycles(p){return (p.cycles||[]).map((c,i)=>{
  }).join('')}
 $('closeDetail').onclick=()=>$('detailDialog').close();$('detailDialog').onclick=e=>{if(e.target===$('detailDialog'))$('detailDialog').close()};
 qsa('[data-ai]').forEach(b=>b.onclick=()=>{state.aiTab=b.dataset.ai;renderAI()});
-const fieldTitles={rule_based_feasibility:'Feasibility',rule_based_asset_impact_score:'Asset Impact Score',rule_based_impact_rating:'Impact Rating',overall_summary:'Overall Assessment Summary',summary_narrative:'Functional-Level Analysis Summary',narrative:'Attack Path Narrative',cve_refs:'CVE References',cwe_refs:'CWE References',phase_validity:'UKC Phase Validity',attack_tree:'Attack Tree',cybersecurity_goal:'CS Goal',source_vehicle_path_ids:'Source Vehicle Path IDs'};
+const fieldTitles={overall_feasibility_rating:'Feasibility',rule_based_feasibility:'Feasibility',rule_based_asset_impact_score:'Asset Impact Score',rule_based_impact_rating:'Impact Rating',overall_summary:'Overall Assessment Summary',summary_narrative:'Functional-Level Analysis Summary',narrative:'Attack Path Narrative',cve_refs:'CVE References',cwe_refs:'CWE References',phase_validity:'UKC Phase Validity',attack_tree:'Attack Tree',cybersecurity_goal:'CS Goal',source_vehicle_path_ids:'Source Vehicle Path IDs'};
 function aiTitle(k){return fieldTitles[k]||String(k).replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b(Cve|Cwe|Ukc|Id|Ids|Cvss|Ics)\b/g,x=>x.toUpperCase())}
 // Display existing AI fields in a compact, responsive reading layout.
 // [2.61 report/UI] Hide empty optional fields recursively; preserve 0 and false.
@@ -450,7 +450,30 @@ const aiPresent=v=>v!==null&&v!==undefined&&(typeof v==='string'?v.trim()!==''&&
 const cleanInference=v=>typeof v==='string'?v.replace(/\[INFERRED\]\s*/gi,''):v;
 const aiScalar=v=>v===null||typeof v!=='object';
 const aiSize=v=>typeof v==='string'?v.length:JSON.stringify(v??'').length;
-const aiTone=(k,v)=>{if(typeof v==='boolean')return /novel_finding/.test(k)?'':v?'positive':'negative';const a=String(v??'').toLowerCase().trim();if(/risk|impact|severity/.test(k)&&['critical','severe','high','major'].includes(a))return 'negative';if(/risk|impact|severity/.test(k)&&['medium','moderate'].includes(a))return 'warning';if(/risk|impact|severity/.test(k)&&['low','negligible','minor'].includes(a))return 'positive';if(/confidence|validity|plausibility/.test(k)&&['high','valid','true'].includes(a))return 'positive';if(/confidence|validity|plausibility/.test(k)&&['invalid','low','false'].includes(a))return 'negative';return ''};
+const aiTone=(key,value)=>{
+ if(typeof value==='boolean')return /novel_finding/.test(key)?'':value?'positive':'negative';
+ const rating=String(value??'').toLowerCase().trim();
+ if(key==='asset_grade'){
+  switch(rating){
+   case 'critical asset (ukc out)': return 'negative';
+   case 'non-critical asset (ukc through)': return 'warning';
+   case 'any asset (ukc in)': return 'positive';
+   default: return '';
+  }
+ }
+ const feasibility=key==='overall_feasibility_rating'||key==='rule_based_feasibility';
+ if(feasibility&&rating==='very low')return 'positive';
+ if(feasibility||/risk|impact|severity/.test(key)){
+  if(['critical','severe','high','major'].includes(rating))return 'negative';
+  if(['medium','moderate'].includes(rating))return 'warning';
+  if(['low','negligible','minor'].includes(rating))return 'positive';
+ }
+ if(/confidence|validity|plausibility/.test(key)){
+  if(['high','valid','true'].includes(rating))return 'positive';
+  if(['invalid','low','false'].includes(rating))return 'negative';
+ }
+ return '';
+};
 function aiValue(value,key=''){
  if(!aiPresent(value))return '';
  if(typeof value==='boolean')return `<span class="ai-status ${aiTone(key,value)}">${value?'True':'False'}</span>`;
@@ -480,7 +503,21 @@ function aiBlocks(obj,skip=[]){
 function renderAI(){qsa('[data-ai]').forEach(b=>b.classList.toggle('active',b.dataset.ai===state.aiTab));const root=$('aiBody');root.innerHTML='';let ai={...(state.data?.ai||{})},key=Object.keys(ai).find(k=>k.endsWith('_level_review'));if(key&&ai[key]&&typeof ai[key]==='object'){ai[key]={...ai[key]};delete ai[key].highest_risk_path_id;}let system=state.aiTab==='system',content=state.aiTab==='all'?ai:system?ai[key]:ai.functional_level_analysis;if(!content||!Object.keys(content).length){root.innerHTML='<div class="empty">No AI analysis result available.</div>';return}if(state.aiTab==='all'){root.append(tree(content));return}
 const rowsKey=system?'path_reviews':'functional_scenarios',rows=Array.isArray(content[rowsKey])?content[rowsKey]:[],summaryKey=system?'overall_summary':'summary_narrative',summary=content[summaryKey]||content[summaryKey+'_en']||content[summaryKey+'_ko'],idKey=system?'path_id':'scenario_id',summaryFields=system?[]:['target_asset'];const extras=Object.fromEntries(Object.entries(content).filter(([k])=>![rowsKey,'analysis_methodology',...summaryFields].includes(k)&&!( [summaryKey,summaryKey+'_en',summaryKey+'_ko'].includes(k)&&content[k]===summary)));const cell=x=>`<td>${esc(display(x))}</td>`,rated=(x,k)=>`<td>${aiValue(x,k)}</td>`,risk=state.data?.functional_risk_levels||[];const narrative=x=>x.narrative||x.narrative_en||x.narrative_ko||'';const ruleRisk=state.data?.rule_path_risk_summary;const ruleRiskNote=existingRiskText(ruleRisk)?`<div class="ai-summary">${esc(existingRiskText(ruleRisk))}</div>`:'';const fallbackNote=x=>x.llm_asset_risk_estimate?.level?`<div class="muted small">Asset estimate: ${esc(x.llm_asset_risk_estimate.level)} (unverified)</div>`:'';
 root.innerHTML=`<div class="ai-overview"><div class="card-head"><h2>${system?'Overall Assessment Summary':'Functional-Level Analysis Summary'}</h2>${link(state.data.files?.ai,'Save JSON',true)}</div>${summaryFields.length?'<div class="ai-meta">':''}${summaryFields.filter(k=>aiPresent(content[k])&&content[k]!=='Not assessed').map(k=>`<div><small>${esc(aiTitle(k))}</small><strong>${aiValue(content[k],k)}</strong></div>`).join('')}${summaryFields.length?'</div>':''}${ruleRiskNote}${summary?`<div class="ai-summary">${aiValue(summary)}</div>`:''}<div class="ai-extra">${aiBlocks(extras)}</div></div><div class="ai-records"><div class="card-head"><h2>${system?'Path Reviews':'Functional-Level Scenarios'} <small class="muted">(${rows.length})</small></h2><input class="search" id="aiSearch" placeholder="${system?'Search path reviews':'Search scenarios'}"></div><div id="aiRows"></div></div><div id="aiDetail" class="ai-detail"></div>`;
-let selected=state.aiSelected?.[state.aiTab]??0;function select(i){selected=i;(state.aiSelected??={})[state.aiTab]=i;const item=rows[i],d=$('aiDetail');qsa('[data-ai-row]',root).forEach(r=>{r.classList.toggle('selected-row',+r.dataset.aiRow===i);r.setAttribute('aria-selected',String(+r.dataset.aiRow===i))});if(!item){d.innerHTML='';return}const title=system?item.path_id:[item.scenario_id,item.affected_function_name].filter(Boolean).join(' — ');d.innerHTML=`<div class="card-head"><h2>${esc(title||'Details')}</h2>${!system&&(risk[i]??item.risk_level)?`<div class="ai-heading-risk">Risk Level: ${aiValue(risk[i]??item.risk_level,'risk_level')}</div>`:''}</div><div class="ai-detail-grid">${aiBlocks(item,[idKey,'llm_asset_risk_estimate',...(!system&&risk[i]===item.risk_level?['risk_level']:[])])}</div>`}
+let selected=state.aiSelected?.[state.aiTab]??0;
+function select(i){
+ selected=i;
+ (state.aiSelected??={})[state.aiTab]=i;
+ const item=rows[i],d=$('aiDetail');
+ qsa('[data-ai-row]',root).forEach(r=>{r.classList.toggle('selected-row',+r.dataset.aiRow===i);r.setAttribute('aria-selected',String(+r.dataset.aiRow===i))});
+ if(!item){d.innerHTML='';return}
+ const title=system?item.path_id:[item.scenario_id,item.affected_function_name].filter(Boolean).join(' — ');
+ const hiddenFields=[idKey,'llm_asset_risk_estimate'];
+ if(!system){
+  hiddenFields.push('rule_based_feasibility', 'is_novel_finding');
+  if(risk[i]===item.risk_level)hiddenFields.push('risk_level');
+ }
+ d.innerHTML=`<div class="card-head"><h2>${esc(title||'Details')}</h2>${!system&&(risk[i]??item.risk_level)?`<div class="ai-heading-risk">Risk Level: ${aiValue(risk[i]??item.risk_level,'risk_level')}</div>`:''}</div><div class="ai-detail-grid">${aiBlocks(item,hiddenFields)}</div>`;
+}
 function draw(){const q=$('aiSearch').value,items=rows.map((item,i)=>({item,i})).filter(({item})=>contains(item,q));$('aiRows').innerHTML=system?table(['Path ID','Risk (asset/mode)','Narrative Summary'],items.map(({item:x,i})=>`<tr tabindex="0" data-ai-row="${i}">${cell(x.path_id)}${`<td>${aiValue(x.risk_level??'Not assessed','risk_level')}${fallbackNote(x)}</td>`}<td class="ai-narrative-cell">${esc(cleanInference(narrative(x)))}</td></tr>`)):table(['ID','Function Name','CS Goal','Safety','Financial','Operational','Privacy','Risk (asset/mode)'],items.map(({item:x,i})=>`<tr tabindex="0" data-ai-row="${i}">${cell(x.scenario_id)}<td>${esc(display(x.affected_function_name))}${x.is_novel_finding?'<span class="novel-mark">Novel finding</span>':''}</td>${cell(x.cybersecurity_goal)}${rated(x.safety_impact,'safety_impact')}${rated(x.financial_impact,'financial_impact')}${rated(x.operational_impact,'operational_impact')}${rated(x.privacy_impact,'privacy_impact')}<td>${aiValue(risk[i]??x.risk_level,'risk_level')}${fallbackNote(x)}</td></tr>`));qsa('[data-ai-row]',root).forEach(r=>{r.onclick=()=>select(+r.dataset.aiRow);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(+r.dataset.aiRow)}}});select(items.some(x=>x.i===selected)?selected:items[0]?.i??-1)}$('aiSearch').oninput=draw;if(state.aiRestoreQuery){$('aiSearch').value=state.aiRestoreQuery;state.aiRestoreQuery=''}draw()}
 $('libraryTabs').innerHTML=Object.entries(libs).map(([k,v])=>`<button data-library="${k}">${esc(v)}</button>`).join('')+'<button data-library="hierarchy">Asset Hierarchy</button>';qsa('[data-library]').forEach(b=>b.onclick=()=>loadLibrary(b.dataset.library));async function loadLibrary(k){state.library=k;qsa('[data-library]').forEach(b=>b.classList.toggle('active',b.dataset.library===k));const r=$('libraryBody');r.innerHTML='<div class="empty">Loading…</div>';try{let d=await api(k==='hierarchy'?'/api/hierarchy/'+state.domain:'/api/library/'+state.domain+'/'+k);r.innerHTML=`<div class="card-head"><h2>${esc(libs[k]||'Asset Hierarchy')} · ${esc(labels[state.domain])}</h2></div>`;r.append(tree(d))}catch(e){r.textContent=e.message}}
 renderLibSettings();
