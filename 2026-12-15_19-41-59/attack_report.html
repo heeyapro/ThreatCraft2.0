@@ -1,0 +1,1310 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>TARA Report for Concept Phase</title>
+    <style>
+        @page { size: A4 portrait; margin: 16mm 14mm; }
+        body { font-family: Arial, sans-serif; margin: 0; color: #1a1a1a; line-height: 1.45; font-size: 13px; background: #f5f7fb; }
+        .container { max-width: 1160px; margin: 16px auto; padding: 0 16px 22px; box-sizing: border-box; }
+        h1 { font-size: 28px; border-bottom: 3px solid #1f2937; padding-bottom: 8px; margin: 0 0 8px 0; break-after: avoid-page; page-break-after: avoid; }
+        h2 { font-size: 20px; margin: 0 0 10px 0; border-left: 6px solid #374151; padding-left: 10px; break-after: avoid-page; page-break-after: avoid; }
+        h3 { font-size: 16px; margin-top: 14px; margin-bottom: 8px; break-after: avoid-page; page-break-after: avoid; }
+        p, li { font-size: 13px; }
+        .note { color: #4b5563; margin-bottom: 14px; font-size: 12px; }
+        .card { background: #f8fafc; border: 1px solid #d1d5db; padding: 12px 14px; border-radius: 8px; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; }
+        .section { margin-top: 22px; break-inside: avoid-page; page-break-inside: avoid; }
+        .ai-section { margin-top: 22px; border: 2px solid #8b5cf6; border-radius: 10px; padding: 16px; background: #faf5ff; }
+        .ai-section h2 { border-left-color: #8b5cf6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; break-inside: avoid-page; page-break-inside: avoid; font-size: 12px; table-layout: fixed; }
+        th, td { border: 1px solid #d1d5db; padding: 7px 8px; text-align: left; vertical-align: top; }
+        th { background: #eef2f7; font-size: 12px; }
+        img { max-width: 100%; height: auto; border: 1px solid #d1d5db; padding: 6px; background: #fff; border-radius: 8px; }
+        .figure-wrap { display: flex; justify-content: flex-start; align-items: center; overflow: visible; width: 100%; }
+        .graph-image { display: block; width: 100%; height: auto; max-width: 100%; max-height: 135mm; object-fit: contain; margin: 0; }
+        .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+        .small { font-size: 10px; color: #4b5563; }
+        .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; background: #e5e7eb; font-size: 9px; margin-right: 5px; }
+        .path-id-col { white-space: nowrap; width: 72px; }
+        ul { margin-top: 6px; }
+        thead { display: table-header-group; }
+        tr, img, .card, .figure-wrap { break-inside: avoid-page; page-break-inside: avoid; }
+        p, li, td, th { orphans: 3; widows: 3; }
+        .diagram-section { border: 1px solid #d1d5db; border-radius: 10px; padding: 14px; margin-top: 10px; background: #fff; break-inside: avoid-page; page-break-inside: avoid; }
+        .diagram-layout { display: grid; grid-template-columns: 300px 1fr; gap: 12px; height: 640px; }
+        .side-panel { border: 1px solid #ddd; border-radius: 10px; padding: 12px; overflow: auto; background: #fafafa; }
+        .dfd-area { border: 1px solid #ddd; border-radius: 10px; overflow: hidden; background: #fff; position: relative; min-height: 620px; }
+        #cy { width: 100%; height: 100%; }
+        .detail-pre { margin: 10px 0 0 0; padding: 10px; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+        .screen-only { display: block; }
+        .print-only { display: none; }
+        table { max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }
+        th, td { box-sizing:border-box; min-width:0; overflow-wrap:break-word; word-wrap:break-word; }
+        .graph-image { box-sizing:border-box; padding:0; }
+        @media print {
+            body { font-size: 10.5pt; line-height: 1.35; background: #ffffff; }
+            .container { max-width: none; margin: 0; padding: 0; }
+            .section { break-inside: avoid-page; page-break-inside: avoid; margin-top: 14px; }
+            .ai-section { break-inside: avoid-page; border: 1px solid #8b5cf6; }
+            h1 { font-size: 16pt; }
+            h2 { font-size: 12pt; }
+            h3 { font-size: 10.5pt; }
+            p, li { font-size: 10.5pt; }
+            table, th, td { font-size: 8.5pt; }
+            table { width:100%; max-width:100%; table-layout:fixed; }
+            th,td { padding:4px; overflow-wrap:break-word; }
+            .section,.ai-section { break-inside:auto; page-break-inside:auto; }
+            .card { max-width:100%; box-sizing:border-box; break-inside:auto; page-break-inside:auto; }
+            .figure-wrap { display:block; }
+            .graph-image { max-width:100%; max-height:120mm; }
+            .note, .small { font-size: 9pt; }
+            .diagram-layout { grid-template-columns: 1fr; height: auto; }
+            .screen-only { display: none !important; }
+            .print-only { display: block !important; }
+        }
+    </style>
+<style id="threatcraft-report-overview" data-report-layout="centered-assessment">
+.container > .report-masthead {
+    margin-bottom: 38px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #aeb4bb;
+    text-align: center;
+    break-inside: avoid;
+}
+.report-masthead .report-date {
+    display: block;
+    margin: 0 0 16px;
+    color: #626971;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.report-masthead h1 {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    letter-spacing: -.025em;
+}
+.report-masthead .note { margin: 0; }
+.report-overview { break-inside: avoid; page-break-inside: avoid; }
+.container > .section { margin-top: 34px; }
+.report-overview > h2.report-heading,
+.container > .section > h2.report-heading,
+.container > .section > .report-subheading {
+    border-left: 0;
+    padding-left: 0;
+}
+.report-heading .section-number {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 1.85em;
+    margin-right: .6em;
+    padding: .1em .32em;
+    border: 1px solid #c4c9cf;
+    border-radius: 3px;
+    background: #f0f2f4;
+    color: #252a30;
+    font-size: .68em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-align: center;
+    vertical-align: .12em;
+}
+.report-overview > h2 { margin: 0 0 10px; }
+.container > .section > .report-subheading { margin-top: 16px; }
+.container > .section > h2 + .card { margin: 8px 0; }
+
+.report-overview > .assessment-sheet {
+    width: 100%;
+    margin: 0;
+    border: 1px solid #c9cdd2;
+    border-top: 1.5px solid #bfc5cc;
+    border-bottom: 1.5px solid #bfc5cc;
+    border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.assessment-sheet col.assessment-label { width: 14%; }
+.report-overview > .assessment-sheet :is(th, td) {
+    border: 0;
+    padding: 9px 10px;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: center;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+.report-overview > .assessment-sheet th {
+    background: #edf0f3;
+    color: #252a30;
+}
+.assessment-sheet > tbody:first-of-type th { border-radius: 5px 0 0; }
+.assessment-sheet > tbody:last-of-type th { border-radius: 0 0 0 5px; }
+.report-overview > .assessment-sheet td { border-left: 1px solid #d9dde1; }
+.report-overview > .assessment-sheet tr + tr td {
+    border-top: 1px solid #d9dde1;
+}
+.report-overview > .assessment-sheet tbody + tbody tr:first-child > * {
+    border-top: 1.5px solid #bfc5cc;
+}
+.container > .section > table {
+    margin-top: 8px;
+    border-top: 3px solid #202428;
+    background: #fff;
+}
+.container > .section > table :is(th, td) {
+    border: 1px solid #d5d9de;
+    padding: 9px 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.container > .section > table th { background: #edf0f3; }
+.container > .section > table td { background: #fff; }
+
+@media screen and (max-width: 700px) {
+    .assessment-sheet col.assessment-label { width: 22%; }
+    .report-overview > .assessment-sheet :is(th, td) { padding: 6px 4px; }
+    .container > .section > table :is(th, td) { padding: 7px 6px; font-size: 13px; }
+}
+@media print {
+    .container > .report-masthead { margin-bottom: 22px; padding-bottom: 14px; }
+    .report-masthead .report-date { font-size: 8pt; margin-bottom: 9px; }
+    .container > .section { margin-top: 20px; }
+    .report-masthead h1 { margin-bottom: 5px; }
+    .report-overview > h2 { margin-bottom: 6px; }
+    .report-overview > .assessment-sheet { font-size: 9pt; }
+    .assessment-sheet col.assessment-label { width: 18%; }
+    .report-overview > .assessment-sheet :is(th, td) { padding: 5px 6px; }
+    .container > .section > table :is(th, td) {
+        padding: 5px 6px;
+        font-size: 9pt;
+        line-height: 1.4;
+    }
+    .container > .section > table :is(th, td):first-child { padding-inline: 4px; }
+    .container > .section > h2 + .card {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}
+</style><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body>
+    <div class="container">
+    <header class="report-masthead"><time class="report-date" id="report-generated-date" datetime="2026-12-15T20:07:24+09:00" aria-label="Generated on 2026-12-15 20:07:24">2026-12-15 20:07:24</time><h1>Threat Analysis and Risk Assessment Report</h1><p class="note">This report presents the identified attack paths, generated threat scenarios, and risk analysis results for the selected system.</p></header>
+
+    
+    <section class="report-overview" aria-labelledby="assessment-overview">
+        <h2 class="report-heading" id="assessment-overview"><span class="section-number">1</span> Assessment Target Information</h2>
+        <table class="assessment-sheet" aria-labelledby="assessment-overview">
+            <colgroup><col class="assessment-label"><col span="4"></colgroup>
+            <tbody>
+                <tr>
+                    <th scope="rowgroup" rowspan="2">Asset and Scope</th>
+                    <td colspan="2"><strong>Target Asset:</strong> Multi-Factor Authentication (MFA) Service</td><td colspan="2"><strong>Attack Mode:</strong> remote</td>
+                </tr>
+                <tr><td colspan="2"><strong>Boundary:</strong> Enterprise Cloud Trust Boundary</td><td colspan="2"><strong>Relevant Threat Count:</strong> 11</td></tr>
+                
+            </tbody>
+            <tbody>
+                <tr>
+                    <th scope="rowgroup" rowspan="2">Impact Rating</th>
+                    <td colspan="2"><strong>Maximum Impact:</strong> Severe</td><td colspan="2"><strong>Impact Score:</strong> 4</td>
+                </tr>
+                <tr><td><strong>Safety:</strong> Negligible</td><td><strong>Financial:</strong> Major</td><td><strong>Operational:</strong> Severe</td><td><strong>Privacy:</strong> Major</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">2</span> Damage Scenario Identification</h2>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Damage Scenario</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T1499</td>
+            <td>Endpoint Denial of Service</td>
+            <td>Impact</td>
+            <td>Users may be unable to complete MFA challenges, preventing access to services that rely on the shared authentication flow. Sustained disruption can interrupt enterprise operations and require service restoration and incident response, with associated financial and operational consequences.</td>
+        </tr>
+        
+        <tr>
+            <td>T1531</td>
+            <td>Account Access Removal</td>
+            <td>Impact</td>
+            <td>Unauthorized removal of a user’s MFA device can block access to authentication-dependent services until the factor is re-enrolled or the account is recovered. Repeated changes can increase recovery workload, interrupt business operations, and expose affected users to account-security risk.</td>
+        </tr>
+        
+        <tr>
+            <td>T1489</td>
+            <td>Service Stop</td>
+            <td>Impact</td>
+            <td>Stopping the MFA backend can prevent users from completing MFA-dependent sign-ins and interrupt authentication-dependent enterprise operations. Recovery can require privileged administrative access, service restoration, and validation of the authentication flow.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">3</span> Threat Scenario Identification</h2>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:18%"><col style="width:52%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Tactic</th>
+                <th>Threat Scenario</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T1528</td>
+            <td>Steal Application Access Token</td>
+            <td>Credential Access</td>
+            <td>The path begins at Client / End-User Host, where a remote actor could obtain an enterprise foothold and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The modeled flow then reaches Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) represents credential-access activity against the identity service. The path ends with Endpoint Denial of Service (T1499) affecting Multi-Factor Authentication (MFA) Service. If that service impact occurs, MFA challenges could become unavailable, potentially preventing users from completing authentication and interrupting enterprise services that depend on MFA.</td>
+        </tr>
+        
+        <tr>
+            <td>T1078</td>
+            <td>Valid Accounts</td>
+            <td>Persistence</td>
+            <td>The route begins at Client / End-User Host and reaches Cloud Application API Gateway through the application-token path, where Application Access Token (T1550.001) is modeled. It continues to Enterprise Token Introspection Service, where Valid Accounts (T1078) represents persistence-related use of an account, and then to Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) is mapped. The path concludes with Endpoint Denial of Service (T1499) at Multi-Factor Authentication (MFA) Service. If the impact succeeds, MFA availability and authentication-dependent application access could be disrupted.</td>
+        </tr>
+        
+        <tr>
+            <td>T1550.004</td>
+            <td>Web Session Cookie</td>
+            <td>Stealth</td>
+            <td>A remote actor could enter through Client / End-User Host and use a Web Session Cookie (T1550.004) at Single Sign-On (SSO) Service. The modeled authentication relationship then leads to Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) represents credential-access activity. The path concludes with Endpoint Denial of Service (T1499) against Multi-Factor Authentication (MFA) Service. If the impact is realized, MFA challenges could be interrupted, impairing authentication and access to enterprise services that rely on the service.</td>
+        </tr>
+        
+        <tr>
+            <td>T1078.004</td>
+            <td>Cloud Accounts</td>
+            <td>Initial Access</td>
+            <td>The path begins at Client / End-User Host, where a remote actor could obtain an enterprise foothold and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The modeled flow then reaches Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) represents credential-access activity against the identity service. The path ends with Endpoint Denial of Service (T1499) affecting Multi-Factor Authentication (MFA) Service. If that service impact occurs, MFA challenges could become unavailable, potentially preventing users from completing authentication and interrupting enterprise services that depend on MFA.</td>
+        </tr>
+        
+        <tr>
+            <td>T1069</td>
+            <td>Permission Groups Discovery</td>
+            <td>Discovery</td>
+            <td>A remote actor could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The path proceeds to Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) represents discovery of identity permissions or group relationships. It then reaches Multi-Factor Authentication (MFA) Service, where Account Access Removal (T1531) is the modeled impact. If access removal takes effect, affected users or administrators could lose access to authentication functions, potentially interrupting sign-ins and service administration.</td>
+        </tr>
+        
+        <tr>
+            <td>T1550.001</td>
+            <td>Application Access Token</td>
+            <td>Stealth</td>
+            <td>The path starts at Client / End-User Host and crosses into the application route through a scoped HTTPS API request to Cloud Application API Gateway, where Application Access Token (T1550.001) is modeled. It proceeds through Enterprise Token Introspection Service to Cloud Identity Provider (IdP), with Steal Application Access Token (T1528) mapped to both intermediary identity-related assets. The supplied data flows also identify an OIDC authentication request between the SSO and identity-provider route. The path ends with Endpoint Denial of Service (T1499) at Multi-Factor Authentication (MFA) Service. If that impact occurs, the shared identity and MFA flow could be disrupted, affecting authentication-dependent application access.</td>
+        </tr>
+        
+        <tr>
+            <td>T1621</td>
+            <td>Multi-Factor Authentication Request Generation</td>
+            <td>Credential Access</td>
+            <td>Multi-Factor Authentication Request Generation is assessed at Multi-Factor Authentication (MFA) Service under the remote access model. The assessment covers the risk of access exceeding the permissions assigned to the original identity.</td>
+        </tr>
+        
+        <tr>
+            <td>T1556</td>
+            <td>Modify Authentication Process</td>
+            <td>Defense Impairment</td>
+            <td>Modify Authentication Process is assessed at Multi-Factor Authentication (MFA) Service under the remote access model. The assessment covers whether the event would remain visible to the system&#x27;s monitoring controls.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">4</span> Attack Path Analysis</h2>
+
+    <h3 class="report-subheading">4-A. Enterprise-Level Attack Paths <span style="font-size:11px;color:#8b5cf6;font-weight:normal">(AI-Generated)</span></h3>
+    <p class="small" style="color:#374151">AI-generated attack path assessments for each UKC path. Each entry includes an attacker-perspective narrative, phase sequence, key assets, tactics, recommendations and required equipment.</p>
+
+    <div class="diagram-section">
+        <h4 style="margin:8px 0">DFD Attack Graph</h4>
+        <div class="figure-wrap avoid-break"><img alt="Attack Graph" class="graph-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzI0IiBoZWlnaHQ9IjM5NCIgdmlld0JveD0iMCAwIDEzMjQgMzk0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImFnQXJyb3ciIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgbWFya2VyV2lkdGg9IjExIiBtYXJrZXJIZWlnaHQ9IjEwIiByZWZYPSIxMCIgcmVmWT0iNSIgb3JpZW50PSJhdXRvIj48cGF0aCBjbGFzcz0iYWctYXJyb3ciIGQ9Ik0wIDBMMTAgNUwwIDEwWiIgZmlsbD0iIzQ3NTU2OSIvPjwvbWFya2VyPjxsaW5lYXJHcmFkaWVudCBpZD0iYWctZmlsbC0zIiB4MT0iMCUiIHgyPSIxMDAlIiB5MT0iMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwLjAwMDAiIHN0b3AtY29sb3I9IiNjOWY0ZTUiLz48c3RvcCBvZmZzZXQ9IjEuMDAwMCIgc3RvcC1jb2xvcj0iI2ZmZTRiOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJhZy1zdHJva2UtMyIgeDE9IjAlIiB4Mj0iMTAwJSIgeTE9IjAlIiB5Mj0iMCUiPjxzdG9wIG9mZnNldD0iMC4wMDAwIiBzdG9wLWNvbG9yPSIjMTQ2OTUxIi8+PHN0b3Agb2Zmc2V0PSIxLjAwMDAiIHN0b3AtY29sb3I9IiM5OTUwMDUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTE3Mi4wIDIwOC4wIEwyOTAuMCAyOTguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhZ0Fycm93KSI+PHRpdGxlPlNjb3BlZCBIVFRQUyBBUEkgcmVxdWVzdDwvdGl0bGU+PC9wYXRoPjxwYXRoIGNsYXNzPSJhZy1lZGdlIiBkPSJNMTcyLjAgMTg2LjAgTDI5MC4wIDk2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5FbnRlcnByaXNlIHNpZ24taW4gcmVxdWVzdDwvdGl0bGU+PC9wYXRoPjxwYXRoIGNsYXNzPSJhZy1lZGdlIiBkPSJNNDQ4LjAgMjk4LjAgTDU4Mi4wIDI5OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FnQXJyb3cpIj48dGl0bGU+VG9rZW4gdmFsaWRhdGlvbiByZXF1ZXN0PC90aXRsZT48L3BhdGg+PHBhdGggY2xhc3M9ImFnLWVkZ2UiIGQ9Ik03NDAuMCAyOTguMCBMODc0Ljc3OTUzNjM5MDkyODEgMjA4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIG1hcmtlci1lbmQ9InVybCgjYWdBcnJvdykiPjx0aXRsZT5Db25maWd1cmVkLWlzc3VlciBsb29rdXA8L3RpdGxlPjwvcGF0aD48cGF0aCBjbGFzcz0iYWctZWRnZSIgZD0iTTEwMzIuMCAxOTcuMCBMMTE1MC4wIDE5Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMS44IiBtYXJrZXItZW5kPSJ1cmwoI2FnQXJyb3cpIj48dGl0bGU+TUZBIGNoYWxsZW5nZSByZXF1ZXN0PC90aXRsZT48L3BhdGg+PHBhdGggY2xhc3M9ImFnLWVkZ2UiIGQ9Ik00NDguMCA5Ni4wIEw4NzQuNzc5NTM2MzkwOTI4MSAxODYuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjEuOCIgbWFya2VyLWVuZD0idXJsKCNhZ0Fycm93KSI+PHRpdGxlPk9JREMgYXV0aGVudGljYXRpb24gcmVxdWVzdDwvdGl0bGU+PC9wYXRoPjx0ZXh0IGNsYXNzPSJhZy1lZGdlLWxhYmVsIiB4PSIxOTkuMCIgeT0iMzAwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMzMzQxNTUiPjx0c3BhbiB4PSIxOTkuMCIgZHk9IjAiPlNjb3BlZCBIVFRQUyBBUEk8L3RzcGFuPjx0c3BhbiB4PSIxOTkuMCIgZHk9IjE2Ij5yZXF1ZXN0PC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9IjE5OS4wIiB5PSI4Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iMTk5LjAiIGR5PSIwIj5FbnRlcnByaXNlIHNpZ24taW48L3RzcGFuPjx0c3BhbiB4PSIxOTkuMCIgZHk9IjE2Ij5yZXF1ZXN0PC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9IjUxNS4wIiB5PSIyNzEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9IjUxNS4wIiBkeT0iMCI+VG9rZW4gdmFsaWRhdGlvbjwvdHNwYW4+PHRzcGFuIHg9IjUxNS4wIiBkeT0iMTYiPnJlcXVlc3Q8L3RzcGFuPjwvdGV4dD48dGV4dCBjbGFzcz0iYWctZWRnZS1sYWJlbCIgeD0iNzkxLjM4OTc2ODE5NTQ2NDEiIHk9IjE5OC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iNzkxLjM4OTc2ODE5NTQ2NDEiIGR5PSIwIj5Db25maWd1cmVkLWlzc3VlcjwvdHNwYW4+PHRzcGFuIHg9Ijc5MS4zODk3NjgxOTU0NjQxIiBkeT0iMTYiPmxvb2t1cDwvdHNwYW4+PC90ZXh0Pjx0ZXh0IGNsYXNzPSJhZy1lZGdlLWxhYmVsIiB4PSIxMDkxLjAiIHk9IjE3MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMzM0MTU1Ij48dHNwYW4geD0iMTA5MS4wIiBkeT0iMCI+TUZBIGNoYWxsZW5nZTwvdHNwYW4+PHRzcGFuIHg9IjEwOTEuMCIgZHk9IjE2Ij5yZXF1ZXN0PC90c3Bhbj48L3RleHQ+PHRleHQgY2xhc3M9ImFnLWVkZ2UtbGFiZWwiIHg9IjY2MS4zODk3NjgxOTU0NjQxIiB5PSI4Ni44MjMyNjkxNzQ2NzEyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzNDE1NSI+PHRzcGFuIHg9IjY2MS4zODk3NjgxOTU0NjQxIiBkeT0iMCI+T0lEQzwvdHNwYW4+PHRzcGFuIHg9IjY2MS4zODk3NjgxOTU0NjQxIiBkeT0iMTYiPmF1dGhlbnRpY2F0aW9uPC90c3Bhbj48dHNwYW4geD0iNjYxLjM4OTc2ODE5NTQ2NDEiIGR5PSIxNiI+cmVxdWVzdDwvdHNwYW4+PC90ZXh0PjxnIGNsYXNzPSJhZy1ub2RlIiBkYXRhLWFnPSIwMDBmY2UyMi05NGNiLTU1YTItYTQ2OC0wZjljNDMzMTliZGIiIGFyaWEtbGFiZWw9IkNsb3VkIElkZW50aXR5IFByb3ZpZGVyIChJZFApIj48Y2lyY2xlIGN4PSI5NTQuMCIgY3k9IjE5Ny4wIiByPSI3OC4wIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNmZmU0YjgiIHN0cm9rZT0iIzk5NTAwNSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSI5NTQuMCIgeT0iMTg1LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSJib2xkIiBzdHlsZT0iZmlsbDojMTYyNzNhIj48dHNwYW4geD0iOTU0LjAiIGR5PSIwIj5DbG91ZCBJZGVudGl0eTwvdHNwYW4+PHRzcGFuIHg9Ijk1NC4wIiBkeT0iMTgiPlByb3ZpZGVyIChJZFApPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iOTU0LjAiIHk9IjIyMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+PHRzcGFuIGZpbGw9IiM5OTUwMDUiPlRocm91Z2g8L3RzcGFuPjwvdGV4dD48dGl0bGU+Q2xvdWQgSWRlbnRpdHkgUHJvdmlkZXIgKElkUCk8L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iMGM1ODAzNjMtZTllOS01YmQ1LWIzYzQtZWJiNjA2YjlhNTZjIiBhcmlhLWxhYmVsPSJDbGllbnQgLyBFbmQtVXNlciBIb3N0Ij48cmVjdCB4PSIxNiIgeT0iMTE5LjAiIHdpZHRoPSIxNTYiIGhlaWdodD0iMTU2IiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNlNWVmZmYiIHN0cm9rZT0iIzI4NTk4ZiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSI5NC4wIiB5PSIxODUuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSI5NC4wIiBkeT0iMCI+Q2xpZW50IC88L3RzcGFuPjx0c3BhbiB4PSI5NC4wIiBkeT0iMTgiPkVuZC1Vc2VyIEhvc3Q8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSI5NC4wIiB5PSIyMjIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjx0c3BhbiBmaWxsPSIjMjg1OThmIj5FbnRyeTwvdHNwYW4+PC90ZXh0Pjx0aXRsZT5DbGllbnQgLyBFbmQtVXNlciBIb3N0PC90aXRsZT48L2c+PGcgY2xhc3M9ImFnLW5vZGUiIGRhdGEtYWc9IjdmMDRhMGU2LWM1ZTEtNWM1My04MDg1LTZkZGEzZjUxOWI1YyIgYXJpYS1sYWJlbD0iRW50ZXJwcmlzZSBUb2tlbiBJbnRyb3NwZWN0aW9uIFNlcnZpY2UiPjxjaXJjbGUgY3g9IjY2Mi4wIiBjeT0iMjk4LjAiIHI9Ijc4LjAiIGNsYXNzPSJhZy1zaGFwZSIgZmlsbD0idXJsKCNhZy1maWxsLTMpIiBzdHJva2U9InVybCgjYWctc3Ryb2tlLTMpIiBzdHJva2Utd2lkdGg9IjEuOCIvPjx0ZXh0IHg9IjY2Mi4wIiB5PSIyNjguMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSI2NjIuMCIgZHk9IjAiPkVudGVycHJpc2U8L3RzcGFuPjx0c3BhbiB4PSI2NjIuMCIgZHk9IjE4Ij5Ub2tlbjwvdHNwYW4+PHRzcGFuIHg9IjY2Mi4wIiBkeT0iMTgiPkludHJvc3BlY3Rpb248L3RzcGFuPjx0c3BhbiB4PSI2NjIuMCIgZHk9IjE4Ij5TZXJ2aWNlPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iNjYyLjAiIHk9IjM0MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+PHRzcGFuIGZpbGw9IiMxNDY5NTEiPkluPC90c3Bhbj4gPHRzcGFuIGZpbGw9IiM0NzU1NjkiPsK3PC90c3Bhbj4gPHRzcGFuIGZpbGw9IiM5OTUwMDUiPlRocm91Z2g8L3RzcGFuPjwvdGV4dD48dGl0bGU+RW50ZXJwcmlzZSBUb2tlbiBJbnRyb3NwZWN0aW9uIFNlcnZpY2U8L3RpdGxlPjwvZz48ZyBjbGFzcz0iYWctbm9kZSIgZGF0YS1hZz0iYjA0MDlhYzgtY2I4OC01N2I1LTk4MWQtNTU3Y2M3OTIxNWMyIiBhcmlhLWxhYmVsPSJDbG91ZCBBcHBsaWNhdGlvbiBBUEkgR2F0ZXdheSI+PGNpcmNsZSBjeD0iMzcwLjAiIGN5PSIyOTguMCIgcj0iNzguMCIgY2xhc3M9ImFnLXNoYXBlIiBmaWxsPSIjYzlmNGU1IiBzdHJva2U9IiMxNDY5NTEiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHRleHQgeD0iMzcwLjAiIHk9IjI3Ny4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCIgc3R5bGU9ImZpbGw6IzE2MjczYSI+PHRzcGFuIHg9IjM3MC4wIiBkeT0iMCI+Q2xvdWQ8L3RzcGFuPjx0c3BhbiB4PSIzNzAuMCIgZHk9IjE4Ij5BcHBsaWNhdGlvbjwvdHNwYW4+PHRzcGFuIHg9IjM3MC4wIiBkeT0iMTgiPkFQSSBHYXRld2F5PC90c3Bhbj48L3RleHQ+PHRleHQgeD0iMzcwLjAiIHk9IjMzMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCI+PHRzcGFuIGZpbGw9IiMxNDY5NTEiPkluPC90c3Bhbj48L3RleHQ+PHRpdGxlPkNsb3VkIEFwcGxpY2F0aW9uIEFQSSBHYXRld2F5PC90aXRsZT48L2c+PGcgY2xhc3M9ImFnLW5vZGUiIGRhdGEtYWc9ImIxODI4NWVhLTUzZTQtNTdjNi05YzAxLTMyYzhmNDQ4OTg0NCIgYXJpYS1sYWJlbD0iU2luZ2xlIFNpZ24tT24gKFNTTykgU2VydmljZSI+PGNpcmNsZSBjeD0iMzcwLjAiIGN5PSI5Ni4wIiByPSI3OC4wIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNjOWY0ZTUiIHN0cm9rZT0iIzE0Njk1MSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48dGV4dCB4PSIzNzAuMCIgeT0iODQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSIzNzAuMCIgZHk9IjAiPlNpbmdsZSBTaWduLU9uPC90c3Bhbj48dHNwYW4geD0iMzcwLjAiIGR5PSIxOCI+KFNTTykgU2VydmljZTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjM3MC4wIiB5PSIxMjEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjx0c3BhbiBmaWxsPSIjMTQ2OTUxIj5JbjwvdHNwYW4+PC90ZXh0Pjx0aXRsZT5TaW5nbGUgU2lnbi1PbiAoU1NPKSBTZXJ2aWNlPC90aXRsZT48L2c+PGcgY2xhc3M9ImFnLW5vZGUiIGRhdGEtYWc9ImRhMGNkNDE1LTQwNjMtNThkNy05NzcyLTM0MmMwMjdjZDA5MSIgYXJpYS1sYWJlbD0iTXVsdGktRmFjdG9yIEF1dGhlbnRpY2F0aW9uIChNRkEpIFNlcnZpY2UiPjxjaXJjbGUgY3g9IjEyMzAuMCIgY3k9IjE5Ny4wIiByPSI3OC4wIiBjbGFzcz0iYWctc2hhcGUiIGZpbGw9IiNmZmQwZDUiIHN0cm9rZT0iI2E5MWQyZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTIzMC4wIiB5PSIxNzYuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIHN0eWxlPSJmaWxsOiMxNjI3M2EiPjx0c3BhbiB4PSIxMjMwLjAiIGR5PSIwIj5NdWx0aS1GYWN0b3I8L3RzcGFuPjx0c3BhbiB4PSIxMjMwLjAiIGR5PSIxOCI+QXV0aGVudGljYXRpb248L3RzcGFuPjx0c3BhbiB4PSIxMjMwLjAiIGR5PSIxOCI+KE1GQSkgU2VydmljZTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjEyMzAuMCIgeT0iMjMxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSJib2xkIj48dHNwYW4gZmlsbD0iI2E5MWQyZiI+T3V0PC90c3Bhbj48L3RleHQ+PHRpdGxlPk11bHRpLUZhY3RvciBBdXRoZW50aWNhdGlvbiAoTUZBKSBTZXJ2aWNlPC90aXRsZT48L2c+PC9zdmc+"></div><p id="rule-score-summary" style="font-size:12px;color:#475569;margin:8px 0">Existing rule-based path scores: 12–16 (30 / 30 scored; aggregate only). Not an individual scenario rating.</p>
+    </div>
+
+    
+    <div class='card' style='margin-bottom:14px'>
+
+        <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
+            <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Overall Assessment Summary</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The modeled remote attack paths begin at Client / End-User Host and reach the Enterprise Cloud Trust Boundary through either Single Sign-On (SSO) Service or Cloud Application API Gateway. The SSO paths model Cloud Accounts (T1078.004) or Web Session Cookie (T1550.004), followed by activity at Cloud Identity Provider (IdP). The API paths use Application Access Token (T1550.001) and may pass through Enterprise Token Introspection Service before reaching Cloud Identity Provider (IdP). Across these routes, the modeled intermediate threats include Steal Application Access Token (T1528), Valid Accounts (T1078), and Permission Groups Discovery (T1069). The paths converge on Multi-Factor Authentication (MFA) Service and model Endpoint Denial of Service (T1499), Account Access Removal (T1531), or Service Stop (T1489) as potential impacts. If those impacts occur, MFA availability or access to authentication functions could be disrupted, affecting authentication-dependent enterprise operations. Protect the shared identity and MFA dependencies with strong authentication, tightly scoped access, restricted administrative permissions, cross-service monitoring, and tested recovery procedures.</p>
+        </div>
+        <div style='background:#fff7ed;border-radius:6px;padding:10px;margin-bottom:10px'>
+            <p style='font-size:12px;font-weight:bold;color:#9a3412;margin:0 0 4px 0'>Systemic Weaknesses</p>
+            <ul style='margin:0;padding-left:18px'><li style='font-size:12px'>The paths converge on Cloud Identity Provider (IdP) and Multi-Factor Authentication (MFA) Service, creating a shared dependency across the modeled scenarios. A security impact on either asset could therefore affect multiple authentication routes and dependent enterprise services.</li><li style='font-size:12px'>The modeled progression from identity access or discovery activity to Account Access Removal (T1531) or Service Stop (T1489) makes privileged identity and service-control actions a significant architectural concern. Separating those privileges and monitoring sensitive changes can limit the potential impact across authentication functions.</li><li style='font-size:12px'>Multiple paths traverse Cloud Application API Gateway and Enterprise Token Introspection Service before reaching Cloud Identity Provider (IdP). Because the data flows identify scoped HTTPS API and OIDC authentication requests, overly broad access across these transitions could extend a token-related incident toward shared identity and MFA services.</li></ul>
+        </div>
+        <div style='background:#faf5ff;border-radius:6px;padding:10px;margin-bottom:10px'>
+            <p style='font-size:12px;font-weight:bold;color:#6d28d9;margin:0 0 4px 0'>Common Attack Patterns</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The paths repeatedly begin at Client / End-User Host and cross the Enterprise Cloud Trust Boundary through Single Sign-On (SSO) Service or Cloud Application API Gateway. The SSO route uses Cloud Accounts (T1078.004) or Web Session Cookie (T1550.004), while the API route uses Application Access Token (T1550.001) and may pass through Enterprise Token Introspection Service. Both routes converge on Cloud Identity Provider (IdP), where Steal Application Access Token (T1528), Valid Accounts (T1078), or Permission Groups Discovery (T1069) are modeled. The supplied data flows identify enterprise sign-in requests, scoped HTTPS API requests, and OIDC authentication requests along the relevant transitions. The paths then converge on Multi-Factor Authentication (MFA) Service, with Endpoint Denial of Service (T1499), Account Access Removal (T1531), and Service Stop (T1489) representing distinct potential outcomes. This shared dependency means that an impact to the identity or MFA route could affect authentication across connected enterprise services; protect the boundary with narrowly scoped access, monitored identity changes, and tested service recovery.</p>
+        </div>
+    </div>
+    <h4 style='margin:12px 0 8px 0;color:#1e40af'>Individual Path Reviews (11 paths)</h4>
+    
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P1</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins at Client / End-User Host, where a remote actor could obtain an enterprise foothold and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The modeled flow then reaches Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) represents credential-access activity against the identity service. The path ends with Endpoint Denial of Service (T1499) affecting Multi-Factor Authentication (MFA) Service. If that service impact occurs, MFA challenges could become unavailable, potentially preventing users from completing authentication and interrupting enterprise services that depend on MFA.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1078.004, T1528, T1499</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Credential Access, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Require phishing-resistant MFA and conditional access for sign-ins through Single Sign-On (SSO) Service, and alert on anomalous cloud-account authentication.</li><li style='font-size:11px'>Monitor token activity at Cloud Identity Provider (IdP), and establish service-health alerts, rate controls, and a tested recovery procedure for Multi-Factor Authentication (MFA) Service.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for correlating identity and authentication-service events</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized network packet inspection and protocol analysis</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P2</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A remote actor could enter through Client / End-User Host and use a Web Session Cookie (T1550.004) at Single Sign-On (SSO) Service. The modeled authentication relationship then leads to Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) represents credential-access activity. The path concludes with Endpoint Denial of Service (T1499) against Multi-Factor Authentication (MFA) Service. If the impact is realized, MFA challenges could be interrupted, impairing authentication and access to enterprise services that rely on the service.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1550.004, T1528, T1499</div>
+                <div><b>Dominant Tactics:</b> Stealth, Credential Access, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply restrictive session lifetimes, secure cookie handling, rapid session revocation, and risk-based reauthentication at Single Sign-On (SSO) Service.</li><li style='font-size:11px'>Correlate session and token events with MFA availability telemetry, and alert on abnormal challenge volume or authentication-service degradation.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for identity-event correlation and service-health alerting</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2 for network security monitoring and traffic analysis</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P3</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Cloud Application API Gateway)-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path starts at Client / End-User Host and crosses into the application route through a scoped HTTPS API request to Cloud Application API Gateway, where Application Access Token (T1550.001) is modeled. It proceeds through Enterprise Token Introspection Service to Cloud Identity Provider (IdP), with Steal Application Access Token (T1528) mapped to both intermediary identity-related assets. The supplied data flows also identify an OIDC authentication request between the SSO and identity-provider route. The path ends with Endpoint Denial of Service (T1499) at Multi-Factor Authentication (MFA) Service. If that impact occurs, the shared identity and MFA flow could be disrupted, affecting authentication-dependent application access.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Cloud Application API Gateway, Enterprise Token Introspection Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1550.001, T1528, T1499</div>
+                <div><b>Dominant Tactics:</b> Stealth, Credential Access, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Validate token audience, scope, expiry, and authorization at Cloud Application API Gateway and Enterprise Token Introspection Service, and reject tokens that do not satisfy the intended access policy.</li><li style='font-size:11px'>Restrict communications among Cloud Application API Gateway, Enterprise Token Introspection Service, Cloud Identity Provider (IdP), and Multi-Factor Authentication (MFA) Service to required flows, and monitor for abnormal request rates.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized web application and API security assessment</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8 for network intrusion detection and protocol inspection</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for correlating API, identity, and MFA service events</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P4</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Cloud Application API Gateway)-&gt;In(Enterprise Token Introspection Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A remote actor could enter through Client / End-User Host and present an Application Access Token (T1550.001) to Cloud Application API Gateway and Enterprise Token Introspection Service. The path then reaches Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) is modeled as credential-access activity, before ending with Endpoint Denial of Service (T1499) against Multi-Factor Authentication (MFA) Service. The graph identifies a scoped HTTPS API request and OIDC authentication requests in related transitions. If the modeled service impact occurs, MFA processing and authentication-dependent enterprise access could be disrupted.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Cloud Application API Gateway, Enterprise Token Introspection Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1550.001, T1528, T1499</div>
+                <div><b>Dominant Tactics:</b> Stealth, Credential Access, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Enforce consistent token validation and authorization at Cloud Application API Gateway and Enterprise Token Introspection Service, including explicit scope and audience checks.</li><li style='font-size:11px'>Instrument API and identity request volumes and configure alerting and rate controls for abnormal traffic that could affect Multi-Factor Authentication (MFA) Service.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API security assessment</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark 4.2.14 for authorized inspection of documented HTTPS and OIDC-related traffic</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for correlation of gateway, identity, and MFA events</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P5</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Cloud Application API Gateway)-&gt;In(Enterprise Token Introspection Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The route begins at Client / End-User Host and reaches Cloud Application API Gateway through the application-token path, where Application Access Token (T1550.001) is modeled. It continues to Enterprise Token Introspection Service, where Valid Accounts (T1078) represents persistence-related use of an account, and then to Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) is mapped. The path concludes with Endpoint Denial of Service (T1499) at Multi-Factor Authentication (MFA) Service. If the impact succeeds, MFA availability and authentication-dependent application access could be disrupted.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Cloud Application API Gateway, Enterprise Token Introspection Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1550.001, T1078, T1528, T1499</div>
+                <div><b>Dominant Tactics:</b> Stealth, Persistence, Credential Access, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Use least-privilege service identities and time-bound access for Enterprise Token Introspection Service, and regularly review its authorized callers and permissions.</li><li style='font-size:11px'>Correlate valid-account activity with token issuance and MFA health events, and alert on unusual account use or abrupt increases in authentication requests.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for identity and service-event correlation</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wazuh for endpoint security monitoring and log analysis</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8 for network intrusion detection and protocol inspection</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P6</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A remote actor could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The path proceeds to Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) represents discovery of identity permissions or group relationships. It then reaches Multi-Factor Authentication (MFA) Service, where Account Access Removal (T1531) is the modeled impact. If access removal takes effect, affected users or administrators could lose access to authentication functions, potentially interrupting sign-ins and service administration.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1078.004, T1069, T1531</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict identity-group and MFA administration to dedicated, least-privilege roles, and require strong authentication and approval for access-removal actions.</li><li style='font-size:11px'>Alert on permission-group discovery followed by account, role, or MFA-access changes, and retain audit records for investigation and recovery.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for identity audit correlation and alerting</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Identity for identity security monitoring</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>BloodHound CE for authorized identity attack-path analysis</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P7</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins at Client / End-User Host and uses Web Session Cookie (T1550.004) at Single Sign-On (SSO) Service as the modeled initial foothold. The route then reaches Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) could reveal relevant identity-group relationships. Account Access Removal (T1531) is mapped as the final impact at Multi-Factor Authentication (MFA) Service. If that impact occurs, affected users or administrators could lose access needed for authentication or service management, with resulting disruption to dependent enterprise access.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1550.004, T1069, T1531</div>
+                <div><b>Dominant Tactics:</b> Stealth, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Set restrictive session lifetimes and revocation controls for Single Sign-On (SSO) Service, and require reauthentication for sensitive identity or MFA changes.</li><li style='font-size:11px'>Monitor for group discovery followed by account or access removal, and require a separately authorized administrative workflow for changes affecting Multi-Factor Authentication (MFA) Service.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for session, identity, and administrative-event correlation</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wazuh for security monitoring and centralized log analysis</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P8</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Cloud Application API Gateway)-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A remote actor could enter from Client / End-User Host and use an Application Access Token (T1550.001) at Cloud Application API Gateway. The modeled route continues through Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is mapped, and then reaches Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) occurs. The path ends with Account Access Removal (T1531) at Multi-Factor Authentication (MFA) Service. If access removal succeeds, users or administrators could lose authentication access, potentially affecting dependent enterprise services.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Cloud Application API Gateway, Enterprise Token Introspection Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1550.001, T1528, T1069, T1531</div>
+                <div><b>Dominant Tactics:</b> Stealth, Credential Access, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply least-privilege authorization and explicit token-scope checks at Cloud Application API Gateway and Enterprise Token Introspection Service, and revoke tokens when suspicious use is detected.</li><li style='font-size:11px'>Require monitored, separately authorized approval for changes that remove account access to Multi-Factor Authentication (MFA) Service, and alert on preceding identity-group discovery.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API security assessment</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for token, identity, and access-change correlation</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8 for network intrusion detection and protocol inspection</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P9</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A remote actor could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The path then reaches Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) is modeled as credential-access activity. Service Stop (T1489) is the final threat mapped to Multi-Factor Authentication (MFA) Service. If the service is stopped, MFA-dependent sign-ins could fail, interrupting authentication and access to enterprise services that rely on the MFA service.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1078.004, T1528, T1489</div>
+                <div><b>Dominant Tactics:</b> Initial Access, Credential Access, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Limit authority to stop or administer Multi-Factor Authentication (MFA) Service to dedicated privileged roles, and require strong authentication and auditable approval for service-control actions.</li><li style='font-size:11px'>Monitor service status and identity events together, and maintain a tested restoration procedure that prioritizes recovery of MFA-dependent access.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for identity and service-state event correlation</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Identity for identity security monitoring</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wazuh for service and security log monitoring</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P10</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Single Sign-On (SSO) Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The path begins at Client / End-User Host, where a remote actor could use Web Session Cookie (T1550.004) at Single Sign-On (SSO) Service. It proceeds to Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) is modeled, and ends with Service Stop (T1489) at Multi-Factor Authentication (MFA) Service. If the service-stop impact occurs, MFA challenges could be unavailable and authentication-dependent enterprise access could be interrupted.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Single Sign-On (SSO) Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1550.004, T1069, T1489</div>
+                <div><b>Dominant Tactics:</b> Stealth, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Use short-lived sessions, rapid revocation, and step-up authentication for sensitive identity changes initiated through Single Sign-On (SSO) Service.</li><li style='font-size:11px'>Alert on group discovery followed by service-control activity, and restrict the ability to stop Multi-Factor Authentication (MFA) Service to a small, audited administrative role.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for identity and service-control event correlation</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Zeek 9.0.2 for network security monitoring and traffic analysis</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:14px;border-left:5px solid #1e40af'>
+            <div style='display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px'>
+                <span style='font-size:14px;font-weight:bold;color:#1e40af'>P11</span>
+                <div style='display:flex;gap:8px;flex-wrap:wrap'>
+
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+                </div>
+            </div>
+            <p style='font-size:11px;color:#6b7280;margin:0 0 6px 0'><b>Phase Sequence:</b> Entry(Client / End-User Host)-&gt;In(Cloud Application API Gateway)-&gt;Through(Enterprise Token Introspection Service)-&gt;Through(Cloud Identity Provider (IdP))-&gt;Out(Multi-Factor Authentication (MFA) Service)</p>
+            <div style='background:#f8fafc;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Path Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>A remote actor could enter from Client / End-User Host and use Application Access Token (T1550.001) at Cloud Application API Gateway. The path proceeds through Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is modeled, and then to Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) is mapped. Service Stop (T1489) at Multi-Factor Authentication (MFA) Service is the final impact. The graph identifies scoped HTTPS API and OIDC authentication requests in related transitions. If the modeled service impact occurs, MFA-dependent authentication and associated enterprise operations could be interrupted.</p>
+            </div>
+
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:#6b7280;margin-bottom:6px'>
+                <div><b>Critical Assets:</b> Client / End-User Host, Cloud Application API Gateway, Enterprise Token Introspection Service, Cloud Identity Provider (IdP), Multi-Factor Authentication (MFA) Service</div>
+                <div><b>Key Threats:</b> T1550.001, T1528, T1069, T1489</div>
+                <div><b>Dominant Tactics:</b> Stealth, Credential Access, Discovery, Impact</div>
+            </div>
+            <div style='margin-bottom:6px'><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 2px 0'>Recommendations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Restrict and audit privileged service-control permissions affecting Multi-Factor Authentication (MFA) Service, and require strong authentication and independent approval for stop actions.</li><li style='font-size:11px'>Monitor scoped API and identity traffic for anomalous token use, group discovery, and service-control events, and test recovery procedures for MFA availability.</li></ul></div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional for authorized API security assessment</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel for API, identity, and service-event correlation</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8 for network intrusion detection and protocol inspection</li></ul></div>
+        </div>
+        
+    
+
+    <h3 class="report-subheading">4-B. Functional-Level Threat Scenarios <span style="font-size:11px;color:#7c3aed;font-weight:normal">(AI-Generated)</span></h3>
+    <p class="small" style="color:#374151">Function-level threat scenarios derived from enterprise-level paths. Each scenario maps an attack path to a specific enterprise function or asset, with feasibility ratings and SFOP-style impact assessment.</p>
+    
+    <div class='card' style='margin-bottom:14px'>
+        <div style='background:#f8fafc;border-radius:6px;padding:12px;margin-bottom:10px'>
+            <p style='font-size:13px;font-weight:bold;color:#374151;margin:0 0 6px 0'>Functional-Level Analysis Summary</p>
+            <p style='font-size:12px;color:#374151;margin:0;line-height:1.7'>The functional scenarios cover P1 through P11 and the existing SSO/OIDC, scoped HTTPS API, token-introspection, identity-provider, and MFA challenge relationships. For P1–P5 and P9–P11, the MFA and identity HTTPS paths have conditional HTTP/2 availability exposures: CVE-2023-44487 concerns rapid stream resets; CVE-2023-39325 concerns handler work that can outlive reset requests; CVE-2024-28182 concerns unbounded CONTINUATION-frame processing and HPACK CPU consumption; and CVE-2022-41717 and CVE-2022-41723 concern HTTP/2 server memory growth and HPACK CPU consumption in Go net/http. These vulnerabilities have different implementation prerequisites but could impair the same request-processing functions when their affected libraries are used. P3–P5 and P8 also traverse the REST API gateway and token-introspection route. The mapped HAProxy request-smuggling CVEs, including CVE-2021-40346 and CVE-2023-25725, can undermine request parsing and gateway access-control decisions under their documented version conditions. Identity and session scenarios cover CVE-2020-10686, which can remove another user’s MFA device; CVE-2021-3827, which can bypass MFA through the Keycloak ECP binding; CVE-2022-3916, which can reuse session identifiers in the offline_access flow; and CVE-2023-0264, which can incorrectly authenticate OIDC requests and issue victim-associated session tokens. CVE-2022-1245 and CVE-2023-0091 concern token exchange authorization and revoked-token checking, respectively, and can weaken the identity and scope controls used by the reviewed API route. CVE-2021-4133 and CVE-2022-1466 concern unauthorized identity-account or realm changes, while CVE-2024-1722 concerns remote account lockout and CVE-2024-4629 concerns concurrent login attempts exceeding brute-force limits. These distinct effects can compromise authentication integrity, identity confidentiality, or service availability. Priorities are to patch affected components, enforce consistent authorization and MFA policy across protocol paths, constrain request and session resource use, and monitor sensitive identity, token, and service-state changes using applicable NIST SP 800-53 controls.</p>
+        </div>
+
+        <div style='margin-top:8px;margin-bottom:4px'>
+            <b style='font-size:12px'>Priority Threats:</b> <span class='pill' style='background:#dc2626;color:white'>T1499</span><span class='pill' style='background:#dc2626;color:white'>T1489</span><span class='pill' style='background:#dc2626;color:white'>T1531</span><span class='pill' style='background:#dc2626;color:white'>T1528</span><span class='pill' style='background:#dc2626;color:white'>T1550.001</span><span class='pill' style='background:#dc2626;color:white'>T1550.004</span><span class='pill' style='background:#dc2626;color:white'>T1078</span><span class='pill' style='background:#dc2626;color:white'>T1078.004</span><span class='pill' style='background:#dc2626;color:white'>T1069</span>
+        </div>
+    </div>
+    <h4 style='margin:12px 0 8px 0;color:#7c3aed'>Threat Scenarios (10 total)</h4>
+    
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #dc2626'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-001</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Multi-Factor Authentication (MFA) Service HTTPS challenge-request processing availability</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (9)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P4, P5</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1550.001, T1078, T1528, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Ubuntu 22.04 LTS; TOTP-based MFA; MFA Backend Service &nbsp;|&nbsp; <b>Interfaces:</b> HTTP/HTTPS MFA challenge request; TLS 1.2; OIDC authentication request; scoped HTTPS API request</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#dc2626'>Severe</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The service is expected to receive identity-provider challenge requests, validate TOTP responses, and return an authentication result. HTTP/2 request-processing exhaustion can delay or prevent challenge generation and verification. Users may experience stalled or failed sign-ins, and applications relying on the shared identity and MFA flow may deny new authenticated access.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed paths begin with cloud-account, web-session-cookie, or application-access-token activity at the SSO or API route, proceed through Cloud Identity Provider (IdP), and reach the MFA challenge function. CVE-2023-44487 describes remote HTTP/2 stream resets that consume server resources. CVE-2023-39325 describes a related Go net/http condition in which request handlers can remain active after clients reset requests, allowing work to accumulate. CVE-2024-28182 concerns excessive HPACK decoding when nghttp2 continues processing CONTINUATION frames after a reset. These are independent implementation-specific availability conditions; where the corresponding HTTP/2 implementation is used on the existing request route, they can reduce capacity for legitimate MFA challenges. The resulting challenge delay or failure affects authentication-dependent sign-ins.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Users may be unable to complete MFA challenges, preventing access to services that rely on the shared authentication flow. Sustained disruption can interrupt enterprise operations and require service restoration and incident response, with associated financial and operational consequences.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Disrupt Multi-Factor Authentication (MFA) Service challenge availability and interrupt dependent ent</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach the existing HTTPS/OIDC or scoped HTTPS API request path from Client / End-User Host. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] If HTTP/2 and an affected implementation are present, exhaust request-processing resources through rapid stream resets o <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Resource exhaustion impairs challenge handling, causing delays or failures for users and dependent sign-ins. <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-001: Preserve challenge availability by bounding per-client request rates, concurrent HTTP/2 streams, frame counts, and handler work.</li><li style='font-size:11px'>CSR-002: Monitor challenge latency, error rates, worker saturation, and upstream identity-request volumes.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch implementations affected by CVE-2023-44487, CVE-2023-39325, and CVE-2024-28182, and enforce stream, frame, header, and handler-concurrency limits.</li><li style='font-size:11px'>Apply NIST SP 800-53 SC-5 denial-of-service protection, SC-7 boundary protection, and SI-4 system monitoring to HTTPS/OIDC and MFA challenge interfaces.</li><li style='font-size:11px'>Restrict API and identity traffic to required challenge endpoints and test MFA service recovery procedures.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The challenge interface is HTTPS with TLS 1.2; the listed HTTP/2 vulnerabilities are relevant when HTTP/2 is negotiated and the corresponding affected implementation handles that traffic.</li><li style='font-size:11px;color:#d97706'>Because the reviewed routes converge on the challenge flow, exhaustion of a component processing that flow can prevent users from completing MFA.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-002</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Application API Gateway HTTPS request parsing and authorization enforcement</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (12)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Network Service</div>
+                <div><b>Source Paths:</b> P3, P4, P5, P8</div>
+                <div><b>Source Threats:</b> T1550.001, T1078, T1528, T1069, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Ubuntu 22.04 LTS; REST API Gateway &nbsp;|&nbsp; <b>Interfaces:</b> Scoped HTTPS API request; TLS 1.2</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The gateway should parse each request consistently, enforce token scope and route authorization, and forward only permitted requests to Enterprise Token Introspection Service. Request smuggling can make the gateway and upstream interpret different request boundaries or headers, weakening the intended authorization decision and potentially exposing identity-related API operations to unauthorized requests.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed API paths begin with an Application Access Token at Cloud Application API Gateway and continue through Enterprise Token Introspection Service to Cloud Identity Provider (IdP). CVE-2021-40346 applies when HAProxy 2.0, 2.2, or 2.3 releases within the documented affected ranges process the request: integer overflow in htx_add_header can enable request smuggling that bypasses configured HTTP request ACLs. CVE-2023-25725 is a distinct HTTP/1 parser defect in affected HAProxy branches: empty header field names can cause headers to disappear after parsing, allowing a request to be interpreted differently by gateway and upstream. These vulnerabilities have separate parser conditions but overlapping potential effects on route and authorization integrity. A request that reaches an existing upstream API endpoint under a different interpretation can affect the token-validation stage already represented in P3–P5 and P8.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>An authorization decision bypass can expose identity-related API operations or permit changes under a request context that the gateway should reject. Investigation may require token revocation, API policy review, and validation of identity-service activity, with operational and privacy consequences for affected accounts.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Bypass Cloud Application API Gateway request authorization and alter the API request reaching the ex</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach the gateway through the modeled scoped HTTPS request using the existing application-token path. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[OR] Cause the gateway and upstream HTTP parser to disagree about request boundaries or header interpretation. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] The altered request reaches an existing upstream API route without the intended gateway authorization decision. <span style='color:#6b7280'>→ Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-021: Apply consistent request parsing and authorization at both the gateway and upstream API, including explicit audience and scope validation.</li><li style='font-size:11px'>CSR-022: Reject malformed or ambiguous HTTP framing and log gateway decisions with the normalized request target and identity context.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch affected HAProxy releases for CVE-2021-40346 and CVE-2023-25725 and test request-parser behavior against the configured upstream protocol.</li><li style='font-size:11px'>Apply NIST SP 800-53 AC-3 access enforcement, SC-7 boundary protection, and SI-4 monitoring to the scoped HTTPS API gateway.</li><li style='font-size:11px'>Segment the gateway, token-introspection service, and IdP to required flows and alert on parser errors, ACL anomalies, and unexpected identity API requests.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>HAProxy CVEs are relevant to the Ubuntu REST API gateway only if HAProxy handles its HTTP traffic and an affected version and protocol condition are present.</li><li style='font-size:11px;color:#d97706'>The existing scoped HTTPS API relationship supports evaluating gateway request parsing; the scenario does not add a new route or downstream service.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Suricata 8.0.8</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-003</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Identity Provider (IdP) token-exchange target-client authorization</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (12)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P3, P4, P5, P8</div>
+                <div><b>Source Threats:</b> T1550.001, T1078, T1528, T1069, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Windows Server 2022; OIDC Identity Provider; Cloud Identity Platform &nbsp;|&nbsp; <b>Interfaces:</b> Scoped HTTPS API request; OIDC authentication request</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The IdP should constrain token exchange to authorized target clients and reject revoked credentials. CVE-2022-1245 can expand the resources available to a valid client token, while CVE-2023-0091 can preserve acceptance of revoked client credentials. Either condition can undermine the intended authorization state used by the API and identity route.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed API paths carry Application Access Token activity through Cloud Application API Gateway and Enterprise Token Introspection Service to Cloud Identity Provider (IdP). CVE-2022-1245 concerns token exchange authorization: a valid client token can be exchanged for a token targeting another client by specifying its client_id if the affected Keycloak feature is present. CVE-2023-0091 concerns the separate client-credential revocation check; a revoked token may remain accepted in the affected flow. These are independent authorization failures rather than a required exploit chain. The first can broaden token audience, while the second can preserve stale access. Both can weaken identity-resource authorization along the existing route.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized target-client access or continued use of revoked client credentials can expose identity-linked information and permit unauthorized operations. The organization may need to revoke client credentials, review token audiences and service access, and restore appropriate authorization boundaries.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Use a valid or revoked application token to obtain unauthorized target-client access through the ide</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Present an application access token through the existing API gateway and token-introspection route. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[OR] Exchange the valid token for a token targeting a client outside the original authorization scope. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[OR] Use a revoked client token that remains accepted by the affected client-credential flow. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] The identity provider accepts the expanded or stale token authorization state for an existing identity-related operation <span style='color:#6b7280'>→ Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-023: Authorize each token exchange against an explicit client-to-target-client policy and validate token audience, scope, expiry, and revocation state.</li><li style='font-size:11px'>CSR-024: Revoke dependent sessions and client credentials promptly when authorization state changes.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch affected Keycloak token-exchange and revocation logic associated with CVE-2022-1245 and CVE-2023-0091.</li><li style='font-size:11px'>Apply NIST SP 800-53 AC-3 access enforcement, AC-6 least privilege, IA-5 authenticator management, and AU-6 audit review to client-token use.</li><li style='font-size:11px'>Monitor token-exchange requests, target-client changes, and use of revoked client credentials across gateway, introspection, and IdP logs.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The API path explicitly uses application access tokens and token introspection, making token-exchange and client-token revocation controls functionally relevant if Keycloak provides the IdP.</li><li style='font-size:11px;color:#d97706'>The CVEs describe separate authorization weaknesses; their effects can independently expand or prolong token access.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-004</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Single Sign-On (SSO) Service OIDC redirect validation and access-token delivery</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (12)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P2, P4, P7, P8</div>
+                <div><b>Source Threats:</b> T1550.004, T1550.001, T1528, T1069, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Windows Server 2022; OIDC-based SSO &nbsp;|&nbsp; <b>Interfaces:</b> HTTP/HTTPS enterprise sign-in request; OIDC authentication request</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The SSO redirect function should deliver authorization responses only to validated client destinations. A redirect-validation bypass can expose an authorization code or token to an unintended host, permitting reuse of the associated identity session and requiring token revocation or user reauthentication.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed paths start with a web session cookie or application access token at SSO or the API route and proceed to Cloud Identity Provider (IdP). CVE-2023-6291 concerns Keycloak redirect_uri host validation; on an affected release, a crafted redirect can bypass allowed-host validation and expose a token. CVE-2023-6927 is a distinct conditional JARM redirect weakness requiring wildcard Valid Redirect URIs and form_post.jwt, under which authorization codes or tokens may be stolen. Either vulnerability can expose authentication material that is subsequently replayed through the existing token route, but their configuration prerequisites differ.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Exposure of an SSO authorization token can permit unauthorized use of the associated identity and expose account-linked information. Responders may need to revoke tokens and sessions, investigate access, and restore trust in authentication records.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Capture an SSO-issued authorization token and use it to impersonate an enterprise identity.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach the OIDC sign-in flow through the reviewed web-session-cookie or application-token path. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[OR] Exploit redirect-host validation to deliver an authorization token to an untrusted destination. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] Replay captured authorization material in the existing identity route, compromising confidentiality of the associated se <span style='color:#6b7280'>→ Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-007: Validate redirect destinations against exact registered origins and reject wildcard redirect policies for privileged identity clients.</li><li style='font-size:11px'>CSR-008: Bind authorization codes and tokens to the intended client, redirect URI, state, nonce, and audience, and support rapid token revocation.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch affected Keycloak redirect handling for CVE-2023-6291 and CVE-2023-6927 and remove wildcard redirect configurations where not essential.</li><li style='font-size:11px'>Apply NIST SP 800-53 AC-3, SC-23, and SI-4 to OIDC redirects, token issuance, and session monitoring.</li><li style='font-size:11px'>Alert on redirects to unregistered origins and correlate authorization-code or token use with the initiating sign-in session.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The SSO service is described as OIDC-based, making Keycloak redirect defects relevant if the affected Keycloak behavior and redirect conditions are present.</li><li style='font-size:11px;color:#d97706'>Captured authentication material can be used in the existing token-use paths without adding a new communication relationship.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-005</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Multi-Factor Authentication (MFA) Service user-to-device association and device-removal authorization</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (9)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P6, P7, P8</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1550.001, T1528, T1069, T1531</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Ubuntu 22.04 LTS; TOTP-based MFA; MFA Backend Service; OIDC Identity Provider &nbsp;|&nbsp; <b>Interfaces:</b> OIDC authentication request; HTTP/HTTPS MFA challenge request</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#d97706'>Moderate</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>MFA enrollment and device removal should restrict factor changes to the account owner or an authorized administrator. Removing another user’s factor association changes the stored user-device relationship and can lock the user out of MFA-dependent sign-ins or require account recovery.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed SSO and API paths include identity-provider permission discovery and the mapped T1531 access-removal outcome. CVE-2020-10686 affects the Keycloak remove-devices form in releases 8.0.2 and 9.0.0: an authenticated user can submit a different credential ID and potentially remove another user’s MFA device. The mapped account and token threats provide the path’s prerequisite identity access; group discovery may help select an account, while the vulnerability supplies the device-removal authorization failure. Successful exploitation changes the targeted user’s factor state and can interrupt authentication.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized removal of a user’s MFA device can block access to authentication-dependent services until the factor is re-enrolled or the account is recovered. Repeated changes can increase recovery workload, interrupt business operations, and expose affected users to account-security risk.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Remove another user’s MFA device association and alter the expected authentication state.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Obtain the modeled SSO or API-path account or token access and reach the identity service. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Use the affected Keycloak device-removal flow to submit a credential identifier associated with another user. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] The identity service removes the other user’s factor association, disrupting their ability to complete expected MFA auth <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-003: Enforce account ownership and role-based authorization for every MFA device enrollment, replacement, and removal operation.</li><li style='font-size:11px'>CSR-004: Require step-up authentication and auditable approval for administrators changing another user’s factor association.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch the affected Keycloak releases and correct device-removal authorization associated with CVE-2020-10686 and CWE-862/CWE-863.</li><li style='font-size:11px'>Apply NIST SP 800-53 AC-2, AC-6, IA-2, AU-2, and AU-12 to factor lifecycle operations.</li><li style='font-size:11px'>Alert on device removals targeting an account different from the authenticated principal and retain tamper-resistant change records.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The MFA asset is described as TOTP-based, while CVE-2020-10686 concerns Keycloak credential-device removal; the vulnerability can affect the function when the affected Keycloak flow is used.</li><li style='font-size:11px;color:#d97706'>Removing a factor association changes identity-provider authentication state and can interrupt authentication even while the backend remains available.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Keycloak</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-006</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Identity Provider (IdP) alternate ECP authentication-flow enforcement</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (13)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P4, P5</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1550.001, T1078, T1528, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Windows Server 2022; OIDC Identity Provider &nbsp;|&nbsp; <b>Interfaces:</b> OIDC authentication request; HTTP/HTTPS identity authentication</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The IdP should apply the configured authentication policy, including MFA, to every enabled sign-in binding. The vulnerable ECP route can return authenticated state without the expected factor check, making authentication decisions inconsistent across protocol flows and weakening MFA integrity.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed paths traverse Cloud Identity Provider (IdP) after SSO or token access and proceed to the MFA challenge flow. CVE-2021-3827 concerns Keycloak’s ECP binding: an attacker with the user’s credentials can send a SOAP AuthnRequest and Authorization header through the vulnerable default flow, bypassing other authentication flows. This is conditional on the affected Keycloak behavior and ECP binding being enabled. The alternate path can therefore produce an authentication result without the factor verification expected by the normal flow.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>An authentication decision accepted without the required second factor can permit unauthorized account access and expose account-linked information. Response may require session revocation, access review, and resetting or re-enrolling affected authenticators.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Obtain an identity-provider authentication result without the expected MFA factor verification.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach the identity service through the reviewed SSO or application-token path and obtain the user credentials required b <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] Submit a SOAP AuthnRequest and Authorization header through the affected ECP binding. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] The alternate flow returns authentication state without completing the expected MFA challenge. <span style='color:#6b7280'>→ Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-015: Apply one consistent MFA policy to every enabled identity-provider protocol binding and reject flows that do not satisfy it.</li><li style='font-size:11px'>CSR-016: Require strong credential protection, protocol-specific allowlisting, and monitoring of ECP and SOAP authentication requests.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch the Keycloak authentication-flow issue associated with CVE-2021-3827 and disable unused ECP bindings.</li><li style='font-size:11px'>Apply NIST SP 800-53 IA-2, IA-5, AC-3, and SC-23 to authentication-policy enforcement and session integrity.</li><li style='font-size:11px'>Alert on SOAP AuthnRequest traffic and sessions established without the expected MFA challenge.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The IdP is documented as OIDC-based; CVE-2021-3827 is relevant when Keycloak is used and its affected ECP binding is enabled.</li><li style='font-size:11px;color:#d97706'>The vulnerability requires user credentials, which provide a prerequisite for the alternate authentication event in this path.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wireshark</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-007</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Identity Provider (IdP) session identifier continuity during OIDC reauthentication</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (12)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: High</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P2, P7</div>
+                <div><b>Source Threats:</b> T1550.004, T1069, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Windows Server 2022; OIDC Identity Provider &nbsp;|&nbsp; <b>Interfaces:</b> OIDC authentication request; HTTP/HTTPS enterprise sign-in request</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The IdP should establish a fresh authenticated session and prevent a prior user’s session identifier or refresh-token state from being associated with another user context. Reused session state can make subsequent authentication resolve to the previous user, exposing that user’s identity session and compromising the integrity of MFA-dependent access.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed paths include Web Session Cookie activity at Single Sign-On (SSO) Service and OIDC requests to Cloud Identity Provider (IdP). CVE-2022-3916 affects Keycloak offline_access handling: insufficient root-session validation and reused session identifiers can allow an attacker to resolve a session attached to a previously authenticated user and obtain a refresh token. This is relevant when the affected flow is used and retained session state is accessible, as can occur on a shared computer where cookies remain. Reuse of that token through the existing route can expose the victim’s identity context.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>A victim-associated refresh token can expose account-linked information and permit unauthorized use of identity sessions. Responders may need to revoke refresh tokens and active sessions, investigate sign-ins, and restore affected account access.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Reuse a victim’s identity-provider session state and obtain a victim-associated refresh token.</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach the modeled SSO session route and access retained session state on a shared computer. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] Exploit session-identifier reuse and missing root-session validation in the affected offline_access flow. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] Use the resulting refresh token as identity session state in the existing authentication route. <span style='color:#6b7280'>→ Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-009: Rotate session identifiers at authentication boundaries and bind offline refresh tokens to validated root-session and user-session state.</li><li style='font-size:11px'>CSR-010: Expire and revoke sessions on logout and require reauthentication when session lineage or subject binding changes.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch the Keycloak offline_access session-handling defect associated with CVE-2022-3916 and constrain offline-token and session lifetimes.</li><li style='font-size:11px'>Apply NIST SP 800-53 AC-12 session termination, SC-23 session authenticity, and IA-5 authenticator management to session creation and refresh.</li><li style='font-size:11px'>Monitor concurrent or anomalous refresh-token use and provide rapid session revocation for shared-device incidents.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The session-fixation CVE is relevant to the reviewed web-session-cookie and OIDC route when the affected Keycloak offline_access behavior is in use.</li><li style='font-size:11px;color:#d97706'>Session identifier reuse can compromise the identity context used by the existing MFA-dependent authentication flow.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Endpoint</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-008</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Identity Provider (IdP) administrative user creation and realm membership authorization</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#2563eb;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Integrity</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (9)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P6, P7, P8</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1550.001, T1528, T1069, T1531</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Windows Server 2022; OIDC Identity Provider &nbsp;|&nbsp; <b>Interfaces:</b> OIDC authentication request; identity-provider administrative functions</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Identity administration should permit account creation and realm-membership changes only to explicitly authorized roles. The mapped authorization defects can change the user population or privileged realm membership. Where resulting identities hold MFA-administration privileges, the existing access-removal outcome can disrupt authentication or service administration.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed paths include SSO or application-token access, identity permission-group discovery, and the mapped account-access-removal outcome. CVE-2021-4133 affects the Keycloak administrative REST API in versions 12.0.0 through before 15.1.1 and can allow an authenticated user to create default accounts despite disabled registration. CVE-2022-1466 affects RH-SSO 7.5.0.GA master-realm authorization and can permit unauthorized realm membership. These are separate authorization weaknesses; each can alter identity state, while subsequent MFA impact depends on the account’s assigned permissions. Group discovery can inform account selection but is not itself an authorization grant.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Unauthorized identity accounts or realm membership can undermine privileged-access control and enable changes to user authentication access. Remediation may require disabling accounts, reviewing realm membership and role assignments, and restoring affected MFA access.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [OR]: Create or add an unauthorized identity account and use resulting privileges to alter MFA-related acc</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Obtain the existing account or token access represented in the reviewed SSO or API path. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Create a default user through the administrative REST API despite disabled registration. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[OR] Add a user to the master realm without the required permission. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Use resulting authorized identity-administration access to perform the modeled MFA-related account-access change. <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-013: Enforce role- and realm-scoped authorization on user creation, realm membership, and MFA administration.</li><li style='font-size:11px'>CSR-014: Separate identity discovery, user lifecycle, and MFA service-control permissions across independently approved roles.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch affected Keycloak and RH-SSO releases associated with CVE-2021-4133 and CVE-2022-1466 and review administrative REST API authorization.</li><li style='font-size:11px'>Apply NIST SP 800-53 AC-2, AC-5, AC-6, AU-12, and SI-4 to identity administration and sensitive access changes.</li><li style='font-size:11px'>Alert on user creation, master-realm membership changes, and MFA-related access changes, correlating them with preceding group discovery.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>These CVEs affect Keycloak or RH-SSO identity administration and are relevant to Cloud Identity Provider (IdP) when the corresponding product and affected release are used.</li><li style='font-size:11px;color:#d97706'>The paths do not specify exact identity roles, so the MFA consequence follows when an unauthorized account receives privileges over MFA administration.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>BloodHound CE</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #ea580c'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-009</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Cloud Identity Provider (IdP) login-attempt throttling and brute-force protection</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#7c3aed;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Confidentiality</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: High (9)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P1, P2, P3, P4, P5</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1550.001, T1078, T1528, T1499</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Windows Server 2022; OIDC Identity Provider &nbsp;|&nbsp; <b>Interfaces:</b> OIDC authentication request; HTTP/HTTPS enterprise sign-in request</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The login-protection function should enforce failed-attempt thresholds before accepting further guesses. A timing race can allow concurrent attempts to exceed the intended limit, increasing the likelihood that an attacker obtains valid credentials and weakening the confidentiality of account authentication information.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The reviewed paths provide remote access to the SSO or API route and then reach Cloud Identity Provider (IdP), where valid-account and token-related activity is modeled. CVE-2024-4629 affects Keycloak brute-force protection: parallel login requests can exceed configured failed-attempt limits before account-lockout state is updated. If the affected Keycloak release is used, the attacker can make more password guesses than the control intends. A successfully obtained credential can then be used at the existing identity stage; the scenario concerns credential protection and does not treat a password guess alone as successful MFA.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Compromised credentials can expose account information and create unauthorized authentication sessions. The organization may need to reset credentials, revoke sessions, investigate access, and support affected users.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Increase credential-guessing opportunities against Cloud Identity Provider (IdP) accounts and obtain</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Reach the remote identity sign-in interface through the reviewed SSO or API route. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Send concurrent login attempts to exceed the effective failed-attempt threshold before lockout state is applied. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Use any successfully guessed account credentials in the existing identity route. <span style='color:#6b7280'>→ High</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-011: Apply atomic, account-centered throttling and lockout decisions to concurrent authentication attempts.</li><li style='font-size:11px'>CSR-012: Detect distributed or parallel login failures and require risk-based step-up authentication before issuing identity sessions.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Patch the Keycloak timing defect associated with CVE-2024-4629 and enforce request limits that remain effective under concurrent attempts.</li><li style='font-size:11px'>Apply NIST SP 800-53 AC-7, IA-2, and AU-6 to unsuccessful login attempts, multifactor authentication, and audit review.</li><li style='font-size:11px'>Correlate failed-login bursts with token issuance and MFA challenge telemetry and alert on threshold anomalies.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The vulnerability is relevant to the identity login function when an affected Keycloak release provides the IdP.</li><li style='font-size:11px;color:#d97706'>The mapped valid-account and token threats make sign-in protection functionally relevant, while the MFA service remains a separate authentication dependency.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Burp Suite Professional</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Nmap 7.94</li></ul></div>
+        </div>
+        
+        <div class='card avoid-break' style='margin-bottom:16px;border-left:5px solid #dc2626'>
+            <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px'>
+                <div>
+                    <span style='font-size:13px;font-weight:bold;color:#1e40af'>FS-010</span>
+                    <span style='margin-left:8px;font-size:12px;color:#374151;font-weight:bold'>Multi-Factor Authentication (MFA) Service privileged service-control and restart function</span>
+                    
+                </div>
+                <div style='display:flex;gap:6px;flex-wrap:wrap'>
+                    <span style='background:#dc2626;color:white;padding:2px 8px;border-radius:4px;font-size:10px'>Availability</span>
+                    <span style='background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-size:10px'>Feasibility: Medium (10)</span>
+                    <span style='background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:4px;font-size:10px'>Risk Level: Critical</span>
+
+                </div>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:11px;color:#6b7280;margin-bottom:8px'>
+                <div><b>Function Category:</b> Identity and Access</div>
+                <div><b>Source Paths:</b> P9, P10, P11</div>
+                <div><b>Source Threats:</b> T1078.004, T1550.004, T1550.001, T1078, T1528, T1069, T1489</div>
+            </div>
+            <div style='font-size:11px;color:#6b7280;margin-bottom:6px'><b>Software:</b> Ubuntu 22.04 LTS; MFA Backend Service; TOTP-based MFA &nbsp;|&nbsp; <b>Interfaces:</b> HTTP/HTTPS MFA challenge request; service-control function</div>
+            
+            <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px'>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Safety</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Financial</div><div style='font-size:12px;font-weight:bold;color:#ea580c'>Major</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Operational</div><div style='font-size:12px;font-weight:bold;color:#dc2626'>Severe</div></div>
+                <div style='text-align:center;background:#f8fafc;border-radius:6px;padding:6px'><div style='font-size:9px;color:#6b7280;font-weight:bold'>Privacy</div><div style='font-size:12px;font-weight:bold;color:#16a34a'>Negligible</div></div>
+            </div>
+            <div style='background:#fef9ec;border:1px solid #fde68a;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#92400e;margin:0 0 4px 0'>Functional Impact</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>The MFA service should remain available to generate challenges and verify TOTP responses. A successful service-stop action makes these functions unavailable, causing MFA-dependent sign-ins to fail until the service is restored. Operators may also lose access to MFA-protected administrative workflows needed for recovery.</p>
+            </div>
+            <div style='background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#991b1b;margin:0 0 4px 0'>Attack Narrative</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>P9, P10, and P11 progress from cloud-account, web-session-cookie, or application-token activity through Cloud Identity Provider (IdP) and end with the mapped T1489 Service Stop at Multi-Factor Authentication (MFA) Service. The target is a TOTP-based MFA backend. If the actor obtains an identity with service-control authority, or can use a compromised privileged session to invoke that authority, stopping the backend removes challenge availability. The mapped CWE-269 and CWE-862 concerns support the privilege and authorization prerequisites for this service-control event.</p>
+            </div>
+            <div style='background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:10px;margin-bottom:8px'>
+                <p style='font-size:12px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Damage Scenario</p>
+                <p style='font-size:12px;color:#374151;margin:0;line-height:1.6'>Stopping the MFA backend can prevent users from completing MFA-dependent sign-ins and interrupt authentication-dependent enterprise operations. Recovery can require privileged administrative access, service restoration, and validation of the authentication flow.</p>
+            </div>
+            <div style='background:#f8fafc;border-radius:6px;padding:8px;margin-bottom:8px'>
+                <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Attack Tree [AND]: Stop Multi-Factor Authentication (MFA) Service and disrupt authentication-dependent enterprise acces</p>
+                <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>[AND] Obtain the account, session, or application-token access represented in the reviewed SSO or API path. <span style='color:#6b7280'>→ High</span></li><li style='font-size:11px'>[AND] Use or obtain service-control authority sufficient to stop the MFA backend. <span style='color:#6b7280'>→ Medium</span></li><li style='font-size:11px'>[AND] Stop the MFA service so challenge generation and verification are unavailable to dependent sign-ins. <span style='color:#6b7280'>→ Medium</span></li></ul>
+            </div>
+            <div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px'>
+                <div>
+                    <p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Cybersecurity Requirements</p>
+                    <ul style='margin:0;padding-left:16px'><li style='font-size:11px'>CSR-019: Restrict MFA service-stop and restart permissions to dedicated, least-privilege administrative roles protected by strong authentication.</li><li style='font-size:11px'>CSR-020: Require independently approved, logged service-control changes and maintain recovery access that does not depend on the affected MFA instance.</li></ul>
+                </div>
+                <div><p style='font-size:11px;font-weight:bold;color:#374151;margin:0 0 4px 0'>Recommended Mitigations</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'>Apply NIST SP 800-53 AC-6, AC-5, CM-3, AU-2, AU-12, and CP-10 to MFA service control, change authorization, audit, and recovery.</li><li style='font-size:11px'>Separate service-control credentials from routine SSO and API identities, alert on service-state changes, and test restoration procedures.</li><li style='font-size:11px'>Correlate identity, token, and service-health events to detect privileged sessions followed by an MFA service stop.</li></ul></div>
+            </div>
+            <div style='margin-top:6px'><p style='font-size:11px;font-weight:bold;color:#d97706;margin:0 0 2px 0'>Inferences Made</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px;color:#d97706'>The mapped T1489 outcome and the documented MFA challenge function support an availability consequence when the service is stopped.</li><li style='font-size:11px;color:#d97706'>The service-stop action requires service-control authority, so the effect depends on the privileges obtained along the existing path.</li></ul></div>
+            <div style='margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px'><p style='font-size:11px;font-weight:bold;color:#1e40af;margin:0 0 4px 0'>Required Attack Equipment</p><ul style='margin:0;padding-left:16px'><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Sentinel</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Wazuh</li><li style='font-size:11px'><span style='background:#1e3a8a;color:white;padding:1px 6px;border-radius:3px;font-size:9px;margin-right:4px'>EQ</span>Microsoft Defender for Identity</li></ul></div>
+        </div>
+        
+
+    
+
+    </div>
+
+    <div class="section">
+    <h2 class="report-heading"><span class="section-number">5</span> Attack Feasibility Rating – Risk Treatment Decision</h2>
+    <div class="card">
+        <span class="pill">Mode: remote</span>
+        <span class="pill">Derived CAL: CAL4</span>
+        <span class="pill">Impact Basis: Severe</span>
+    </div>
+    <table>
+        <colgroup><col style="width:10%"><col style="width:20%"><col style="width:12%"><col style="width:12%"><col style="width:10%"><col style="width:36%"></colgroup>
+        <thead>
+            <tr>
+                <th>Threat ID</th>
+                <th>Threat Name</th>
+                <th>Feasibility</th>
+                <th>Risk Level</th>
+                <th>CAL</th>
+                <th>Risk Treatment Decision</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td>T1528</td>
+            <td>Steal Application Access Token</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Review privileged roles, minimize standing permissions, and alert on unexpected privilege or credential changes. Verify the control on the interfaces serving Cloud Identity Provider (IdP), Enterprise Token Introspection Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Patch implementations affected by CVE-2023-44487, CVE-2023-39325, and CVE-2024-28182, and enforce stream, frame, header, and handler-concurrency limits.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1078</td>
+            <td>Valid Accounts</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Enterprise Token Introspection Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Patch implementations affected by CVE-2023-44487, CVE-2023-39325, and CVE-2024-28182, and enforce stream, frame, header, and handler-concurrency limits.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1550.004</td>
+            <td>Web Session Cookie</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Protect audit records and alert on changes to logging or monitoring configuration. Verify the control on the interfaces serving Single Sign-On (SSO) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Patch implementations affected by CVE-2023-44487, CVE-2023-39325, and CVE-2024-28182, and enforce stream, frame, header, and handler-concurrency limits.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1078.004</td>
+            <td>Cloud Accounts</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Validate access checks at the interface, restrict enabled services, and audit unexpected sessions. Verify the control on the interfaces serving Single Sign-On (SSO) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Patch implementations affected by CVE-2023-44487, CVE-2023-39325, and CVE-2024-28182, and enforce stream, frame, header, and handler-concurrency limits.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1069</td>
+            <td>Permission Groups Discovery</td>
+            <td>High</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Limit the information exposed through accessible interfaces and review unusual discovery activity. Verify the control on the interfaces serving Cloud Identity Provider (IdP).">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Patch affected HAProxy releases for CVE-2021-40346 and CVE-2023-25725 and test request-parser behavior against the configured upstream protocol.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1550.001</td>
+            <td>Application Access Token</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Protect audit records and alert on changes to logging or monitoring configuration. Verify the control on the interfaces serving Cloud Application API Gateway, Enterprise Token Introspection Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Patch implementations affected by CVE-2023-44487, CVE-2023-39325, and CVE-2024-28182, and enforce stream, frame, header, and handler-concurrency limits.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1621</td>
+            <td>Multi-Factor Authentication Request Generation</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Review privileged roles, minimize standing permissions, and alert on unexpected privilege or credential changes. Verify the control on the interfaces serving Multi-Factor Authentication (MFA) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Review privileged roles, minimize standing permissions, and alert on unexpected privilege or credential changes. Verify the control on the interfaces serving Multi-Factor Authentication (MFA) Service.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1556</td>
+            <td>Modify Authentication Process</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Protect audit records and alert on changes to logging or monitoring configuration. Verify the control on the interfaces serving Multi-Factor Authentication (MFA) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Protect audit records and alert on changes to logging or monitoring configuration. Verify the control on the interfaces serving Multi-Factor Authentication (MFA) Service.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1499</td>
+            <td>Endpoint Denial of Service</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Multi-Factor Authentication (MFA) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Patch implementations affected by CVE-2023-44487, CVE-2023-39325, and CVE-2024-28182, and enforce stream, frame, header, and handler-concurrency limits.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1531</td>
+            <td>Account Access Removal</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Multi-Factor Authentication (MFA) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Patch the affected Keycloak releases and correct device-removal authorization associated with CVE-2020-10686 and CWE-862/CWE-863.</span></td>
+        </tr>
+        
+        <tr>
+            <td>T1489</td>
+            <td>Service Stop</td>
+            <td>Medium</td>
+            <td>Critical</td>
+            <td>CAL4</td>
+            <td data-default-control="Exercise the fallback and recovery procedure and alert on unexpected changes to the function. Verify the control on the interfaces serving Multi-Factor Authentication (MFA) Service.">Reduce (mandatory) and define cybersecurity goals immediately. <span class="report-control">Apply NIST SP 800-53 AC-6, AC-5, CM-3, AU-2, AU-12, and CP-10 to MFA service control, change authorization, audit, and recovery.</span></td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+
+
+
+
+
+
+  </body>
+</html>

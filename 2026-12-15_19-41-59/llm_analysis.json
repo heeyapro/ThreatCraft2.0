@@ -1,0 +1,2359 @@
+{
+  "enterprise_level_review": {
+    "target_asset": "Multi-Factor Authentication (MFA) Service",
+    "attack_mode": "remote",
+    "overall_confidence": "medium",
+    "overall_summary": "The modeled remote attack paths begin at Client / End-User Host and reach the Enterprise Cloud Trust Boundary through either Single Sign-On (SSO) Service or Cloud Application API Gateway. The SSO paths model Cloud Accounts (T1078.004) or Web Session Cookie (T1550.004), followed by activity at Cloud Identity Provider (IdP). The API paths use Application Access Token (T1550.001) and may pass through Enterprise Token Introspection Service before reaching Cloud Identity Provider (IdP). Across these routes, the modeled intermediate threats include Steal Application Access Token (T1528), Valid Accounts (T1078), and Permission Groups Discovery (T1069). The paths converge on Multi-Factor Authentication (MFA) Service and model Endpoint Denial of Service (T1499), Account Access Removal (T1531), or Service Stop (T1489) as potential impacts. If those impacts occur, MFA availability or access to authentication functions could be disrupted, affecting authentication-dependent enterprise operations. Protect the shared identity and MFA dependencies with strong authentication, tightly scoped access, restricted administrative permissions, cross-service monitoring, and tested recovery procedures.",
+    "path_reviews": [
+      {
+        "path_id": "P1",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path begins at Client / End-User Host, where a remote actor could obtain an enterprise foothold and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The modeled flow then reaches Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) represents credential-access activity against the identity service. The path ends with Endpoint Denial of Service (T1499) affecting Multi-Factor Authentication (MFA) Service. If that service impact occurs, MFA challenges could become unavailable, potentially preventing users from completing authentication and interrupting enterprise services that depend on MFA.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1528",
+          "T1499"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Credential Access",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Require phishing-resistant MFA and conditional access for sign-ins through Single Sign-On (SSO) Service, and alert on anomalous cloud-account authentication.",
+          "Monitor token activity at Cloud Identity Provider (IdP), and establish service-health alerts, rate controls, and a tested recovery procedure for Multi-Factor Authentication (MFA) Service."
+        ],
+        "required_equipment": [
+          "Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host",
+          "Microsoft Sentinel for correlating identity and authentication-service events",
+          "Wireshark 4.2.14 for authorized network packet inspection and protocol analysis"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P2",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A remote actor could enter through Client / End-User Host and use a Web Session Cookie (T1550.004) at Single Sign-On (SSO) Service. The modeled authentication relationship then leads to Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) represents credential-access activity. The path concludes with Endpoint Denial of Service (T1499) against Multi-Factor Authentication (MFA) Service. If the impact is realized, MFA challenges could be interrupted, impairing authentication and access to enterprise services that rely on the service.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1550.004",
+          "T1528",
+          "T1499"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Credential Access",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply restrictive session lifetimes, secure cookie handling, rapid session revocation, and risk-based reauthentication at Single Sign-On (SSO) Service.",
+          "Correlate session and token events with MFA availability telemetry, and alert on abnormal challenge volume or authentication-service degradation."
+        ],
+        "required_equipment": [
+          "Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host",
+          "Microsoft Sentinel for identity-event correlation and service-health alerting",
+          "Zeek 9.0.2 for network security monitoring and traffic analysis"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P3",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Cloud Application API Gateway)->Through(Enterprise Token Introspection Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path starts at Client / End-User Host and crosses into the application route through a scoped HTTPS API request to Cloud Application API Gateway, where Application Access Token (T1550.001) is modeled. It proceeds through Enterprise Token Introspection Service to Cloud Identity Provider (IdP), with Steal Application Access Token (T1528) mapped to both intermediary identity-related assets. The supplied data flows also identify an OIDC authentication request between the SSO and identity-provider route. The path ends with Endpoint Denial of Service (T1499) at Multi-Factor Authentication (MFA) Service. If that impact occurs, the shared identity and MFA flow could be disrupted, affecting authentication-dependent application access.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1550.001",
+          "T1528",
+          "T1499"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Credential Access",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Validate token audience, scope, expiry, and authorization at Cloud Application API Gateway and Enterprise Token Introspection Service, and reject tokens that do not satisfy the intended access policy.",
+          "Restrict communications among Cloud Application API Gateway, Enterprise Token Introspection Service, Cloud Identity Provider (IdP), and Multi-Factor Authentication (MFA) Service to required flows, and monitor for abnormal request rates."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional for authorized web application and API security assessment",
+          "Suricata 8.0.8 for network intrusion detection and protocol inspection",
+          "Microsoft Sentinel for correlating API, identity, and MFA service events"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P4",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Cloud Application API Gateway)->In(Enterprise Token Introspection Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A remote actor could enter through Client / End-User Host and present an Application Access Token (T1550.001) to Cloud Application API Gateway and Enterprise Token Introspection Service. The path then reaches Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) is modeled as credential-access activity, before ending with Endpoint Denial of Service (T1499) against Multi-Factor Authentication (MFA) Service. The graph identifies a scoped HTTPS API request and OIDC authentication requests in related transitions. If the modeled service impact occurs, MFA processing and authentication-dependent enterprise access could be disrupted.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1550.001",
+          "T1528",
+          "T1499"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Credential Access",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Enforce consistent token validation and authorization at Cloud Application API Gateway and Enterprise Token Introspection Service, including explicit scope and audience checks.",
+          "Instrument API and identity request volumes and configure alerting and rate controls for abnormal traffic that could affect Multi-Factor Authentication (MFA) Service."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional for authorized API security assessment",
+          "Wireshark 4.2.14 for authorized inspection of documented HTTPS and OIDC-related traffic",
+          "Microsoft Sentinel for correlation of gateway, identity, and MFA events"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P5",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Cloud Application API Gateway)->In(Enterprise Token Introspection Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The route begins at Client / End-User Host and reaches Cloud Application API Gateway through the application-token path, where Application Access Token (T1550.001) is modeled. It continues to Enterprise Token Introspection Service, where Valid Accounts (T1078) represents persistence-related use of an account, and then to Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) is mapped. The path concludes with Endpoint Denial of Service (T1499) at Multi-Factor Authentication (MFA) Service. If the impact succeeds, MFA availability and authentication-dependent application access could be disrupted.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1550.001",
+          "T1078",
+          "T1528",
+          "T1499"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Persistence",
+          "Credential Access",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Use least-privilege service identities and time-bound access for Enterprise Token Introspection Service, and regularly review its authorized callers and permissions.",
+          "Correlate valid-account activity with token issuance and MFA health events, and alert on unusual account use or abrupt increases in authentication requests."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for identity and service-event correlation",
+          "Wazuh for endpoint security monitoring and log analysis",
+          "Suricata 8.0.8 for network intrusion detection and protocol inspection"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P6",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A remote actor could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The path proceeds to Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) represents discovery of identity permissions or group relationships. It then reaches Multi-Factor Authentication (MFA) Service, where Account Access Removal (T1531) is the modeled impact. If access removal takes effect, affected users or administrators could lose access to authentication functions, potentially interrupting sign-ins and service administration.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1069",
+          "T1531"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict identity-group and MFA administration to dedicated, least-privilege roles, and require strong authentication and approval for access-removal actions.",
+          "Alert on permission-group discovery followed by account, role, or MFA-access changes, and retain audit records for investigation and recovery."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for identity audit correlation and alerting",
+          "Microsoft Defender for Identity for identity security monitoring",
+          "BloodHound CE for authorized identity attack-path analysis"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P7",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path begins at Client / End-User Host and uses Web Session Cookie (T1550.004) at Single Sign-On (SSO) Service as the modeled initial foothold. The route then reaches Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) could reveal relevant identity-group relationships. Account Access Removal (T1531) is mapped as the final impact at Multi-Factor Authentication (MFA) Service. If that impact occurs, affected users or administrators could lose access needed for authentication or service management, with resulting disruption to dependent enterprise access.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1550.004",
+          "T1069",
+          "T1531"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Set restrictive session lifetimes and revocation controls for Single Sign-On (SSO) Service, and require reauthentication for sensitive identity or MFA changes.",
+          "Monitor for group discovery followed by account or access removal, and require a separately authorized administrative workflow for changes affecting Multi-Factor Authentication (MFA) Service."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for session, identity, and administrative-event correlation",
+          "Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host",
+          "Wazuh for security monitoring and centralized log analysis"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P8",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Cloud Application API Gateway)->Through(Enterprise Token Introspection Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A remote actor could enter from Client / End-User Host and use an Application Access Token (T1550.001) at Cloud Application API Gateway. The modeled route continues through Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is mapped, and then reaches Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) occurs. The path ends with Account Access Removal (T1531) at Multi-Factor Authentication (MFA) Service. If access removal succeeds, users or administrators could lose authentication access, potentially affecting dependent enterprise services.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1550.001",
+          "T1528",
+          "T1069",
+          "T1531"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Credential Access",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Apply least-privilege authorization and explicit token-scope checks at Cloud Application API Gateway and Enterprise Token Introspection Service, and revoke tokens when suspicious use is detected.",
+          "Require monitored, separately authorized approval for changes that remove account access to Multi-Factor Authentication (MFA) Service, and alert on preceding identity-group discovery."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional for authorized API security assessment",
+          "Microsoft Sentinel for token, identity, and access-change correlation",
+          "Suricata 8.0.8 for network intrusion detection and protocol inspection"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P9",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A remote actor could enter through Client / End-User Host and use Cloud Accounts (T1078.004) at Single Sign-On (SSO) Service. The path then reaches Cloud Identity Provider (IdP), where Steal Application Access Token (T1528) is modeled as credential-access activity. Service Stop (T1489) is the final threat mapped to Multi-Factor Authentication (MFA) Service. If the service is stopped, MFA-dependent sign-ins could fail, interrupting authentication and access to enterprise services that rely on the MFA service.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1078.004",
+          "T1528",
+          "T1489"
+        ],
+        "dominant_tactics": [
+          "Initial Access",
+          "Credential Access",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Limit authority to stop or administer Multi-Factor Authentication (MFA) Service to dedicated privileged roles, and require strong authentication and auditable approval for service-control actions.",
+          "Monitor service status and identity events together, and maintain a tested restoration procedure that prioritizes recovery of MFA-dependent access."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for identity and service-state event correlation",
+          "Microsoft Defender for Identity for identity security monitoring",
+          "Wazuh for service and security log monitoring"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P10",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Single Sign-On (SSO) Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "The path begins at Client / End-User Host, where a remote actor could use Web Session Cookie (T1550.004) at Single Sign-On (SSO) Service. It proceeds to Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) is modeled, and ends with Service Stop (T1489) at Multi-Factor Authentication (MFA) Service. If the service-stop impact occurs, MFA challenges could be unavailable and authentication-dependent enterprise access could be interrupted.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1550.004",
+          "T1069",
+          "T1489"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Use short-lived sessions, rapid revocation, and step-up authentication for sensitive identity changes initiated through Single Sign-On (SSO) Service.",
+          "Alert on group discovery followed by service-control activity, and restrict the ability to stop Multi-Factor Authentication (MFA) Service to a small, audited administrative role."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel for identity and service-control event correlation",
+          "Microsoft Defender for Endpoint for endpoint detection and response on Client / End-User Host",
+          "Zeek 9.0.2 for network security monitoring and traffic analysis"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      },
+      {
+        "path_id": "P11",
+        "phase_sequence": "Entry(Client / End-User Host)->In(Cloud Application API Gateway)->Through(Enterprise Token Introspection Service)->Through(Cloud Identity Provider (IdP))->Out(Multi-Factor Authentication (MFA) Service)",
+        "phase_validity": {
+          "has_entry": true,
+          "has_in": true,
+          "has_through": true,
+          "has_out": true,
+          "sequence_is_logical": true
+        },
+        "narrative": "A remote actor could enter from Client / End-User Host and use Application Access Token (T1550.001) at Cloud Application API Gateway. The path proceeds through Enterprise Token Introspection Service, where Steal Application Access Token (T1528) is modeled, and then to Cloud Identity Provider (IdP), where Permission Groups Discovery (T1069) is mapped. Service Stop (T1489) at Multi-Factor Authentication (MFA) Service is the final impact. The graph identifies scoped HTTPS API and OIDC authentication requests in related transitions. If the modeled service impact occurs, MFA-dependent authentication and associated enterprise operations could be interrupted.",
+        "critical_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "key_threat_ids": [
+          "T1550.001",
+          "T1528",
+          "T1069",
+          "T1489"
+        ],
+        "dominant_tactics": [
+          "Stealth",
+          "Credential Access",
+          "Discovery",
+          "Impact"
+        ],
+        "risk_score": 4,
+        "structural_plausibility": "medium",
+        "confidence": "medium",
+        "recommendations": [
+          "Restrict and audit privileged service-control permissions affecting Multi-Factor Authentication (MFA) Service, and require strong authentication and independent approval for stop actions.",
+          "Monitor scoped API and identity traffic for anomalous token use, group discovery, and service-control events, and test recovery procedures for MFA availability."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional for authorized API security assessment",
+          "Microsoft Sentinel for API, identity, and service-event correlation",
+          "Suricata 8.0.8 for network intrusion detection and protocol inspection"
+        ],
+        "rule_based_impact": {
+          "safety": "Negligible",
+          "financial": "Major",
+          "operational": "Severe",
+          "privacy": "Major"
+        },
+        "rule_based_impact_rating": "High",
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_asset_impact_score": 4,
+        "rule_based_feasibility": "medium",
+        "risk_level": "Critical",
+        "risk_scope": "Selected asset and reviewed path access mode",
+        "risk_source": "Documented path feasibility and original risk matrix"
+      }
+    ],
+    "common_attack_patterns": "The paths repeatedly begin at Client / End-User Host and cross the Enterprise Cloud Trust Boundary through Single Sign-On (SSO) Service or Cloud Application API Gateway. The SSO route uses Cloud Accounts (T1078.004) or Web Session Cookie (T1550.004), while the API route uses Application Access Token (T1550.001) and may pass through Enterprise Token Introspection Service. Both routes converge on Cloud Identity Provider (IdP), where Steal Application Access Token (T1528), Valid Accounts (T1078), or Permission Groups Discovery (T1069) are modeled. The supplied data flows identify enterprise sign-in requests, scoped HTTPS API requests, and OIDC authentication requests along the relevant transitions. The paths then converge on Multi-Factor Authentication (MFA) Service, with Endpoint Denial of Service (T1499), Account Access Removal (T1531), and Service Stop (T1489) representing distinct potential outcomes. This shared dependency means that an impact to the identity or MFA route could affect authentication across connected enterprise services; protect the boundary with narrowly scoped access, monitored identity changes, and tested service recovery.",
+    "systemic_weaknesses": [
+      "[INFERRED] The paths converge on Cloud Identity Provider (IdP) and Multi-Factor Authentication (MFA) Service, creating a shared dependency across the modeled scenarios. A security impact on either asset could therefore affect multiple authentication routes and dependent enterprise services.",
+      "[INFERRED] The modeled progression from identity access or discovery activity to Account Access Removal (T1531) or Service Stop (T1489) makes privileged identity and service-control actions a significant architectural concern. Separating those privileges and monitoring sensitive changes can limit the potential impact across authentication functions.",
+      "[INFERRED] Multiple paths traverse Cloud Application API Gateway and Enterprise Token Introspection Service before reaching Cloud Identity Provider (IdP). Because the data flows identify scoped HTTPS API and OIDC authentication requests, overly broad access across these transitions could extend a token-related incident toward shared identity and MFA services."
+    ]
+  },
+  "functional_level_analysis": {
+    "target_asset": "Multi-Factor Authentication (MFA) Service",
+    "analysis_methodology": "NIST SP 800-53-informed function-level enterprise IT security analysis — CVE-based component attack trees with SFOP impact rating",
+    "summary_narrative": "The functional scenarios cover P1 through P11 and the existing SSO/OIDC, scoped HTTPS API, token-introspection, identity-provider, and MFA challenge relationships. For P1–P5 and P9–P11, the MFA and identity HTTPS paths have conditional HTTP/2 availability exposures: CVE-2023-44487 concerns rapid stream resets; CVE-2023-39325 concerns handler work that can outlive reset requests; CVE-2024-28182 concerns unbounded CONTINUATION-frame processing and HPACK CPU consumption; and CVE-2022-41717 and CVE-2022-41723 concern HTTP/2 server memory growth and HPACK CPU consumption in Go net/http. These vulnerabilities have different implementation prerequisites but could impair the same request-processing functions when their affected libraries are used. P3–P5 and P8 also traverse the REST API gateway and token-introspection route. The mapped HAProxy request-smuggling CVEs, including CVE-2021-40346 and CVE-2023-25725, can undermine request parsing and gateway access-control decisions under their documented version conditions. Identity and session scenarios cover CVE-2020-10686, which can remove another user’s MFA device; CVE-2021-3827, which can bypass MFA through the Keycloak ECP binding; CVE-2022-3916, which can reuse session identifiers in the offline_access flow; and CVE-2023-0264, which can incorrectly authenticate OIDC requests and issue victim-associated session tokens. CVE-2022-1245 and CVE-2023-0091 concern token exchange authorization and revoked-token checking, respectively, and can weaken the identity and scope controls used by the reviewed API route. CVE-2021-4133 and CVE-2022-1466 concern unauthorized identity-account or realm changes, while CVE-2024-1722 concerns remote account lockout and CVE-2024-4629 concerns concurrent login attempts exceeding brute-force limits. These distinct effects can compromise authentication integrity, identity confidentiality, or service availability. Priorities are to patch affected components, enforce consistent authorization and MFA policy across protocol paths, constrain request and session resource use, and monitor sensitive identity, token, and service-state changes using applicable NIST SP 800-53 controls.",
+    "functional_scenarios": [
+      {
+        "scenario_id": "FS-001",
+        "source_enterprise_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1550.001",
+          "T1078",
+          "T1528",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Multi-Factor Authentication (MFA) Service HTTPS challenge-request processing availability",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Ubuntu 22.04 LTS; TOTP-based MFA; MFA Backend Service",
+          "interfaces": "HTTP/HTTPS MFA challenge request; TLS 1.2; OIDC authentication request; scoped HTTPS API request",
+          "asset_kind": "Authentication / IAM Service; Client-Server Service"
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2023-44487",
+            "affected_component": "HTTP/2 protocol",
+            "vulnerability_description": "HTTP/2 stream cancellation can allow a remote client to reset many streams rapidly, consuming server resources and disrupting service availability.",
+            "exploitation_in_attack": "If the HTTPS challenge endpoint negotiates HTTP/2 and uses an affected implementation, the remote actor can rapidly create and reset streams. The resulting request-processing load can delay or prevent challenge generation and verification, interrupting MFA-dependent sign-ins.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-39325",
+            "affected_component": "Go standard library net/http HTTP/2 server",
+            "vulnerability_description": "Rapid request creation and reset can allow in-flight handler goroutines to accumulate and consume excessive server resources.",
+            "exploitation_in_attack": "If an affected Go HTTP/2 server carries challenge requests, a remote client can repeatedly reset requests while handlers continue executing. Resource pressure can reduce the capacity to process legitimate requests and prevent completion of the MFA challenge flow.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2024-28182",
+            "affected_component": "nghttp2 HTTP/2 library before 1.61.0",
+            "vulnerability_description": "The library can continue reading unbounded CONTINUATION frames after a stream reset, causing excessive CPU use in HPACK decoding.",
+            "exploitation_in_attack": "If an affected nghttp2 implementation processes requests on the challenge route, a remote actor can submit excessive CONTINUATION frames and reset the stream. Repeated HPACK decoding can consume CPU needed to service MFA challenge requests.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Disrupt Multi-Factor Authentication (MFA) Service challenge availability and interrupt dependent enterprise sign-ins.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the existing HTTPS/OIDC or scoped HTTPS API request path from Client / End-User Host.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "If HTTP/2 and an affected implementation are present, exhaust request-processing resources through rapid stream resets or excessive CONTINUATION frames.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-44487",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S2a",
+                  "description": "Create and reset HTTP/2 requests while their server-side handler work remains active.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2023-39325",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 4,
+                    "knowledge_of_item": 0,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 9,
+                    "rating": "High"
+                  },
+                  "child_steps": []
+                },
+                {
+                  "step_id": "S2b",
+                  "description": "Cause excessive HPACK decoding with CONTINUATION frames after a stream reset.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2024-28182",
+                  "cwe_exploited": "",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 4,
+                    "knowledge_of_item": 0,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 9,
+                    "rating": "High"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S3",
+              "description": "Resource exhaustion impairs challenge handling, causing delays or failures for users and dependent sign-ins.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The service is expected to receive identity-provider challenge requests, validate TOTP responses, and return an authentication result. HTTP/2 request-processing exhaustion can delay or prevent challenge generation and verification. Users may experience stalled or failed sign-ins, and applications relying on the shared identity and MFA flow may deny new authenticated access.",
+        "attack_narrative": "The reviewed paths begin with cloud-account, web-session-cookie, or application-access-token activity at the SSO or API route, proceed through Cloud Identity Provider (IdP), and reach the MFA challenge function. CVE-2023-44487 describes remote HTTP/2 stream resets that consume server resources. CVE-2023-39325 describes a related Go net/http condition in which request handlers can remain active after clients reset requests, allowing work to accumulate. CVE-2024-28182 concerns excessive HPACK decoding when nghttp2 continues processing CONTINUATION frames after a reset. These are independent implementation-specific availability conditions; where the corresponding HTTP/2 implementation is used on the existing request route, they can reduce capacity for legitimate MFA challenges. The resulting challenge delay or failure affects authentication-dependent sign-ins.",
+        "damage_scenario": "Users may be unable to complete MFA challenges, preventing access to services that rely on the shared authentication flow. Sustained disruption can interrupt enterprise operations and require service restoration and incident response, with associated financial and operational consequences.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 9,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Severe",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-001: Preserve challenge availability by bounding per-client request rates, concurrent HTTP/2 streams, frame counts, and handler work.",
+          "CSR-002: Monitor challenge latency, error rates, worker saturation, and upstream identity-request volumes."
+        ],
+        "recommended_mitigations": [
+          "Patch implementations affected by CVE-2023-44487, CVE-2023-39325, and CVE-2024-28182, and enforce stream, frame, header, and handler-concurrency limits.",
+          "Apply NIST SP 800-53 SC-5 denial-of-service protection, SC-7 boundary protection, and SI-4 system monitoring to HTTPS/OIDC and MFA challenge interfaces.",
+          "Restrict API and identity traffic to required challenge endpoints and test MFA service recovery procedures."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The challenge interface is HTTPS with TLS 1.2; the listed HTTP/2 vulnerabilities are relevant when HTTP/2 is negotiated and the corresponding affected implementation handles that traffic.",
+          "Because the reviewed routes converge on the challenge flow, exhaustion of a component processing that flow can prevent users from completing MFA."
+        ],
+        "required_equipment": [
+          "Wireshark",
+          "Burp Suite Professional",
+          "Microsoft Sentinel"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 4,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "High",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-002",
+        "source_enterprise_path_ids": [
+          "P3",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T1550.001",
+          "T1078",
+          "T1528",
+          "T1069",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Network Service",
+        "affected_function_name": "Cloud Application API Gateway HTTPS request parsing and authorization enforcement",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Ubuntu 22.04 LTS; REST API Gateway",
+          "interfaces": "Scoped HTTPS API request; TLS 1.2",
+          "asset_kind": "Proxy / Gateway Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-444",
+              "name": "Inconsistent Interpretation of HTTP Requests ('HTTP Request/Response Smuggling')",
+              "exploited_in_step": "Ambiguous HTTP request parsing can cause gateway controls and an upstream component to interpret different request boundaries."
+            },
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "Request-smuggling effects can bypass gateway access-control rules where the affected parser and route configuration apply."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2021-40346",
+            "affected_component": "HAProxy HTTP request processing; versions 2.0 before 2.0.25, 2.2 before 2.2.17, and 2.3 before 2.3.14",
+            "vulnerability_description": "An integer overflow in htx_add_header can enable HTTP request smuggling and bypass configured HAProxy HTTP request ACLs.",
+            "exploitation_in_attack": "If HAProxy handles the scoped HTTPS API path on an affected release, a crafted request can exploit the header-length overflow so the gateway and upstream service disagree about request boundaries. The hidden or reinterpreted request may reach an existing protected API operation without the intended gateway ACL decision, compromising API authorization integrity.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-25725",
+            "affected_component": "HAProxy HTTP/1 request parser before 2.7.3; affected branches include 2.0 through 2.0.30, 2.2 through 2.2.28, 2.4 through 2.4.21, 2.5 through 2.5.11, and 2.6 through 2.6.8",
+            "vulnerability_description": "Acceptance of empty HTTP header field names can cause headers to disappear after parsing, enabling request smuggling and access-control bypass for HTTP/1 traffic.",
+            "exploitation_in_attack": "If the gateway processes HTTP/1 requests with an affected HAProxy parser, an attacker can craft headers that are truncated or interpreted differently by the gateway and its upstream. This can bypass configured request rules and alter which scoped API operation is processed, potentially extending the existing token path toward identity services.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Bypass Cloud Application API Gateway request authorization and alter the API request reaching the existing identity route.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the gateway through the modeled scoped HTTPS request using the existing application-token path.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Cause the gateway and upstream HTTP parser to disagree about request boundaries or header interpretation.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2021-40346",
+              "cwe_exploited": "CWE-444",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S2a",
+                  "description": "Use parser handling of empty HTTP header names to truncate or hide request headers.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2023-25725",
+                  "cwe_exploited": "CWE-444",
+                  "feasibility_scores": {
+                    "elapsed_time": 2,
+                    "specialist_expertise": 4,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 12,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S3",
+              "description": "The altered request reaches an existing upstream API route without the intended gateway authorization decision.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The gateway should parse each request consistently, enforce token scope and route authorization, and forward only permitted requests to Enterprise Token Introspection Service. Request smuggling can make the gateway and upstream interpret different request boundaries or headers, weakening the intended authorization decision and potentially exposing identity-related API operations to unauthorized requests.",
+        "attack_narrative": "The reviewed API paths begin with an Application Access Token at Cloud Application API Gateway and continue through Enterprise Token Introspection Service to Cloud Identity Provider (IdP). CVE-2021-40346 applies when HAProxy 2.0, 2.2, or 2.3 releases within the documented affected ranges process the request: integer overflow in htx_add_header can enable request smuggling that bypasses configured HTTP request ACLs. CVE-2023-25725 is a distinct HTTP/1 parser defect in affected HAProxy branches: empty header field names can cause headers to disappear after parsing, allowing a request to be interpreted differently by gateway and upstream. These vulnerabilities have separate parser conditions but overlapping potential effects on route and authorization integrity. A request that reaches an existing upstream API endpoint under a different interpretation can affect the token-validation stage already represented in P3–P5 and P8.",
+        "damage_scenario": "An authorization decision bypass can expose identity-related API operations or permit changes under a request context that the gateway should reject. Investigation may require token revocation, API policy review, and validation of identity-service activity, with operational and privacy consequences for affected accounts.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 12,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-021: Apply consistent request parsing and authorization at both the gateway and upstream API, including explicit audience and scope validation.",
+          "CSR-022: Reject malformed or ambiguous HTTP framing and log gateway decisions with the normalized request target and identity context."
+        ],
+        "recommended_mitigations": [
+          "Patch affected HAProxy releases for CVE-2021-40346 and CVE-2023-25725 and test request-parser behavior against the configured upstream protocol.",
+          "Apply NIST SP 800-53 AC-3 access enforcement, SC-7 boundary protection, and SI-4 monitoring to the scoped HTTPS API gateway.",
+          "Segment the gateway, token-introspection service, and IdP to required flows and alert on parser errors, ACL anomalies, and unexpected identity API requests."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "HAProxy CVEs are relevant to the Ubuntu REST API gateway only if HAProxy handles its HTTP traffic and an affected version and protocol condition are present.",
+          "The existing scoped HTTPS API relationship supports evaluating gateway request parsing; the scenario does not add a new route or downstream service."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Wireshark",
+          "Suricata 8.0.8"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-003",
+        "source_enterprise_path_ids": [
+          "P3",
+          "P4",
+          "P5",
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T1550.001",
+          "T1078",
+          "T1528",
+          "T1069",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Cloud Identity Provider (IdP) token-exchange target-client authorization",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Windows Server 2022; OIDC Identity Provider; Cloud Identity Platform",
+          "interfaces": "Scoped HTTPS API request; OIDC authentication request",
+          "asset_kind": "Authentication / IAM Service; Cloud Identity Platform",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "Token exchange can proceed without authorization for the requested target client."
+            },
+            {
+              "id": "CWE-863",
+              "name": "Incorrect Authorization",
+              "exploited_in_step": "A valid client token may receive access to a target client outside its intended authorization scope."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2022-1245",
+            "affected_component": "Keycloak token-exchange feature",
+            "vulnerability_description": "Missing authorization in token exchange can allow a client holding a valid access token to exchange it for a token for any target client by supplying that target client’s client_id.",
+            "exploitation_in_attack": "If the IdP uses an affected Keycloak token-exchange implementation, an attacker with a valid access token on the modeled API path can request exchange for a different target client by naming its client_id. The resulting token can expand access to services beyond the original client’s scope and compromise the intended client-to-resource authorization boundary.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-0091",
+            "affected_component": "Keycloak client-credential flow token-revocation checking",
+            "vulnerability_description": "The client-credential flow may fail to check whether a client token has been revoked, allowing access to or modification of potentially sensitive information.",
+            "exploitation_in_attack": "If the identity provider uses an affected Keycloak client-credential flow, a previously revoked client token may continue to be accepted. In the reviewed token-introspection and IdP route, acceptance of stale token state can preserve access to identity-related resources after revocation and weaken the integrity of authorization decisions.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Use a valid or revoked application token to obtain unauthorized target-client access through the identity provider.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Present an application access token through the existing API gateway and token-introspection route.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exchange the valid token for a token targeting a client outside the original authorization scope.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2022-1245",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use a revoked client token that remains accepted by the affected client-credential flow.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-0091",
+              "cwe_exploited": "CWE-863",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "The identity provider accepts the expanded or stale token authorization state for an existing identity-related operation.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The IdP should constrain token exchange to authorized target clients and reject revoked credentials. CVE-2022-1245 can expand the resources available to a valid client token, while CVE-2023-0091 can preserve acceptance of revoked client credentials. Either condition can undermine the intended authorization state used by the API and identity route.",
+        "attack_narrative": "The reviewed API paths carry Application Access Token activity through Cloud Application API Gateway and Enterprise Token Introspection Service to Cloud Identity Provider (IdP). CVE-2022-1245 concerns token exchange authorization: a valid client token can be exchanged for a token targeting another client by specifying its client_id if the affected Keycloak feature is present. CVE-2023-0091 concerns the separate client-credential revocation check; a revoked token may remain accepted in the affected flow. These are independent authorization failures rather than a required exploit chain. The first can broaden token audience, while the second can preserve stale access. Both can weaken identity-resource authorization along the existing route.",
+        "damage_scenario": "Unauthorized target-client access or continued use of revoked client credentials can expose identity-linked information and permit unauthorized operations. The organization may need to revoke client credentials, review token audiences and service access, and restore appropriate authorization boundaries.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 12,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-023: Authorize each token exchange against an explicit client-to-target-client policy and validate token audience, scope, expiry, and revocation state.",
+          "CSR-024: Revoke dependent sessions and client credentials promptly when authorization state changes."
+        ],
+        "recommended_mitigations": [
+          "Patch affected Keycloak token-exchange and revocation logic associated with CVE-2022-1245 and CVE-2023-0091.",
+          "Apply NIST SP 800-53 AC-3 access enforcement, AC-6 least privilege, IA-5 authenticator management, and AU-6 audit review to client-token use.",
+          "Monitor token-exchange requests, target-client changes, and use of revoked client credentials across gateway, introspection, and IdP logs."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The API path explicitly uses application access tokens and token introspection, making token-exchange and client-token revocation controls functionally relevant if Keycloak provides the IdP.",
+          "The CVEs describe separate authorization weaknesses; their effects can independently expand or prolong token access."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Microsoft Sentinel",
+          "Wireshark"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-004",
+        "source_enterprise_path_ids": [
+          "P2",
+          "P4",
+          "P7",
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T1550.004",
+          "T1550.001",
+          "T1528",
+          "T1069",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Single Sign-On (SSO) Service OIDC redirect validation and access-token delivery",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Windows Server 2022; OIDC-based SSO",
+          "interfaces": "HTTP/HTTPS enterprise sign-in request; OIDC authentication request",
+          "asset_kind": "Authentication / IAM Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-601",
+              "name": "URL Redirection to Untrusted Site ('Open Redirect')",
+              "exploited_in_step": "Redirect validation bypass can send authentication artifacts to an attacker-controlled destination."
+            },
+            {
+              "id": "CWE-302",
+              "name": "Authentication Bypass by Assumed-Immutable Data",
+              "exploited_in_step": "A request-supplied redirect target may be trusted without sufficient validation."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2023-6291",
+            "affected_component": "Keycloak redirect_uri validation logic",
+            "vulnerability_description": "A redirect validation flaw can bypass otherwise allowed hosts and lead to access-token theft and user impersonation.",
+            "exploitation_in_attack": "If an affected Keycloak release handles the SSO redirect, an attacker can craft an authorization request whose redirect_uri bypasses the allowed-host check. When the authentication response sends authorization material to the untrusted destination, the attacker can capture and reuse it in the existing token path.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2023-6927",
+            "affected_component": "Keycloak JARM redirect handling with wildcard Valid Redirect URIs and form_post.jwt response mode",
+            "vulnerability_description": "Under the documented wildcard redirect and JARM form_post.jwt conditions, authorization codes or tokens can be stolen through redirect handling.",
+            "exploitation_in_attack": "If the SSO client uses a wildcard Valid Redirect URI and form_post.jwt, a crafted authentication redirect can cause authorization material to be sent to an attacker-controlled destination. The captured token can then support the modeled T1550.004 or T1550.001 credential-use stage.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Capture an SSO-issued authorization token and use it to impersonate an enterprise identity.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the OIDC sign-in flow through the reviewed web-session-cookie or application-token path.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exploit redirect-host validation to deliver an authorization token to an untrusted destination.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2023-6291",
+              "cwe_exploited": "CWE-601",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": [
+                {
+                  "step_id": "S2a",
+                  "description": "Use a wildcard redirect and form_post.jwt response mode to obtain authorization material through the affected JARM redirect behavior.",
+                  "logical_operator": "OR",
+                  "cve_exploited": "CVE-2023-6927",
+                  "cwe_exploited": "CWE-601",
+                  "feasibility_scores": {
+                    "elapsed_time": 1,
+                    "specialist_expertise": 4,
+                    "knowledge_of_item": 3,
+                    "window_of_opportunity": 4,
+                    "equipment": 0,
+                    "total": 12,
+                    "rating": "Medium"
+                  },
+                  "child_steps": []
+                }
+              ]
+            },
+            {
+              "step_id": "S3",
+              "description": "Replay captured authorization material in the existing identity route, compromising confidentiality of the associated session.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The SSO redirect function should deliver authorization responses only to validated client destinations. A redirect-validation bypass can expose an authorization code or token to an unintended host, permitting reuse of the associated identity session and requiring token revocation or user reauthentication.",
+        "attack_narrative": "The reviewed paths start with a web session cookie or application access token at SSO or the API route and proceed to Cloud Identity Provider (IdP). CVE-2023-6291 concerns Keycloak redirect_uri host validation; on an affected release, a crafted redirect can bypass allowed-host validation and expose a token. CVE-2023-6927 is a distinct conditional JARM redirect weakness requiring wildcard Valid Redirect URIs and form_post.jwt, under which authorization codes or tokens may be stolen. Either vulnerability can expose authentication material that is subsequently replayed through the existing token route, but their configuration prerequisites differ.",
+        "damage_scenario": "Exposure of an SSO authorization token can permit unauthorized use of the associated identity and expose account-linked information. Responders may need to revoke tokens and sessions, investigate access, and restore trust in authentication records.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 12,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-007: Validate redirect destinations against exact registered origins and reject wildcard redirect policies for privileged identity clients.",
+          "CSR-008: Bind authorization codes and tokens to the intended client, redirect URI, state, nonce, and audience, and support rapid token revocation."
+        ],
+        "recommended_mitigations": [
+          "Patch affected Keycloak redirect handling for CVE-2023-6291 and CVE-2023-6927 and remove wildcard redirect configurations where not essential.",
+          "Apply NIST SP 800-53 AC-3, SC-23, and SI-4 to OIDC redirects, token issuance, and session monitoring.",
+          "Alert on redirects to unregistered origins and correlate authorization-code or token use with the initiating sign-in session."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The SSO service is described as OIDC-based, making Keycloak redirect defects relevant if the affected Keycloak behavior and redirect conditions are present.",
+          "Captured authentication material can be used in the existing token-use paths without adding a new communication relationship."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Microsoft Sentinel",
+          "Wireshark"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-005",
+        "source_enterprise_path_ids": [
+          "P6",
+          "P7",
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1550.001",
+          "T1528",
+          "T1069",
+          "T1531"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Multi-Factor Authentication (MFA) Service user-to-device association and device-removal authorization",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Ubuntu 22.04 LTS; TOTP-based MFA; MFA Backend Service; OIDC Identity Provider",
+          "interfaces": "OIDC authentication request; HTTP/HTTPS MFA challenge request",
+          "asset_kind": "Authentication / IAM Service; Client-Server Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "An authorization flaw in device-removal functionality can permit changes to another user’s MFA device association."
+            },
+            {
+              "id": "CWE-863",
+              "name": "Incorrect Authorization",
+              "exploited_in_step": "A device-removal operation can be applied to a credential identifier outside the authenticated user’s account."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2020-10686",
+            "affected_component": "Keycloak remove-devices form; Keycloak 8.0.2 and 9.0.0",
+            "vulnerability_description": "An authorization flaw allows a user to submit different credential IDs through the remove-devices form and potentially remove MFA devices belonging to other users.",
+            "exploitation_in_attack": "If the identity service uses Keycloak 8.0.2 or 9.0.0 and exposes the affected flow, an authenticated user can submit another user’s credential identifier in a removal request. Successful exploitation changes that user’s stored factor association and can prevent legitimate MFA authentication.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Remove another user’s MFA device association and alter the expected authentication state.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Obtain the modeled SSO or API-path account or token access and reach the identity service.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Use the affected Keycloak device-removal flow to submit a credential identifier associated with another user.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2020-10686",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "The identity service removes the other user’s factor association, disrupting their ability to complete expected MFA authentication.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-863",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "MFA enrollment and device removal should restrict factor changes to the account owner or an authorized administrator. Removing another user’s factor association changes the stored user-device relationship and can lock the user out of MFA-dependent sign-ins or require account recovery.",
+        "attack_narrative": "The reviewed SSO and API paths include identity-provider permission discovery and the mapped T1531 access-removal outcome. CVE-2020-10686 affects the Keycloak remove-devices form in releases 8.0.2 and 9.0.0: an authenticated user can submit a different credential ID and potentially remove another user’s MFA device. The mapped account and token threats provide the path’s prerequisite identity access; group discovery may help select an account, while the vulnerability supplies the device-removal authorization failure. Successful exploitation changes the targeted user’s factor state and can interrupt authentication.",
+        "damage_scenario": "Unauthorized removal of a user’s MFA device can block access to authentication-dependent services until the factor is re-enrolled or the account is recovered. Repeated changes can increase recovery workload, interrupt business operations, and expose affected users to account-security risk.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 9,
+        "safety_impact": "Negligible",
+        "financial_impact": "Moderate",
+        "operational_impact": "Major",
+        "privacy_impact": "Moderate",
+        "cybersecurity_requirements": [
+          "CSR-003: Enforce account ownership and role-based authorization for every MFA device enrollment, replacement, and removal operation.",
+          "CSR-004: Require step-up authentication and auditable approval for administrators changing another user’s factor association."
+        ],
+        "recommended_mitigations": [
+          "Patch the affected Keycloak releases and correct device-removal authorization associated with CVE-2020-10686 and CWE-862/CWE-863.",
+          "Apply NIST SP 800-53 AC-2, AC-6, IA-2, AU-2, and AU-12 to factor lifecycle operations.",
+          "Alert on device removals targeting an account different from the authenticated principal and retain tamper-resistant change records."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The MFA asset is described as TOTP-based, while CVE-2020-10686 concerns Keycloak credential-device removal; the vulnerability can affect the function when the affected Keycloak flow is used.",
+          "Removing a factor association changes identity-provider authentication state and can interrupt authentication even while the backend remains available."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Microsoft Sentinel",
+          "Keycloak"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-006",
+        "source_enterprise_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1550.001",
+          "T1078",
+          "T1528",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Cloud Identity Provider (IdP) alternate ECP authentication-flow enforcement",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Windows Server 2022; OIDC Identity Provider",
+          "interfaces": "OIDC authentication request; HTTP/HTTPS identity authentication",
+          "asset_kind": "Authentication / IAM Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-288",
+              "name": "Authentication Bypass Using an Alternate Path or Channel",
+              "exploited_in_step": "An alternate ECP binding can bypass the expected MFA authentication flow."
+            },
+            {
+              "id": "CWE-287",
+              "name": "Improper Authentication",
+              "exploited_in_step": "The alternate authentication flow can accept credentials without applying the required MFA check."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2021-3827",
+            "affected_component": "Keycloak ECP binding authentication flow",
+            "vulnerability_description": "The default ECP binding flow can bypass other authentication flows; a SOAP AuthnRequest with an Authorization header containing the user’s credentials can bypass MFA.",
+            "exploitation_in_attack": "If the IdP uses an affected Keycloak implementation with the vulnerable ECP binding enabled, an attacker possessing the user’s credentials can submit the documented SOAP AuthnRequest and Authorization header. The alternate binding can bypass the normal MFA flow and cause the IdP to accept authentication state without the expected factor verification.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Obtain an identity-provider authentication result without the expected MFA factor verification.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the identity service through the reviewed SSO or application-token path and obtain the user credentials required by the vulnerable flow.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 13,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Submit a SOAP AuthnRequest and Authorization header through the affected ECP binding.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2021-3827",
+              "cwe_exploited": "CWE-288",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 13,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "The alternate flow returns authentication state without completing the expected MFA challenge.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-287",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 13,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The IdP should apply the configured authentication policy, including MFA, to every enabled sign-in binding. The vulnerable ECP route can return authenticated state without the expected factor check, making authentication decisions inconsistent across protocol flows and weakening MFA integrity.",
+        "attack_narrative": "The reviewed paths traverse Cloud Identity Provider (IdP) after SSO or token access and proceed to the MFA challenge flow. CVE-2021-3827 concerns Keycloak’s ECP binding: an attacker with the user’s credentials can send a SOAP AuthnRequest and Authorization header through the vulnerable default flow, bypassing other authentication flows. This is conditional on the affected Keycloak behavior and ECP binding being enabled. The alternate path can therefore produce an authentication result without the factor verification expected by the normal flow.",
+        "damage_scenario": "An authentication decision accepted without the required second factor can permit unauthorized account access and expose account-linked information. Response may require session revocation, access review, and resetting or re-enrolling affected authenticators.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 13,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-015: Apply one consistent MFA policy to every enabled identity-provider protocol binding and reject flows that do not satisfy it.",
+          "CSR-016: Require strong credential protection, protocol-specific allowlisting, and monitoring of ECP and SOAP authentication requests."
+        ],
+        "recommended_mitigations": [
+          "Patch the Keycloak authentication-flow issue associated with CVE-2021-3827 and disable unused ECP bindings.",
+          "Apply NIST SP 800-53 IA-2, IA-5, AC-3, and SC-23 to authentication-policy enforcement and session integrity.",
+          "Alert on SOAP AuthnRequest traffic and sessions established without the expected MFA challenge."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The IdP is documented as OIDC-based; CVE-2021-3827 is relevant when Keycloak is used and its affected ECP binding is enabled.",
+          "The vulnerability requires user credentials, which provide a prerequisite for the alternate authentication event in this path."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Wireshark",
+          "Microsoft Sentinel"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-007",
+        "source_enterprise_path_ids": [
+          "P2",
+          "P7"
+        ],
+        "source_threat_ids": [
+          "T1550.004",
+          "T1069",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Cloud Identity Provider (IdP) session identifier continuity during OIDC reauthentication",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Windows Server 2022; OIDC Identity Provider",
+          "interfaces": "OIDC authentication request; HTTP/HTTPS enterprise sign-in request",
+          "asset_kind": "Authentication / IAM Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-384",
+              "name": "Session Fixation",
+              "exploited_in_step": "Reusing a session identifier across authentication boundaries can attach a victim’s authenticated session to attacker-controlled state."
+            },
+            {
+              "id": "CWE-613",
+              "name": "Insufficient Session Expiration",
+              "exploited_in_step": "A retained offline session can remain usable across the relevant authentication transition."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2022-3916",
+            "affected_component": "Keycloak offline_access session handling",
+            "vulnerability_description": "Insufficient root-session validation and reuse of session identifiers across root and user authentication sessions can let an attacker resolve a prior user session and obtain a refresh token for that user.",
+            "exploitation_in_attack": "If Keycloak uses the affected offline_access behavior, an attacker with access to retained session state on a shared computer can resolve the prior user’s session and obtain a refresh token. The token can be reused through the existing SSO and IdP route, exposing the identity context associated with the previous user.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Reuse a victim’s identity-provider session state and obtain a victim-associated refresh token.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the modeled SSO session route and access retained session state on a shared computer.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-613",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Exploit session-identifier reuse and missing root-session validation in the affected offline_access flow.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2022-3916",
+              "cwe_exploited": "CWE-384",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use the resulting refresh token as identity session state in the existing authentication route.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 3,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 12,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The IdP should establish a fresh authenticated session and prevent a prior user’s session identifier or refresh-token state from being associated with another user context. Reused session state can make subsequent authentication resolve to the previous user, exposing that user’s identity session and compromising the integrity of MFA-dependent access.",
+        "attack_narrative": "The reviewed paths include Web Session Cookie activity at Single Sign-On (SSO) Service and OIDC requests to Cloud Identity Provider (IdP). CVE-2022-3916 affects Keycloak offline_access handling: insufficient root-session validation and reused session identifiers can allow an attacker to resolve a session attached to a previously authenticated user and obtain a refresh token. This is relevant when the affected flow is used and retained session state is accessible, as can occur on a shared computer where cookies remain. Reuse of that token through the existing route can expose the victim’s identity context.",
+        "damage_scenario": "A victim-associated refresh token can expose account-linked information and permit unauthorized use of identity sessions. Responders may need to revoke refresh tokens and active sessions, investigate sign-ins, and restore affected account access.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 12,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-009: Rotate session identifiers at authentication boundaries and bind offline refresh tokens to validated root-session and user-session state.",
+          "CSR-010: Expire and revoke sessions on logout and require reauthentication when session lineage or subject binding changes."
+        ],
+        "recommended_mitigations": [
+          "Patch the Keycloak offline_access session-handling defect associated with CVE-2022-3916 and constrain offline-token and session lifetimes.",
+          "Apply NIST SP 800-53 AC-12 session termination, SC-23 session authenticity, and IA-5 authenticator management to session creation and refresh.",
+          "Monitor concurrent or anomalous refresh-token use and provide rapid session revocation for shared-device incidents."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The session-fixation CVE is relevant to the reviewed web-session-cookie and OIDC route when the affected Keycloak offline_access behavior is in use.",
+          "Session identifier reuse can compromise the identity context used by the existing MFA-dependent authentication flow."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel",
+          "Burp Suite Professional",
+          "Microsoft Defender for Endpoint"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 3,
+        "risk_level": "High",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-008",
+        "source_enterprise_path_ids": [
+          "P6",
+          "P7",
+          "P8"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1550.001",
+          "T1528",
+          "T1069",
+          "T1531"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Cloud Identity Provider (IdP) administrative user creation and realm membership authorization",
+        "cybersecurity_goal": "Integrity",
+        "component_details_used": {
+          "software": "Windows Server 2022; OIDC Identity Provider",
+          "interfaces": "OIDC authentication request; identity-provider administrative functions",
+          "asset_kind": "Authentication / IAM Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "Administrative user or realm operations can proceed without the required privilege check."
+            },
+            {
+              "id": "CWE-863",
+              "name": "Incorrect Authorization",
+              "exploited_in_step": "A user with limited identity privileges can receive administrative operation rights beyond the intended scope."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2021-4133",
+            "affected_component": "Keycloak administrative REST API; versions 12.0.0 through before 15.1.1",
+            "vulnerability_description": "An authenticated user can create default user accounts through the administrative REST API even when new user registration is disabled.",
+            "exploitation_in_attack": "If the IdP uses an affected Keycloak release and exposes the vulnerable administrative REST API operation, an authenticated attacker can create a default account despite disabled registration. The added identity changes the account population and can become a further access foothold according to its assigned permissions.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          },
+          {
+            "cve_id": "CVE-2022-1466",
+            "affected_component": "Red Hat Single Sign-On master realm authorization; RH-SSO 7.5.0.GA",
+            "vulnerability_description": "Improper authorization can allow users without the required permission to add users to the master realm.",
+            "exploitation_in_attack": "If the identity service uses the affected RH-SSO release, an authenticated actor may add a user to the master realm without the required permission. This changes privileged identity membership and can support MFA-related administration if the resulting account has the corresponding role.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Create or add an unauthorized identity account and use resulting privileges to alter MFA-related access.",
+          "logical_structure": "OR",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Obtain the existing account or token access represented in the reviewed SSO or API path.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Create a default user through the administrative REST API despite disabled registration.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2021-4133",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Add a user to the master realm without the required permission.",
+              "logical_operator": "OR",
+              "cve_exploited": "CVE-2022-1466",
+              "cwe_exploited": "CWE-863",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S4",
+              "description": "Use resulting authorized identity-administration access to perform the modeled MFA-related account-access change.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "Identity administration should permit account creation and realm-membership changes only to explicitly authorized roles. The mapped authorization defects can change the user population or privileged realm membership. Where resulting identities hold MFA-administration privileges, the existing access-removal outcome can disrupt authentication or service administration.",
+        "attack_narrative": "The reviewed paths include SSO or application-token access, identity permission-group discovery, and the mapped account-access-removal outcome. CVE-2021-4133 affects the Keycloak administrative REST API in versions 12.0.0 through before 15.1.1 and can allow an authenticated user to create default accounts despite disabled registration. CVE-2022-1466 affects RH-SSO 7.5.0.GA master-realm authorization and can permit unauthorized realm membership. These are separate authorization weaknesses; each can alter identity state, while subsequent MFA impact depends on the account’s assigned permissions. Group discovery can inform account selection but is not itself an authorization grant.",
+        "damage_scenario": "Unauthorized identity accounts or realm membership can undermine privileged-access control and enable changes to user authentication access. Remediation may require disabling accounts, reviewing realm membership and role assignments, and restoring affected MFA access.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 9,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-013: Enforce role- and realm-scoped authorization on user creation, realm membership, and MFA administration.",
+          "CSR-014: Separate identity discovery, user lifecycle, and MFA service-control permissions across independently approved roles."
+        ],
+        "recommended_mitigations": [
+          "Patch affected Keycloak and RH-SSO releases associated with CVE-2021-4133 and CVE-2022-1466 and review administrative REST API authorization.",
+          "Apply NIST SP 800-53 AC-2, AC-5, AC-6, AU-12, and SI-4 to identity administration and sensitive access changes.",
+          "Alert on user creation, master-realm membership changes, and MFA-related access changes, correlating them with preceding group discovery."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "These CVEs affect Keycloak or RH-SSO identity administration and are relevant to Cloud Identity Provider (IdP) when the corresponding product and affected release are used.",
+          "The paths do not specify exact identity roles, so the MFA consequence follows when an unauthorized account receives privileges over MFA administration."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel",
+          "BloodHound CE",
+          "Burp Suite Professional"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-009",
+        "source_enterprise_path_ids": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1550.001",
+          "T1078",
+          "T1528",
+          "T1499"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Cloud Identity Provider (IdP) login-attempt throttling and brute-force protection",
+        "cybersecurity_goal": "Confidentiality",
+        "component_details_used": {
+          "software": "Windows Server 2022; OIDC Identity Provider",
+          "interfaces": "OIDC authentication request; HTTP/HTTPS enterprise sign-in request",
+          "asset_kind": "Authentication / IAM Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-837",
+              "name": "Improper Enforcement of a Single, Unique Action",
+              "exploited_in_step": "Concurrent login requests can exceed intended failed-attempt limits before the lockout state is updated."
+            },
+            {
+              "id": "CWE-799",
+              "name": "Improper Control of Interaction Frequency",
+              "exploited_in_step": "Insufficient attempt controls can permit excessive credential guesses."
+            }
+          ]
+        },
+        "cve_refs": [
+          {
+            "cve_id": "CVE-2024-4629",
+            "affected_component": "Red Hat Build of Keycloak login-attempt brute-force protection",
+            "vulnerability_description": "A timing flaw permits concurrent login requests to exceed configured failed-attempt limits before account lockout is applied, increasing password-guessing opportunities.",
+            "exploitation_in_attack": "If the IdP uses an affected Keycloak release, an attacker can issue parallel login attempts so requests pass the lockout check before failed-attempt state is updated. Additional guesses can increase the chance of obtaining valid account credentials for use in the existing identity path.",
+            "cvss_severity": "-",
+            "cvss_score": "-",
+            "source": "local CWE/CVE library"
+          }
+        ],
+        "attack_tree": {
+          "root_goal": "Increase credential-guessing opportunities against Cloud Identity Provider (IdP) accounts and obtain valid authentication.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Reach the remote identity sign-in interface through the reviewed SSO or API route.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Send concurrent login attempts to exceed the effective failed-attempt threshold before lockout state is applied.",
+              "logical_operator": "AND",
+              "cve_exploited": "CVE-2024-4629",
+              "cwe_exploited": "CWE-837",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Use any successfully guessed account credentials in the existing identity route.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-799",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The login-protection function should enforce failed-attempt thresholds before accepting further guesses. A timing race can allow concurrent attempts to exceed the intended limit, increasing the likelihood that an attacker obtains valid credentials and weakening the confidentiality of account authentication information.",
+        "attack_narrative": "The reviewed paths provide remote access to the SSO or API route and then reach Cloud Identity Provider (IdP), where valid-account and token-related activity is modeled. CVE-2024-4629 affects Keycloak brute-force protection: parallel login requests can exceed configured failed-attempt limits before account-lockout state is updated. If the affected Keycloak release is used, the attacker can make more password guesses than the control intends. A successfully obtained credential can then be used at the existing identity stage; the scenario concerns credential protection and does not treat a password guess alone as successful MFA.",
+        "damage_scenario": "Compromised credentials can expose account information and create unauthorized authentication sessions. The organization may need to reset credentials, revoke sessions, investigate access, and support affected users.",
+        "overall_feasibility_rating": "High",
+        "overall_feasibility_score": 9,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Major",
+        "privacy_impact": "Major",
+        "cybersecurity_requirements": [
+          "CSR-011: Apply atomic, account-centered throttling and lockout decisions to concurrent authentication attempts.",
+          "CSR-012: Detect distributed or parallel login failures and require risk-based step-up authentication before issuing identity sessions."
+        ],
+        "recommended_mitigations": [
+          "Patch the Keycloak timing defect associated with CVE-2024-4629 and enforce request limits that remain effective under concurrent attempts.",
+          "Apply NIST SP 800-53 AC-7, IA-2, and AU-6 to unsuccessful login attempts, multifactor authentication, and audit review.",
+          "Correlate failed-login bursts with token issuance and MFA challenge telemetry and alert on threshold anomalies."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The vulnerability is relevant to the identity login function when an affected Keycloak release provides the IdP.",
+          "The mapped valid-account and token threats make sign-in protection functionally relevant, while the MFA service remains a separate authentication dependency."
+        ],
+        "required_equipment": [
+          "Burp Suite Professional",
+          "Microsoft Sentinel",
+          "Nmap 7.94"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 3,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "Medium",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      },
+      {
+        "scenario_id": "FS-010",
+        "source_enterprise_path_ids": [
+          "P9",
+          "P10",
+          "P11"
+        ],
+        "source_threat_ids": [
+          "T1078.004",
+          "T1550.004",
+          "T1550.001",
+          "T1078",
+          "T1528",
+          "T1069",
+          "T1489"
+        ],
+        "source_assets": [
+          "Client / End-User Host",
+          "Single Sign-On (SSO) Service",
+          "Cloud Application API Gateway",
+          "Enterprise Token Introspection Service",
+          "Cloud Identity Provider (IdP)",
+          "Multi-Factor Authentication (MFA) Service"
+        ],
+        "is_novel_finding": false,
+        "novel_finding_description": "",
+        "affected_function_category": "Identity and Access",
+        "affected_function_name": "Multi-Factor Authentication (MFA) Service privileged service-control and restart function",
+        "cybersecurity_goal": "Availability",
+        "component_details_used": {
+          "software": "Ubuntu 22.04 LTS; MFA Backend Service; TOTP-based MFA",
+          "interfaces": "HTTP/HTTPS MFA challenge request; service-control function",
+          "asset_kind": "Client-Server Service; Authentication / IAM Service",
+          "cwe_refs": [
+            {
+              "id": "CWE-269",
+              "name": "Improper Privilege Management",
+              "exploited_in_step": "Excessive service-control privilege can permit unauthorized stopping of the MFA backend."
+            },
+            {
+              "id": "CWE-862",
+              "name": "Missing Authorization",
+              "exploited_in_step": "A service-stop action can proceed without the required administrative authorization."
+            }
+          ]
+        },
+        "cve_refs": [],
+        "attack_tree": {
+          "root_goal": "Stop Multi-Factor Authentication (MFA) Service and disrupt authentication-dependent enterprise access.",
+          "logical_structure": "AND",
+          "sub_steps": [
+            {
+              "step_id": "S1",
+              "description": "Obtain the account, session, or application-token access represented in the reviewed SSO or API path.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "",
+              "feasibility_scores": {
+                "elapsed_time": 1,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 9,
+                "rating": "High"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S2",
+              "description": "Use or obtain service-control authority sufficient to stop the MFA backend.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-269",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            },
+            {
+              "step_id": "S3",
+              "description": "Stop the MFA service so challenge generation and verification are unavailable to dependent sign-ins.",
+              "logical_operator": "AND",
+              "cve_exploited": "",
+              "cwe_exploited": "CWE-862",
+              "feasibility_scores": {
+                "elapsed_time": 2,
+                "specialist_expertise": 4,
+                "knowledge_of_item": 0,
+                "window_of_opportunity": 4,
+                "equipment": 0,
+                "total": 10,
+                "rating": "Medium"
+              },
+              "child_steps": []
+            }
+          ]
+        },
+        "functional_impact": "The MFA service should remain available to generate challenges and verify TOTP responses. A successful service-stop action makes these functions unavailable, causing MFA-dependent sign-ins to fail until the service is restored. Operators may also lose access to MFA-protected administrative workflows needed for recovery.",
+        "attack_narrative": "P9, P10, and P11 progress from cloud-account, web-session-cookie, or application-token activity through Cloud Identity Provider (IdP) and end with the mapped T1489 Service Stop at Multi-Factor Authentication (MFA) Service. The target is a TOTP-based MFA backend. If the actor obtains an identity with service-control authority, or can use a compromised privileged session to invoke that authority, stopping the backend removes challenge availability. The mapped CWE-269 and CWE-862 concerns support the privilege and authorization prerequisites for this service-control event.",
+        "damage_scenario": "Stopping the MFA backend can prevent users from completing MFA-dependent sign-ins and interrupt authentication-dependent enterprise operations. Recovery can require privileged administrative access, service restoration, and validation of the authentication flow.",
+        "overall_feasibility_rating": "Medium",
+        "overall_feasibility_score": 10,
+        "safety_impact": "Negligible",
+        "financial_impact": "Major",
+        "operational_impact": "Severe",
+        "privacy_impact": "Negligible",
+        "cybersecurity_requirements": [
+          "CSR-019: Restrict MFA service-stop and restart permissions to dedicated, least-privilege administrative roles protected by strong authentication.",
+          "CSR-020: Require independently approved, logged service-control changes and maintain recovery access that does not depend on the affected MFA instance."
+        ],
+        "recommended_mitigations": [
+          "Apply NIST SP 800-53 AC-6, AC-5, CM-3, AU-2, AU-12, and CP-10 to MFA service control, change authorization, audit, and recovery.",
+          "Separate service-control credentials from routine SSO and API identities, alert on service-state changes, and test restoration procedures.",
+          "Correlate identity, token, and service-health events to detect privileged sessions followed by an MFA service stop."
+        ],
+        "confidence": "medium",
+        "inferences_made": [
+          "The mapped T1489 outcome and the documented MFA challenge function support an availability consequence when the service is stopped.",
+          "The service-stop action requires service-control authority, so the effect depends on the privileges obtained along the existing path."
+        ],
+        "required_equipment": [
+          "Microsoft Sentinel",
+          "Wazuh",
+          "Microsoft Defender for Identity"
+        ],
+        "asset_grade": "Critical Asset (UKC Out)",
+        "scenario_impact_score": 4,
+        "rule_based_ukc_phases": [
+          "In",
+          "Out",
+          "Through"
+        ],
+        "rule_based_impact_rating": "High",
+        "risk_score": 4,
+        "risk_level": "Critical",
+        "risk_scope": "Functional scenario and selected asset UKC grade",
+        "risk_source": "Scenario SFOP and overall feasibility with the original risk matrix"
+      }
+    ],
+    "priority_threat_ids": [
+      "T1499",
+      "T1489",
+      "T1531",
+      "T1528",
+      "T1550.001",
+      "T1550.004",
+      "T1078",
+      "T1078.004",
+      "T1069"
+    ]
+  },
+  "target_asset": "Multi-Factor Authentication (MFA) Service",
+  "attack_mode": "remote",
+  "boundary_name": "Enterprise Cloud Trust Boundary",
+  "additional_info_used": null,
+  "backend_json_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_19-41-59\\_ag_tmp_web.json",
+  "tm7_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\web_output\\2026-12-15_19-41-59\\Enterprise.tm7",
+  "asset_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\asset_to_threats_enterprise.json",
+  "threat_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\threat_to_tactic_enterprise.json",
+  "attack_vector_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\attack_vector_feasibility_enterprise.json",
+  "impact_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\impact_map_enterprise.json",
+  "dependency_map_path": "C:\\Users\\new\\Desktop\\ThreatCraft2.0-main\\ThreatCraft2.0-main\\code\\backend\\threat_library\\enterprise\\dependency_enterprise.json"
+}
