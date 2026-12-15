@@ -1,0 +1,168 @@
+{
+  "domain": "enterprise",
+  "status": "complete",
+  "node_count": 21,
+  "flow_count": 39,
+  "findings": [
+    {
+      "flow_id": "a0d2fd77-9e22-54c6-b0f4-542a8bc991df",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "a0d2fd77-9e22-54c6-b0f4-542a8bc991df",
+      "code": "boundary_authorization_undocumented",
+      "source_boundaries": [],
+      "target_boundaries": [
+        "2d6dee09-cfec-5b00-9f49-be1677ce2ab5"
+      ]
+    },
+    {
+      "flow_id": "b0a992b2-6315-5fd7-929d-e64c40b6b0ae",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "11c7add5-cf94-533f-ba0e-b113cca1c659",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "1e252f32-bc1a-50a4-9732-95b3d9b2fc3a",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "2a4c0009-be93-58fe-b1d1-c87e7fbb434e",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "b0615b99-2fdb-5b68-8910-94782460e0d9",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "b0615b99-2fdb-5b68-8910-94782460e0d9",
+      "code": "boundary_authorization_undocumented",
+      "source_boundaries": [
+        "2d6dee09-cfec-5b00-9f49-be1677ce2ab5"
+      ],
+      "target_boundaries": []
+    },
+    {
+      "flow_id": "284deb74-521c-584d-a306-09635fc2d1ec",
+      "code": "boundary_authorization_undocumented",
+      "source_boundaries": [],
+      "target_boundaries": [
+        "2d6dee09-cfec-5b00-9f49-be1677ce2ab5"
+      ]
+    },
+    {
+      "flow_id": "f7339763-9777-5203-932b-f5baba1ffa8d",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "443c5c6e-6bfa-554f-850c-7afd7f52e4e0",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "cecf4b87-f496-5c30-a84c-ec81e61772b1",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "443639e2-2f28-5510-8fab-d1f8311d73ad",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "38a95696-eae2-5a44-901a-8487325cf7c1",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "427f502a-43b6-5e38-92c5-f005c73db8a5",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "010d8e07-a161-5276-b252-0665ec5275ae",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "88898d22-24d5-5ddb-b5b1-4d9952432441",
+      "code": "boundary_authorization_undocumented",
+      "source_boundaries": [
+        "2d6dee09-cfec-5b00-9f49-be1677ce2ab5"
+      ],
+      "target_boundaries": []
+    },
+    {
+      "flow_id": "3536adc9-b1ec-5f29-9af9-14064eadd173",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "ee408834-d250-56ad-ad9d-7e863f5fc6c3",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "4121cbdf-47df-5a8b-ba77-54992c8d4b7a",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "8c66de9c-5b63-55e3-bd09-503728b0947f",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "8ac3632f-1751-5f52-a18f-6eb986afbbeb",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "5c1d39fa-bb02-5969-ab25-a7c85581d4f9",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "c5063ffc-7963-5bda-9703-e9836daa25eb",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "80567d4c-8dfa-55ad-b61e-a733bc0fe138",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "ffb87d4d-ece6-5c1f-b939-9ebcec0387b6",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "c7d7f578-3c5e-5f8e-a041-39e1626f9f72",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "ecb5935b-3270-56e7-b22c-4cd750e87aa3",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "2ba9c12e-27ff-5751-85a0-08cd57ea9879",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "fe1e18be-04d4-5744-87c6-3e770518914b",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "f599a81c-e449-581f-8aa1-eee625fa6f0d",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "cb59648d-f738-512e-b92a-dd0e4216c961",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "2082e51e-af78-5f0a-bc15-01c188f0deaf",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "7af478d0-755f-58ec-a6ab-b9dd6b5bbf76",
+      "code": "operation_undocumented"
+    },
+    {
+      "flow_id": "03f75f79-5118-5195-8f68-bcacd144ff6e",
+      "code": "boundary_authorization_undocumented",
+      "source_boundaries": [
+        "2d6dee09-cfec-5b00-9f49-be1677ce2ab5"
+      ],
+      "target_boundaries": []
+    }
+  ]
+}
